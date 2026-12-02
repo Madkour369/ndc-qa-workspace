@@ -1,0 +1,31 @@
+{
+  "bug": "BUG-12",
+  "title": "[Amadeus][V2][Availability] – Unknown airport codes are accepted and return 200 with pageNumber 0 and no originDestinations",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-032",
+      "sourceIds": [
+        "TC-AVAIL-NEG-14",
+        "GAL-AV-MC-24"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4899,
+      "executedAtUtc": "2026-11-17T09:03:39.582Z",
+      "correlationId": "6057ebe7-81db-4f5d-aaf8-4a97b53fe926",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6057ebe7-81db-4f5d-aaf8-4a97b53fe926"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "bug": 67468,
+  "title": "[Galileo][V2][AddPassengerDetails] – AddPassengerDetails accepts an expired passport and a passport expiring within 6 months of travel",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "passport expired 2025-01-01 → HTTP 200 (409 ms); passport expiring 2027-03-01 (< 6 months after the 2026-12-16 flight) → HTTP 200 (246 ms).",
+  "expected": "Both are rejected with HTTP 400 (document expired / validity under 6 months).",
+  "focusCorrelationId": "6270f153-738f-4528-9177-8aaadf356c25",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2874,
+      "executedAtUtc": "2026-11-19T09:22:33.579Z",
+      "correlationId": "05738617-231d-47bb-8075-ef92de3c1fd8",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "05738617-231d-47bb-8075-ef92de3c1fd8"
+      },
+      "requestFile": "RETEST_FAILED_67468_01_Availability_Request.json",
+      "responseFile": "RETEST_FAILED_67468_01_Availability_Response.json",
+      "recordedAs": "B67468_01_Availability"
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 188,
+      "executedAtUtc": "2026-11-19T09:22:33.768Z",
+      "correlationId": "c0e07061-4591-40dc-b28e-774728e3df62",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "c0e07061-4591-40dc-b28e-774728e3df62"
+      },
+      "requestFile": "RETEST_FAILED_67468_02_SelectAvailability_Request.json",
+      "responseFile": "RETEST_FAILED_67468_02_SelectAvailability_Response.json",
+      "recordedAs": "B67468_02_SelectAvailability"
+    },
+    {
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 15490,
+      "executedAtUtc": "2026-11-19T09:22:49.259Z",
+      "correlationId": "5a73fd75-1e14-4f36-86b6-15d162499831",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5a73fd75-1e14-4f36-86b6-15d162499831"
+      },
+      "requestFile": "RETEST_FAILED_67468_03_FareConfirm_Request.json",
+      "responseFile": "RETEST_FAILED_67468_03_FareConfirm_Response.json",
+      "recordedAs": "B67468_03_FareConfirm"
+    },
+    {
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 409,
+      "executedAtUtc": "2026-11-19T09:22:49.894Z",
+      "correlationId": "6270f153-738f-4528-9177-8aaadf356c25",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6270f153-738f-4528-9177-8aaadf356c25"
+      },
+      "requestFile": "RETEST_FAILED_67468_04_AddPax_PassportExpired_Request.json",
+      "responseFile": "RETEST_FAILED_67468_04_AddPax_PassportExpired_Response.json",
+      "recordedAs": "B67468_04_AddPassengerDetails_PassportExpired"
+    },
+    {
+      "step": 5,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 246,
+      "executedAtUtc": "2026-11-19T09:22:50.143Z",
+      "correlationId": "441494f6-db44-4eee-922c-3931931c531e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "441494f6-db44-4eee-922c-3931931c531e"
+      },
+      "requestFile": "RETEST_FAILED_67468_05_AddPax_PassportExpiresWithin6Months_Request.json",
+      "responseFile": "RETEST_FAILED_67468_05_AddPax_PassportExpiresWithin6Months_Response.json",
+      "recordedAs": "B67468_05_AddPassengerDetails_PassportExpiresWithin6Months"
+    }
+  ]
+}

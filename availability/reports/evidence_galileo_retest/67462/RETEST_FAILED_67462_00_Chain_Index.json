@@ -1,0 +1,33 @@
+{
+  "bug": 67462,
+  "title": "[Galileo][V2][Availability] – Availability accepts passenger count sent as a string",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "passengers[0].count sent as the string \"2\" → HTTP 200 (2602 ms).",
+  "expected": "HTTP 400 validation error: count must be an integer.",
+  "focusCorrelationId": "34199a81-f0c5-4765-a8ee-dbab6889a3cd",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2602,
+      "executedAtUtc": "2026-11-19T09:22:10.493Z",
+      "correlationId": "34199a81-f0c5-4765-a8ee-dbab6889a3cd",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "34199a81-f0c5-4765-a8ee-dbab6889a3cd"
+      },
+      "requestFile": "RETEST_FAILED_67462_01_Availability_CountAsString_Request.json",
+      "responseFile": "RETEST_FAILED_67462_01_Availability_CountAsString_Response.json",
+      "recordedAs": "B67462_Availability_CountAsString"
+    }
+  ]
+}

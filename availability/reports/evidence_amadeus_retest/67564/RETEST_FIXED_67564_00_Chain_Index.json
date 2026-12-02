@@ -1,0 +1,33 @@
+{
+  "bug": 67564,
+  "title": "[Amadeus][V2][Availability] – Lower-case airport codes are echoed un-normalised in originDestinations",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "Search 'cai'-'jed' 2026-12-16 → HTTP 200 (8460 ms); originDestinations header fields [{\"origin\":\"CAI\",\"destination\":\"JED\",\"departureDate\":\"2026-12-16T00:00:00Z\"}]; lower-case code values in the response: none.",
+  "expected": "Airport codes are normalised to upper case everywhere in the response (or the request is rejected with a validation error).",
+  "focusCorrelationId": "ebf9e1ed-d65d-4e23-85e6-40ba1f687f96",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 8460,
+      "executedAtUtc": "2026-11-19T12:47:48.438Z",
+      "correlationId": "ebf9e1ed-d65d-4e23-85e6-40ba1f687f96",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ebf9e1ed-d65d-4e23-85e6-40ba1f687f96"
+      },
+      "requestFile": "RETEST_FIXED_67564_01_Availability_LowerCase_Request.json",
+      "responseFile": "RETEST_FIXED_67564_01_Availability_LowerCase_Response.json",
+      "recordedAs": "B67564_01_Availability_LowerCase"
+    }
+  ]
+}

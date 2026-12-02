@@ -1,0 +1,14 @@
+﻿import * as L from './lib.mjs';
+const st = L.loadState(); const A = L.BK(st,'A');
+const id = L.idOf(A);
+const e = await L.eligibility(id); console.log('ELIG',e.status,JSON.stringify(e.res).slice(0,300));
+const rs = await L.reshop({...id, searchCriteria:[{origin:'DXB',destination:'MCT',date:L.dplus(37)}], passengers:[{passengerTypeCode:'ADT',count:1}]});
+console.log('RESHOP',rs.status,rs.ms+'ms','offers',rs.res.offers?.length, 'keys',Object.keys(rs.res));
+const o=rs.res.offers?.[0]; console.log('offer0',JSON.stringify(o).slice(0,1800));
+console.log('priceClasses', JSON.stringify(rs.res.priceClasses).slice(0,700));
+console.log('offers cabins', rs.res.offers.map(x=>L.cabinOf(x)+L.rbdOf(x)+':'+x.modifyPrice?.totalPayable?.amount).join(' '));
+const rp = await L.reprice({ responseId: rs.res.responseId, selectedOfferId: o.offerId });
+console.log('REPRICE',rp.status,rp.ms+'ms','respId same?', rp.res.responseId===rs.res.responseId, 'offerId same?', rp.res.selectedOffer?.offerId===o.offerId);
+console.log(JSON.stringify(rp.res.selectedOffer).slice(0,1500));
+st.smoke = { reshopId: rs.res.responseId };
+L.saveState(st);

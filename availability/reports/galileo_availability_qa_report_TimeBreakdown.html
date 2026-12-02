@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDC Integration - Execution Time Breakdown</title>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+      --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+      --line:#232E40; --line-strong:#324058;
+      --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+      --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+      --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+      --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+      --shadow:rgba(0,0,0,0.5);
+      --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+    --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+    --line:#232E40; --line-strong:#324058;
+    --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+    --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+    --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+    --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+    --shadow:rgba(0,0,0,0.5);
+    --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+        font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  a{ color:var(--accent-ink); }
+  .wrap{ max-width:1040px; margin:0 auto; padding:32px 20px 80px; }
+  .dashboard-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; padding:24px; }
+  code,.mono{ font-family:var(--font-mono); font-size:.92em; }
+  .tb-back{ font-size:13px; color:var(--ink-muted); text-decoration:none; }
+  .tb-back:hover{ text-decoration:underline; }
+  .header{ margin-bottom:20px; }
+  .header h1{ font-size:30px; font-weight:800; margin:10px 0 8px; }
+  .meta-card{ margin-top:8px; }
+  .fields{ display:flex; flex-direction:column; gap:4px; margin:4px 0 6px; }
+  .field-row{ display:flex; flex-wrap:wrap; gap:4px 28px; }
+  .field{ font-size:14px; display:flex; gap:6px; }
+  .field .k{ color:var(--ink-2); font-weight:700; font-size:15px; letter-spacing:normal; text-transform:none; flex-shrink:0; }
+  .field .k::after{ content:':'; }
+  .field .v{ color:var(--ink); }
+  h2.section-num{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; }
+  .empty{ color:var(--ink-muted); font-size:13px; font-style:italic; }
+
+  .tb-cat-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .tb-cat-card{ text-align:center; }
+  .tb-cat-card .val{ font-size:22px; font-weight:700; color:var(--ink); }
+  .tb-cat-card .pct{ font-size:13px; font-weight:600; margin-top:2px; }
+  .tb-cat-card .lbl{ font-size:12px; color:var(--ink-muted); margin-top:4px; }
+  .tb-cat-card .swatch{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+  .tb-cat-card.exec .pct{ color:var(--time-exec); }
+  .tb-cat-card.wait .pct{ color:var(--time-wait); }
+  .tb-cat-card.claude .pct{ color:var(--time-claude); }
+  .tb-cat-card.report .pct{ color:var(--time-report); }
+  .tb-cat-card.overhead .pct{ color:var(--time-overhead); }
+
+  .tb-bars{ display:flex; flex-direction:column; gap:10px; margin:18px 0 20px; }
+  .tb-bar-row{ display:flex; align-items:center; gap:14px; }
+  .tb-bar-label{ width:180px; flex-shrink:0; font-size:13px; font-weight:600; color:var(--ink-2); display:flex; align-items:center; gap:8px; }
+  .tb-bar-track{ flex:1 1 auto; background:var(--surface-2); border-radius:7px; height:16px; overflow:hidden; }
+  .tb-bar-fill{ height:100%; border-radius:7px; }
+  .tb-bar-value{ width:170px; flex-shrink:0; text-align:right; font-size:12.5px; color:var(--ink-2); font-family:var(--font-mono); }
+
+  .tb-reconcile{ font-size:13px; color:var(--ink-2); margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .tb-reconcile b{ color:var(--ink); }
+  .tb-warning{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:13px; color:var(--ink); }
+  .tb-warning .w-title{ font-weight:700; color:var(--warning); margin-bottom:4px; }
+
+  table.tb-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.tb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line-strong); white-space:nowrap; }
+  table.tb-table td{ padding:9px 10px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tb-table tr:last-child td{ border-bottom:none; }
+  table.tb-table td.num, table.tb-table th.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  .tb-table-wrap{ overflow-x:auto; }
+  table.tb-table tr.tb-sub td{ background:rgba(127,127,127,.06); font-size:12.5px; }
+  table.tb-table tr.tb-sub td:first-child{ padding-left:28px; }
+  .tb-sub-arrow{ color:var(--ink-muted); margin-right:8px; }
+  table.tb-table tfoot td{ border-top:1px solid var(--line-strong); padding-top:12px; }
+  .tb-foot-note{ font-weight:400; color:var(--ink-muted); font-size:12px; }
+
+  .tc-toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; }
+  .tc-toolbar input[type="search"]{ flex:1 1 220px; min-width:160px; padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar select{ padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+  .tc-toolbar button:hover{ background:var(--surface-2); }
+  #tcbReset{ color:var(--critical); border-color:var(--critical); }
+  #tcbReset:hover{ background:var(--critical-wash); }
+  .tc-toolbar .tc-count{ font-size:12px; color:var(--ink-muted); margin-left:auto; white-space:nowrap; }
+  .tb-no-results{ padding:24px 16px; text-align:center; color:var(--critical); font-size:15px; font-weight:700; background:var(--critical-wash); border:1px solid var(--critical); border-radius:12px; margin-top:8px; }
+  .tb-no-results.js-hidden{ display:none; }
+
+  table.tcb-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.tcb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted); font-weight:700; padding:8px 9px; border-bottom:1px solid var(--line-strong); white-space:nowrap; cursor:pointer; user-select:none; }
+  table.tcb-table th:hover{ color:var(--ink); }
+  table.tcb-table th .sort-arrow{ font-size:9px; margin-left:3px; color:var(--accent-ink); }
+  table.tcb-table td{ padding:8px 9px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tcb-table td.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  table.tcb-table tr.js-hidden{ display:none; }
+  .badge{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; white-space:nowrap; }
+  .badge.PASS{ background:var(--good-wash); color:var(--good); }
+  .badge.FAIL{ background:var(--critical-wash); color:var(--critical); }
+  .badge.BLOCKED{ background:var(--serious-wash); color:var(--serious); }
+  .timing-partial{ font-size:10.5px; font-style:italic; color:var(--warning); display:block; margin-top:2px; }
+
+  .tb-timeline{ display:flex; flex-direction:column; }
+  .tb-tl-row{ display:flex; gap:14px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .tb-tl-row:last-child{ border-bottom:none; }
+  .tb-tl-time{ width:150px; flex-shrink:0; font-family:var(--font-mono); color:var(--ink-muted); font-size:12px; }
+  .tb-tl-label{ color:var(--ink-2); }
+  .tb-tl-label b{ color:var(--ink); }
+
+  .tb-overhead-box{ margin:0; padding:0; }
+  .tb-overhead-box .oh-title{ font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px; }
+  .tb-oh-rows{ display:flex; flex-direction:column; gap:6px; }
+  .tb-oh-row{ display:grid; grid-template-columns:minmax(0,1fr) 90px 80px; align-items:center; column-gap:16px; font-size:12.5px; color:var(--ink-2); }
+  .tb-oh-row .oh-val{ font-family:var(--font-mono); color:var(--ink); white-space:nowrap; text-align:right; }
+  .tb-phase-note{ font-size:12px; color:var(--ink-muted); margin:-6px 0 14px; }
+
+  /* --- overhead-row detail popup (added 2026-09-30): every .tb-oh-row opens #tbModal --- */
+  .tb-oh-row.tb-oh-click{ cursor:pointer; padding:6px 8px; margin:0 -8px; border-radius:8px; border:1px solid transparent; }
+  .tb-oh-row.tb-oh-click:hover, .tb-oh-row.tb-oh-click:focus-visible{ background:var(--accent-wash); border-color:var(--accent); outline:none; }
+  .tb-table tr.tb-oh-click{ cursor:pointer; }
+  .tb-table tr.tb-oh-click:hover td, .tb-table tr.tb-oh-click:focus-visible td{ background:var(--accent-wash); }
+  .tb-table td.oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  .tb-oh-row .oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  @media (max-width:560px){ .tb-oh-row{ grid-template-columns:minmax(0,1fr) auto; } .tb-oh-row .oh-more{ display:none; } }
+  .tb-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(10,14,21,.55); }
+  .tb-modal.js-hidden{ display:none; }
+  .tb-modal-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:14px; box-shadow:0 18px 50px var(--shadow); width:min(720px,100%); max-height:88vh; overflow:auto; padding:20px 22px; }
+  .tb-modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .tb-modal-title{ font-size:16px; font-weight:700; }
+  .tb-modal-x{ border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); border-radius:8px; padding:2px 10px; font-size:16px; cursor:pointer; }
+  .tb-modal-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .tb-modal-grid .mg{ background:var(--surface-2); border-radius:10px; padding:8px 12px; }
+  .tb-modal-grid .mg .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; }
+  .tb-modal-grid .mg .v{ font-size:13px; font-family:var(--font-mono); margin-top:2px; }
+  .tb-modal h4{ margin:12px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2); }
+  .tb-modal p, .tb-modal li{ font-size:13px; line-height:1.55; color:var(--ink-2); margin:0 0 4px; }
+  .tb-modal ol{ margin:0; padding-left:20px; }
+  .tb-modal .mnote{ margin-top:14px; font-size:11.5px; color:var(--ink-muted); }
+  /* --- collapsible sections 2-6 (click the title) --- */
+  details.tb-sec{ margin:0; }
+  details.tb-sec > summary{ font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; cursor:pointer; list-style:none; }
+  details.tb-sec > summary::-webkit-details-marker{ display:none; }
+  details.tb-sec > summary:hover{ color:var(--accent-ink); }
+  /* --- Expand all / Collapse all above section 2 --- */
+.tc-actions{ display:flex; justify-content:flex-end; gap:8px; margin:32px 0 8px; }
+.tc-actions button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-cat-actions{ display:flex; justify-content:flex-end; gap:8px; margin:4px 0 10px; }
+.tc-cat-actions button{ padding:5px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11px; font-weight:600; cursor:pointer; }
+.tc-cat-actions button:hover{ background:var(--surface-2); }
+.tc-actions button:hover{ background:var(--surface-2); }
+</style>
+</head><body><div class="wrap">
+<a class="tb-back" href="./galileo_availability_qa_report.html">&larr; Back to QA Execution Report</a>
+
+<div class="header">
+<h1>Execution Time Breakdown</h1>
+</div>
+
+<div class="meta-card dashboard-card">
+<div class="field-row">
+<div class="field"><span class="k">Total Duration</span><span class="v">9m 40s</span></div>
+<div class="field"><span class="k">Execution Start</span><span class="v">2026-11-16 12:13:41 UTC</span></div>
+<div class="field"><span class="k">Execution End</span><span class="v">2026-11-16 12:23:21 UTC</span></div>
+</div>
+</div>
+
+<h2 class="section-num">1. Time Breakdown</h2>
+<div class="tb-cat-cards">
+<div class="tb-cat-card exec dashboard-card"><div class="val">9m 40s</div><div class="pct">100.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-exec)"></span>Test Case Execution</div></div>
+<div class="tb-cat-card wait dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-wait)"></span>Waiting</div></div>
+<div class="tb-cat-card claude dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-claude)"></span>Claude / AI Processing</div></div>
+<div class="tb-cat-card report dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-report)"></span>Reporting</div></div>
+<div class="tb-cat-card overhead dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-overhead)"></span>Other / Overhead</div></div>
+</div>
+
+<div class="dashboard-card">
+<div class="tb-bars">
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-exec)"></span>Test Case Execution</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:100.0%;background:var(--time-exec)"></div></div><div class="tb-bar-value">9m 40s &middot; 100.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-wait)"></span>Waiting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-wait)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-claude)"></span>Claude / AI Processing</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-claude)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-report)"></span>Reporting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-report)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-overhead)"></span>Other / Overhead</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-overhead)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+</div>
+
+<div class="tb-reconcile">Accounted Time: <b>9m 40s</b> &nbsp;=&nbsp; Total Duration: <b>9m 40s</b> &nbsp;&#10003;<br><span style="font-size:12px;color:var(--ink-muted)">Waiting, Claude / AI and Reporting were not logged for this run, so they show 0s and all time outside recorded API calls is Other / Overhead. Call windows are taken as [at &minus; ms, at] (at = response received).</span></div>
+</div>
+
+<div class="tc-actions">
+<button type="button" id="tbExpandAll">Expand all</button>
+<button type="button" id="tbCollapseAll">Collapse all</button>
+</div>
+<details class="tb-sec" open><summary>2. Execution Phases</summary>
+<div class="dashboard-card tb-table-wrap">
+<div class="empty">No execution phases were recorded for this run (the source data has per-call timestamps only).</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>3. Claude / AI Operations</summary>
+<div class="dashboard-card tb-table-wrap">
+<div class="empty">No AI operations recorded for this run.</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>4. Test Case Time</summary>
+<div class="tc-toolbar dashboard-card">
+<input type="search" id="tcbSearch" placeholder="Search test case ID or title...">
+<select id="tcbStatusFilter">
+<option value="">All statuses</option>
+<option value="PASS">Passed</option>
+<option value="FAIL">Failed</option>
+<option value="BLOCKED">Blocked</option>
+<option value="EDGE">Edge Case</option>
+</select>
+<select id="tcbCategoryFilter">
+<option value="">All categories</option>
+<option value="validation">Validation</option>
+<option value="boundary">Boundary</option>
+<option value="regression">Regression</option>
+<option value="not-executable">Not Executable</option>
+</select>
+<button type="button" id="tcbReset">Reset</button>
+<span class="tc-count" id="tcbCount">87 / 87 shown</span>
+</div>
+<div class="tb-no-results js-hidden" id="tcbNoResults">No test cases match the current search/filter.</div>
+<div class="dashboard-card tb-table-wrap">
+<table class="tcb-table" id="tcbTable">
+<thead><tr>
+<th data-sort="idx" data-type="num">#</th>
+<th data-sort="tcid" data-type="text">Test Case ID</th>
+<th data-sort="title" data-type="text">Test Case</th>
+<th data-sort="status" data-type="text">Status</th>
+<th data-sort="start" data-type="num">Start</th>
+<th data-sort="end" data-type="num">End</th>
+<th data-sort="exec" data-type="num" class="num">Execution</th>
+<th data-sort="wait" data-type="num" class="num">Waiting</th>
+<th data-sort="claude" data-type="num" class="num">Claude</th>
+<th data-sort="report" data-type="num" class="num">Reporting</th>
+<th data-sort="total" data-type="num" class="num">Total</th>
+</tr></thead>
+<tbody>
+<tr data-tcid="GAL-AV-MC-01" data-title="One-way CAI-JED (2026-12-10) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="1">1</td>
+<td>GAL-AV-MC-01</td>
+<td>One-way CAI-JED (2026-12-10) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831241750">12:14:01</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-02" data-title="One-way CAI-DXB (2026-12-12) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="2">2</td>
+<td>GAL-AV-MC-02</td>
+<td>One-way CAI-DXB (2026-12-12) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221164">12:13:41</td>
+<td data-sort-v="1794831242025">12:14:02</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-03" data-title="One-way LHR-JFK (2026-12-14) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="3">3</td>
+<td>GAL-AV-MC-03</td>
+<td>One-way LHR-JFK (2026-12-14) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221164">12:13:41</td>
+<td data-sort-v="1794831239980">12:13:59</td>
+<td class="num" data-sort-v="19">19s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="19">19s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-04" data-title="One-way CAI-RUH (2026-12-11) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="4">4</td>
+<td>GAL-AV-MC-04</td>
+<td>One-way CAI-RUH (2026-12-11) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221166">12:13:41</td>
+<td data-sort-v="1794831237462">12:13:57</td>
+<td class="num" data-sort-v="16">16s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="16">16s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-05" data-title="One-way DXB-LHR (2026-12-15) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="5">5</td>
+<td>GAL-AV-MC-05</td>
+<td>One-way DXB-LHR (2026-12-15) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221165">12:13:41</td>
+<td data-sort-v="1794831244185">12:14:04</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-06" data-title="One-way CDG-FCO (2026-12-09) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="6">6</td>
+<td>GAL-AV-MC-06</td>
+<td>One-way CDG-FCO (2026-12-09) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831237472">12:13:57</td>
+<td data-sort-v="1794831255801">12:14:15</td>
+<td class="num" data-sort-v="18">18s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="18">18s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-07" data-title="One-way CAI-JFK (2026-12-13) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="7">7</td>
+<td>GAL-AV-MC-07</td>
+<td>One-way CAI-JFK (2026-12-13) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831239982">12:13:59</td>
+<td data-sort-v="1794831253985">12:14:13</td>
+<td class="num" data-sort-v="14">14s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="14">14s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-08" data-title="One-way HBE-LHR (2026-12-17) search returns valid, internally consistent offers" data-status="PASS" data-cat="validation">
+<td data-sort-v="8">8</td>
+<td>GAL-AV-MC-08</td>
+<td>One-way HBE-LHR (2026-12-17) search returns valid, internally consistent offers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831241752">12:14:01</td>
+<td data-sort-v="1794831264998">12:14:24</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-09" data-title="Round trip CAI-DXB-CAI returns outbound and inbound ODs" data-status="PASS" data-cat="validation">
+<td data-sort-v="9">9</td>
+<td>GAL-AV-MC-09</td>
+<td>Round trip CAI-DXB-CAI returns outbound and inbound ODs</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831242029">12:14:02</td>
+<td data-sort-v="1794831273570">12:14:33</td>
+<td class="num" data-sort-v="32">32s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="32">32s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-10" data-title="Round trip LHR-JFK-LHR" data-status="PASS" data-cat="validation">
+<td data-sort-v="10">10</td>
+<td>GAL-AV-MC-10</td>
+<td>Round trip LHR-JFK-LHR</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831244188">12:14:04</td>
+<td data-sort-v="1794831267216">12:14:27</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-11" data-title="Destination open-jaw CAI→DXB, AUH→CAI" data-status="PASS" data-cat="validation">
+<td data-sort-v="11">11</td>
+<td>GAL-AV-MC-11</td>
+<td>Destination open-jaw CAI→DXB, AUH→CAI</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831253988">12:14:13</td>
+<td data-sort-v="1794831691037">12:21:31</td>
+<td class="num" data-sort-v="437">7m 17s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="437">7m 17s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-12" data-title="Origin open-jaw CAI→LHR, LGW→HBE" data-status="PASS" data-cat="validation">
+<td data-sort-v="12">12</td>
+<td>GAL-AV-MC-12</td>
+<td>Origin open-jaw CAI→LHR, LGW→HBE</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831255806">12:14:15</td>
+<td data-sort-v="1794831291073">12:14:51</td>
+<td class="num" data-sort-v="35">35s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="35">35s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-13" data-title="Multi-city 2 legs CAI→DXB, DXB→JED (incl. downstream pricing)" data-status="PASS" data-cat="validation">
+<td data-sort-v="13">13</td>
+<td>GAL-AV-MC-13</td>
+<td>Multi-city 2 legs CAI→DXB, DXB→JED (incl. downstream pricing)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831265001">12:14:25</td>
+<td data-sort-v="1794831680583">12:21:20</td>
+<td class="num" data-sort-v="416">6m 56s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="416">6m 56s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-14" data-title="Multi-city 3 legs (CAI-DXB, DXB-RUH, RUH-CAI) is rejected: API limit is 2 legs" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="14">14</td>
+<td>GAL-AV-MC-14</td>
+<td>Multi-city 3 legs (CAI-DXB, DXB-RUH, RUH-CAI) is rejected: API limit is 2 legs</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831267219">12:14:27</td>
+<td data-sort-v="1794831267904">12:14:27</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-15" data-title="Multi-city 4 legs (CAI-LHR, LHR-JFK, JFK-CDG, CDG-CAI) is rejected: API limit is 2 legs" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="15">15</td>
+<td>GAL-AV-MC-15</td>
+<td>Multi-city 4 legs (CAI-LHR, LHR-JFK, JFK-CDG, CDG-CAI) is rejected: API limit is 2 legs</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831267912">12:14:27</td>
+<td data-sort-v="1794831268151">12:14:28</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-16" data-title="Multi-city 5 legs (CAI-DXB, DXB-RUH, RUH-JED, JED-AMM, AMM-CAI) is rejected: API limit is 2 legs" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="16">16</td>
+<td>GAL-AV-MC-16</td>
+<td>Multi-city 5 legs (CAI-DXB, DXB-RUH, RUH-JED, JED-AMM, AMM-CAI) is rejected: API limit is 2 legs</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831268154">12:14:28</td>
+<td data-sort-v="1794831268885">12:14:28</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-17" data-title="Multi-city 6 legs (6 distinct ODs CAI…IST-CAI) is rejected: API limit is 2 legs" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="17">17</td>
+<td>GAL-AV-MC-17</td>
+<td>Multi-city 6 legs (6 distinct ODs CAI…IST-CAI) is rejected: API limit is 2 legs</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831268889">12:14:28</td>
+<td data-sort-v="1794831269260">12:14:29</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-18" data-title="Empty searchCriteria[] without availabilityId" data-status="PASS" data-cat="validation">
+<td data-sort-v="18">18</td>
+<td>GAL-AV-MC-18</td>
+<td>Empty searchCriteria[] without availabilityId</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831269261">12:14:29</td>
+<td data-sort-v="1794831269799">12:14:29</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-19" data-title="Duplicate consecutive legs (CAI-DXB twice, same date)" data-status="PASS" data-cat="validation">
+<td data-sort-v="19">19</td>
+<td>GAL-AV-MC-19</td>
+<td>Duplicate consecutive legs (CAI-DXB twice, same date)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831269802">12:14:29</td>
+<td data-sort-v="1794831270097">12:14:30</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-20" data-title="Leg 2 date earlier than leg 1 date" data-status="PASS" data-cat="validation">
+<td data-sort-v="20">20</td>
+<td>GAL-AV-MC-20</td>
+<td>Leg 2 date earlier than leg 1 date</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831270100">12:14:30</td>
+<td data-sort-v="1794831270281">12:14:30</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-21" data-title="Leg 2 on the same day as leg 1: impossible pairings are offered" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="21">21</td>
+<td>GAL-AV-MC-21</td>
+<td>Leg 2 on the same day as leg 1: impossible pairings are offered</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831270287">12:14:30</td>
+<td data-sort-v="1794831295067">12:14:55</td>
+<td class="num" data-sort-v="25">25s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="25">25s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-22" data-title="Origin == Destination (CAI-CAI)" data-status="PASS" data-cat="validation">
+<td data-sort-v="22">22</td>
+<td>GAL-AV-MC-22</td>
+<td>Origin == Destination (CAI-CAI)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831273572">12:14:33</td>
+<td data-sort-v="1794831273756">12:14:33</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-23" data-title="Second leg with Origin == Destination (DXB-DXB)" data-status="PASS" data-cat="validation">
+<td data-sort-v="23">23</td>
+<td>GAL-AV-MC-23</td>
+<td>Second leg with Origin == Destination (DXB-DXB)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831273763">12:14:33</td>
+<td data-sort-v="1794831274060">12:14:34</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-24" data-title="Invalid airport code ZZZ / empty-result handling returns unclassified 409" data-status="FAIL" data-cat="regression">
+<td data-sort-v="24">24</td>
+<td>GAL-AV-MC-24</td>
+<td>Invalid airport code ZZZ / empty-result handling returns unclassified 409</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831274062">12:14:34</td>
+<td data-sort-v="1794831277296">12:14:37</td>
+<td class="num" data-sort-v="3">3s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="3">3s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-25" data-title="Lower-case airport codes accepted but echoed un-normalised" data-status="FAIL" data-cat="regression">
+<td data-sort-v="25">25</td>
+<td>GAL-AV-MC-25</td>
+<td>Lower-case airport codes accepted but echoed un-normalised</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831277299">12:14:37</td>
+<td data-sort-v="1794831292492">12:14:52</td>
+<td class="num" data-sort-v="15">15s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="15">15s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-26" data-title="4-character airport code" data-status="PASS" data-cat="validation">
+<td data-sort-v="26">26</td>
+<td>GAL-AV-MC-26</td>
+<td>4-character airport code</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831282638">12:14:42</td>
+<td data-sort-v="1794831282993">12:14:42</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-27" data-title="City code LON resolves to multiple airports" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="27">27</td>
+<td>GAL-AV-MC-27</td>
+<td>City code LON resolves to multiple airports</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831282998">12:14:42</td>
+<td data-sort-v="1794831294850">12:14:54</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-28" data-title="Departure today (2026-11-16): no past departures returned" data-status="PASS" data-cat="validation">
+<td data-sort-v="28">28</td>
+<td>GAL-AV-MC-28</td>
+<td>Departure today (2026-11-16): no past departures returned</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831291077">12:14:51</td>
+<td data-sort-v="1794831303564">12:15:03</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-29" data-title="Date beyond the GDS range (+400 days) returns unclassified 409" data-status="FAIL" data-cat="regression">
+<td data-sort-v="29">29</td>
+<td>GAL-AV-MC-29</td>
+<td>Date beyond the GDS range (+400 days) returns unclassified 409</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831292264">12:14:52</td>
+<td data-sort-v="1794831295052">12:14:55</td>
+<td class="num" data-sort-v="3">3s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="3">3s</td>
+</tr>
+<tr data-tcid="GAL-AV-MC-30" data-title="Route with no direct service (HBE-ASW) returns long multi-stop routings and unbookable flights" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="30">30</td>
+<td>GAL-AV-MC-30</td>
+<td>Route with no direct service (HBE-ASW) returns long multi-stop routings and unbookable flights</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831292494">12:14:52</td>
+<td data-sort-v="1794831301393">12:15:01</td>
+<td class="num" data-sort-v="9">9s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="9">9s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-01" data-title="flightTime on every segment of a connecting journey equals the WHOLE journey elapsed time" data-status="FAIL" data-cat="regression">
+<td data-sort-v="31">31</td>
+<td>GAL-AV-CN-01</td>
+<td>flightTime on every segment of a connecting journey equals the WHOLE journey elapsed time</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831239982">12:13:59</td>
+<td data-sort-v="1794831632041">12:20:32</td>
+<td class="num" data-sort-v="392">6m 32s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="392">6m 32s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-02" data-title="Segment ordering, airport continuity and layover durations" data-status="PASS" data-cat="validation">
+<td data-sort-v="32">32</td>
+<td>GAL-AV-CN-02</td>
+<td>Segment ordering, airport continuity and layover durations</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831239982">12:13:59</td>
+<td data-sort-v="1794831291073">12:14:51</td>
+<td class="num" data-sort-v="51">51s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="51">51s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-03" data-title="numberOfStops matches segment count and journey endpoints" data-status="PASS" data-cat="validation">
+<td data-sort-v="33">33</td>
+<td>GAL-AV-CN-03</td>
+<td>numberOfStops matches segment count and journey endpoints</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831241752">12:14:01</td>
+<td data-sort-v="1794831264998">12:14:24</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-04" data-title="journeys{}.segmentRefIds order == originDestinations[].journeys[].segments order; no orphan references" data-status="PASS" data-cat="validation">
+<td data-sort-v="34">34</td>
+<td>GAL-AV-CN-04</td>
+<td>journeys{}.segmentRefIds order == originDestinations[].journeys[].segments order; no orphan references</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831242029">12:14:02</td>
+<td data-sort-v="1794831273570">12:14:33</td>
+<td class="num" data-sort-v="32">32s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="32">32s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-05" data-title="Connecting itinerary TK691+TK1 through SeatMap; baggage per segment" data-status="PASS" data-cat="validation">
+<td data-sort-v="35">35</td>
+<td>GAL-AV-CN-05</td>
+<td>Connecting itinerary TK691+TK1 through SeatMap; baggage per segment</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831628448">12:20:28</td>
+<td data-sort-v="1794831640328">12:20:40</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-06" data-title="Contract gap: no transportStageQualifier, journey duration, baggage or price in Availability" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="36">36</td>
+<td>GAL-AV-CN-06</td>
+<td>Contract gap: no transportStageQualifier, journey duration, baggage or price in Availability</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831241750">12:14:01</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-07" data-title="Connecting journey containing an unbookable segment is still offered (PC629 + XY5169)" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="37">37</td>
+<td>GAL-AV-CN-07</td>
+<td>Connecting journey containing an unbookable segment is still offered (PC629 + XY5169)</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831241752">12:14:01</td>
+<td data-sort-v="1794831264998">12:14:24</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-CN-08" data-title="Journeys are not sorted by departure time" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="38">38</td>
+<td>GAL-AV-CN-08</td>
+<td>Journeys are not sorted by departure time</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831282998">12:14:42</td>
+<td data-sort-v="1794831294850">12:14:54</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-01" data-title="Codeshare detection: marketing ≠ operating carrier mapped with both flight numbers" data-status="PASS" data-cat="validation">
+<td data-sort-v="39">39</td>
+<td>GAL-AV-CS-01</td>
+<td>Codeshare detection: marketing ≠ operating carrier mapped with both flight numbers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221164">12:13:41</td>
+<td data-sort-v="1794831239980">12:13:59</td>
+<td class="num" data-sort-v="19">19s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="19">19s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-02" data-title="Operating flight number overwritten at FareConfirm: AA6930 op BA117 becomes op BA6930" data-status="FAIL" data-cat="regression">
+<td data-sort-v="40">40</td>
+<td>GAL-AV-CS-02</td>
+<td>Operating flight number overwritten at FareConfirm: AA6930 op BA117 becomes op BA6930</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831624382">12:20:24</td>
+<td data-sort-v="1794831634015">12:20:34</td>
+<td class="num" data-sort-v="10">10s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="10">10s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-03" data-title="Operating flight number overwritten at FareConfirm: MS9274 op LX239 becomes op LX9274" data-status="FAIL" data-cat="regression">
+<td data-sort-v="41">41</td>
+<td>GAL-AV-CS-03</td>
+<td>Operating flight number overwritten at FareConfirm: MS9274 op LX239 becomes op LX9274</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831629126">12:20:29</td>
+<td data-sort-v="1794831636148">12:20:36</td>
+<td class="num" data-sort-v="7">7s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="7">7s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-04" data-title="Codeshare AA6930 (op BA117) reaches SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="42">42</td>
+<td>GAL-AV-CS-04</td>
+<td>Codeshare AA6930 (op BA117) reaches SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831624382">12:20:24</td>
+<td data-sort-v="1794831634015">12:20:34</td>
+<td class="num" data-sort-v="10">10s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="10">10s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-05" data-title="Codeshare MH4770 (op SV386) offered in Availability but cannot be priced" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="43">43</td>
+<td>GAL-AV-CS-05</td>
+<td>Codeshare MH4770 (op SV386) offered in Availability but cannot be priced</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831624348">12:20:24</td>
+<td data-sort-v="1794831627564">12:20:27</td>
+<td class="num" data-sort-v="3">3s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="3">3s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-06" data-title="Codeshare SQ6043 (op MS901) business J offered in Availability but cannot be priced" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="44">44</td>
+<td>GAL-AV-CS-06</td>
+<td>Codeshare SQ6043 (op MS901) business J offered in Availability but cannot be priced</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831624382">12:20:24</td>
+<td data-sort-v="1794831626940">12:20:26</td>
+<td class="num" data-sort-v="3">3s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="3">3s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-07" data-title="Codeshare QF8011 (op EK11) DXB-LGW offered in Availability but cannot be priced" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="45">45</td>
+<td>GAL-AV-CS-07</td>
+<td>Codeshare QF8011 (op EK11) DXB-LGW offered in Availability but cannot be priced</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831626947">12:20:26</td>
+<td data-sort-v="1794831628440">12:20:28</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-CS-08" data-title="Codeshare MS777 + IB3543 (op BA115) connection offered in Availability but cannot be priced" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="46">46</td>
+<td>GAL-AV-CS-08</td>
+<td>Codeshare MS777 + IB3543 (op BA115) connection offered in Availability but cannot be priced</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831627571">12:20:27</td>
+<td data-sort-v="1794831629122">12:20:29</td>
+<td class="num" data-sort-v="2">2s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="2">2s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-01" data-title="MS661 ECONOMY class T: seatsAvailable=1 vs 229 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="47">47</td>
+<td>GAL-AV-SR-01</td>
+<td>MS661 ECONOMY class T: seatsAvailable=1 vs 229 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831526636">12:18:46</td>
+<td data-sort-v="1794831538636">12:18:58</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-02" data-title="MS985 BUSINESS class J: seatsAvailable=1 vs 11 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="48">48</td>
+<td>GAL-AV-SR-02</td>
+<td>MS985 BUSINESS class J: seatsAvailable=1 vs 11 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831526668">12:18:46</td>
+<td data-sort-v="1794831542481">12:19:02</td>
+<td class="num" data-sort-v="16">16s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="16">16s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-03" data-title="MS901 BUSINESS class Z: seatsAvailable=5 vs 10 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="49">49</td>
+<td>GAL-AV-SR-03</td>
+<td>MS901 BUSINESS class Z: seatsAvailable=5 vs 10 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831526670">12:18:46</td>
+<td data-sort-v="1794831535520">12:18:55</td>
+<td class="num" data-sort-v="9">9s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="9">9s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-04" data-title="MS673 BUSINESS class J: seatsAvailable=6 vs 10 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="50">50</td>
+<td>GAL-AV-SR-04</td>
+<td>MS673 BUSINESS class J: seatsAvailable=6 vs 10 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831535523">12:18:55</td>
+<td data-sort-v="1794831545028">12:19:05</td>
+<td class="num" data-sort-v="10">10s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="10">10s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-05" data-title="EK926 ECONOMY class Y: seatsAvailable=9 vs 344 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="51">51</td>
+<td>GAL-AV-SR-05</td>
+<td>EK926 ECONOMY class Y: seatsAvailable=9 vs 344 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831538640">12:18:58</td>
+<td data-sort-v="1794831546863">12:19:06</td>
+<td class="num" data-sort-v="8">8s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="8">8s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-06" data-title="VS3 ECONOMY class V: seatsAvailable=2 vs 0 selectable seats in SeatMap" data-status="FAIL" data-cat="regression">
+<td data-sort-v="52">52</td>
+<td>GAL-AV-SR-06</td>
+<td>VS3 ECONOMY class V: seatsAvailable=2 vs 0 selectable seats in SeatMap</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831542483">12:19:02</td>
+<td data-sort-v="1794831550781">12:19:10</td>
+<td class="num" data-sort-v="8">8s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="8">8s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-07" data-title="EK1 FIRST class F: seatsAvailable=2 vs 7 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="53">53</td>
+<td>GAL-AV-SR-07</td>
+<td>EK1 FIRST class F: seatsAvailable=2 vs 7 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831545034">12:19:05</td>
+<td data-sort-v="1794831551261">12:19:11</td>
+<td class="num" data-sort-v="6">6s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="6">6s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-08" data-title="LX18 FIRST class F: seatsAvailable=8 vs 7 selectable seats in SeatMap" data-status="FAIL" data-cat="regression">
+<td data-sort-v="54">54</td>
+<td>GAL-AV-SR-08</td>
+<td>LX18 FIRST class F: seatsAvailable=8 vs 7 selectable seats in SeatMap</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831629126">12:20:29</td>
+<td data-sort-v="1794831636148">12:20:36</td>
+<td class="num" data-sort-v="7">7s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="7">7s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-09" data-title="TK691 BUSINESS class C: seatsAvailable=4 vs 7 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="55">55</td>
+<td>GAL-AV-SR-09</td>
+<td>TK691 BUSINESS class C: seatsAvailable=4 vs 7 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831628448">12:20:28</td>
+<td data-sort-v="1794831640328">12:20:40</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-10" data-title="MS901 ECONOMY class Y: seatsAvailable=9 vs 109 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="56">56</td>
+<td>GAL-AV-SR-10</td>
+<td>MS901 ECONOMY class Y: seatsAvailable=9 vs 109 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831667705">12:21:07</td>
+<td data-sort-v="1794831689816">12:21:29</td>
+<td class="num" data-sort-v="22">22s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="22">22s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-11" data-title="EK927 ECONOMY class Y: seatsAvailable=9 vs 311 selectable seats in SeatMap" data-status="PASS" data-cat="validation">
+<td data-sort-v="57">57</td>
+<td>GAL-AV-SR-11</td>
+<td>EK927 ECONOMY class Y: seatsAvailable=9 vs 311 selectable seats in SeatMap</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831680600">12:21:20</td>
+<td data-sort-v="1794831698103">12:21:38</td>
+<td class="num" data-sort-v="18">18s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="18">18s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-12" data-title="SeatMap cabinLayoutsByDeck labels Business and First cabins as ECONOMY" data-status="FAIL" data-cat="regression">
+<td data-sort-v="58">58</td>
+<td>GAL-AV-SR-12</td>
+<td>SeatMap cabinLayoutsByDeck labels Business and First cabins as ECONOMY</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831545034">12:19:05</td>
+<td data-sort-v="1794831551261">12:19:11</td>
+<td class="num" data-sort-v="6">6s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="6">6s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-13" data-title="Per-passenger seat list matches cell availability; seat price breakdown is consistent" data-status="PASS" data-cat="validation">
+<td data-sort-v="59">59</td>
+<td>GAL-AV-SR-13</td>
+<td>Per-passenger seat list matches cell availability; seat price breakdown is consistent</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831538640">12:18:58</td>
+<td data-sort-v="1794831546863">12:19:06</td>
+<td class="num" data-sort-v="8">8s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="8">8s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-14" data-title="seatsAvailable filtering by party size (1 / 5 / 9 ADT)" data-status="PASS" data-cat="validation">
+<td data-sort-v="60">60</td>
+<td>GAL-AV-SR-14</td>
+<td>seatsAvailable filtering by party size (1 / 5 / 9 ADT)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831307128">12:15:07</td>
+<td class="num" data-sort-v="86">1m 26s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="86">1m 26s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-15a" data-title="B62220 Business C (seatsAvailable=3): FareConfirm fails, seat reconciliation blocked" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="61">61</td>
+<td>GAL-AV-SR-15a</td>
+<td>B62220 Business C (seatsAvailable=3): FareConfirm fails, seat reconciliation blocked</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831546866">12:19:06</td>
+<td data-sort-v="1794831549658">12:19:09</td>
+<td class="num" data-sort-v="3">3s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="3">3s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-15b" data-title="VS3 Economy N (seatsAvailable=5): FareConfirm fails, seat reconciliation blocked" data-status="BLOCKED" data-cat="not-executable">
+<td data-sort-v="62">62</td>
+<td>GAL-AV-SR-15b</td>
+<td>VS3 Economy N (seatsAvailable=5): FareConfirm fails, seat reconciliation blocked</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1794831549661">12:19:09</td>
+<td data-sort-v="1794831551924">12:19:11</td>
+<td class="num" data-sort-v="2">2s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="2">2s</td>
+</tr>
+<tr data-tcid="GAL-AV-SR-16" data-title="Flights where every class has seatsAvailable=0 are still listed" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="63">63</td>
+<td>GAL-AV-SR-16</td>
+<td>Flights where every class has seatsAvailable=0 are still listed</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831241750">12:14:01</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-01" data-title="baseFare + taxes == totalFare (offer and per passenger type)" data-status="PASS" data-cat="validation">
+<td data-sort-v="64">64</td>
+<td>GAL-AV-PT-01</td>
+<td>baseFare + taxes == totalFare (offer and per passenger type)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831526636">12:18:46</td>
+<td data-sort-v="1794831534812">12:18:54</td>
+<td class="num" data-sort-v="8">8s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="8">8s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-02" data-title="Passenger-type pricing (ADT/CHD/INF) sums to total for round-trip, open-jaw and multi-city" data-status="PASS" data-cat="validation">
+<td data-sort-v="65">65</td>
+<td>GAL-AV-PT-02</td>
+<td>Passenger-type pricing (ADT/CHD/INF) sums to total for round-trip, open-jaw and multi-city</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831667705">12:21:07</td>
+<td data-sort-v="1794831689816">12:21:29</td>
+<td class="num" data-sort-v="22">22s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="22">22s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-03" data-title="Penalties (CancelFee/ChangeFee) are mixed into passenger taxesAndFees, and some have an empty currency" data-status="FAIL" data-cat="regression">
+<td data-sort-v="66">66</td>
+<td>GAL-AV-PT-03</td>
+<td>Penalties (CancelFee/ChangeFee) are mixed into passenger taxesAndFees, and some have an empty currency</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831542483">12:19:02</td>
+<td data-sort-v="1794831546929">12:19:06</td>
+<td class="num" data-sort-v="4">4s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="4">4s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-04" data-title="Currency consistency across legs and segments" data-status="PASS" data-cat="validation">
+<td data-sort-v="67">67</td>
+<td>GAL-AV-PT-04</td>
+<td>Currency consistency across legs and segments</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831667765">12:21:07</td>
+<td data-sort-v="1794831672632">12:21:12</td>
+<td class="num" data-sort-v="5">5s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="5">5s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-05" data-title="RBD (booking class) at FareConfirm equals the class selected from Availability" data-status="PASS" data-cat="validation">
+<td data-sort-v="68">68</td>
+<td>GAL-AV-PT-05</td>
+<td>RBD (booking class) at FareConfirm equals the class selected from Availability</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831629126">12:20:29</td>
+<td data-sort-v="1794831633706">12:20:33</td>
+<td class="num" data-sort-v="5">5s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="5">5s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-06" data-title="Cabin enumeration differs between Availability and FareConfirm (FIRST vs FirstClass, ECONOMY vs Economy)" data-status="FAIL" data-cat="regression">
+<td data-sort-v="69">69</td>
+<td>GAL-AV-PT-06</td>
+<td>Cabin enumeration differs between Availability and FareConfirm (FIRST vs FirstClass, ECONOMY vs Economy)</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831545034">12:19:05</td>
+<td data-sort-v="1794831548916">12:19:08</td>
+<td class="num" data-sort-v="4">4s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="4">4s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-07" data-title="Schedule unchanged from Availability to FareConfirm (non-codeshare)" data-status="PASS" data-cat="validation">
+<td data-sort-v="70">70</td>
+<td>GAL-AV-PT-07</td>
+<td>Schedule unchanged from Availability to FareConfirm (non-codeshare)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831526636">12:18:46</td>
+<td data-sort-v="1794831534812">12:18:54</td>
+<td class="num" data-sort-v="8">8s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="8">8s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-08" data-title="Single-segment timings: local times and flightTime give a valid timezone delta; no negative durations" data-status="PASS" data-cat="validation">
+<td data-sort-v="71">71</td>
+<td>GAL-AV-PT-08</td>
+<td>Single-segment timings: local times and flightTime give a valid timezone delta; no negative durations</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221165">12:13:41</td>
+<td data-sort-v="1794831244185">12:14:04</td>
+<td class="num" data-sort-v="23">23s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="23">23s</td>
+</tr>
+<tr data-tcid="GAL-AV-PT-09" data-title="Departure dates match the requested date; no past dates" data-status="PASS" data-cat="validation">
+<td data-sort-v="72">72</td>
+<td>GAL-AV-PT-09</td>
+<td>Departure dates match the requested date; no past dates</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221166">12:13:41</td>
+<td data-sort-v="1794831237462">12:13:57</td>
+<td class="num" data-sort-v="16">16s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="16">16s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-01" data-title="availabilityId / responseId format and uniqueness; bookingClassId structure" data-status="PASS" data-cat="validation">
+<td data-sort-v="73">73</td>
+<td>GAL-AV-ID-01</td>
+<td>availabilityId / responseId format and uniqueness; bookingClassId structure</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831242025">12:14:02</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-02" data-title="offerId uniqueness across Select / FareConfirm / AddPax / SeatMap" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="74">74</td>
+<td>GAL-AV-ID-02</td>
+<td>offerId uniqueness across Select / FareConfirm / AddPax / SeatMap</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831526636">12:18:46</td>
+<td data-sort-v="1794831538636">12:18:58</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-03" data-title="Request CorrelationId echoed in the response header for log tracing" data-status="PASS" data-cat="validation">
+<td data-sort-v="75">75</td>
+<td>GAL-AV-ID-03</td>
+<td>Request CorrelationId echoed in the response header for log tracing</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831221135">12:13:41</td>
+<td data-sort-v="1794831241750">12:14:01</td>
+<td class="num" data-sort-v="21">21s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="21">21s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-04" data-title="9 adults (maximum)" data-status="PASS" data-cat="validation">
+<td data-sort-v="76">76</td>
+<td>GAL-AV-ID-04</td>
+<td>9 adults (maximum)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831294855">12:14:54</td>
+<td data-sort-v="1794831307128">12:15:07</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-05" data-title="9 adults + 1 infant (infant not counted in the 9-seat limit)" data-status="PASS" data-cat="validation">
+<td data-sort-v="77">77</td>
+<td>GAL-AV-ID-05</td>
+<td>9 adults + 1 infant (infant not counted in the 9-seat limit)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831295079">12:14:55</td>
+<td data-sort-v="1794831306593">12:15:06</td>
+<td class="num" data-sort-v="12">12s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="12">12s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-06" data-title="10 seated passengers (5 ADT + 5 CHD)" data-status="PASS" data-cat="validation">
+<td data-sort-v="78">78</td>
+<td>GAL-AV-ID-06</td>
+<td>10 seated passengers (5 ADT + 5 CHD)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831301395">12:15:01</td>
+<td data-sort-v="1794831302268">12:15:02</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-07" data-title="Infants &gt; adults (2 ADT + 3 INF)" data-status="PASS" data-cat="validation">
+<td data-sort-v="79">79</td>
+<td>GAL-AV-ID-07</td>
+<td>Infants &gt; adults (2 ADT + 3 INF)</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831302270">12:15:02</td>
+<td data-sort-v="1794831303190">12:15:03</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-08" data-title="ADT count 0" data-status="PASS" data-cat="validation">
+<td data-sort-v="80">80</td>
+<td>GAL-AV-ID-08</td>
+<td>ADT count 0</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831303192">12:15:03</td>
+<td data-sort-v="1794831303558">12:15:03</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-09" data-title="Unknown passenger type (SRC)" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="81">81</td>
+<td>GAL-AV-ID-09</td>
+<td>Unknown passenger type (SRC)</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831303561">12:15:03</td>
+<td data-sort-v="1794831303898">12:15:03</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-10" data-title="Duplicate ADT entries in passengers[]" data-status="PASS" data-cat="validation">
+<td data-sort-v="82">82</td>
+<td>GAL-AV-ID-10</td>
+<td>Duplicate ADT entries in passengers[]</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831303565">12:15:03</td>
+<td data-sort-v="1794831304460">12:15:04</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-11" data-title="Paging: next page always times out (409) although hasMoreResults=true" data-status="FAIL" data-cat="regression">
+<td data-sort-v="83">83</td>
+<td>GAL-AV-ID-11</td>
+<td>Paging: next page always times out (409) although hasMoreResults=true</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831761489">12:22:41</td>
+<td data-sort-v="1794831801209">12:23:21</td>
+<td class="num" data-sort-v="40">40s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="40">40s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-12" data-title="Next page with an unknown availabilityId" data-status="PASS" data-cat="validation">
+<td data-sort-v="84">84</td>
+<td>GAL-AV-ID-12</td>
+<td>Next page with an unknown availabilityId</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831749144">12:22:29</td>
+<td data-sort-v="1794831749709">12:22:29</td>
+<td class="num" data-sort-v="1">1s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="1">1s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-13" data-title="searchCriteria and availabilityId sent together" data-status="PASS" data-cat="validation">
+<td data-sort-v="85">85</td>
+<td>GAL-AV-ID-13</td>
+<td>searchCriteria and availabilityId sent together</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1794831749718">12:22:29</td>
+<td data-sort-v="1794831749868">12:22:29</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-14" data-title="Supplier/timeout errors return HTTP 409 with an unclassified code and raw Galileo SOAP" data-status="FAIL" data-cat="regression">
+<td data-sort-v="86">86</td>
+<td>GAL-AV-ID-14</td>
+<td>Supplier/timeout errors return HTTP 409 with an unclassified code and raw Galileo SOAP</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1794831274062">12:14:34</td>
+<td data-sort-v="1794831801209">12:23:21</td>
+<td class="num" data-sort-v="527">8m 47s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="527">8m 47s</td>
+</tr>
+<tr data-tcid="GAL-AV-ID-15" data-title="Availability latency" data-status="EDGE" data-cat="boundary">
+<td data-sort-v="87">87</td>
+<td>GAL-AV-ID-15</td>
+<td>Availability latency</td>
+<td><span class="badge EDGE">EDGE CASE</span></td>
+<td data-sort-v="1794831255806">12:14:15</td>
+<td data-sort-v="1794831291073">12:14:51</td>
+<td class="num" data-sort-v="35">35s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="35">35s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tb-reconcile">Execution column: rows sum to 47m 13s, minus 37m 33s of overlap (test cases that share recorded calls or whose call windows overlap), = 9m 40s Test Case Execution (section 1). Reporting column: not logged for this run (0s).</div>
+
+</details>
+<details class="tb-sec" open><summary>5. Timeline</summary>
+<div class="dashboard-card">
+<div class="tb-timeline">
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-MC-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-CN-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-SR-14 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-SR-16 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-ID-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-ID-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-MC-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-MC-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-CS-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-MC-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-PT-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-MC-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:41</div><div class="tb-tl-label">GAL-AV-PT-09 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:57</div><div class="tb-tl-label">GAL-AV-MC-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:59</div><div class="tb-tl-label">GAL-AV-MC-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:59</div><div class="tb-tl-label">GAL-AV-CN-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:13:59</div><div class="tb-tl-label">GAL-AV-CN-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:01</div><div class="tb-tl-label">GAL-AV-MC-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:01</div><div class="tb-tl-label">GAL-AV-CN-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:01</div><div class="tb-tl-label">GAL-AV-CN-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:02</div><div class="tb-tl-label">GAL-AV-MC-09 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:02</div><div class="tb-tl-label">GAL-AV-CN-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:04</div><div class="tb-tl-label">GAL-AV-MC-10 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:13</div><div class="tb-tl-label">GAL-AV-MC-11 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:15</div><div class="tb-tl-label">GAL-AV-MC-12 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:15</div><div class="tb-tl-label">GAL-AV-ID-15 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:25</div><div class="tb-tl-label">GAL-AV-MC-13 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:27</div><div class="tb-tl-label">GAL-AV-MC-14 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:27</div><div class="tb-tl-label">GAL-AV-MC-15 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:28</div><div class="tb-tl-label">GAL-AV-MC-16 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:28</div><div class="tb-tl-label">GAL-AV-MC-17 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:29</div><div class="tb-tl-label">GAL-AV-MC-18 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:29</div><div class="tb-tl-label">GAL-AV-MC-19 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:30</div><div class="tb-tl-label">GAL-AV-MC-20 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:30</div><div class="tb-tl-label">GAL-AV-MC-21 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:33</div><div class="tb-tl-label">GAL-AV-MC-22 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:33</div><div class="tb-tl-label">GAL-AV-MC-23 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:34</div><div class="tb-tl-label">GAL-AV-MC-24 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:34</div><div class="tb-tl-label">GAL-AV-ID-14 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:37</div><div class="tb-tl-label">GAL-AV-MC-25 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:42</div><div class="tb-tl-label">GAL-AV-MC-26 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:42</div><div class="tb-tl-label">GAL-AV-MC-27 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:42</div><div class="tb-tl-label">GAL-AV-CN-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:51</div><div class="tb-tl-label">GAL-AV-MC-28 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:52</div><div class="tb-tl-label">GAL-AV-MC-29 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:52</div><div class="tb-tl-label">GAL-AV-MC-30 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:54</div><div class="tb-tl-label">GAL-AV-ID-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:14:55</div><div class="tb-tl-label">GAL-AV-ID-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:15:01</div><div class="tb-tl-label">GAL-AV-ID-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:15:02</div><div class="tb-tl-label">GAL-AV-ID-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:15:03</div><div class="tb-tl-label">GAL-AV-ID-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:15:03</div><div class="tb-tl-label">GAL-AV-ID-09 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:15:03</div><div class="tb-tl-label">GAL-AV-ID-10 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-SR-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-PT-01 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-PT-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-ID-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-SR-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:46</div><div class="tb-tl-label">GAL-AV-SR-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:55</div><div class="tb-tl-label">GAL-AV-SR-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:58</div><div class="tb-tl-label">GAL-AV-SR-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:18:58</div><div class="tb-tl-label">GAL-AV-SR-13 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:02</div><div class="tb-tl-label">GAL-AV-SR-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:02</div><div class="tb-tl-label">GAL-AV-PT-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:05</div><div class="tb-tl-label">GAL-AV-SR-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:05</div><div class="tb-tl-label">GAL-AV-SR-12 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:05</div><div class="tb-tl-label">GAL-AV-PT-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:06</div><div class="tb-tl-label">GAL-AV-SR-15a started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:19:09</div><div class="tb-tl-label">GAL-AV-SR-15b started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:24</div><div class="tb-tl-label">GAL-AV-CS-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:24</div><div class="tb-tl-label">GAL-AV-CS-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:24</div><div class="tb-tl-label">GAL-AV-CS-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:24</div><div class="tb-tl-label">GAL-AV-CS-06 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:26</div><div class="tb-tl-label">GAL-AV-CS-07 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:27</div><div class="tb-tl-label">GAL-AV-CS-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:28</div><div class="tb-tl-label">GAL-AV-CN-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:28</div><div class="tb-tl-label">GAL-AV-SR-09 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:29</div><div class="tb-tl-label">GAL-AV-CS-03 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:29</div><div class="tb-tl-label">GAL-AV-SR-08 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:20:29</div><div class="tb-tl-label">GAL-AV-PT-05 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:21:07</div><div class="tb-tl-label">GAL-AV-SR-10 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:21:07</div><div class="tb-tl-label">GAL-AV-PT-02 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:21:07</div><div class="tb-tl-label">GAL-AV-PT-04 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:21:20</div><div class="tb-tl-label">GAL-AV-SR-11 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:22:29</div><div class="tb-tl-label">GAL-AV-ID-12 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:22:29</div><div class="tb-tl-label">GAL-AV-ID-13 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:22:41</div><div class="tb-tl-label">GAL-AV-ID-11 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">12:23:21</div><div class="tb-tl-label">Execution completed</div></div>
+</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>6. Other / Overhead</summary>
+<div class="dashboard-card">
+<div class="tb-overhead-box">
+<div class="oh-title">What's in Other / Overhead (0s) &mdash; click a row for details</div>
+<div class="tb-oh-rows">
+
+</div>
+</div>
+</div>
+
+</details>
+<div class="tb-modal js-hidden" id="tbModal" role="dialog" aria-modal="true" aria-labelledby="tbModalTitle">
+<div class="tb-modal-card">
+<div class="tb-modal-head"><div class="tb-modal-title" id="tbModalTitle"></div><button type="button" class="tb-modal-x" id="tbModalClose" aria-label="Close">&times;</button></div>
+<div class="tb-modal-grid" id="tbModalGrid"></div>
+<h4>Right before</h4><p id="tbModalBefore"></p>
+<h4>What happened in this window</h4><ol id="tbModalSteps"></ol>
+<h4>Right after</h4><p id="tbModalAfter"></p>
+<div class="mnote" id="tbModalNote"></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var search = document.getElementById('tcbSearch');
+  var statusFilter = document.getElementById('tcbStatusFilter');
+  var catFilter = document.getElementById('tcbCategoryFilter');
+  var resetBtn = document.getElementById('tcbReset');
+  var countEl = document.getElementById('tcbCount');
+  var noResults = document.getElementById('tcbNoResults');
+  var table = document.getElementById('tcbTable');
+  if(!table) return;
+  var tbody = table.tBodies[0];
+  var allRows = Array.prototype.slice.call(tbody.rows);
+  var total = allRows.length;
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var st = statusFilter.value;
+    var ct = catFilter ? catFilter.value : '';
+    var shown = 0;
+    allRows.forEach(function(row){
+      var matchesQ = !q || (row.getAttribute('data-tcid').toLowerCase().indexOf(q) !== -1) ||
+                     (row.getAttribute('data-title').toLowerCase().indexOf(q) !== -1);
+      var matchesSt = !st || row.getAttribute('data-status') === st;
+      var matchesCt = !ct || row.getAttribute('data-cat') === ct;
+      var show = matchesQ && matchesSt && matchesCt;
+      row.classList.toggle('js-hidden', !show);
+      if(show) shown++;
+    });
+    countEl.textContent = shown + ' / ' + total + ' shown';
+    noResults.classList.toggle('js-hidden', shown !== 0);
+  }
+
+  search.addEventListener('input', applyFilter);
+  statusFilter.addEventListener('change', applyFilter);
+  if (catFilter) catFilter.addEventListener('change', applyFilter);
+  resetBtn.addEventListener('click', function(){
+    search.value = ''; statusFilter.value = ''; if (catFilter) catFilter.value = ''; applyFilter();
+  });
+
+  var sortState = { key: null, dir: 1 };
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function(th, colIdx){
+    var key = th.getAttribute('data-sort');
+    if(!key) return;
+    th.addEventListener('click', function(){
+      var dir = (sortState.key === key) ? -sortState.dir : 1;
+      sortState = { key: key, dir: dir };
+      headers.forEach(function(h){ h.querySelectorAll('.sort-arrow').forEach(function(a){ a.remove(); }); });
+      var arrow = document.createElement('span');
+      arrow.className = 'sort-arrow';
+      arrow.textContent = dir === 1 ? '▴' : '▾';
+      th.appendChild(arrow);
+
+      var type = th.getAttribute('data-type');
+      var rows = Array.prototype.slice.call(tbody.rows);
+      rows.sort(function(a, b){
+        var av = a.cells[colIdx].getAttribute('data-sort-v');
+        var bv = b.cells[colIdx].getAttribute('data-sort-v');
+        if(type === 'num'){
+          av = parseFloat(av); bv = parseFloat(bv);
+          return (av - bv) * dir;
+        }
+        av = a.cells[colIdx].textContent.trim().toLowerCase();
+        bv = b.cells[colIdx].textContent.trim().toLowerCase();
+        return av.localeCompare(bv) * dir;
+      });
+      rows.forEach(function(r){ tbody.appendChild(r); });
+    });
+  });
+
+  applyFilter();
+})();
+</script>
+<script>
+(function(){
+  var reset = document.getElementById('tcbReset');
+  var table = document.getElementById('tcbTable');
+  if (!reset || !table) return;
+  var wrap = table.closest('.tb-table-wrap') || table.parentNode;
+  var noRes = document.getElementById('tcbNoResults');
+  function make(id, label, open){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.textContent = label;
+    b.addEventListener('click', function(){
+      wrap.hidden = !open;
+      if (noRes) noRes.style.display = open ? '' : 'none';
+    });
+    return b;
+  }
+  reset.parentNode.insertBefore(make('tcbExpandAll', 'Expand all', true), reset);
+  reset.parentNode.insertBefore(make('tcbCollapseAll', 'Collapse all', false), reset);
+})();
+</script>
+
+<script>
+(function(){
+  var modal=document.getElementById("tbModal"); if(!modal) return;
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+  function open(row){
+    var d=JSON.parse(row.getAttribute("data-detail"));
+    $("tbModalTitle").textContent=d.title;
+    $("tbModalGrid").innerHTML=[["Start",d.start],["End",d.end],["Duration",d.duration],["Share of total",d.share]].map(function(x){return "<div class=\"mg\"><div class=\"k\">"+esc(x[0])+"</div><div class=\"v\">"+esc(x[1])+"</div></div>"}).join("");
+    $("tbModalBefore").textContent=d.before; $("tbModalAfter").textContent=d.after;
+    $("tbModalSteps").innerHTML=d.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+    $("tbModalNote").textContent=d.note||"";
+    modal.classList.remove("js-hidden"); $("tbModalClose").focus();
+  }
+  function close(){ modal.classList.add("js-hidden"); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tb-oh-click"),function(r){
+    r.addEventListener("click",function(){open(r)});
+    r.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();open(r)} });
+  });
+  $("tbModalClose").addEventListener("click",close);
+  modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var secs=function(){return Array.prototype.slice.call(document.querySelectorAll("details.tb-sec"))};
+  var e=document.getElementById("tbExpandAll"), c=document.getElementById("tbCollapseAll");
+  if(e) e.addEventListener("click",function(){secs().forEach(function(d){d.open=true})});
+  if(c) c.addEventListener("click",function(){secs().forEach(function(d){d.open=false})});
+})();
+</script>
+
+</div></body></html>

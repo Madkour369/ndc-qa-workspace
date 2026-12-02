@@ -1,0 +1,23 @@
+{
+  "bug": 67453,
+  "verdict": "REPRODUCING",
+  "summary": "origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"21\",\"Value\":\"No displayable flights. - No displayable flights.\"}] (834 ms); client-facing error contains raw Galileo SOAP (OriginalSupplierRequest/Response, TargetBranch).",
+  "chainNote": "Also observed during the #67448 cleanup: Retrieve of the cancelled PNR returned HTTP 409 with OriginalSupplierRequest in the body (CorrelationId 83a5b319-7d7b-4100-80b3-5c734e6cddb8) — observation only, not attached.",
+  "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "note": "origin XXX",
+      "httpStatus": 409,
+      "correlationId": "eed6ced6-3830-4640-92e5-9fd1000f4525",
+      "durationMs": 834,
+      "sentAtUtc": "2026-11-29T12:03:54.827Z",
+      "files": [
+        "01_Availability_Request.json",
+        "01_Availability_Response.json"
+      ]
+    }
+  ],
+  "screenshotExcerpt": null
+}

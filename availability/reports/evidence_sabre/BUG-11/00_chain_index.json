@@ -1,0 +1,54 @@
+{
+  "bug": "BUG-11",
+  "title": "[SabreNDC][V2][Availability] – Availability returns HTTP 500 ServerError for departure date 9999-12-31",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-AV-055",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 197,
+      "executedAtUtc": "2026-11-16T15:09:34.331Z",
+      "correlationId": "4b6f538b-b8bd-4718-b08a-96150b7b5d5d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "4b6f538b-b8bd-4718-b08a-96150b7b5d5d"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-AV-055",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-06"
+      ],
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 500,
+      "durationMs": 1701,
+      "executedAtUtc": "2026-11-16T15:09:35.745Z",
+      "correlationId": "7006da06-977e-4e9d-8f3c-0bf670d3f136",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7006da06-977e-4e9d-8f3c-0bf670d3f136"
+      },
+      "requestFile": "02_Availability_Request.json",
+      "responseFile": "02_Availability_Response.json"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "bug": 67454,
+  "title": "[Galileo][V2][SeatMap] – SeatMap labels Business and First cabins as ECONOMY in cabinLayoutsByDeck",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "MS673 class C (Availability cabin BUSINESS) → SeatMap cabinLayoutsByDeck zones: BUSINESS[ACHK].",
+  "expected": "The business cabin is labelled BUSINESS in cabinLayoutsByDeck (not ECONOMY).",
+  "focusCorrelationId": "aece42a0-a95c-4433-93b9-c8244e6c1cfc",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1591,
+      "executedAtUtc": "2026-11-19T09:22:51.102Z",
+      "correlationId": "ffcf9c24-e7f5-4256-b2d0-f10d28f04680",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ffcf9c24-e7f5-4256-b2d0-f10d28f04680"
+      },
+      "requestFile": "RETEST_FIXED_67454_01_Availability_Request.json",
+      "responseFile": "RETEST_FIXED_67454_01_Availability_Response.json",
+      "recordedAs": "B67454_01_Availability"
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 175,
+      "executedAtUtc": "2026-11-19T09:22:51.279Z",
+      "correlationId": "2170550f-0f82-4ab5-a044-fa22234646a6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2170550f-0f82-4ab5-a044-fa22234646a6"
+      },
+      "requestFile": "RETEST_FIXED_67454_02_SelectAvailability_Request.json",
+      "responseFile": "RETEST_FIXED_67454_02_SelectAvailability_Response.json",
+      "recordedAs": "B67454_02_SelectAvailability"
+    },
+    {
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 12834,
+      "executedAtUtc": "2026-11-19T09:23:04.114Z",
+      "correlationId": "a7d3f1f2-ddc0-4d9b-9cfe-5a2f756bb46d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a7d3f1f2-ddc0-4d9b-9cfe-5a2f756bb46d"
+      },
+      "requestFile": "RETEST_FIXED_67454_03_FareConfirm_Request.json",
+      "responseFile": "RETEST_FIXED_67454_03_FareConfirm_Response.json",
+      "recordedAs": "B67454_03_FareConfirm"
+    },
+    {
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 191,
+      "executedAtUtc": "2026-11-19T09:23:08.146Z",
+      "correlationId": "1bbd028f-ad54-4ca5-aee6-6663a65b79c9",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1bbd028f-ad54-4ca5-aee6-6663a65b79c9"
+      },
+      "requestFile": "RETEST_FIXED_67454_04_AddPax_Request.json",
+      "responseFile": "RETEST_FIXED_67454_04_AddPax_Response.json",
+      "recordedAs": "B67454_04_AddPassengerDetails"
+    },
+    {
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 200,
+      "durationMs": 1007,
+      "executedAtUtc": "2026-11-19T09:23:09.153Z",
+      "correlationId": "aece42a0-a95c-4433-93b9-c8244e6c1cfc",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "aece42a0-a95c-4433-93b9-c8244e6c1cfc"
+      },
+      "requestFile": "RETEST_FIXED_67454_05_SeatMap_Request.json",
+      "responseFile": "RETEST_FIXED_67454_05_SeatMap_Response.json",
+      "recordedAs": "B67454_05_SeatMap"
+    }
+  ]
+}

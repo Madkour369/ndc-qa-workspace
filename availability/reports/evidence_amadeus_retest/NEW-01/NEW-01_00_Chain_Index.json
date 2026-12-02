@@ -1,0 +1,207 @@
+{
+  "bug": "NEW-01",
+  "title": "[Amadeus][V2][Retrieve] – Retrieve returns flightTime without time-zone conversion (190 min instead of 130 for SV386 CAI-JED)",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 22433,
+      "executedAtUtc": "2026-11-19T12:55:54.199Z",
+      "correlationId": "d6c7d118-36f6-4718-8535-e68b73d1d5ae",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "d6c7d118-36f6-4718-8535-e68b73d1d5ae"
+      },
+      "requestFile": "NEW-01_01_Availability_CAI-JED_Request.json",
+      "responseFile": "NEW-01_01_Availability_CAI-JED_Response.json",
+      "recordedAs": "BCC_AV_CAI-JED"
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 115,
+      "executedAtUtc": "2026-11-19T12:56:07.410Z",
+      "correlationId": "816603be-8e98-4bdb-ba2d-880289365a29",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "816603be-8e98-4bdb-ba2d-880289365a29"
+      },
+      "requestFile": "NEW-01_02_SelectAvailability_B_SV386_Request.json",
+      "responseFile": "NEW-01_02_SelectAvailability_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_02_SelectAvailability"
+    },
+    {
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1504,
+      "executedAtUtc": "2026-11-19T12:56:08.915Z",
+      "correlationId": "55cc6b23-27c6-428e-8b79-93935b7ca9ed",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "55cc6b23-27c6-428e-8b79-93935b7ca9ed"
+      },
+      "requestFile": "NEW-01_03_FareConfirm_B_SV386_Request.json",
+      "responseFile": "NEW-01_03_FareConfirm_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_03_FareConfirm"
+    },
+    {
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 113,
+      "executedAtUtc": "2026-11-19T12:56:09.030Z",
+      "correlationId": "ccbd399c-be55-4d12-a21c-03a5bfe28dbf",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ccbd399c-be55-4d12-a21c-03a5bfe28dbf"
+      },
+      "requestFile": "NEW-01_04_AddPax_B_SV386_Request.json",
+      "responseFile": "NEW-01_04_AddPax_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_04_AddPassengerDetails"
+    },
+    {
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 110,
+      "executedAtUtc": "2026-11-19T12:56:09.141Z",
+      "correlationId": "35c66b3f-c6e5-4488-b44e-a17b956d86e5",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "35c66b3f-c6e5-4488-b44e-a17b956d86e5"
+      },
+      "requestFile": "NEW-01_05_SeatMap_B_SV386_Request.json",
+      "responseFile": "NEW-01_05_SeatMap_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_05_SeatMap"
+    },
+    {
+      "step": 6,
+      "endpoint": "Hold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/Hold",
+      "httpStatus": 200,
+      "durationMs": 7039,
+      "executedAtUtc": "2026-11-19T12:56:16.182Z",
+      "correlationId": "fe8f3f76-018e-4aa9-b4ac-2ebdfb182925",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "fe8f3f76-018e-4aa9-b4ac-2ebdfb182925"
+      },
+      "requestFile": "NEW-01_06_Hold_B_SV386_Request.json",
+      "responseFile": "NEW-01_06_Hold_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_06_Hold"
+    },
+    {
+      "step": 7,
+      "endpoint": "Retrieve",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/Retrieve",
+      "httpStatus": 200,
+      "durationMs": 2379,
+      "executedAtUtc": "2026-11-19T12:56:18.565Z",
+      "correlationId": "c1cda0ff-09ce-4091-ae9f-6123e5f01240",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "c1cda0ff-09ce-4091-ae9f-6123e5f01240"
+      },
+      "requestFile": "NEW-01_07_Retrieve_B_SV386_Request.json",
+      "responseFile": "NEW-01_07_Retrieve_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_07_Retrieve"
+    },
+    {
+      "step": 8,
+      "endpoint": "CancelAfterHold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/CancelAfterHold",
+      "httpStatus": 409,
+      "durationMs": 206,
+      "executedAtUtc": "2026-11-19T12:56:18.774Z",
+      "correlationId": "3e94963e-5394-41e4-af8b-f10ce02188c1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "3e94963e-5394-41e4-af8b-f10ce02188c1"
+      },
+      "requestFile": "NEW-01_08_CancelAfterHold_B_SV386_Request.json",
+      "responseFile": "NEW-01_08_CancelAfterHold_B_SV386_Response.json",
+      "recordedAs": "BCC_B_SV386_08_CancelAfterHold"
+    },
+    {
+      "step": 9,
+      "endpoint": "Retrieve",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/Retrieve",
+      "httpStatus": 200,
+      "durationMs": 779,
+      "executedAtUtc": "2026-11-19T12:56:19.554Z",
+      "correlationId": "260ea050-304b-4fac-92d1-e79898c89729",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "260ea050-304b-4fac-92d1-e79898c89729"
+      },
+      "requestFile": "NEW-01_09_Retrieve_B_SV386_AfterCancel_Request.json",
+      "responseFile": "NEW-01_09_Retrieve_B_SV386_AfterCancel_Response.json",
+      "recordedAs": "BCC_B_SV386_09_Retrieve_AfterCancel"
+    },
+    {
+      "step": 10,
+      "endpoint": "Retrieve",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/Retrieve",
+      "httpStatus": 200,
+      "durationMs": 1009,
+      "executedAtUtc": "2026-11-19T12:56:35.458Z",
+      "correlationId": "a6eda8e5-a3a0-4498-a0a9-d2e26bfe22e8",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a6eda8e5-a3a0-4498-a0a9-d2e26bfe22e8"
+      },
+      "requestFile": "NEW-01_10_Retrieve_OLD_PNR_7PI9Z2_Request.json",
+      "responseFile": "NEW-01_10_Retrieve_OLD_PNR_7PI9Z2_Response.json",
+      "recordedAs": "OLD_PNR_7PI9Z2_Retrieve"
+    }
+  ]
+}

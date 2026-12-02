@@ -1,0 +1,68 @@
+{
+  "bug": 67452,
+  "verdict": "REPRODUCING",
+  "summary": "LHR-JFK 2026-12-16 (1 ADT): Availability offered B62220 economy class Y with seatsAvailable 7; SelectAvailability HTTP 200; FareConfirm → HTTP 409 NDC-INT-UNC-Z9999 (ErrorMessage 'NDC-INT-UNC-Z9999') Context 'Booking Class/Preference not avail, check availability. - 000276 BOOKING CLASS/PREFERENCE NOT AVAIL CHECK AVAILABILITY' (446 ms). The other 8 economy offers priced (UA123 O, IB3545(op BA117) W, AF6752(op VS3) W, VS3 W, UA905 O, IB3561(op BA175) W, DL2 P, VS4007(op DL2) W).",
+  "chainNote": "Chain taken from the pricing sweep: each offer was sent once; this is the single chain whose offer could not be priced.",
+  "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "note": "",
+      "httpStatus": 200,
+      "correlationId": "9e535b9f-4749-4aa8-b506-50e4b43772e3",
+      "durationMs": 2613,
+      "sentAtUtc": "2026-11-29T12:03:13.533Z",
+      "files": [
+        "01_Availability_Request.json",
+        "01_Availability_Response.json"
+      ]
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "note": "B62220 Y",
+      "httpStatus": 200,
+      "correlationId": "64856784-0c63-4f77-8ade-591f7d11d264",
+      "durationMs": 326,
+      "sentAtUtc": "2026-11-29T12:03:16.850Z",
+      "files": [
+        "02_SelectAvailability_Request.json",
+        "02_SelectAvailability_Response.json"
+      ]
+    },
+    {
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "note": "B62220 Y",
+      "httpStatus": 409,
+      "correlationId": "c4ab871d-e981-4b86-bcbd-850d7edb71df",
+      "durationMs": 446,
+      "sentAtUtc": "2026-11-29T12:03:17.880Z",
+      "files": [
+        "03_FareConfirm_Request.json",
+        "03_FareConfirm_Response.json"
+      ]
+    }
+  ],
+  "screenshotExcerpt": {
+    "offeredByAvailability": {
+      "flight": "B62220",
+      "cabin": "ECONOMY",
+      "bookingCode": "Y",
+      "seatsAvailable": 7
+    },
+    "fareConfirmResponse": {
+      "Status": 409,
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Name": "3319",
+          "Value": "Booking Class/Preference not avail, check availability. - 000276 BOOKING CLASS/PREFERENCE NOT AVAIL CHECK AVAILABILITY "
+        }
+      ],
+      "TransactionId": "c4ab871d-e981-4b86-bcbd-850d7edb71df"
+    }
+  }
+}

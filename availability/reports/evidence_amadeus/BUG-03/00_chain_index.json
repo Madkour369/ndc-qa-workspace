@@ -1,0 +1,31 @@
+{
+  "bug": "BUG-03",
+  "title": "[Amadeus][V2][Availability] – Lower-case airport codes are echoed un-normalised in originDestinations",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-033",
+      "sourceIds": [
+        "TC-AVAIL-NEG-15",
+        "GAL-AV-MC-25"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 6754,
+      "executedAtUtc": "2026-11-17T09:03:41.460Z",
+      "correlationId": "c4896240-812c-4775-89bd-cee4e6a6d6ec",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "c4896240-812c-4775-89bd-cee4e6a6d6ec"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

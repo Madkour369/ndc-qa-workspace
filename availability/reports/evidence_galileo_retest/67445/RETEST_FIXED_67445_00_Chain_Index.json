@@ -1,0 +1,33 @@
+{
+  "bug": 67445,
+  "title": "[Galileo][V2][Availability] – flightTime on each segment of a connecting journey equals the whole journey duration",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "CAI-JFK 2026-12-16: 7 connecting journeys; 0 carry the same flightTime on every segment. MS777+IB3543: MS777 CAI-LHR 09:25→12:35 flightTime 310 / IB3543 LHR-JFK 14:15→17:20 flightTime 485; MS777+AY5515: MS777 CAI-LHR 09:25→12:35 flightTime 310 / AY5515 LHR-JFK 14:15→17:20 flightTime 485; MS783+AA103: MS783 CAI-LHR 05:20→08:40 flightTime 320 / AA103 LHR-JFK 10:15→13:15 flightTime 480; TK7880+TK11: TK7880 CAI-IST 14:20→17:50 flightTime 150 / TK11 IST-JFK 19:35→22:25 flightTime 650.",
+  "expected": "Each segment of a connecting journey carries its own flight duration (not the whole-journey total).",
+  "focusCorrelationId": "73e6b40b-6030-47a8-b46c-3dc8863f4734",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2773,
+      "executedAtUtc": "2026-11-19T09:21:52.482Z",
+      "correlationId": "73e6b40b-6030-47a8-b46c-3dc8863f4734",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "73e6b40b-6030-47a8-b46c-3dc8863f4734"
+      },
+      "requestFile": "RETEST_FIXED_67445_01_Availability_Request.json",
+      "responseFile": "RETEST_FIXED_67445_01_Availability_Response.json",
+      "recordedAs": "B67445_Availability"
+    }
+  ]
+}

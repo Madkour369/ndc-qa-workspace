@@ -1,0 +1,30 @@
+{
+  "bug": "BUG-12",
+  "title": "[SabreNDC][V2][Availability] – isDebug=true exposes the Sabre login username (wsse:Username) and PCC in supplierRequest",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-DBG-002",
+      "sourceIds": [
+        "SB-DBG-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 19314,
+      "executedAtUtc": "2026-11-16T15:02:28.217Z",
+      "correlationId": "5ff62925-cb9a-4e88-b3db-dd8623a58196",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5ff62925-cb9a-4e88-b3db-dd8623a58196"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

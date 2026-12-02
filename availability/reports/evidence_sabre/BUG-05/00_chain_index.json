@@ -1,0 +1,57 @@
+{
+  "bug": "BUG-05",
+  "title": "[SabreNDC][V2][Availability] – isDebug=true returns full raw Sabre SOAP (CPAId/PCC, ConversationId) to any API client",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-SEC-005",
+      "sourceIds": [
+        "TC-AVAIL-SEC-05"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 3411,
+      "executedAtUtc": "2026-11-16T15:09:29.450Z",
+      "correlationId": "e4ed69a3-d6d4-4d0c-bbd3-9847c2088a8d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e4ed69a3-d6d4-4d0c-bbd3-9847c2088a8d"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-SEC-007",
+      "sourceIds": [
+        "TC-AVAIL-SEC-07",
+        "TC_050",
+        "TC-RET-004",
+        "GAL-AV-ID-14"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 158,
+      "executedAtUtc": "2026-11-16T15:09:32.528Z",
+      "correlationId": "e35e28f3-d927-438c-9006-0ad9eb2cc249",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e35e28f3-d927-438c-9006-0ad9eb2cc249"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    }
+  ]
+}

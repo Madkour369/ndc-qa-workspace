@@ -1,0 +1,31 @@
+{
+  "bug": "BUG-03",
+  "title": "[SabreAtpco][V2][Availability] – Lower-case airport codes are echoed un-normalised in originDestinations",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-AV-033",
+      "sourceIds": [
+        "TC-AVAIL-NEG-15",
+        "GAL-AV-MC-25"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2024,
+      "executedAtUtc": "2026-11-17T14:28:53.666Z",
+      "correlationId": "63686088-01d7-4fdd-bed8-92e7eeded518",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "63686088-01d7-4fdd-bed8-92e7eeded518"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

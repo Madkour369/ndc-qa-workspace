@@ -1,0 +1,246 @@
+{
+  "bug": "BUG-04",
+  "title": "[SabreNDC][V2][SelectAvailability] – Availability returns itineraries that SelectAvailability cannot price (409 'NO FARE FOUND' / 'Airlines not authorized')",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-SR-003",
+      "sourceIds": [
+        "GAL-AV-SR-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21321,
+      "executedAtUtc": "2026-11-16T15:02:30.277Z",
+      "correlationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-SR-003",
+      "sourceIds": [
+        "GAL-AV-SR-02"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 409,
+      "durationMs": 8962,
+      "executedAtUtc": "2026-11-16T15:05:54.484Z",
+      "correlationId": "587b67cf-60d5-4d46-8a39-46d7c80b8fca",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "587b67cf-60d5-4d46-8a39-46d7c80b8fca"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-SR-004",
+      "sourceIds": [
+        "GAL-AV-SR-03"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21321,
+      "executedAtUtc": "2026-11-16T15:02:30.277Z",
+      "correlationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-SR-004",
+      "sourceIds": [
+        "GAL-AV-SR-03"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 409,
+      "durationMs": 8954,
+      "executedAtUtc": "2026-11-16T15:05:54.477Z",
+      "correlationId": "84c608d0-b5c8-4a5a-aad8-5cdbd8bda93b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "84c608d0-b5c8-4a5a-aad8-5cdbd8bda93b"
+      },
+      "requestFile": "C2_02_SelectAvailability_Request.json",
+      "responseFile": "C2_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "SAB-MST-SR-005",
+      "sourceIds": [
+        "GAL-AV-SR-04"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21722,
+      "executedAtUtc": "2026-11-16T15:02:30.681Z",
+      "correlationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d"
+      },
+      "requestFile": "C3_01_Availability_Request.json",
+      "responseFile": "C3_01_Availability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "SAB-MST-SR-005",
+      "sourceIds": [
+        "GAL-AV-SR-04"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 409,
+      "durationMs": 1962,
+      "executedAtUtc": "2026-11-16T15:05:56.442Z",
+      "correlationId": "cf912504-e566-40e0-96f2-4fbd3b7d9e5d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "cf912504-e566-40e0-96f2-4fbd3b7d9e5d"
+      },
+      "requestFile": "C3_02_SelectAvailability_Request.json",
+      "responseFile": "C3_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "SAB-MST-SR-006",
+      "sourceIds": [
+        "GAL-AV-SR-05"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21722,
+      "executedAtUtc": "2026-11-16T15:02:30.681Z",
+      "correlationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d"
+      },
+      "requestFile": "C4_01_Availability_Request.json",
+      "responseFile": "C4_01_Availability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "SAB-MST-SR-006",
+      "sourceIds": [
+        "GAL-AV-SR-05"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 409,
+      "durationMs": 2016,
+      "executedAtUtc": "2026-11-16T15:05:56.502Z",
+      "correlationId": "034771a8-1549-4958-ac6a-18974e11fdbc",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "034771a8-1549-4958-ac6a-18974e11fdbc"
+      },
+      "requestFile": "C4_02_SelectAvailability_Request.json",
+      "responseFile": "C4_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "SAB-MST-SR-008",
+      "sourceIds": [
+        "GAL-AV-SR-07"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21321,
+      "executedAtUtc": "2026-11-16T15:02:30.277Z",
+      "correlationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d"
+      },
+      "requestFile": "C5_01_Availability_Request.json",
+      "responseFile": "C5_01_Availability_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "SAB-MST-SR-008",
+      "sourceIds": [
+        "GAL-AV-SR-07"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 409,
+      "durationMs": 2318,
+      "executedAtUtc": "2026-11-16T15:05:58.826Z",
+      "correlationId": "b74055ac-a5b7-443a-bd1c-322f82189fe0",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b74055ac-a5b7-443a-bd1c-322f82189fe0"
+      },
+      "requestFile": "C5_02_SelectAvailability_Request.json",
+      "responseFile": "C5_02_SelectAvailability_Response.json"
+    }
+  ]
+}

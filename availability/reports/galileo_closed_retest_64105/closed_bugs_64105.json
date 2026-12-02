@@ -1,0 +1,496 @@
+[
+ {
+  "id": 65872,
+  "title": "[V2][Galileo][FlightSearch/Availability] – Request Timed Out When Retrieving Page 5",
+  "csvId": "GAL-RT-65872",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/65872",
+  "steps": "1. Availability → HTTP 200 2. NextAvailability → HTTP 200 3. NextAvailability → HTTP 200 4. NextAvailability → HTTP 200 5. NextAvailability → HTTP 200",
+  "expected": "Page 5 is returned (HTTP 200, pageNumber 5) without a 'Request Timed Out or Canceled' error.",
+  "lastResult": "PASS on 2026-11-19T09:21:49.704Z: Paging CAI-JED 2026-12-19 (2 ADT + 1 INF): page 1 → HTTP 200 (2700 ms) pageNumber=1; page 2 → HTTP 200 (2698 ms) pageNumber=2; page 3 → HTTP 200 (2311 ms) pageNumber=3; page 4 → HTTP 200 (2342 ms) pageNumber=4; page 5 → HTTP 200 (5216 ms) pageNumber=5.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/65872"
+  ],
+  "reqFiles": 5,
+  "reqSample": [
+   "65872/RETEST_FIXED_65872_01_Availability_P1_Request.json",
+   "65872/RETEST_FIXED_65872_02_NextAvailability_P2_Request.json",
+   "65872/RETEST_FIXED_65872_03_NextAvailability_P3_Request.json",
+   "65872/RETEST_FIXED_65872_04_NextAvailability_P4_Request.json",
+   "65872/RETEST_FIXED_65872_05_NextAvailability_P5_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "retest round 1 row GAL-RT-65872"
+ },
+ {
+  "id": 65880,
+  "title": "[V2][Galileo][Availability] – OriginalSupplierRequest and OriginalSupplierResponse Exposed in Error Response with isDebug=false",
+  "csvId": "GAL-RT-65880",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/65880",
+  "steps": "1. Availability → HTTP 409 2. Availability → HTTP 409 3. Availability → HTTP 200",
+  "expected": "With isDebug=false the error body carries no OriginalSupplierRequest / OriginalSupplierResponse.",
+  "lastResult": "FAIL/DEFECT on 2026-11-19T09:22:21.695Z: origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'No displayable flights. - No displayable flights.' (2749 ms); body contains OriginalSupplierRequest + OriginalSupplierResponse (raw Galileo SOAP / TargetBranch); date 2027-11-19 (+365) → HTTP 409 NDC-INT-UNC-Z9999 'REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE' (4127 ms); body contains OriginalSupplierRequest + OriginalSupplierResponse (raw Galileo SOAP / TargetBranch); round trip return 2027-11-14 (+360) → HTTP 200 (4875 ms).",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/65880"
+  ],
+  "reqFiles": 3,
+  "reqSample": [
+   "65880/RETEST_FAILED_65880_01_Availability_OriginXXX_Request.json",
+   "65880/RETEST_FAILED_65880_02_Availability_Date365_Request.json",
+   "65880/RETEST_FAILED_65880_03_Availability_RT_Return360_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "retest round 1 row GAL-RT-65880"
+ },
+ {
+  "id": 65974,
+  "title": "[V2][Galileo][Availability] – seatsAvailable Is Null for Every Economy Class of 3 of the 16 Journeys on CAI-JED +30",
+  "csvId": "GAL-RT-65974",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/65974",
+  "steps": "1. Availability → HTTP 200",
+  "expected": "Every bookingClasses[].seatsAvailable is an integer (no null).",
+  "lastResult": "PASS on 2026-11-19T09:21:37.018Z: CAI-JED 2026-12-19 (2 ADT + 1 INF): 16 journeys, 215 booking classes; 0 with seatsAvailable null. Values seen: 0,3,5,6,7,8,9.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/65974"
+  ],
+  "reqFiles": 1,
+  "reqSample": [
+   "65974/RETEST_FIXED_65974_01_Availability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "retest round 1 row GAL-RT-65974"
+ },
+ {
+  "id": 66459,
+  "title": "[V2][Galileo][FareConfirm] – selectedOffer Missing from FareConfirm Response for Round-Trip SelectAvailability Offers (409 NO VALID FARE)",
+  "csvId": "GAL-RT-66459",
+  "endpoint": "api/v2/FlightSearch/FareConfirm",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/66459",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 200",
+  "expected": "FareConfirm returns HTTP 200 with a selectedOffer that contains both journeys.",
+  "lastResult": "PASS on 2026-11-19T09:21:53.046Z: Round trip CAI-JED 2026-12-19 / JED-CAI 2026-12-26 (2 ADT + 1 INF): MS Y: MS673 Y / MS644 Y → FareConfirm HTTP 200 (14106 ms); selectedOffer journeys 2.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/66459"
+  ],
+  "reqFiles": 3,
+  "reqSample": [
+   "66459/RETEST_FIXED_66459_01_Availability_T1_Request.json",
+   "66459/RETEST_FIXED_66459_02_SelectAvailability_T1_Request.json",
+   "66459/RETEST_FIXED_66459_03_FareConfirm_T1_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "retest round 1 row GAL-RT-66459"
+ },
+ {
+  "id": 66468,
+  "title": "[V2][Galileo][Availability] – ErrorMessage Equals ErrorCode and Business Errors Returned as 409 NDC-INT-UNC-Z9999",
+  "csvId": "GAL-MST-MC-011",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. BASE body = {\"supplier\":\"Galileo\",\"credentialsSelector\":\"EGY\",\"searchCriteria\":[{\"origin\":\"CAI\",\"destination\":\"JED\",\"date\":\"<today+30 UTC>T00:00:00Z\"}],\"passengers\":[{\"passengerTypeCode\":\"ADT\",\"count\":2},{\"passengerTypeCode\":\"INF\",\"count\":1}],\"isDebug\":false}. with searchCriteria = [CAI-JED today+30, JED-CAI today+360].",
+  "steps": "1. POST the body. 2. Record status.",
+  "expected": "Specific HTTP status per cause (400 invalid input, 404 not found / expired ids, 422 no fare, 504 supplier timeout) with a classified errorCode (NDC-INT-…) and a human-readable errorMessage.",
+  "lastResult": "FAIL/DEFECT on 2026-11-22T09:28:46.243Z: RT return +360 days (2027-12-11) → HTTP 409 NDC-INT-UNC-Z9999 'REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE' (2770 ms). ISSUES: RT return +360 days (2027-12-11): raw supplier/internal payload in the error body",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/66468",
+   "reports/evidence/BUG-13"
+  ],
+  "reqFiles": 18,
+  "reqSample": [
+   "66468/RETEST_FAILED_66468_01_Availability_Date365_Request.json",
+   "66468/RETEST_FAILED_66468_02_Availability_OriginXXX_Request.json",
+   "BUG-13/01_Availability_Request.json",
+   "BUG-13/02_SelectAvailability_Request.json",
+   "BUG-13/03_FareConfirm_Request.json",
+   "BUG-13/C2_01_NextAvailability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67445,
+  "title": "[Galileo][V2][Availability] – flightTime on each segment of a connecting journey equals the whole journey duration",
+  "csvId": "GAL-RT-67445",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67445",
+  "steps": "1. Availability → HTTP 200",
+  "expected": "Each segment's flightTime equals that segment's own duration (consistent with FareConfirm); an optional journey-level total duration is provided separately.",
+  "lastResult": "PASS on 2026-11-19T09:21:52.482Z: CAI-JFK 2026-12-16: 7 connecting journeys; 0 carry the same flightTime on every segment. MS777+IB3543: MS777 CAI-LHR 09:25→12:35 flightTime 310 / IB3543 LHR-JFK 14:15→17:20 flightTime 485; MS777+AY5515: MS777 CAI-LHR 09:25→12:35 flightTime 310 / AY5515 LHR-JFK 14:15→17:20 flightTime 485; MS783+AA103: MS783 CAI-LHR 05:20→08:40 flightTime 320 / AA103 LHR-JFK 10:15→13:15 flightTime 480; TK7880+TK11: TK7880 CAI-IST 14:20→17:50 flightTime 150 / TK11 IST-JFK 19:35→22:25 flightTime 650.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67445",
+   "reports/evidence/BUG-02"
+  ],
+  "reqFiles": 4,
+  "reqSample": [
+   "67445/RETEST_FIXED_67445_01_Availability_Request.json",
+   "BUG-02/01_Availability_Request.json",
+   "BUG-02/02_SelectAvailability_Request.json",
+   "BUG-02/03_FareConfirm_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67448,
+  "title": "[Galileo][V2][Hold] – Hold response returns pnr = null although the booking is created",
+  "csvId": "GAL-RT-67448",
+  "endpoint": "api/v2/FlightBooking/Hold",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67448",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 200 4. AddPax → HTTP 200 5. SeatMap → HTTP 200 6. Hold → HTTP 200 7. Retrieve → HTTP 200",
+  "expected": "Hold response contains the same non-null pnr that Retrieve returns.",
+  "lastResult": "PASS on 2026-11-19T09:23:25.504Z: Hold → HTTP 200 (7062 ms): \"pnr\": \"82Y4YR\", \"gdsPNR\": \"JJ50F1\"; Retrieve shows pnr 82Y4YR.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67448",
+   "reports/evidence/BUG-05"
+  ],
+  "reqFiles": 21,
+  "reqSample": [
+   "67448/RETEST_FIXED_67448_01_Availability_Request.json",
+   "67448/RETEST_FIXED_67448_02_SelectAvailability_Request.json",
+   "67448/RETEST_FIXED_67448_03_FareConfirm_Request.json",
+   "67448/RETEST_FIXED_67448_04_AddPax_Request.json",
+   "67448/RETEST_FIXED_67448_05_SeatMap_Request.json",
+   "67448/RETEST_FIXED_67448_06_Hold_Request.json"
+  ],
+  "holdInvolved": true,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67451,
+  "title": "[Galileo][V2][FareConfirm] – Codeshare operating flight number overwritten with the marketing flight number at FareConfirm",
+  "csvId": "GAL-RT-67451",
+  "endpoint": "api/v2/FlightSearch/FareConfirm",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67451",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 409 4. SelectAvailability → HTTP 200 5. FareConfirm → HTTP 200 6. Availability → HTTP 200 7. SelectAvailability → HTTP 200 8. FareConfirm → HTTP 409 9. SelectAvailability → HTTP 200 10. FareConfirm → HTTP 409 11. Availability → HTTP 200 12. SelectAvailability → HTTP 200 13. FareConfirm → HTTP 409 14. SelectAvailability → HTTP 200 15. FareConfirm → HTTP 409",
+  "expected": "operatingCarrierCode + operatingFlightNumber in FareConfirm/SeatMap equal the Availability values (BA117).",
+  "lastResult": "PASS on 2026-11-19T09:21:59.303Z: OS7791: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 'NO VALIDATING CARRIER FOUND - NO VALIDATING CARRIER FOUND' (1657 ms); AA6930: Availability operating BA117 → FareConfirm operating BA117; SQ6043: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 'NO VALID FARE FOR INPUT CRITERIA - NO VALID FARE FOR INPUT CRITERIA' (1164 ms); SQ6032: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 'NO VALID FARE FOR INPUT CRITERIA - NO VALID FARE FOR INPUT CRITERIA' (2586 ms); QF8011: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 'NO VALIDATING CARRIER FOUND - NO VALIDATING CARRIER FOUND' (2237 ms); QF8015: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 'NO VALIDATING CARRIER FOUND - NO VALIDATING CARRIER FOUND' (1145 ms).",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67451",
+   "reports/evidence/BUG-08"
+  ],
+  "reqFiles": 23,
+  "reqSample": [
+   "67451/RETEST_FIXED_67451_01_Availability_LHR-JFK_Request.json",
+   "67451/RETEST_FIXED_67451_02_SelectAvailability_OS7791_Request.json",
+   "67451/RETEST_FIXED_67451_03_FareConfirm_OS7791_Request.json",
+   "67451/RETEST_FIXED_67451_04_SelectAvailability_AA6930_Request.json",
+   "67451/RETEST_FIXED_67451_05_FareConfirm_AA6930_Request.json",
+   "67451/RETEST_FIXED_67451_06_Availability_CAI-DXB_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67452,
+  "title": "[Galileo][V2][Availability] – Offers returned by Availability cannot be priced at FareConfirm (NO VALID FARE / NO VALIDATING CARRIER)",
+  "csvId": "GAL-MST-SR-016",
+  "endpoint": "SelectAvailability → FareConfirm",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Headers: x-api-key=<valid staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID>. Body: {\"supplier\":\"Galileo\",\"credentialsSelector\":\"EGY\",\"availabilityId\":\"8d4d57da-4299-49d4-9da1-43680b37de7b&x0pj0gAAAEPwNJjZJDhkNGQ1N2RhLTQyO…\",\"responseId\":\"bb12efb4-c7b8-48d6-945a-dc4757a1c013\",\"bookingClassIds\":{\"33TSQHVqWDKA9NmeGAAAAA==\":{\"33TSQHVqWDKA9NmeGAAAAA==\":\"33TSQHVqWDKA9NmeGAAAAA==~33TSQHVqWDKA9NmeGAAAAA==~C&yAFiY9IAAAIP/zud2S…\"}}}",
+  "steps": "1. Select the class. 2. FareConfirm.",
+  "expected": "Availability returns only bookable/priceable inventory for the credentials used (or flags it), and FareConfirm errors are classified (e.g. 422 NDC-INT-FARE-NO_FARE).",
+  "lastResult": "BLOCKED on 2026-11-22T09:26:47.644Z: Chain stopped: SelectAvailability 200 → FareConfirm 409 NDC-INT-UNC-Z9999 [{\"Name\":\"3037\",\"Value\":\"No availability on chosen flights. - NO PLATING CARRIER FOUND-ET",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67452",
+   "reports/evidence/BUG-09"
+  ],
+  "reqFiles": 36,
+  "reqSample": [
+   "67452/RETEST_FAILED_67452_01_Availability_LHR-JFK_Request.json",
+   "67452/RETEST_FAILED_67452_02_SelectAvailability_B62220_Request.json",
+   "67452/RETEST_FAILED_67452_03_FareConfirm_B62220_Request.json",
+   "67452/RETEST_FAILED_67452_04_SelectAvailability_UA123_Request.json",
+   "67452/RETEST_FAILED_67452_05_FareConfirm_UA123_Request.json",
+   "67452/RETEST_FAILED_67452_06_SelectAvailability_AY5517_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67453,
+  "title": "[Galileo][V2][Availability] – Error responses expose raw Galileo SOAP (OriginalSupplierRequest/Response incl. TargetBranch)",
+  "csvId": "GAL-MST-MC-011",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. BASE body = {\"supplier\":\"Galileo\",\"credentialsSelector\":\"EGY\",\"searchCriteria\":[{\"origin\":\"CAI\",\"destination\":\"JED\",\"date\":\"<today+30 UTC>T00:00:00Z\"}],\"passengers\":[{\"passengerTypeCode\":\"ADT\",\"count\":2},{\"passengerTypeCode\":\"INF\",\"count\":1}],\"isDebug\":false}. with searchCriteria = [CAI-JED today+30, JED-CAI today+360].",
+  "steps": "1. POST the body. 2. Record status.",
+  "expected": "Client-facing errors contain only the classified errorCode, errorMessage and TransactionId; raw supplier payloads are logged server-side only (or returned exclusively when isDebug=true for authorised clients).",
+  "lastResult": "FAIL/DEFECT on 2026-11-22T09:28:46.243Z: RT return +360 days (2027-12-11) → HTTP 409 NDC-INT-UNC-Z9999 'REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE' (2770 ms). ISSUES: RT return +360 days (2027-12-11): raw supplier/internal payload in the error body",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67453",
+   "reports/evidence/BUG-10"
+  ],
+  "reqFiles": 10,
+  "reqSample": [
+   "67453/RETEST_FAILED_67453_01_Availability_OriginXXX_Request.json",
+   "67453/RETEST_FAILED_67453_02_Availability_Date365_Request.json",
+   "67453/RETEST_FAILED_67453_03_Availability_RT_Return360_Request.json",
+   "BUG-10/01_Availability_Request.json",
+   "BUG-10/C2_01_Availability_Request.json",
+   "BUG-10/C3_01_Availability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67454,
+  "title": "[Galileo][V2][SeatMap] – SeatMap labels Business and First cabins as ECONOMY in cabinLayoutsByDeck",
+  "csvId": "GAL-RT-67454",
+  "endpoint": "api/v2/SeatMap/Seat",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67454",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 200 4. AddPax → HTTP 200 5. SeatMap → HTTP 200",
+  "expected": "cabinClass reflects the real cabin (BUSINESS / FIRST / PREMIUM_ECONOMY / ECONOMY).",
+  "lastResult": "PASS on 2026-11-19T09:23:09.153Z: MS673 class C (Availability cabin BUSINESS) → SeatMap cabinLayoutsByDeck zones: BUSINESS[ACHK].",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67454",
+   "reports/evidence/BUG-11"
+  ],
+  "reqFiles": 19,
+  "reqSample": [
+   "67454/RETEST_FIXED_67454_01_Availability_Request.json",
+   "67454/RETEST_FIXED_67454_02_SelectAvailability_Request.json",
+   "67454/RETEST_FIXED_67454_03_FareConfirm_Request.json",
+   "67454/RETEST_FIXED_67454_04_AddPax_Request.json",
+   "67454/RETEST_FIXED_67454_05_SeatMap_Request.json",
+   "BUG-11/01_Availability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67457,
+  "title": "[Galileo][V2][Availability] – Departure dates beyond the GDS booking window return HTTP 409 'REQUESTED DATE OUTSIDE SYSTEM RANGE'",
+  "csvId": "GAL-MST-MC-011",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. BASE body = {\"supplier\":\"Galileo\",\"credentialsSelector\":\"EGY\",\"searchCriteria\":[{\"origin\":\"CAI\",\"destination\":\"JED\",\"date\":\"<today+30 UTC>T00:00:00Z\"}],\"passengers\":[{\"passengerTypeCode\":\"ADT\",\"count\":2},{\"passengerTypeCode\":\"INF\",\"count\":1}],\"isDebug\":false}. with searchCriteria = [CAI-JED today+30, JED-CAI today+360].",
+  "steps": "1. POST the body. 2. Record status.",
+  "expected": "HTTP 400 with a clear message such as 'Departure date must be within 331 days' (the Galileo window), validated before the supplier call.",
+  "lastResult": "FAIL/DEFECT on 2026-11-22T09:28:46.243Z: RT return +360 days (2027-12-11) → HTTP 409 NDC-INT-UNC-Z9999 'REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE' (2770 ms). ISSUES: RT return +360 days (2027-12-11): raw supplier/internal payload in the error body",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67457",
+   "reports/evidence/BUG-15"
+  ],
+  "reqFiles": 7,
+  "reqSample": [
+   "67457/RETEST_FAILED_67457_01_Availability_RT_Return360_Request.json",
+   "67457/RETEST_FAILED_67457_02_Availability_Date365_Request.json",
+   "BUG-15/01_Availability_Request.json",
+   "BUG-15/C2_01_Availability_Request.json",
+   "BUG-15/C3_01_Availability_Request.json",
+   "BUG-15/C4_01_Availability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67459,
+  "title": "[Galileo][V2][FareConfirm] – Cabin enumeration differs between Availability (FIRST/BUSINESS) and FareConfirm (FirstClass/Business)",
+  "csvId": "GAL-RT-67459",
+  "endpoint": "api/v2/FlightSearch/FareConfirm",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67459",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 200",
+  "expected": "One cabin enumeration across all V2 endpoints.",
+  "lastResult": "PASS on 2026-11-19T09:22:49.507Z: EK11 class F: Availability cabin FIRST → FareConfirm segmentDetails.cabinCode FIRST.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67459",
+   "reports/evidence/BUG-17"
+  ],
+  "reqFiles": 6,
+  "reqSample": [
+   "67459/RETEST_FIXED_67459_01_Availability_Request.json",
+   "67459/RETEST_FIXED_67459_02_SelectAvailability_Request.json",
+   "67459/RETEST_FIXED_67459_03_FareConfirm_Request.json",
+   "BUG-17/01_Availability_Request.json",
+   "BUG-17/02_SelectAvailability_Request.json",
+   "BUG-17/03_FareConfirm_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67460,
+  "title": "[Galileo][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations",
+  "csvId": "GAL-RT-67460",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67460",
+  "steps": "1. Availability → HTTP 200",
+  "expected": "Codes normalised to upper case everywhere in the response (or the request rejected with 400).",
+  "lastResult": "PASS on 2026-11-19T09:22:07.416Z: origin 'cai' / destination 'jed' → HTTP 200 (2702 ms); originDestinations[0] echoed 'CAI-JED'.",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67460",
+   "reports/evidence/BUG-18"
+  ],
+  "reqFiles": 2,
+  "reqSample": [
+   "67460/RETEST_FIXED_67460_01_Availability_LowerCase_Request.json",
+   "BUG-18/01_Availability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67463,
+  "title": "[Galileo][V2][AddPassengerDetails] – AddPassengerDetails returns HTTP 500 for an invalid SelectedOfferId",
+  "csvId": "GAL-RT-67463",
+  "endpoint": "api/v2/Passenger/AddPassengerDetails",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67463",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. FareConfirm → HTTP 200 4. AddPax → HTTP 400",
+  "expected": "HTTP 400/404 'Invalid or unknown SelectedOfferId'.",
+  "lastResult": "PASS on 2026-11-19T09:22:49.483Z: AddPassengerDetails with SelectedOfferId 'abc' → HTTP 400 NDC-INT-TEC-A0001 'SelectedOfferId is invalid or expired.' (223 ms).",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67463",
+   "reports/evidence/BUG-21"
+  ],
+  "reqFiles": 8,
+  "reqSample": [
+   "67463/RETEST_FIXED_67463_01_Availability_Request.json",
+   "67463/RETEST_FIXED_67463_02_SelectAvailability_Request.json",
+   "67463/RETEST_FIXED_67463_03_FareConfirm_Request.json",
+   "67463/RETEST_FIXED_67463_04_AddPax_OfferIdAbc_Request.json",
+   "BUG-21/01_Availability_Request.json",
+   "BUG-21/02_SelectAvailability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67467,
+  "title": "[Galileo][V2][Availability] – Re-using page-1 ids after page 2 was fetched returns 409 'A bad availability specification was found'",
+  "csvId": "GAL-RT-67467",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67467",
+  "steps": "1. Availability → HTTP 200 2. NextAvailability → HTTP 200 3. NextAvailability → HTTP 200 4. NextAvailability → HTTP 200",
+  "expected": "Repeating a next-page call with the same ids returns the same page (idempotent), or a classified 4xx (e.g. 410 'page already retrieved – use the latest ids') without supplier payloads.",
+  "lastResult": "PASS on 2026-11-19T09:22:15.352Z: Page 1 → page 2 HTTP 200 (1562 ms); page-1 ids reused → HTTP 200 (363 ms); reused again → HTTP 200 (367 ms).",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67467",
+   "reports/evidence/BUG-24"
+  ],
+  "reqFiles": 14,
+  "reqSample": [
+   "67467/RETEST_FIXED_67467_01_Availability_P1_Request.json",
+   "67467/RETEST_FIXED_67467_02_NextAvailability_P2_Request.json",
+   "67467/RETEST_FIXED_67467_03_NextAvailability_ReusePage1Ids_1_Request.json",
+   "67467/RETEST_FIXED_67467_04_NextAvailability_ReusePage1Ids_2_Request.json",
+   "BUG-24/01_Availability_Request.json",
+   "BUG-24/02_NextAvailability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67469,
+  "title": "[Galileo][V2][SelectAvailability] – SelectAvailability accepts unknown journeyRefId/segmentRefId and a bookingClassId from another journey",
+  "csvId": "GAL-RT-67469",
+  "endpoint": "api/V2/FlightSearch/SelectAvailability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67469",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 400 3. SelectAvailability → HTTP 400 4. SelectAvailability → HTTP 400",
+  "expected": "HTTP 400 naming the invalid journeyRefId/segmentRefId/bookingClassId.",
+  "lastResult": "PASS on 2026-11-19T09:22:18.544Z: unknown journeyRefId → HTTP 400 NDC-INT-TEC-A0001 'Booking class 'Vl7QQHTqWDKAu37fOAAAAA==~Vl7QQHTqWDKAu37fOAAAAA==~C&yAFcY9IAAAIO/zud2SRhZDA2YjM5NC0xMjIyLTQyMTctOTU1Mi02NGM5NjgwNjkyNGXAwAEAAJGRAIG4Vmw3UVFIVHFXREtBdTM3Zk9BQUFBQT09lRoABk8AwMCRHQAGT5GX2TNTAAUffhkABi9DAFEABg8ZAAbPoUOoQnVzaW5lc3MJxwAHP9wAHUIABvkiAKJNU6M2NzOiMUejQ0FJo0pFRL0yMDI2LTEyLTE2V' (270 ms); unknown segmentRefId → HTTP 400 NDC-INT-TEC-A0001 'Booking class 'Vl7QQHTqWDKAu37fOAAAAA==~Vl7QQHTqWDKAu37fOAAAAA==~C&yAFcY9IAAAIO/zud2SRhZDA2YjM5NC0xMjIyLTQyMTctOTU1Mi02NGM5NjgwNjkyNGXAwAEAAJGRAIG4Vmw3UVFIVHFXREtBdTM3Zk9BQUFBQT09lRoABk8AwMCRHQAGT5GX2TNTAAUffhkABi9DAFEABg8ZAAbPoUOoQnVzaW5lc3MJxwAHP9wAHUIABvkiAKJNU6M2NzOiMUejQ0FJo0pFRL0yMDI2LTEyLTE2V' (213 ms); bookingClassId of MH4770 under MS673 → HTTP 400 NDC-INT-TEC-A0001 'Booking class 'Vl7QQHTqWDKAw37fOAAAAA==~Vl7QQHTqWDKAw37fOAAAAA==~F&yAGAY9IAAAIx/zud2SRhZDA2YjM5NC0xMjIyLTQyMTctOTU1Mi02NGM5NjgwNjkyNGXAwAEAAJGRAIG4Vmw3UVFIVHFXREtBdzM3Zk9BQUFBQT09lRoABk8AwMCRHQAGT5GX2TNTAAUffhkABi9GAFEABg8ZAAb/BKFGr1ByZW1pdW1CdXNpbmVzcwnOAAc/3AAdSQAG+SMAok1IpDQ3NzCiMUejQ0FJo0pFRL0yM' (183 ms).",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67469",
+   "reports/evidence/BUG-26"
+  ],
+  "reqFiles": 10,
+  "reqSample": [
+   "67469/RETEST_FIXED_67469_01_Availability_Request.json",
+   "67469/RETEST_FIXED_67469_02_SelectAvailability_UnknownJourneyRefId_Request.json",
+   "67469/RETEST_FIXED_67469_03_SelectAvailability_UnknownSegmentRefId_Request.json",
+   "67469/RETEST_FIXED_67469_04_SelectAvailability_ClassFromOtherJourney_Request.json",
+   "BUG-26/01_Availability_Request.json",
+   "BUG-26/02_SelectAvailability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 67470,
+  "title": "[Galileo][V2][SelectAvailability] – SelectAvailability/FareConfirm accept ids that are more than 2 hours old",
+  "csvId": "GAL-RT-67470",
+  "endpoint": "api/V2/FlightSearch/SelectAvailability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Full bodies in evidence_galileo_retest/67470",
+  "steps": "1. Availability → HTTP 200 2. SelectAvailability → HTTP 200 3. SelectAvailability → HTTP 200 4. FareConfirm → HTTP 200 5. NextAvailability → HTTP 200",
+  "expected": "Ids older than the documented TTL are rejected with a classified 4xx (e.g. 410 'Search expired – search again').",
+  "lastResult": "FAIL/DEFECT on 2026-11-19T11:21:44.229Z: Ids created 2026-11-19T09:16:06.877Z (126 min earlier): SelectAvailability → HTTP 200 (3830 ms); FareConfirm with the offer selected at that time → HTTP 200 (13609 ms); next page with the page-1 ids of that search → HTTP 200 (831 ms).",
+  "lastVerdict": "REPRODUCES",
+  "evDirs": [
+   "reports/evidence_galileo_retest/67470",
+   "reports/evidence/BUG-27"
+  ],
+  "reqFiles": 8,
+  "reqSample": [
+   "67470/RETEST_FAILED_67470_01_Availability_Request.json",
+   "67470/RETEST_FAILED_67470_02_SelectAvailability_fresh_Request.json",
+   "67470/RETEST_FAILED_67470_03_SelectAvailability_IdsOlderThan2h_4_Request.json",
+   "67470/RETEST_FAILED_67470_04_FareConfirm_OfferOlderThan2h_4_Request.json",
+   "67470/RETEST_FAILED_67470_05_NextAvailability_IdsOlderThan2h_4_Request.json",
+   "BUG-27/01_SelectAvailability_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "ADO bug (galileo_bugs_for_azure.json)"
+ },
+ {
+  "id": 68214,
+  "title": "[Galileo][V2][Availability] – Next-page request accepts an availabilityId and a responseId from two different searches",
+  "csvId": "GAL-MST-PG-019",
+  "endpoint": "api/V2/FlightSearch/Availability (availabilityId + responseId)",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. POST https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability with {\"supplier\":\"Galileo\",\"credentialsSelector\":\"EGY\",\"availabilityId\":\"<page availabilityId>\",\"responseId\":\"<page responseId>\",\"isDebug\":false} where availabilityId comes from search A and responseId from search B (two separate first-page searches).",
+  "steps": "1. Run two first-page searches (A and B) and record both id pairs. 2. POST a next-page body using A's availabilityId and B's responseId. 3. Record the raw HTTP status and full response body.",
+  "expected": "HTTP 400 – availabilityId and responseId do not belong to the same search; no page is returned and no search is reported as finished.",
+  "lastResult": "FAIL/DEFECT on 2026-11-22T09:29:06.645Z: availabilityId A + responseId B → HTTP 200 (2021 ms). ISSUES: availabilityId A + responseId B: accepted with HTTP 200 although the input is invalid",
+  "evDirs": [
+   "reports/evidence_galileo_retest/NEW-02"
+  ],
+  "reqFiles": 4,
+  "reqSample": [
+   "NEW-02/NEW-02_01_Availability_SearchA_CAI-JED_Request.json",
+   "NEW-02/NEW-02_02_Availability_SearchB_CAI-DXB_Request.json",
+   "NEW-02/NEW-02_03_NextAvailability_availabilityIdA_responseIdB_Request.json",
+   "NEW-02/NEW-02_04_NextAvailability_availabilityIdB_responseIdA_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "NEW-02 finding, retest round 1 report"
+ },
+ {
+  "id": 66458,
+  "title": "[V2][Galileo][NextAvailability] – hasMoreResults Stays true on the Last Page: Page 7 of JED-CAI +30 Fails With \"A bad availability specification was found\"",
+  "csvId": "GAL2-RT-66458",
+  "endpoint": "api/V2/FlightSearch/Availability",
+  "scenario": "Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Evidence: evidence_galileo_retest_round2/66458",
+  "steps": "1. Availability → HTTP 200 2. NextAvailability → HTTP 200 3. NextAvailability → HTTP 200 4. NextAvailability → HTTP 200 5. NextAvailability → HTTP 200 6. NextAvailability → HTTP 200 7. NextAvailability → HTTP 200 8. NextAvailability → HTTP 200 9. Availability → HTTP 200 10. NextAvailability → HTTP 200 11. NextAvailability → HTTP 200 12. NextAvailability → HTTP 200 13. NextAvailability → HTTP 200 14. NextAvailability → HTTP 200 15. NextAvailability → HTTP 200",
+  "expected": "The last page returns HTTP 200 with hasMoreResults=false; no page request fails with 'A bad availability specification was found'.",
+  "lastResult": "PASS on 2026-11-22T09:21:37.311Z: JED-CAI 2026-12-22: p1 200/16j pn=1 more=true, p2 200/14j pn=2 more=true, p3 200/8j pn=3 more=true, p4 200/8j pn=4 more=true, p5 200/8j pn=5 more=true, p6 200/8j pn=6 more=true, p7 200/7j pn=7 more=true, p8 200/0j pn=0 more=false | JED-CAI 2026-12-19: p1 200/16j pn=1 more=true, p2 200/13j pn=2 more=true, p3 200/8j pn=3 more=true, p4 200/8j pn=4 more=true, p5 200/8j pn=5 more=true, p6 200/8j pn=6 more=true, p7 200/0j pn=0 more=false. Paging always ends with HTTP 200 and hasMoreResults=false – no 409 'A bad availability specification was found'. As designed by the fix, the last page with journeys still says hasMoreResults=true and the following call returns an empty page (pageNumber 0, no journeys, hasMoreResults=false).",
+  "lastVerdict": "FIXED",
+  "evDirs": [
+   "reports/evidence_galileo_retest_round2/66458",
+   "reports/evidence_galileo_retest/66458"
+  ],
+  "reqFiles": 9,
+  "reqSample": [
+   "66458/RETEST_FIXED_66458_01_Availability_Req.json",
+   "66458/RETEST_FIXED_66458_02_NextAvailability_Req.json",
+   "66458/RETEST_FAILED_66458_01_Availability_P1_2_Request.json",
+   "66458/RETEST_FAILED_66458_02_NextAvailability_P2_2_Request.json",
+   "66458/RETEST_FAILED_66458_03_NextAvailability_P3_2_Request.json",
+   "66458/RETEST_FAILED_66458_04_NextAvailability_P4_2_Request.json"
+  ],
+  "holdInvolved": false,
+  "expectedSource": "retest round 1 row GAL-RT-66458"
+ }
+]

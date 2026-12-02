@@ -1,0 +1,127 @@
+{
+  "bug": "BUG-15",
+  "title": "[Galileo][V2][Availability] – Departure dates beyond the GDS booking window return HTTP 409 'REQUESTED DATE OUTSIDE SYSTEM RANGE'",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-MC-011",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-23"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 3017,
+      "executedAtUtc": "2026-11-16T14:16:54.562Z",
+      "correlationId": "8db40576-5887-4e5b-a2eb-1509b4a8815b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8db40576-5887-4e5b-a2eb-1509b4a8815b"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-MC-029",
+      "sourceIds": [
+        "GAL-AV-MC-29"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2434,
+      "executedAtUtc": "2026-11-16T14:08:40.343Z",
+      "correlationId": "e3f1e041-5b0d-467d-aaca-319464657656",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e3f1e041-5b0d-467d-aaca-319464657656"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "GAL-MST-AV-048",
+      "sourceIds": [
+        "TC-AVAIL-BND-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2105,
+      "executedAtUtc": "2026-11-16T14:16:00.213Z",
+      "correlationId": "15020fd3-4891-4381-bc43-735d5e1764b1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "15020fd3-4891-4381-bc43-735d5e1764b1"
+      },
+      "requestFile": "C3_01_Availability_Request.json",
+      "responseFile": "C3_01_Availability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "GAL-MST-AV-052",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-01",
+        "TC_038"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 1652,
+      "executedAtUtc": "2026-11-16T14:16:19.331Z",
+      "correlationId": "ae7a4fab-b3dd-4b56-9b56-8e3a33e05aa2",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ae7a4fab-b3dd-4b56-9b56-8e3a33e05aa2"
+      },
+      "requestFile": "C4_01_Availability_Request.json",
+      "responseFile": "C4_01_Availability_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "GAL-MST-AV-057",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2315,
+      "executedAtUtc": "2026-11-16T14:16:35.055Z",
+      "correlationId": "a1c47f62-6921-49f1-b6c2-dc029946c7bc",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a1c47f62-6921-49f1-b6c2-dc029946c7bc"
+      },
+      "requestFile": "C5_01_Availability_Request.json",
+      "responseFile": "C5_01_Availability_Response.json"
+    }
+  ]
+}

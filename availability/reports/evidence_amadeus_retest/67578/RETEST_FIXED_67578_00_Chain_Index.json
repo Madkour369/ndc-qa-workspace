@@ -1,0 +1,73 @@
+{
+  "bug": 67578,
+  "title": "[Amadeus][V2][Availability] – Intermittent supplier failure is returned as 200 with no flights (round trip LHR-JFK)",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "Round trip LHR-JFK 2026-12-14 / JFK-LHR 2026-12-21 (1 ADT, isDebug true), 3 consecutive runs: run 1 → HTTP 200 (4705 ms) pageNumber 1, journeys per leg [5,5]; run 2 → HTTP 200 (3445 ms) pageNumber 1, journeys per leg [5,5]; run 3 → HTTP 200 (4055 ms) pageNumber 1, journeys per leg [5,5].",
+  "expected": "A supplier failure or timeout is surfaced as a classified error (or retried); an empty 200 only when Amadeus really returns no flights.",
+  "focusCorrelationId": "91e0e78b-17ec-4c8e-ab63-d01472918102",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4705,
+      "executedAtUtc": "2026-11-19T12:48:29.602Z",
+      "correlationId": "91e0e78b-17ec-4c8e-ab63-d01472918102",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "91e0e78b-17ec-4c8e-ab63-d01472918102"
+      },
+      "requestFile": "RETEST_FIXED_67578_01_Availability_RT_LHR-JFK_Request.json",
+      "responseFile": "RETEST_FIXED_67578_01_Availability_RT_LHR-JFK_Response.json",
+      "recordedAs": "B67578_01_Availability_RT_LHR-JFK"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 3445,
+      "executedAtUtc": "2026-11-19T12:48:33.049Z",
+      "correlationId": "eb31063e-af76-4f0e-ab90-ecfbcaf0188c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "eb31063e-af76-4f0e-ab90-ecfbcaf0188c"
+      },
+      "requestFile": "RETEST_FIXED_67578_02_Availability_RT_LHR-JFK_Request.json",
+      "responseFile": "RETEST_FIXED_67578_02_Availability_RT_LHR-JFK_Response.json",
+      "recordedAs": "B67578_02_Availability_RT_LHR-JFK"
+    },
+    {
+      "step": 3,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4055,
+      "executedAtUtc": "2026-11-19T12:48:37.106Z",
+      "correlationId": "e112276a-28b1-4e43-a085-6db613837083",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e112276a-28b1-4e43-a085-6db613837083"
+      },
+      "requestFile": "RETEST_FIXED_67578_03_Availability_RT_LHR-JFK_Request.json",
+      "responseFile": "RETEST_FIXED_67578_03_Availability_RT_LHR-JFK_Response.json",
+      "recordedAs": "B67578_03_Availability_RT_LHR-JFK"
+    }
+  ]
+}

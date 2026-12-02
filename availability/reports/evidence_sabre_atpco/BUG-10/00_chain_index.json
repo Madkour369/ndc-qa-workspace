@@ -1,0 +1,134 @@
+{
+  "bug": "BUG-10",
+  "title": "[SabreAtpco][V2][FareConfirm] – FareConfirm passengerFareBreakdown returns one object per passenger instead of one per passenger type",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-007",
+      "sourceIds": [
+        "GAL-AV-PT-01",
+        "TC_008",
+        "TC-FARECONFIRM-BIZ-01"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 11030,
+      "executedAtUtc": "2026-11-17T14:28:10.176Z",
+      "correlationId": "960fa34b-770d-432c-bf56-7933543096a1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "960fa34b-770d-432c-bf56-7933543096a1"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-007",
+      "sourceIds": [
+        "GAL-AV-PT-01",
+        "TC_008",
+        "TC-FARECONFIRM-BIZ-01"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 1231,
+      "executedAtUtc": "2026-11-17T14:28:32.487Z",
+      "correlationId": "8176223d-04c1-4867-8240-f9d8632f3313",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8176223d-04c1-4867-8240-f9d8632f3313"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-007",
+      "sourceIds": [
+        "GAL-AV-PT-01",
+        "TC_008",
+        "TC-FARECONFIRM-BIZ-01"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1002,
+      "executedAtUtc": "2026-11-17T14:28:33.491Z",
+      "correlationId": "e7f495dd-8c9a-49ce-944c-a8c4cd9d4c4c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e7f495dd-8c9a-49ce-944c-a8c4cd9d4c4c"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "ATP-MST-PT-008",
+      "sourceIds": [
+        "GAL-AV-PT-02",
+        "TC_004",
+        "TC-FC-002"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 11030,
+      "executedAtUtc": "2026-11-17T14:28:10.176Z",
+      "correlationId": "960fa34b-770d-432c-bf56-7933543096a1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "960fa34b-770d-432c-bf56-7933543096a1"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "ATP-MST-SF-032",
+      "sourceIds": [
+        "TC-FARECONFIRM-INT-04"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 7231,
+      "executedAtUtc": "2026-11-17T15:00:44.035Z",
+      "correlationId": "3d8e8e4d-2c96-4b4d-aba4-4598cead6b1f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "3d8e8e4d-2c96-4b4d-aba4-4598cead6b1f"
+      },
+      "requestFile": "C3_01_Availability_Request.json",
+      "responseFile": "C3_01_Availability_Response.json"
+    }
+  ]
+}

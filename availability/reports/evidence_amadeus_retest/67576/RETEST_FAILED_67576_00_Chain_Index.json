@@ -1,0 +1,73 @@
+{
+  "bug": 67576,
+  "title": "[Amadeus][V2][SelectAvailability] – SelectAvailability accepts Availability ids created under another credentialsSelector",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "Availability made with credentialsSelector EGY; SelectAvailability with the same ids and credentialsSelector UAE → HTTP 200 (138 ms) (control with EGY → HTTP 200 (10253 ms)).",
+  "expected": "HTTP 400 'credentialsSelector does not match the availability session'.",
+  "focusCorrelationId": "dc4d184a-6c48-4c35-ba72-170acaf886f1",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 11737,
+      "executedAtUtc": "2026-11-19T12:48:43.370Z",
+      "correlationId": "92bfea3a-501b-47c0-97d7-f11697af734f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "92bfea3a-501b-47c0-97d7-f11697af734f"
+      },
+      "requestFile": "RETEST_FAILED_67576_01_Availability_CAI-JED_Request.json",
+      "responseFile": "RETEST_FAILED_67576_01_Availability_CAI-JED_Response.json",
+      "recordedAs": "BSEL_01_Availability_CAI-JED"
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 10253,
+      "executedAtUtc": "2026-11-19T12:48:53.626Z",
+      "correlationId": "13b33105-bb54-4809-aa54-8aad91472648",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "13b33105-bb54-4809-aa54-8aad91472648"
+      },
+      "requestFile": "RETEST_FAILED_67576_02_SelectAvailability_Control_Request.json",
+      "responseFile": "RETEST_FAILED_67576_02_SelectAvailability_Control_Response.json",
+      "recordedAs": "BSEL_02_SelectAvailability_Control"
+    },
+    {
+      "step": 3,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 138,
+      "executedAtUtc": "2026-11-19T12:48:53.767Z",
+      "correlationId": "dc4d184a-6c48-4c35-ba72-170acaf886f1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "dc4d184a-6c48-4c35-ba72-170acaf886f1"
+      },
+      "requestFile": "RETEST_FAILED_67576_03_SelectAvailability_EGYids_credentialsSelectorUAE_Request.json",
+      "responseFile": "RETEST_FAILED_67576_03_SelectAvailability_EGYids_credentialsSelectorUAE_Response.json",
+      "recordedAs": "B67576_03_SelectAvailability_EGYids_credentialsSelectorUAE"
+    }
+  ]
+}

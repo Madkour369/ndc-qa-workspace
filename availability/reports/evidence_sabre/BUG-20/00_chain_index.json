@@ -1,0 +1,54 @@
+{
+  "bug": "BUG-20",
+  "title": "[SabreNDC][V2][Availability] – Availability returns 200 while the Sabre response is a USG_INVALID_SECURITY_TOKEN session fault (Java stack trace in debug payload)",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-DBG-003",
+      "sourceIds": [
+        "SB-DBG-03"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21321,
+      "executedAtUtc": "2026-11-16T15:02:30.277Z",
+      "correlationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-DBG-003",
+      "sourceIds": [
+        "SB-DBG-03"
+      ],
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21722,
+      "executedAtUtc": "2026-11-16T15:02:30.681Z",
+      "correlationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5f9f97bd-4359-437f-b9a6-2492820bab4d"
+      },
+      "requestFile": "02_Availability_Request.json",
+      "responseFile": "02_Availability_Response.json"
+    }
+  ]
+}

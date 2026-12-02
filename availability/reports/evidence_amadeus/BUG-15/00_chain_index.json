@@ -1,0 +1,54 @@
+{
+  "bug": "BUG-15",
+  "title": "[Amadeus][V2][SelectAvailability] – SelectAvailability accepts Availability ids created under another credentialsSelector",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-SEC-006",
+      "sourceIds": [
+        "TC-SELECTAVAIL-SEC-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9633,
+      "executedAtUtc": "2026-11-17T09:03:20.552Z",
+      "correlationId": "72cd5cad-daf5-4780-8760-1da490cc3af8",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "72cd5cad-daf5-4780-8760-1da490cc3af8"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-SEC-006",
+      "sourceIds": [
+        "TC-SELECTAVAIL-SEC-02"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 987,
+      "executedAtUtc": "2026-11-17T09:05:39.056Z",
+      "correlationId": "fb21d467-5d8d-4cc1-b839-becea5f73d2f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "fb21d467-5d8d-4cc1-b839-becea5f73d2f"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    }
+  ]
+}

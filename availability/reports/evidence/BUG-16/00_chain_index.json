@@ -1,0 +1,129 @@
+{
+  "bug": "BUG-16",
+  "title": "[Galileo][V2][SelectAvailability] – Prepared Postman collection cannot run Availability → Select end-to-end against staging",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-COL-001",
+      "sourceIds": [
+        "TC-COLLECTION-VAL-01",
+        "TC_015"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-COL-001",
+      "sourceIds": [
+        "TC-COLLECTION-VAL-01",
+        "TC_015"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 400,
+      "durationMs": 175,
+      "executedAtUtc": "2026-11-16T14:18:47.245Z",
+      "correlationId": "1f14c71f-225e-4e04-b6a8-ee06335c1c18",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1f14c71f-225e-4e04-b6a8-ee06335c1c18"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-COL-001",
+      "sourceIds": [
+        "TC-COLLECTION-VAL-01",
+        "TC_015"
+      ],
+      "step": 3,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 12962,
+      "executedAtUtc": "2026-11-16T14:22:48.596Z",
+      "correlationId": "ac11409c-7e26-47f4-bb49-4fe9f453afb6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ac11409c-7e26-47f4-bb49-4fe9f453afb6"
+      },
+      "requestFile": "03_Availability_Request.json",
+      "responseFile": "03_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-COL-005",
+      "sourceIds": [
+        "TC-SEL-002"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-COL-005",
+      "sourceIds": [
+        "TC-SEL-002"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 400,
+      "durationMs": 175,
+      "executedAtUtc": "2026-11-16T14:18:47.245Z",
+      "correlationId": "1f14c71f-225e-4e04-b6a8-ee06335c1c18",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1f14c71f-225e-4e04-b6a8-ee06335c1c18"
+      },
+      "requestFile": "C2_02_SelectAvailability_Request.json",
+      "responseFile": "C2_02_SelectAvailability_Response.json"
+    }
+  ]
+}

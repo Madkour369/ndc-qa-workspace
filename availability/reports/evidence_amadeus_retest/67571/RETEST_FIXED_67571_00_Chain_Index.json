@@ -1,0 +1,533 @@
+{
+  "bug": 67571,
+  "title": "[Amadeus][V2][FareConfirm] – FareConfirm returns operatingCarrierCode null for flights that Availability maps correctly",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "12 priced chains: SV386 Availability op SV/386 / FareConfirm op SV/386 ✓; SV386 Availability op SV/386 / FareConfirm op SV/386 ✓; MS673 Availability op MS/673 / FareConfirm op MS/673 ✓; MS665 Availability op MS/665 / FareConfirm op MS/665 ✓; SV308 Availability op SV/308 / FareConfirm op SV/308 ✓; SV308 Availability op SV/308 / FareConfirm op SV/308 ✓; SV386 Availability op SV/386 / FareConfirm op SV/386 ✓; SV386 Availability op SV/386 / FareConfirm op SV/386 ✓; MS673 Availability op MS/673 / FareConfirm op MS/673 ✓; SM471 Availability op SM/471 / FareConfirm op SM/471 ✓; MS665 Availability op MS/665 / FareConfirm op MS/665 ✓; SV308 Availability op SV/308 / FareConfirm op SV/308 ✓.",
+  "expected": "operatingCarrierCode and operatingFlightNumber in FareConfirm equal the Availability values (never null).",
+  "focusCorrelationId": "cdeec78a-f021-4dcf-a21c-44f666c4c148",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1648,
+      "executedAtUtc": "2026-11-19T12:48:32.416Z",
+      "correlationId": "edbf2b56-4ee1-46c5-9558-9cc525ef3597",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "edbf2b56-4ee1-46c5-9558-9cc525ef3597"
+      },
+      "requestFile": "RETEST_FIXED_67571_01_Availability_CAI-JED_1ADT_Request.json",
+      "responseFile": "RETEST_FIXED_67571_01_Availability_CAI-JED_1ADT_Response.json",
+      "recordedAs": "BFC_01_Availability_CAI-JED_1ADT"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1847,
+      "executedAtUtc": "2026-11-19T12:48:34.264Z",
+      "correlationId": "f4df1b3a-3aed-4ef6-9a69-5e3dab92ff95",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "f4df1b3a-3aed-4ef6-9a69-5e3dab92ff95"
+      },
+      "requestFile": "RETEST_FIXED_67571_02_Availability_CAI-JED_2ADT1INF_Request.json",
+      "responseFile": "RETEST_FIXED_67571_02_Availability_CAI-JED_2ADT1INF_Response.json",
+      "recordedAs": "BFC_01_Availability_CAI-JED_2ADT1INF"
+    },
+    {
+      "step": 3,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 232,
+      "executedAtUtc": "2026-11-19T12:48:34.497Z",
+      "correlationId": "38330803-5c8e-4b26-a3a5-114cc28962b6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "38330803-5c8e-4b26-a3a5-114cc28962b6"
+      },
+      "requestFile": "RETEST_FIXED_67571_03_SelectAvailability_A_MH4770_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_03_SelectAvailability_A_MH4770_Y_Response.json",
+      "recordedAs": "BFC_A_MH4770_SelectAvailability_Y"
+    },
+    {
+      "step": 4,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2917,
+      "executedAtUtc": "2026-11-19T12:48:37.415Z",
+      "correlationId": "cdeec78a-f021-4dcf-a21c-44f666c4c148",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "cdeec78a-f021-4dcf-a21c-44f666c4c148"
+      },
+      "requestFile": "RETEST_FIXED_67571_04_FareConfirm_A_MH4770_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_04_FareConfirm_A_MH4770_Y_Response.json",
+      "recordedAs": "BFC_A_MH4770_FareConfirm_Y"
+    },
+    {
+      "step": 5,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 122,
+      "executedAtUtc": "2026-11-19T12:48:37.541Z",
+      "correlationId": "31e88ff6-c084-4551-a72b-bfe1a538dc23",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "31e88ff6-c084-4551-a72b-bfe1a538dc23"
+      },
+      "requestFile": "RETEST_FIXED_67571_05_SelectAvailability_A_SV386_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_05_SelectAvailability_A_SV386_Y_Response.json",
+      "recordedAs": "BFC_A_SV386_SelectAvailability_Y"
+    },
+    {
+      "step": 6,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1485,
+      "executedAtUtc": "2026-11-19T12:48:39.027Z",
+      "correlationId": "e33b5d52-1228-4013-8c76-78c3b3aef4de",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e33b5d52-1228-4013-8c76-78c3b3aef4de"
+      },
+      "requestFile": "RETEST_FIXED_67571_06_FareConfirm_A_SV386_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_06_FareConfirm_A_SV386_Y_Response.json",
+      "recordedAs": "BFC_A_SV386_FareConfirm_Y"
+    },
+    {
+      "step": 7,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 117,
+      "executedAtUtc": "2026-11-19T12:48:39.145Z",
+      "correlationId": "2f93816d-1254-4d1b-9cb4-6972a20e536b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2f93816d-1254-4d1b-9cb4-6972a20e536b"
+      },
+      "requestFile": "RETEST_FIXED_67571_07_SelectAvailability_A_MS673_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_07_SelectAvailability_A_MS673_Y_Response.json",
+      "recordedAs": "BFC_A_MS673_SelectAvailability_Y"
+    },
+    {
+      "step": 8,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1545,
+      "executedAtUtc": "2026-11-19T12:48:40.690Z",
+      "correlationId": "bef093ee-f764-4354-954e-22b9877bbc85",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "bef093ee-f764-4354-954e-22b9877bbc85"
+      },
+      "requestFile": "RETEST_FIXED_67571_08_FareConfirm_A_MS673_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_08_FareConfirm_A_MS673_Y_Response.json",
+      "recordedAs": "BFC_A_MS673_FareConfirm_Y"
+    },
+    {
+      "step": 9,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 121,
+      "executedAtUtc": "2026-11-19T12:48:40.812Z",
+      "correlationId": "6c6df5df-9c90-4c27-bbea-38c29c9fcdea",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6c6df5df-9c90-4c27-bbea-38c29c9fcdea"
+      },
+      "requestFile": "RETEST_FIXED_67571_09_SelectAvailability_A_MS665_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_09_SelectAvailability_A_MS665_Y_Response.json",
+      "recordedAs": "BFC_A_MS665_SelectAvailability_Y"
+    },
+    {
+      "step": 10,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1635,
+      "executedAtUtc": "2026-11-19T12:48:42.448Z",
+      "correlationId": "82e4040d-2257-4875-acb5-3c60b984c9e4",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "82e4040d-2257-4875-acb5-3c60b984c9e4"
+      },
+      "requestFile": "RETEST_FIXED_67571_10_FareConfirm_A_MS665_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_10_FareConfirm_A_MS665_Y_Response.json",
+      "recordedAs": "BFC_A_MS665_FareConfirm_Y"
+    },
+    {
+      "step": 11,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 161,
+      "executedAtUtc": "2026-11-19T12:48:42.610Z",
+      "correlationId": "bb3f06b7-973b-4aab-8a8c-d558c337186f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "bb3f06b7-973b-4aab-8a8c-d558c337186f"
+      },
+      "requestFile": "RETEST_FIXED_67571_11_SelectAvailability_A_GA9664_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_11_SelectAvailability_A_GA9664_Y_Response.json",
+      "recordedAs": "BFC_A_GA9664_SelectAvailability_Y"
+    },
+    {
+      "step": 12,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2875,
+      "executedAtUtc": "2026-11-19T12:48:45.486Z",
+      "correlationId": "a086d080-87f1-4397-b0fd-e82fc138efa6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a086d080-87f1-4397-b0fd-e82fc138efa6"
+      },
+      "requestFile": "RETEST_FIXED_67571_12_FareConfirm_A_GA9664_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_12_FareConfirm_A_GA9664_Y_Response.json",
+      "recordedAs": "BFC_A_GA9664_FareConfirm_Y"
+    },
+    {
+      "step": 13,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 119,
+      "executedAtUtc": "2026-11-19T12:48:45.606Z",
+      "correlationId": "e4b7ee2e-77e5-4740-9f9d-93039b44fae7",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e4b7ee2e-77e5-4740-9f9d-93039b44fae7"
+      },
+      "requestFile": "RETEST_FIXED_67571_13_SelectAvailability_A_MH4795_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_13_SelectAvailability_A_MH4795_Y_Response.json",
+      "recordedAs": "BFC_A_MH4795_SelectAvailability_Y"
+    },
+    {
+      "step": 14,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2103,
+      "executedAtUtc": "2026-11-19T12:48:47.711Z",
+      "correlationId": "3a764b62-344d-4a0d-b0e4-9e4dcd4f7b2f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "3a764b62-344d-4a0d-b0e4-9e4dcd4f7b2f"
+      },
+      "requestFile": "RETEST_FIXED_67571_14_FareConfirm_A_MH4795_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_14_FareConfirm_A_MH4795_Y_Response.json",
+      "recordedAs": "BFC_A_MH4795_FareConfirm_Y"
+    },
+    {
+      "step": 15,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 125,
+      "executedAtUtc": "2026-11-19T12:48:47.838Z",
+      "correlationId": "85ec670c-f9a5-4154-9192-5e6047b5fb19",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "85ec670c-f9a5-4154-9192-5e6047b5fb19"
+      },
+      "requestFile": "RETEST_FIXED_67571_15_SelectAvailability_B_MH4770_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_15_SelectAvailability_B_MH4770_Y_Response.json",
+      "recordedAs": "BFC_B_MH4770_SelectAvailability_Y"
+    },
+    {
+      "step": 16,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2099,
+      "executedAtUtc": "2026-11-19T12:48:49.939Z",
+      "correlationId": "59b600f1-54d6-4a67-8fa8-de3e39703480",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "59b600f1-54d6-4a67-8fa8-de3e39703480"
+      },
+      "requestFile": "RETEST_FIXED_67571_16_FareConfirm_B_MH4770_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_16_FareConfirm_B_MH4770_Y_Response.json",
+      "recordedAs": "BFC_B_MH4770_FareConfirm_Y"
+    },
+    {
+      "step": 17,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 118,
+      "executedAtUtc": "2026-11-19T12:48:50.058Z",
+      "correlationId": "ffc35ffd-3edf-469c-add8-abf502e2105c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ffc35ffd-3edf-469c-add8-abf502e2105c"
+      },
+      "requestFile": "RETEST_FIXED_67571_17_SelectAvailability_B_SV386_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_17_SelectAvailability_B_SV386_Y_Response.json",
+      "recordedAs": "BFC_B_SV386_SelectAvailability_Y"
+    },
+    {
+      "step": 18,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1700,
+      "executedAtUtc": "2026-11-19T12:48:51.759Z",
+      "correlationId": "b96807eb-3651-42cf-ad93-25f2f7633e98",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b96807eb-3651-42cf-ad93-25f2f7633e98"
+      },
+      "requestFile": "RETEST_FIXED_67571_18_FareConfirm_B_SV386_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_18_FareConfirm_B_SV386_Y_Response.json",
+      "recordedAs": "BFC_B_SV386_FareConfirm_Y"
+    },
+    {
+      "step": 19,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 123,
+      "executedAtUtc": "2026-11-19T12:48:51.882Z",
+      "correlationId": "ed046991-baf3-4fa4-88b7-5ff7cd610116",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ed046991-baf3-4fa4-88b7-5ff7cd610116"
+      },
+      "requestFile": "RETEST_FIXED_67571_19_SelectAvailability_B_MS673_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_19_SelectAvailability_B_MS673_Y_Response.json",
+      "recordedAs": "BFC_B_MS673_SelectAvailability_Y"
+    },
+    {
+      "step": 20,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2037,
+      "executedAtUtc": "2026-11-19T12:48:53.922Z",
+      "correlationId": "55c2f83f-7bdc-4a98-bb34-e92fc96fa5e0",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "55c2f83f-7bdc-4a98-bb34-e92fc96fa5e0"
+      },
+      "requestFile": "RETEST_FIXED_67571_20_FareConfirm_B_MS673_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_20_FareConfirm_B_MS673_Y_Response.json",
+      "recordedAs": "BFC_B_MS673_FareConfirm_Y"
+    },
+    {
+      "step": 21,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 115,
+      "executedAtUtc": "2026-11-19T12:48:54.038Z",
+      "correlationId": "4bf38c16-f204-4471-a736-f2ce5d0012c6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "4bf38c16-f204-4471-a736-f2ce5d0012c6"
+      },
+      "requestFile": "RETEST_FIXED_67571_21_SelectAvailability_B_SM471_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_21_SelectAvailability_B_SM471_Y_Response.json",
+      "recordedAs": "BFC_B_SM471_SelectAvailability_Y"
+    },
+    {
+      "step": 22,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2238,
+      "executedAtUtc": "2026-11-19T12:48:56.276Z",
+      "correlationId": "4bdd1e87-c095-4516-819d-fe2233af9318",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "4bdd1e87-c095-4516-819d-fe2233af9318"
+      },
+      "requestFile": "RETEST_FIXED_67571_22_FareConfirm_B_SM471_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_22_FareConfirm_B_SM471_Y_Response.json",
+      "recordedAs": "BFC_B_SM471_FareConfirm_Y"
+    },
+    {
+      "step": 23,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 171,
+      "executedAtUtc": "2026-11-19T12:48:56.451Z",
+      "correlationId": "a02ad675-a4fe-4fb7-9c2b-bde6afc73a59",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a02ad675-a4fe-4fb7-9c2b-bde6afc73a59"
+      },
+      "requestFile": "RETEST_FIXED_67571_23_SelectAvailability_B_MS665_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_23_SelectAvailability_B_MS665_Y_Response.json",
+      "recordedAs": "BFC_B_MS665_SelectAvailability_Y"
+    },
+    {
+      "step": 24,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1530,
+      "executedAtUtc": "2026-11-19T12:48:57.982Z",
+      "correlationId": "43b3afec-f868-42a7-9404-cea20fc9062b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "43b3afec-f868-42a7-9404-cea20fc9062b"
+      },
+      "requestFile": "RETEST_FIXED_67571_24_FareConfirm_B_MS665_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_24_FareConfirm_B_MS665_Y_Response.json",
+      "recordedAs": "BFC_B_MS665_FareConfirm_Y"
+    },
+    {
+      "step": 25,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 124,
+      "executedAtUtc": "2026-11-19T12:48:58.107Z",
+      "correlationId": "68fdc3db-14f0-4353-85f7-493642646fb6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "68fdc3db-14f0-4353-85f7-493642646fb6"
+      },
+      "requestFile": "RETEST_FIXED_67571_25_SelectAvailability_B_GA9664_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_25_SelectAvailability_B_GA9664_Y_Response.json",
+      "recordedAs": "BFC_B_GA9664_SelectAvailability_Y"
+    },
+    {
+      "step": 26,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2102,
+      "executedAtUtc": "2026-11-19T12:49:00.210Z",
+      "correlationId": "b284d7ec-b43b-4538-a167-ad3b28326e6f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b284d7ec-b43b-4538-a167-ad3b28326e6f"
+      },
+      "requestFile": "RETEST_FIXED_67571_26_FareConfirm_B_GA9664_Y_Request.json",
+      "responseFile": "RETEST_FIXED_67571_26_FareConfirm_B_GA9664_Y_Response.json",
+      "recordedAs": "BFC_B_GA9664_FareConfirm_Y"
+    }
+  ]
+}

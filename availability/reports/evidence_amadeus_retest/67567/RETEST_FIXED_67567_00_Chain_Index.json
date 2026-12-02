@@ -1,0 +1,33 @@
+{
+  "bug": 67567,
+  "title": "[Amadeus][V2][Availability] – Connecting journeys return flightTime 0 on every segment",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "CAI-JFK 2026-12-13 (1 ADT): 5 journeys, 4 connecting; 8 distinct segments on connecting journeys, 0 with flightTime 0/null; 0 of 9 segments overall. Sample: MS799 CAI-CDG 2026-12-13T09:35:00→2026-12-13T13:25:00 = 290 min; 6X9813 CDG-JFK 2026-12-13T15:00:00→2026-12-13T17:00:00 = 480 min; MS783 CAI-LHR 2026-12-13T05:20:00→2026-12-13T08:40:00 = 320 min; 6X1316 LHR-JFK 2026-12-13T10:25:00→2026-12-13T12:55:00 = 450 min; MS783 CAI-LHR 2026-12-13T05:20:00→2026-12-13T08:40:00 = 320 min; 6X1319 LHR-JFK 2026-12-13T10:25:00→2026-12-13T12:55:00 = 450 min.",
+  "expected": "Every segment of a connecting journey carries its own positive block time (flightTime > 0).",
+  "focusCorrelationId": "db805b37-d2fe-42fb-a0a0-7346612204ca",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 6257,
+      "executedAtUtc": "2026-11-19T12:47:54.697Z",
+      "correlationId": "db805b37-d2fe-42fb-a0a0-7346612204ca",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "db805b37-d2fe-42fb-a0a0-7346612204ca"
+      },
+      "requestFile": "RETEST_FIXED_67567_01_Availability_CAI-JFK_Request.json",
+      "responseFile": "RETEST_FIXED_67567_01_Availability_CAI-JFK_Response.json",
+      "recordedAs": "B67567_01_Availability_CAI-JFK"
+    }
+  ]
+}

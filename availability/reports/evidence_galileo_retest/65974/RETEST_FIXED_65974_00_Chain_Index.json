@@ -1,0 +1,33 @@
+{
+  "bug": 65974,
+  "title": "[V2][Galileo][Availability] – seatsAvailable Is Null for Every Economy Class of 3 of the 16 Journeys on CAI-JED +30",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "CAI-JED 2026-12-19 (2 ADT + 1 INF): 16 journeys, 215 booking classes; 0 with seatsAvailable null. Values seen: 0,3,5,6,7,8,9.",
+  "expected": "Every bookingClasses[].seatsAvailable is an integer (no null).",
+  "focusCorrelationId": "930e1e0e-b282-4c25-85a9-71006f5c44ea",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2557,
+      "executedAtUtc": "2026-11-19T09:21:37.018Z",
+      "correlationId": "930e1e0e-b282-4c25-85a9-71006f5c44ea",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "930e1e0e-b282-4c25-85a9-71006f5c44ea"
+      },
+      "requestFile": "RETEST_FIXED_65974_01_Availability_Request.json",
+      "responseFile": "RETEST_FIXED_65974_01_Availability_Response.json",
+      "recordedAs": "B65974_Availability"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "bug": "BUG-24",
+  "title": "[Galileo][V2][Availability] – Re-using page-1 ids after page 2 was fetched returns 409 'A bad availability specification was found'",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PG-009",
+      "sourceIds": [
+        "TC-NEXTAVAIL-VAL-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PG-009",
+      "sourceIds": [
+        "TC-NEXTAVAIL-VAL-06"
+      ],
+      "step": 2,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 1754,
+      "executedAtUtc": "2026-11-16T14:18:38.389Z",
+      "correlationId": "b4c1dfb3-9e30-4af6-90eb-3f1d28d5f6ba",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b4c1dfb3-9e30-4af6-90eb-3f1d28d5f6ba"
+      },
+      "requestFile": "02_NextAvailability_Request.json",
+      "responseFile": "02_NextAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PG-009",
+      "sourceIds": [
+        "TC-NEXTAVAIL-VAL-06"
+      ],
+      "step": 3,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2628,
+      "executedAtUtc": "2026-11-16T14:18:39.263Z",
+      "correlationId": "1acd6b80-0220-409c-8152-863c19858239",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1acd6b80-0220-409c-8152-863c19858239"
+      },
+      "requestFile": "03_NextAvailability_Request.json",
+      "responseFile": "03_NextAvailability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-PG-019",
+      "sourceIds": [
+        "TC-NEXTAVAIL-NEG-10",
+        "FLOW-V2-GALAVAIL-01-NEGHOP2"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-PG-019",
+      "sourceIds": [
+        "TC-NEXTAVAIL-NEG-10",
+        "FLOW-V2-GALAVAIL-01-NEGHOP2"
+      ],
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 13811,
+      "executedAtUtc": "2026-11-16T14:15:26.070Z",
+      "correlationId": "4e1a4190-78cc-40dc-836f-16a581634800",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "4e1a4190-78cc-40dc-836f-16a581634800"
+      },
+      "requestFile": "C2_02_Availability_Request.json",
+      "responseFile": "C2_02_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-PG-019",
+      "sourceIds": [
+        "TC-NEXTAVAIL-NEG-10",
+        "FLOW-V2-GALAVAIL-01-NEGHOP2"
+      ],
+      "step": 3,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 935,
+      "executedAtUtc": "2026-11-16T14:18:39.624Z",
+      "correlationId": "6048befb-1845-44c5-b6d4-f5a443f1dbb7",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6048befb-1845-44c5-b6d4-f5a443f1dbb7"
+      },
+      "requestFile": "C2_03_NextAvailability_Request.json",
+      "responseFile": "C2_03_NextAvailability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "GAL-MST-PG-027",
+      "sourceIds": [
+        "TC-NEXTAVAIL-EDGE-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "C3_01_Availability_Request.json",
+      "responseFile": "C3_01_Availability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "GAL-MST-PG-027",
+      "sourceIds": [
+        "TC-NEXTAVAIL-EDGE-02"
+      ],
+      "step": 2,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 3326,
+      "executedAtUtc": "2026-11-16T14:18:42.619Z",
+      "correlationId": "e9d9dd7e-cdfd-44c6-abc3-cd7b34c40004",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e9d9dd7e-cdfd-44c6-abc3-cd7b34c40004"
+      },
+      "requestFile": "C3_02_NextAvailability_Request.json",
+      "responseFile": "C3_02_NextAvailability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "GAL-MST-PG-031",
+      "sourceIds": [
+        "TC-NEXTAVAIL-EDGE-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9319,
+      "executedAtUtc": "2026-11-16T14:15:21.547Z",
+      "correlationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9b8d658c-61ff-4242-abb4-33bd5a17a66b"
+      },
+      "requestFile": "C4_01_Availability_Request.json",
+      "responseFile": "C4_01_Availability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "GAL-MST-PG-031",
+      "sourceIds": [
+        "TC-NEXTAVAIL-EDGE-06"
+      ],
+      "step": 2,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 1558,
+      "executedAtUtc": "2026-11-16T14:18:44.179Z",
+      "correlationId": "a746be51-0780-458d-a2ee-8cc21ef4dd3e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a746be51-0780-458d-a2ee-8cc21ef4dd3e"
+      },
+      "requestFile": "C4_02_NextAvailability_Request.json",
+      "responseFile": "C4_02_NextAvailability_Response.json"
+    }
+  ]
+}

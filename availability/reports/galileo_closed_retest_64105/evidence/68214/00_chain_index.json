@@ -1,0 +1,49 @@
+{
+  "bug": 68214,
+  "verdict": "REPRODUCING",
+  "summary": "availabilityId A + responseId B → HTTP 200 (3401 ms); availabilityId B + responseId A → HTTP 200 (15421 ms). Mixed ids from two different searches accepted with HTTP 200 (expected 4xx).",
+  "chainNote": "Two Availability searches are required by the scenario (ids A and B).",
+  "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "note": "search A CAI-JED",
+      "httpStatus": 200,
+      "correlationId": "3b51e069-5293-4ce2-a6fa-915e3a609208",
+      "durationMs": 2222,
+      "sentAtUtc": "2026-11-29T12:04:49.893Z",
+      "files": [
+        "01_Availability_Request.json",
+        "01_Availability_Response.json"
+      ]
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "note": "search B CAI-DXB",
+      "httpStatus": 200,
+      "correlationId": "51a205eb-a36b-497c-892e-0b452ab4d3b5",
+      "durationMs": 2499,
+      "sentAtUtc": "2026-11-29T12:04:52.816Z",
+      "files": [
+        "02_Availability_2_Request.json",
+        "02_Availability_2_Response.json"
+      ]
+    },
+    {
+      "step": 3,
+      "endpoint": "NextAvailability",
+      "note": "availabilityId A + responseId B",
+      "httpStatus": 200,
+      "correlationId": "84df58b0-4a94-4152-acf8-a8d1ada7aba9",
+      "durationMs": 3401,
+      "sentAtUtc": "2026-11-29T12:04:56.030Z",
+      "files": [
+        "03_NextAvailability_Request.json",
+        "03_NextAvailability_Response.json"
+      ]
+    }
+  ],
+  "screenshotExcerpt": null
+}

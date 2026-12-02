@@ -1,0 +1,78 @@
+{
+  "bug": "BUG-21",
+  "title": "[SabreNDC][V2][FareConfirm] – Departure/arrival time differs between Availability and FareConfirm for the same segment",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PT-013",
+      "sourceIds": [
+        "GAL-AV-PT-07"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 19314,
+      "executedAtUtc": "2026-11-16T15:02:28.217Z",
+      "correlationId": "5ff62925-cb9a-4e88-b3db-dd8623a58196",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5ff62925-cb9a-4e88-b3db-dd8623a58196"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PT-013",
+      "sourceIds": [
+        "GAL-AV-PT-07"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 1003,
+      "executedAtUtc": "2026-11-16T15:06:01.712Z",
+      "correlationId": "5e8f197d-3ae4-4f2f-97da-e492ce3c0f39",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5e8f197d-3ae4-4f2f-97da-e492ce3c0f39"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PT-013",
+      "sourceIds": [
+        "GAL-AV-PT-07"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2361,
+      "executedAtUtc": "2026-11-16T15:06:04.080Z",
+      "correlationId": "0a38fc3b-72f5-4ee6-8648-5cbaa29cb9f9",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "0a38fc3b-72f5-4ee6-8648-5cbaa29cb9f9"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    }
+  ]
+}

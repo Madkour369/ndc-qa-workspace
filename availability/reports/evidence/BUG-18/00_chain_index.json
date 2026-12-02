@@ -1,0 +1,31 @@
+{
+  "bug": "BUG-18",
+  "title": "[Galileo][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-AV-035",
+      "sourceIds": [
+        "TC-AVAIL-NEG-15",
+        "GAL-AV-MC-25"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 13865,
+      "executedAtUtc": "2026-11-16T14:16:10.108Z",
+      "correlationId": "189013bd-874d-4738-a86d-f4b85a1772bb",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "189013bd-874d-4738-a86d-f4b85a1772bb"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

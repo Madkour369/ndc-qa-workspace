@@ -1,0 +1,102 @@
+{
+  "bug": "BUG-21",
+  "title": "[Galileo][V2][AddPassengerDetails] – AddPassengerDetails returns HTTP 500 for an invalid SelectedOfferId",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PS-014",
+      "sourceIds": [
+        "TC-PAX-012"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 11294,
+      "executedAtUtc": "2026-11-16T14:15:23.554Z",
+      "correlationId": "8eb4569c-e257-497d-840f-4eba115f4cc6",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8eb4569c-e257-497d-840f-4eba115f4cc6"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PS-014",
+      "sourceIds": [
+        "TC-PAX-012"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 183,
+      "executedAtUtc": "2026-11-16T14:19:11.677Z",
+      "correlationId": "4b3d2192-13b2-4295-92d8-3a5e62b6d788",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "4b3d2192-13b2-4295-92d8-3a5e62b6d788"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PS-014",
+      "sourceIds": [
+        "TC-PAX-012"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 3394,
+      "executedAtUtc": "2026-11-16T14:19:15.073Z",
+      "correlationId": "5016d317-d616-4722-83a4-447097e85ca3",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5016d317-d616-4722-83a4-447097e85ca3"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-PS-014",
+      "sourceIds": [
+        "TC-PAX-012"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 500,
+      "durationMs": 226,
+      "executedAtUtc": "2026-11-16T14:19:15.629Z",
+      "correlationId": "f71814fa-0273-4214-ab43-9db9b6b6a716",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "f71814fa-0273-4214-ab43-9db9b6b6a716"
+      },
+      "requestFile": "04_AddPax_Request.json",
+      "responseFile": "04_AddPax_Response.json"
+    }
+  ]
+}

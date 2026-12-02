@@ -1,0 +1,53 @@
+{
+  "bug": 67573,
+  "title": "[Amadeus][V2][Availability] – Unknown airport codes are accepted and return 200 with pageNumber 0 and no originDestinations",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "Unknown airport codes: origin XXX → HTTP 200 (1175 ms) pageNumber 1, originDestinations 1; destination QQQ → HTTP 409 CS8 'CHECK BOARDING OR DISEMBARKATION POINT' (788 ms).",
+  "expected": "HTTP 400 'Invalid origin/destination airport code' for unknown codes.",
+  "focusCorrelationId": "b9da047d-bbf3-41d5-aa6e-c2c485df9ffe",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1175,
+      "executedAtUtc": "2026-11-19T12:48:14.954Z",
+      "correlationId": "b9da047d-bbf3-41d5-aa6e-c2c485df9ffe",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b9da047d-bbf3-41d5-aa6e-c2c485df9ffe"
+      },
+      "requestFile": "RETEST_FAILED_67573_01_Availability_Origin_XXX_Request.json",
+      "responseFile": "RETEST_FAILED_67573_01_Availability_Origin_XXX_Response.json",
+      "recordedAs": "B67573_01_Availability_Origin_XXX"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 788,
+      "executedAtUtc": "2026-11-19T12:48:15.743Z",
+      "correlationId": "5e0969cd-3208-4aac-bdc7-4d6015cb4cfb",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5e0969cd-3208-4aac-bdc7-4d6015cb4cfb"
+      },
+      "requestFile": "RETEST_FAILED_67573_02_Availability_Destination_QQQ_Request.json",
+      "responseFile": "RETEST_FAILED_67573_02_Availability_Destination_QQQ_Response.json",
+      "recordedAs": "B67573_02_Availability_Destination_QQQ"
+    }
+  ]
+}

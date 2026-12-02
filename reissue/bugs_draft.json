@@ -1,0 +1,314 @@
+{
+  "note": "DRAFTS ONLY. Nothing has been created in Azure DevOps.",
+  "run": {
+    "host": "https://ndc-supplier-integration-uat.azurewebsites.net/",
+    "supplier": "OmanAirV17",
+    "selector": "EGY",
+    "date": "2026-11-29"
+  },
+  "bugs": [
+    {
+      "id": "BUG-01",
+      "type": "Bug",
+      "severity": "High",
+      "title": "A reissued OmanAirV17 booking cannot be voided with the tickets returned by Retrieve (Void 400, voidCapability = None)",
+      "cases": [
+        "TC-EXCHANGE-INT-02",
+        "FLOW-V2-RI-07"
+      ],
+      "steps": [
+        "V2 Search -> FareConfirm -> AddPassengerDetails -> Book -> Retrieve for 1 ADT MCT->DXB D+30 (PNR IJCGSW).",
+        "Reissue Eligibility -> Reshop -> Reprice -> Exchange twice on the same PNR (a first reissue, then a MCT->DOH destination change).",
+        "V2 Retrieve: tickets lists only the current ticket 91022013784520 and voidCapability is \"None\".",
+        "V2 Void with voidTickets = [91022013784520] (all current tickets exactly as Retrieve returned them)."
+      ],
+      "expected": "Owner decision Q22a: a reissued ticket is voidable (within the void window). Void accepts the tickets Retrieve lists, and voidCapability reflects that a void is possible.",
+      "actual": "HTTP 400 NDC-INT-TEC-A0001, voidTickets: \"The current OmanAir void flow cancels the whole booking. Select all current tickets; a subset, foreign or already refunded ticket cannot be processed by this flow.\" Void succeeded only when voidTickets was omitted (CorrelationId 3276a342-6fb2-4bb0-9dbe-b92183092724): it cancelled three tickets, 91022013784284 (original), 91022013784516 and 91022013784520, so Retrieve hides two tickets that Void treats as current. Observed after two reissues; not re-tested after a single reissue.",
+      "evidenceDir": "reissue/evidence/BUG-01_a_reissued_omanairv17_booking_cannot_be_voided_w",
+      "evidenceFiles": [
+        "01_Reissue_Eligibility_request.json",
+        "01_Reissue_Eligibility_response.json",
+        "02_Reissue_Reshop_request.json",
+        "02_Reissue_Reshop_response.json",
+        "03_Reissue_Reprice_request.json",
+        "03_Reissue_Reprice_response.json",
+        "04_Reissue_Exchange_request.json",
+        "04_Reissue_Exchange_response.json",
+        "05_FlightBooking_Void_request.json",
+        "05_FlightBooking_Void_response.json",
+        "06_FlightBooking_Retrieve_request.json",
+        "06_FlightBooking_Retrieve_response.json",
+        "BUG-01_screenshot.png"
+      ],
+      "correlationIds": [
+        "7ae15796-9a61-47db-8416-9057b1154d89",
+        "c63bd8c4-9e30-4332-b79a-1b25fe344d6c",
+        "a797ec49-0f6b-4e3d-8867-81e6da9695da",
+        "02597be7-f77f-491c-9af8-79bbcc15916c",
+        "48a228fd-cd8e-4ba6-be79-ee7ec544e1c2",
+        "71563da3-e132-4096-a256-7f223d66dc56"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "BUG-02",
+      "type": "Bug",
+      "severity": "Low",
+      "title": "Exchange response omits the documented voidCapability field",
+      "cases": [
+        "TC-EXCHANGE-REG-01"
+      ],
+      "steps": [
+        "Book a ticketed 1 ADT DXB->MCT booking and Retrieve it (voidCapability = FullVoidOnlyAllowed).",
+        "Reissue Reshop -> Reprice -> Exchange (date change D+30 -> D+37).",
+        "Inspect the Exchange response against Swagger ReissueExchangeResponseDto."
+      ],
+      "expected": "Exchange response contains voidCapability (listed in the Reissue Swagger document).",
+      "actual": "HTTP 200 but the key voidCapability is absent from the Exchange body (all other documented fields are present). Retrieve after a reissue then reports voidCapability \"None\" (see BUG-01).",
+      "evidenceDir": "reissue/evidence/BUG-02_exchange_response_omits_the_documented_voidcapab",
+      "evidenceFiles": [
+        "01_Reissue_Exchange_request.json",
+        "01_Reissue_Exchange_response.json",
+        "BUG-02_screenshot.png"
+      ],
+      "correlationIds": [
+        "609d9196-2857-40ad-abe7-1a253866ee4a"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "BUG-03",
+      "type": "Bug",
+      "severity": "Medium",
+      "title": "Reissue error responses expose the raw supplier SOAP request (PCC, agent and agency identifiers)",
+      "cases": [
+        "TC-REISSUE-SEC-01"
+      ],
+      "steps": [
+        "POST api/v2/Reissue/Eligibility (or Reshop / Reprice / Exchange) with a booking that causes a supplier conflict, for example an unknown pnr or a cancelled order.",
+        "Read the HTTP 409 body."
+      ],
+      "expected": "Structured error with code and message only; no raw supplier payloads or credentials (PRD 4.4, defect themes D6 and D14).",
+      "actual": "8 Reissue 409 responses in this run carry OriginalSupplierRequest / OriginalSupplierResponse with the raw supplier SOAP. The request shows the PCC, agent id, agency id and agent user. The u, p and agtpwd attributes are masked with ***. Values are masked in the saved evidence.",
+      "evidenceDir": "reissue/evidence/BUG-03_reissue_error_responses_expose_the_raw_supplier_",
+      "evidenceFiles": [
+        "01_Reissue_Eligibility_request.json",
+        "01_Reissue_Eligibility_response.json",
+        "BUG-03_screenshot.png"
+      ],
+      "correlationIds": [
+        "89edf862-a635-444e-a387-50f35bd4e04e"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "BUG-04",
+      "type": "Bug",
+      "severity": "Medium",
+      "title": "Reshop modifyPrice does not reconcile by 1 EGP for ADT+CHD+INF Business offers (infant line total is 1 EGP above its parts)",
+      "cases": [
+        "TC-RESHOP-BIZ-12"
+      ],
+      "steps": [
+        "Book a ticketed 1 ADT + 1 CHD + 1 INF booking DXB->MCT D+30 (PNR ICFDAU).",
+        "POST api/v2/Reissue/Reshop for DXB->MCT D+37 with passengers ADT 1, CHD 1, INF 1.",
+        "For each offer compare baseDifference + taxDifference with totalPayableWithoutPenalty, and each passenger line paxBaseAmount + paxTotalTaxAmount with paxTotalAmount."
+      ],
+      "expected": "baseDifference + taxDifference = totalPayableWithoutPenalty and per-passenger base + tax = paxTotalAmount, exact to 2 decimals (TC-RESHOP-BIZ-05 / BIZ-07 formulas).",
+      "actual": "Offers 7, 8, 9 (Business, RBD I): baseDifference 31232 + taxDifference 3586 = 34818 but totalPayableWithoutPenalty = totalPayable = 34819. Offer 10 (RBD D): 34967 vs 34968. The infant line has paxBaseAmount 1494, paxTotalTaxAmount 0 but paxTotalAmount 1495. ADT and CHD lines reconcile. The 9-passenger Reshop (5 ADT, 2 CHD, 2 INF) reconciled.",
+      "evidenceDir": "reissue/evidence/BUG-04_reshop_modifyprice_does_not_reconcile_by_1_egp_f",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "BUG-04_screenshot.png"
+      ],
+      "correlationIds": [
+        "17898860-757c-43ee-92fe-fed3d937e5c3"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "BUG-05",
+      "type": "Bug",
+      "severity": "Low",
+      "title": "Reshop accepts a request without gdsPNR (HTTP 200) while Eligibility rejects the same omission with 400",
+      "cases": [
+        "TC-RESHOP-VAL-07"
+      ],
+      "steps": [
+        "POST api/v2/Reissue/Reshop with supplier, credentialsSelector, pnr, bookingToken, searchCriteria and passengers but no gdsPNR.",
+        "Compare with POST api/v2/Reissue/Eligibility without gdsPNR (TC-ELIG-VAL-04)."
+      ],
+      "expected": "HTTP 400 in the existing validation envelope naming gdsPNR (as Eligibility does: NDC-INT-TEC-A0001 \"GdsPNR is required\").",
+      "actual": "Reshop returned HTTP 200 with 12 offers. Swagger marks gdsPNR as optional, so the contract and the Eligibility behaviour disagree.",
+      "evidenceDir": "reissue/evidence/BUG-05_reshop_accepts_a_request_without_gdspnr_http_200",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "BUG-05_screenshot.png"
+      ],
+      "correlationIds": [
+        "83592d7d-2bea-4655-b38e-ad6400fb1a7a"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-01",
+      "type": "Question",
+      "severity": "Medium",
+      "title": "Reshop accepts a return leg on a one-way booking (trip-type change is \"not supported\" per resolved Q8)",
+      "cases": [
+        "TC-RESHOP-NEG-10"
+      ],
+      "steps": [
+        "Ticketed one-way DXB->MCT booking.",
+        "POST Reshop with searchCriteria [DXB->MCT 2027-01-05, MCT->DXB 2027-01-12]."
+      ],
+      "expected": "Rejected (400 or 409) because a journey-type change is not supported (analysis Q8). INFERRED expectation.",
+      "actual": "HTTP 200 with 15 round-trip offers (each offer has 2 journeys). Needs the owner to confirm whether round-trip reshop of a one-way ticket is intended.",
+      "evidenceDir": "reissue/evidence/Q-01_reshop_accepts_a_return_leg_on_a_one_way_booking",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "Q-01_screenshot.png"
+      ],
+      "correlationIds": [
+        "a0326e06-3461-4743-a970-75d9a684a585"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-02",
+      "type": "Question",
+      "severity": "Low",
+      "title": "Reshop accepts a 3-leg itinerary for a one-way booking",
+      "cases": [
+        "TC-RESHOP-BND-02"
+      ],
+      "steps": [
+        "Ticketed one-way DXB->MCT booking.",
+        "POST Reshop with three searchCriteria entries (DXB->MCT, MCT->DOH, DOH->DXB)."
+      ],
+      "expected": "Rejected (400 or 409); multi-city is out of scope. INFERRED expectation.",
+      "actual": "HTTP 200 with 11 offers of 3 journeys each.",
+      "evidenceDir": "reissue/evidence/Q-02_reshop_accepts_a_3_leg_itinerary_for_a_one_way_b",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "Q-02_screenshot.png"
+      ],
+      "correlationIds": [
+        "7d4eca09-0c80-4862-8a59-2b6a55c9aa57"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-03",
+      "type": "Question",
+      "severity": "Medium",
+      "title": "Business booking is offered no Economy options in Reshop (downgrade)",
+      "cases": [
+        "TC-RESHOP-BIZ-03",
+        "TC-REISSUE-BIZ-07"
+      ],
+      "steps": [
+        "Ticketed 1 ADT Business booking DXB->MCT D+30.",
+        "POST Reshop DXB->MCT D+37 for 1 ADT.",
+        "Compare with V2 Search for the same date, which sells Economy."
+      ],
+      "expected": "At least one Economy offer (analysis Q7: cabin and RBD changes, upgrade and downgrade). INFERRED expectation.",
+      "actual": "HTTP 200 with 4 offers, all BUSINESS. TC-REISSUE-BIZ-07 (residual value on a lower fare) was therefore BLOCKED: no downgrade offer to test.",
+      "evidenceDir": "reissue/evidence/Q-03_business_booking_is_offered_no_economy_options_i",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "Q-03_screenshot.png"
+      ],
+      "correlationIds": [
+        "673e65d7-7ea9-47b4-a4f7-3a2fa43553e8"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-04",
+      "type": "Question",
+      "severity": "Low",
+      "title": "modifyPrice.taxesAndFees is empty although the original ticket carried taxes",
+      "cases": [
+        "TC-RESHOP-BIZ-06"
+      ],
+      "steps": [
+        "Retrieve the original booking (taxes YQ 2223, AE 1121, F6 748, TP 75, ZR 75 = 4242 EGP).",
+        "POST Reshop DXB->MCT D+37.",
+        "Read offers[].modifyPrice.taxesAndFees and modifyPrice.passengerFareBreakdown[].taxesAndFees."
+      ],
+      "expected": "Original ticket taxes credited as negative amounts per code (case example). INFERRED expectation.",
+      "actual": "taxesAndFees is empty on modifyPrice and on each passenger line; the difference is expressed only as taxDifference (0 on a same-fare date change, 1793 on the Business upgrade).",
+      "evidenceDir": "reissue/evidence/Q-04_modifyprice_taxesandfees_is_empty_although_the_o",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "Q-04_screenshot.png"
+      ],
+      "correlationIds": [
+        "b3715d4a-36bf-401c-90b4-24b98965f5c4"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-05",
+      "type": "Question",
+      "severity": "Low",
+      "title": "Reshop priceDetails shows the original fare, not the new fare, for the same flight and fare family",
+      "cases": [
+        "TC-RESHOP-BIZ-09"
+      ],
+      "steps": [
+        "Ticketed 1 ADT Economy Comfort booking, original total 11116 EGP.",
+        "POST Reshop DXB->MCT D+37, then V2 Search for the same route, date and passenger.",
+        "Match flights by number, departure time and RBD."
+      ],
+      "expected": "Reshop priceDetails equals the V2 Search price of the same flight and fare family (the case says to record whether it is the full new fare). INFERRED expectation.",
+      "actual": "All 4 Economy offers show priceDetails.totalAmount 11116 (the original price); V2 Search prices the same flights at 11011.22 (Comfort) and 15165.41 (Flex). A lower new fare is silently treated as the old fare (no residual shown).",
+      "evidenceDir": "reissue/evidence/Q-05_reshop_pricedetails_shows_the_original_fare_not_",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "02_FlightSearch_Search_request.json",
+        "02_FlightSearch_Search_response.json",
+        "Q-05_screenshot.png"
+      ],
+      "correlationIds": [
+        "b3715d4a-36bf-401c-90b4-24b98965f5c4",
+        "2760f8ee-9099-4fda-b1f5-e5c9d4ff6d45"
+      ],
+      "screenshotOk": true
+    },
+    {
+      "id": "Q-06",
+      "type": "Question",
+      "severity": "Low",
+      "title": "Reshop returns no \"Penalty Rule: (PenaltyType => Exchange)...\" text; the change penalty appears only in modifyPrice.penalty",
+      "cases": [
+        "TC-RESHOP-BIZ-02",
+        "TC-RESHOP-BIZ-14"
+      ],
+      "steps": [
+        "POST Reshop DXB->MCT D+37 on a ticketed Economy Comfort booking.",
+        "Read priceClasses[].rulesAndPenalties and offers[].modifyPrice.penalty."
+      ],
+      "expected": "Penalty text in the existing rulesAndPenalties format (analysis Q15). INFERRED expectation.",
+      "actual": "rulesAndPenalties holds only marketing lines (\"Change: Fees Apply\"); the amount is only in modifyPrice.penalty (2989 EGP Economy Comfort, 0 Business). TC-RESHOP-BIZ-14 was BLOCKED because the fare rules give no numeric penalty to compare.",
+      "evidenceDir": "reissue/evidence/Q-06_reshop_returns_no_penalty_rule_penaltytype_excha",
+      "evidenceFiles": [
+        "01_Reissue_Reshop_request.json",
+        "01_Reissue_Reshop_response.json",
+        "Q-06_screenshot.png"
+      ],
+      "correlationIds": [
+        "b3715d4a-36bf-401c-90b4-24b98965f5c4"
+      ],
+      "screenshotOk": true
+    }
+  ]
+}

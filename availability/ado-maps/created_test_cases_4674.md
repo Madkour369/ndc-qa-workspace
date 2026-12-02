@@ -1,0 +1,81 @@
+# Created Test Cases — parent 4674 (Availability)
+
+Created 2026-12-02 · verified 2026-12-02T11:00:50.209Z
+
+- **Parent:** #4674 Generic Test Cases for Suppliers  (now 746 children)
+- **Related to:** #64105 Galileo NDC Availability Flow Implementation · #64106 Amadeus Availability Flow Implementation · #64107 Sabre NDC Availability Flow Implementation · #67726 SabreAtpco Availability Flow Implementation
+- **Common fields:** Assigned To Mostafa Madkour · Area NDCIntegrations\Integration - 1 · Iteration NDCIntegrations\Sprint 33 · State Design · Automation Not Automated
+- **Verification:** 61/61 OK test cases match the draft; children of 4674: all; Related from every story: all; ADD PAX links: all 4 × 4
+
+| Draft | ADO ID | Title | P | Steps | Parent | Related | Master scenarios | Check |
+|---|---|---|---|---|---|---|---|---|
+| D-001 | [#76116](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76116) | [Availability] Verify One-Way search returns available journeys with flights and booking classes | 1 | 3 | 4674 | 64105, 64106, 64107, 67726 | MC-012, MC-013, MC-014, MC-015, MC-016, MC-017, MC-018, MC-019, AV-008 | OK |
+| D-002 | [#76117](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76117) | [Availability] Verify Round-Trip search returns outbound and return journeys | 1 | 2 | 4674 | 64105, 64106, 64107, 67726 | MC-002, MC-020, MC-021, AV-010 | OK |
+| D-003 | [#76118](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76118) | [Availability] Verify Multi-City search returns journeys for each leg | 1 | 2 | 4674 | 64105, 64106, 64107, 67726 | MC-024, MC-003 | OK |
+| D-004 | [#76119](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76119) | [Availability] Verify Open-Jaw search returns journeys for both legs | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | MC-022, MC-023, MC-009 | OK |
+| D-005 | [#76120](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76120) | [Availability] Verify a busy route returns offers from multiple carriers | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-002 | OK |
+| D-006 | [#76121](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76121) | [Availability] Verify search with Adult, Child and Infant passengers | 1 | 2 | 4674 | 64105, 64106, 64107, 67726 | PM-004, PM-002, PM-003, AV-004 | OK |
+| D-007 | [#76122](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76122) | [Availability] Verify search with the maximum of 9 seated passengers | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-058, PM-005, AV-077 | OK |
+| D-008 | [#76123](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76123) | [Availability] Negative - More than 9 seated passengers returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-058, PM-010, AV-059 | OK |
+| D-009 | [#76124](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76124) | [Availability] Negative - More infants than adults returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-060, PM-007 | OK |
+| D-010 | [#76125](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76125) | [Availability] Negative - Child-only or infant-only search returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-061, PM-008, PM-009 | OK |
+| D-011 | [#76126](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76126) | [Availability] Negative - Search with 0 adults returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | PM-011, AV-033 | OK |
+| D-012 | [#76127](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76127) | [Availability] Negative - Missing or empty passengers returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-029, PM-012, AV-024 | OK |
+| D-013 | [#76128](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76128) | [Availability] Negative - Unknown passenger type code returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-032 | OK |
+| D-014 | [#76129](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76129) | [Availability] Negative - Negative passenger count returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-031 | OK |
+| D-015 | [#76130](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76130) | [Availability] Negative - Missing origin or destination returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-025, AV-026 | OK |
+| D-016 | [#76131](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76131) | [Availability] Negative - Missing or invalid departure date returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-027, AV-038 | OK |
+| D-017 | [#76132](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76132) | [Availability] Negative - Past departure date returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-037 | OK |
+| D-018 | [#76133](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76133) | [Availability] Negative - Same origin and destination returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-036 | OK |
+| D-019 | [#76134](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76134) | [Availability] Negative - Unknown airport code returns a clear error | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-034 | OK |
+| D-020 | [#76135](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76135) | [Availability] Negative - Airport code that is not 3 letters returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-049, AV-050 | OK |
+| D-021 | [#76136](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76136) | [Availability] Verify lower-case airport codes are accepted and shown in upper case | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-035 | OK |
+| D-022 | [#76137](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76137) | [Availability] Negative - Return date before outbound date returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | MC-005 | OK |
+| D-023 | [#76138](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76138) | [Availability] Negative - Departure date beyond the booking window returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-048, MC-029, AV-052 | OK |
+| D-024 | [#76139](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76139) | [Availability] Negative - More than 2 search legs returns 400 | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | MC-025, MC-026 | OK |
+| D-025 | [#76140](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76140) | [Availability] Verify Round-Trip with return on the same day as departure | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | MC-004 | OK |
+| D-026 | [#76141](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76141) | [Availability] Verify search for today's date | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-047 | OK |
+| D-027 | [#76142](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76142) | [Availability] Negative - Impossible calendar date returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-054 | OK |
+| D-028 | [#76143](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76143) | [Availability] Verify a route the supplier does not serve returns no journeys or a clear error | 2 | 1 | 4674 | 64105, 64106, 64107, 67726 | AV-042 | OK |
+| D-029 | [#76144](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76144) | [Availability] Negative - Missing or invalid supplier returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-021, AV-039 | OK |
+| D-030 | [#76145](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76145) | [Availability] Negative - Missing or invalid credentialsSelector returns an error | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-022, AV-040 | OK |
+| D-031 | [#76146](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76146) | [Availability] Negative - Missing or empty searchCriteria returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-023, AV-028 | OK |
+| D-032 | [#76147](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76147) | [Availability] Verify origin and destination in the response match the request | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-010 | OK |
+| D-033 | [#76148](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76148) | [Availability] Verify each flight lists booking classes grouped by cabin | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | AV-012, PT-012 | OK |
+| D-034 | [#76149](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76149) | [Availability] Verify number of stops matches the flight segments of each journey | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | CN-004 | OK |
+| D-035 | [#76150](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76150) | [Availability] Verify connecting flights are in order with matching connection airports | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | CN-003 | OK |
+| D-036 | [#76151](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76151) | [Availability] Verify flight time of each segment equals that flight's own duration | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | CN-002, PT-014 | OK |
+| D-037 | [#76152](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76152) | [Availability] Verify overnight flights show arrival on the next day | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | CN-001 | OK |
+| D-038 | [#76153](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76153) | [Availability] Verify departure dates match the requested date | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PT-015 | OK |
+| D-039 | [#76154](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76154) | [Availability] Verify codeshare flights show both marketing and operating carrier | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | CS-001 | OK |
+| D-040 | [#76155](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76155) | [Availability] Verify booking classes offered have enough seats for all passengers | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SR-015, SR-001 | OK |
+| D-041 | [#76156](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76156) | [Availability] Verify next page of results can be requested | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PG-001, PG-002 | OK |
+| D-042 | [#76157](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76157) | [Availability] Verify next page does not repeat journeys from earlier pages | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PG-005 | OK |
+| D-043 | [#76158](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76158) | [Availability] Verify paging ends on the last page | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PG-026, PG-020 | OK |
+| D-044 | [#76159](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76159) | [Availability] Negative - Next page without availabilityId or responseId returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PG-010, PG-011 | OK |
+| D-045 | [#76160](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76160) | [Availability] Verify next page of a Round-Trip keeps both legs | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PG-006 | OK |
+| D-046 | [#76161](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76161) | [SelectAvailability] Verify selecting a One-Way flight returns an offer | 1 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-001 | OK |
+| D-047 | [#76162](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76162) | [SelectAvailability] Verify selecting a Round-Trip returns an offer | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-002 | OK |
+| D-048 | [#76163](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76163) | [SelectAvailability] Verify selecting a Multi-City (2 legs) returns an offer | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-003, MC-024 | OK |
+| D-049 | [#76164](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76164) | [SelectAvailability] Verify selecting a connecting flight returns an offer | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-005 | OK |
+| D-050 | [#76165](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76165) | [SelectAvailability] Negative - Missing or empty bookingClassIds returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-011, SF-014 | OK |
+| D-051 | [#76166](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76166) | [SelectAvailability] Negative - Unknown journey, segment or booking class returns 400 | 2 | 3 | 4674 | 64105, 64106, 64107, 67726 | SF-019, SF-017, SF-018 | OK |
+| D-052 | [#76167](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76167) | [SelectAvailability] Negative - Round-Trip selection with only the outbound flight returns 400 | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-022 | OK |
+| D-053 | [#76168](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76168) | [FareConfirm] Verify FareConfirm prices the One-Way flight selected from Availability | 1 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-030, SF-041 | OK |
+| D-054 | [#76169](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76169) | [FareConfirm] Verify FareConfirm prices a Round-Trip selected from Availability | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-031, SF-042 | OK |
+| D-055 | [#76170](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76170) | [FareConfirm] Verify passenger fare breakdown matches the passengers searched | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | SF-032, PT-008 | OK |
+| D-056 | [#76171](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76171) | [FareConfirm] Verify base fare plus taxes equals the total price | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PT-007 | OK |
+| D-057 | [#76172](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76172) | [FareConfirm] Verify all prices in an offer use one currency | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PT-010 | OK |
+| D-058 | [#76173](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76173) | [FareConfirm] Verify booking class and cabin match the selection from Availability | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PT-011, SF-046, PT-012 | OK |
+| D-059 | [#76174](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76174) | [FareConfirm] Verify flight details are unchanged from Availability | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PT-013, CS-002 | OK |
+| D-060 | [#76175](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76175) | [SeatMap] Verify seat map cabin matches the booked cabin | 2 | 3 | 4674 | 64105, 64106, 64107, 67726 | SR-013, PS-016 | OK |
+| D-061 | [#76176](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/76176) | [SeatMap] Verify infant passenger gets no seat | 2 | 2 | 4674 | 64105, 64106, 64107, 67726 | PS-019, PM-013 | OK |
+
+## Existing ADD PAX Test Cases — Related links
+
+| ADO ID | Title | Related to (stories) | Added now |
+|---|---|---|---|
+| [#28475](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/28475) | [ADD PAX] Pax Count Matches Search Count (Valid) | 64105, 64106, 64107, 67726 | 64105, 64106, 64107, 67726 |
+| [#28460](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/28460) | [ADD PAX] Travel Document Expired | 64105, 64106, 64107, 67726 | 64105, 64106, 64107, 67726 |
+| [#30585](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/30585) | [ADD PAX] Verify validation fails with invalid email format | 64105, 64106, 64107, 67726 | 64105, 64106, 64107, 67726 |
+| [#28456](https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/28456) | [ADD PAX] Passenger Count Mismatch With Search | 64105, 64106, 64107, 67726 | 64105, 64106, 64107, 67726 |

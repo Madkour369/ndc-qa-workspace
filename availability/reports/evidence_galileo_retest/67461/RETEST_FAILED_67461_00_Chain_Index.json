@@ -1,0 +1,53 @@
+{
+  "bug": 67461,
+  "title": "[Galileo][V2][Availability] – Validation errors expose internal .NET type names",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "count \"abc\" → HTTP 400 'The availabilityRequestDto field is required. | The JSON value could not be converted to System.Int32. Path: $.passengers[0].count | LineNumber: 0 | BytePositionInLine: 190.' (149 ms) exposes System.Int; date \"not-a-date\" → HTTP 400 'The availabilityRequestDto field is required. | The JSON value could not be converted to System.DateTime. Path: $.searchCriteria[0].date | LineNumber: 0 | BytePositionInLine: 123.' (314 ms) exposes System.DateTime..",
+  "expected": "Validation errors give a readable field message without internal .NET type names (System.*, NDC.Integrations.*).",
+  "focusCorrelationId": "b11db03a-b964-47a9-b8a9-5a4da2c40d60",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 149,
+      "executedAtUtc": "2026-11-19T09:22:07.573Z",
+      "correlationId": "b11db03a-b964-47a9-b8a9-5a4da2c40d60",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b11db03a-b964-47a9-b8a9-5a4da2c40d60"
+      },
+      "requestFile": "RETEST_FAILED_67461_01_Availability_CountAbc_Request.json",
+      "responseFile": "RETEST_FAILED_67461_01_Availability_CountAbc_Response.json",
+      "recordedAs": "B67461_Availability_CountAbc"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 314,
+      "executedAtUtc": "2026-11-19T09:22:07.889Z",
+      "correlationId": "811ccc37-527d-496c-a928-20ee0cf34006",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "811ccc37-527d-496c-a928-20ee0cf34006"
+      },
+      "requestFile": "RETEST_FAILED_67461_02_Availability_BadDate_Request.json",
+      "responseFile": "RETEST_FAILED_67461_02_Availability_BadDate_Response.json",
+      "recordedAs": "B67461_Availability_BadDate"
+    }
+  ]
+}

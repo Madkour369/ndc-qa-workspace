@@ -1,0 +1,53 @@
+{
+  "bug": 66468,
+  "title": "[V2][Galileo][Availability] – ErrorMessage Equals ErrorCode and Business Errors Returned as 409 NDC-INT-UNC-Z9999",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "date 2027-11-19 (+365) → HTTP 409 NDC-INT-UNC-Z9999 'REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE' (4127 ms), ErrorMessage 'NDC-INT-UNC-Z9999'; origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'No displayable flights. - No displayable flights.' (2749 ms), ErrorMessage 'NDC-INT-UNC-Z9999'.",
+  "expected": "Business errors return a classified 4xx with a readable ErrorMessage (not 409 NDC-INT-UNC-Z9999 with ErrorMessage = ErrorCode).",
+  "focusCorrelationId": "5e8b09de-6c3e-4e8f-b733-8e141f64583a",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 4127,
+      "executedAtUtc": "2026-11-19T09:22:25.823Z",
+      "correlationId": "5e8b09de-6c3e-4e8f-b733-8e141f64583a",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5e8b09de-6c3e-4e8f-b733-8e141f64583a"
+      },
+      "requestFile": "RETEST_FAILED_66468_01_Availability_Date365_Request.json",
+      "responseFile": "RETEST_FAILED_66468_01_Availability_Date365_Response.json",
+      "recordedAs": "BERR_Availability_Date365"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2749,
+      "executedAtUtc": "2026-11-19T09:22:21.695Z",
+      "correlationId": "e3010fca-f9b8-4e78-8925-23461b27dd5f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e3010fca-f9b8-4e78-8925-23461b27dd5f"
+      },
+      "requestFile": "RETEST_FAILED_66468_02_Availability_OriginXXX_Request.json",
+      "responseFile": "RETEST_FAILED_66468_02_Availability_OriginXXX_Response.json",
+      "recordedAs": "BERR_Availability_OriginXXX"
+    }
+  ]
+}

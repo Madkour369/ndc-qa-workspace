@@ -1,0 +1,193 @@
+{
+  "bug": 67449,
+  "title": "[Galileo][V2][Hold] – Replaying Hold with an already-used SeatMap offer creates a second held booking",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Still reproduces",
+  "observed": "Replaying the same Hold request → HTTP 200 (5983 ms), gdsPNR JJ50F3 (first hold JJ50F1); second booking cancelled: HTTP 200 (4085 ms), Retrieve HTTP 409 NDC-INT-UNC-Z9999 'This PNR has been cancelled' (47110 ms).",
+  "expected": "A replayed Hold with an already-used offer is rejected or returns the existing booking; no second PNR is created.",
+  "focusCorrelationId": "8c074ef3-afab-470c-bc0b-a675996fbba9",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1929,
+      "executedAtUtc": "2026-11-19T09:22:52.074Z",
+      "correlationId": "6f3298ad-3771-479a-980a-bf29fde04a9c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6f3298ad-3771-479a-980a-bf29fde04a9c"
+      },
+      "requestFile": "RETEST_FAILED_67449_01_Availability_Request.json",
+      "responseFile": "RETEST_FAILED_67449_01_Availability_Response.json",
+      "recordedAs": "BH_01_Availability"
+    },
+    {
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 222,
+      "executedAtUtc": "2026-11-19T09:22:52.297Z",
+      "correlationId": "bd7498d2-43b9-49fb-af91-2851357b18aa",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "bd7498d2-43b9-49fb-af91-2851357b18aa"
+      },
+      "requestFile": "RETEST_FAILED_67449_02_SelectAvailability_Request.json",
+      "responseFile": "RETEST_FAILED_67449_02_SelectAvailability_Response.json",
+      "recordedAs": "BH_02_SelectAvailability"
+    },
+    {
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 13670,
+      "executedAtUtc": "2026-11-19T09:23:05.968Z",
+      "correlationId": "8a4af89e-7549-4731-9320-45a0f6a3814d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8a4af89e-7549-4731-9320-45a0f6a3814d"
+      },
+      "requestFile": "RETEST_FAILED_67449_03_FareConfirm_Request.json",
+      "responseFile": "RETEST_FAILED_67449_03_FareConfirm_Response.json",
+      "recordedAs": "BH_03_FareConfirm"
+    },
+    {
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 452,
+      "executedAtUtc": "2026-11-19T09:23:06.421Z",
+      "correlationId": "8e6025a0-8e42-404c-9cab-ac70a1da6312",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8e6025a0-8e42-404c-9cab-ac70a1da6312"
+      },
+      "requestFile": "RETEST_FAILED_67449_04_AddPax_Request.json",
+      "responseFile": "RETEST_FAILED_67449_04_AddPax_Response.json",
+      "recordedAs": "BH_04_AddPassengerDetails"
+    },
+    {
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 200,
+      "durationMs": 12017,
+      "executedAtUtc": "2026-11-19T09:23:18.440Z",
+      "correlationId": "0591f079-32db-4268-b24b-ad2c9efaaf23",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "0591f079-32db-4268-b24b-ad2c9efaaf23"
+      },
+      "requestFile": "RETEST_FAILED_67449_05_SeatMap_Request.json",
+      "responseFile": "RETEST_FAILED_67449_05_SeatMap_Response.json",
+      "recordedAs": "BH_05_SeatMap"
+    },
+    {
+      "step": 6,
+      "endpoint": "Hold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightBooking/Hold",
+      "httpStatus": 200,
+      "durationMs": 7062,
+      "executedAtUtc": "2026-11-19T09:23:25.504Z",
+      "correlationId": "fbdceaaf-ee5c-4871-82f3-d120782f586d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "fbdceaaf-ee5c-4871-82f3-d120782f586d"
+      },
+      "requestFile": "RETEST_FAILED_67449_06_Hold_Request.json",
+      "responseFile": "RETEST_FAILED_67449_06_Hold_Response.json",
+      "recordedAs": "BH_06_Hold"
+    },
+    {
+      "step": 7,
+      "endpoint": "Hold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightBooking/Hold",
+      "httpStatus": 200,
+      "durationMs": 5983,
+      "executedAtUtc": "2026-11-19T09:23:35.147Z",
+      "correlationId": "8c074ef3-afab-470c-bc0b-a675996fbba9",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8c074ef3-afab-470c-bc0b-a675996fbba9"
+      },
+      "requestFile": "RETEST_FAILED_67449_07_Hold_Replay_Request.json",
+      "responseFile": "RETEST_FAILED_67449_07_Hold_Replay_Response.json",
+      "recordedAs": "BH_09_Hold_Replay"
+    },
+    {
+      "step": 8,
+      "endpoint": "CancelAfterHold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightBooking/CancelAfterHold",
+      "httpStatus": 200,
+      "durationMs": 4085,
+      "executedAtUtc": "2026-11-19T09:23:39.233Z",
+      "correlationId": "cd2a9677-8ee5-44d7-a5a6-595e57e09fc2",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "cd2a9677-8ee5-44d7-a5a6-595e57e09fc2"
+      },
+      "requestFile": "RETEST_FAILED_67449_08_CancelAfterHold_ReplayBooking_Request.json",
+      "responseFile": "RETEST_FAILED_67449_08_CancelAfterHold_ReplayBooking_Response.json",
+      "recordedAs": "BH_10_CancelAfterHold_ReplayBooking"
+    },
+    {
+      "step": 9,
+      "endpoint": "Retrieve",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightBooking/Retrieve",
+      "httpStatus": 409,
+      "durationMs": 47110,
+      "executedAtUtc": "2026-11-19T09:24:26.348Z",
+      "correlationId": "229afa91-19ca-4c90-8989-7ca2d7743f9b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "229afa91-19ca-4c90-8989-7ca2d7743f9b"
+      },
+      "requestFile": "RETEST_FAILED_67449_09_Retrieve_ReplayBookingAfterCancel_Request.json",
+      "responseFile": "RETEST_FAILED_67449_09_Retrieve_ReplayBookingAfterCancel_Response.json",
+      "recordedAs": "BH_11_Retrieve_ReplayBookingAfterCancel"
+    }
+  ]
+}

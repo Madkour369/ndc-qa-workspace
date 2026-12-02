@@ -1,0 +1,822 @@
+{
+  "bug": "BUG-14",
+  "title": "[Amadeus][V2][SeatMap] – SeatMap returns 409 OperationNotSupported 'Amadeus does not exists' for every offer",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4162,
+      "executedAtUtc": "2026-11-17T09:07:03.914Z",
+      "correlationId": "d9b587c4-9540-429c-85db-40e849f1b4ed",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "d9b587c4-9540-429c-85db-40e849f1b4ed"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 249,
+      "executedAtUtc": "2026-11-17T09:07:04.171Z",
+      "correlationId": "df8ef173-112c-4494-aa3e-99df4c6158a9",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "df8ef173-112c-4494-aa3e-99df4c6158a9"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 6147,
+      "executedAtUtc": "2026-11-17T09:07:10.319Z",
+      "correlationId": "942d0b76-9ae9-46e7-9d67-e97e9fb04a13",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "942d0b76-9ae9-46e7-9d67-e97e9fb04a13"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 244,
+      "executedAtUtc": "2026-11-17T09:07:10.566Z",
+      "correlationId": "31e0d40e-3ea1-49fe-b0bb-a009e1cbe983",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "31e0d40e-3ea1-49fe-b0bb-a009e1cbe983"
+      },
+      "requestFile": "04_AddPax_Request.json",
+      "responseFile": "04_AddPax_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 255,
+      "executedAtUtc": "2026-11-17T09:07:10.825Z",
+      "correlationId": "696760aa-fa25-4d45-a935-b94f1ac24ef9",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "696760aa-fa25-4d45-a935-b94f1ac24ef9"
+      },
+      "requestFile": "05_SeatMap_Request.json",
+      "responseFile": "05_SeatMap_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 6,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 3371,
+      "executedAtUtc": "2026-11-17T09:07:14.200Z",
+      "correlationId": "6f2cb01f-be24-432d-accf-ae200f8d8d4a",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6f2cb01f-be24-432d-accf-ae200f8d8d4a"
+      },
+      "requestFile": "06_Availability_Request.json",
+      "responseFile": "06_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 7,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 478,
+      "executedAtUtc": "2026-11-17T09:07:14.679Z",
+      "correlationId": "da90f15d-1b9e-4d08-bd74-0e176b15f370",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "da90f15d-1b9e-4d08-bd74-0e176b15f370"
+      },
+      "requestFile": "07_SelectAvailability_Request.json",
+      "responseFile": "07_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 8,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 11187,
+      "executedAtUtc": "2026-11-17T09:07:25.871Z",
+      "correlationId": "07a05b24-3a96-40b4-b9b7-364edf84e86e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "07a05b24-3a96-40b4-b9b7-364edf84e86e"
+      },
+      "requestFile": "08_FareConfirm_Request.json",
+      "responseFile": "08_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 9,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 660,
+      "executedAtUtc": "2026-11-17T09:07:26.532Z",
+      "correlationId": "e8c862a2-d545-411d-85fb-2f01b2919534",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e8c862a2-d545-411d-85fb-2f01b2919534"
+      },
+      "requestFile": "09_AddPax_Request.json",
+      "responseFile": "09_AddPax_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 10,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 483,
+      "executedAtUtc": "2026-11-17T09:07:27.016Z",
+      "correlationId": "3f336933-f3ec-440c-b45c-93d0952074a8",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "3f336933-f3ec-440c-b45c-93d0952074a8"
+      },
+      "requestFile": "10_SeatMap_Request.json",
+      "responseFile": "10_SeatMap_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 11,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4752,
+      "executedAtUtc": "2026-11-17T09:07:31.772Z",
+      "correlationId": "9f565819-d505-4c96-af50-3e5595ac74ca",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9f565819-d505-4c96-af50-3e5595ac74ca"
+      },
+      "requestFile": "11_Availability_Request.json",
+      "responseFile": "11_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 12,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 308,
+      "executedAtUtc": "2026-11-17T09:07:32.085Z",
+      "correlationId": "d1585e49-8926-40cd-9ab0-7a3dbc9edc85",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "d1585e49-8926-40cd-9ab0-7a3dbc9edc85"
+      },
+      "requestFile": "12_SelectAvailability_Request.json",
+      "responseFile": "12_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 13,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 7030,
+      "executedAtUtc": "2026-11-17T09:07:39.117Z",
+      "correlationId": "ec164f4c-6b4f-4be3-b8dc-3909b5612d1b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ec164f4c-6b4f-4be3-b8dc-3909b5612d1b"
+      },
+      "requestFile": "13_FareConfirm_Request.json",
+      "responseFile": "13_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-PM-013",
+      "sourceIds": [
+        "SB-PM-INF-SEAT"
+      ],
+      "step": 14,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 497,
+      "executedAtUtc": "2026-11-17T09:07:39.618Z",
+      "correlationId": "08e7dd50-d29a-426f-897d-be9d54ec273e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "08e7dd50-d29a-426f-897d-be9d54ec273e"
+      },
+      "requestFile": "14_AddPax_Request.json",
+      "responseFile": "14_AddPax_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "AMA-MST-SR-007",
+      "sourceIds": [
+        "GAL-AV-SR-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 13163,
+      "executedAtUtc": "2026-11-17T09:01:05.431Z",
+      "correlationId": "11386580-90ba-454c-886e-0c67684d6392",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "11386580-90ba-454c-886e-0c67684d6392"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "AMA-MST-SR-007",
+      "sourceIds": [
+        "GAL-AV-SR-06"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 295,
+      "executedAtUtc": "2026-11-17T09:01:45.672Z",
+      "correlationId": "7edd3305-8d8b-4b94-9764-efeae7c9722d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7edd3305-8d8b-4b94-9764-efeae7c9722d"
+      },
+      "requestFile": "C2_02_SelectAvailability_Request.json",
+      "responseFile": "C2_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "AMA-MST-SR-007",
+      "sourceIds": [
+        "GAL-AV-SR-06"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 12678,
+      "executedAtUtc": "2026-11-17T09:01:58.352Z",
+      "correlationId": "1654555f-cd11-4465-938d-5897d6684c64",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1654555f-cd11-4465-938d-5897d6684c64"
+      },
+      "requestFile": "C2_03_FareConfirm_Request.json",
+      "responseFile": "C2_03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "AMA-MST-SR-007",
+      "sourceIds": [
+        "GAL-AV-SR-06"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 3445,
+      "executedAtUtc": "2026-11-17T09:02:01.801Z",
+      "correlationId": "5a55adee-d56f-4568-8810-07e5ea00ab4a",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5a55adee-d56f-4568-8810-07e5ea00ab4a"
+      },
+      "requestFile": "C2_04_AddPax_Request.json",
+      "responseFile": "C2_04_AddPax_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "AMA-MST-SR-007",
+      "sourceIds": [
+        "GAL-AV-SR-06"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 1881,
+      "executedAtUtc": "2026-11-17T09:02:03.685Z",
+      "correlationId": "7e3895fb-0523-4bc3-af68-7c2bedb7ea37",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7e3895fb-0523-4bc3-af68-7c2bedb7ea37"
+      },
+      "requestFile": "C2_05_SeatMap_Request.json",
+      "responseFile": "C2_05_SeatMap_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "AMA-MST-SR-009",
+      "sourceIds": [
+        "GAL-AV-SR-08"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 9880,
+      "executedAtUtc": "2026-11-17T09:01:02.179Z",
+      "correlationId": "0650baea-078c-4245-926f-c1192a862016",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "0650baea-078c-4245-926f-c1192a862016"
+      },
+      "requestFile": "C3_01_Availability_Request.json",
+      "responseFile": "C3_01_Availability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "AMA-MST-SR-009",
+      "sourceIds": [
+        "GAL-AV-SR-08"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 392,
+      "executedAtUtc": "2026-11-17T09:01:51.077Z",
+      "correlationId": "ff222e20-e358-467f-abd7-9af67f2faf7c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ff222e20-e358-467f-abd7-9af67f2faf7c"
+      },
+      "requestFile": "C3_02_SelectAvailability_Request.json",
+      "responseFile": "C3_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "AMA-MST-SR-009",
+      "sourceIds": [
+        "GAL-AV-SR-08"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 10702,
+      "executedAtUtc": "2026-11-17T09:02:01.781Z",
+      "correlationId": "0e787592-baef-46c4-956a-a5205cf2ac45",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "0e787592-baef-46c4-956a-a5205cf2ac45"
+      },
+      "requestFile": "C3_03_FareConfirm_Request.json",
+      "responseFile": "C3_03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "AMA-MST-SR-009",
+      "sourceIds": [
+        "GAL-AV-SR-08"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 1035,
+      "executedAtUtc": "2026-11-17T09:02:02.819Z",
+      "correlationId": "e7d5259c-7858-4984-8538-958a6fe4d114",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e7d5259c-7858-4984-8538-958a6fe4d114"
+      },
+      "requestFile": "C3_04_AddPax_Request.json",
+      "responseFile": "C3_04_AddPax_Response.json"
+    },
+    {
+      "scenario": 3,
+      "testCase": "AMA-MST-SR-009",
+      "sourceIds": [
+        "GAL-AV-SR-08"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 786,
+      "executedAtUtc": "2026-11-17T09:02:03.608Z",
+      "correlationId": "eb650bc6-3774-42a5-89e3-c3ea8f79e0cf",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "eb650bc6-3774-42a5-89e3-c3ea8f79e0cf"
+      },
+      "requestFile": "C3_05_SeatMap_Request.json",
+      "responseFile": "C3_05_SeatMap_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "AMA-MST-SR-016",
+      "sourceIds": [
+        "GAL-AV-SR-15a"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 13163,
+      "executedAtUtc": "2026-11-17T09:01:05.431Z",
+      "correlationId": "11386580-90ba-454c-886e-0c67684d6392",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "11386580-90ba-454c-886e-0c67684d6392"
+      },
+      "requestFile": "C4_01_Availability_Request.json",
+      "responseFile": "C4_01_Availability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "AMA-MST-SR-016",
+      "sourceIds": [
+        "GAL-AV-SR-15a"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 557,
+      "executedAtUtc": "2026-11-17T09:02:04.247Z",
+      "correlationId": "c9c9833e-6a93-40d7-9d58-98d9d1bf8851",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "c9c9833e-6a93-40d7-9d58-98d9d1bf8851"
+      },
+      "requestFile": "C4_02_SelectAvailability_Request.json",
+      "responseFile": "C4_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "AMA-MST-SR-016",
+      "sourceIds": [
+        "GAL-AV-SR-15a"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 32963,
+      "executedAtUtc": "2026-11-17T09:02:37.213Z",
+      "correlationId": "860d2882-9bb5-43d0-bd42-910738534f37",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "860d2882-9bb5-43d0-bd42-910738534f37"
+      },
+      "requestFile": "C4_03_FareConfirm_Request.json",
+      "responseFile": "C4_03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "AMA-MST-SR-016",
+      "sourceIds": [
+        "GAL-AV-SR-15a"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 755,
+      "executedAtUtc": "2026-11-17T09:02:37.968Z",
+      "correlationId": "a1d65990-0040-421e-95e4-3fd831aa504d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a1d65990-0040-421e-95e4-3fd831aa504d"
+      },
+      "requestFile": "C4_04_AddPax_Request.json",
+      "responseFile": "C4_04_AddPax_Response.json"
+    },
+    {
+      "scenario": 4,
+      "testCase": "AMA-MST-SR-016",
+      "sourceIds": [
+        "GAL-AV-SR-15a"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 385,
+      "executedAtUtc": "2026-11-17T09:02:38.355Z",
+      "correlationId": "390a1799-1173-4602-aa5e-33349c9938b1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "390a1799-1173-4602-aa5e-33349c9938b1"
+      },
+      "requestFile": "C4_05_SeatMap_Request.json",
+      "responseFile": "C4_05_SeatMap_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "AMA-MST-SR-017",
+      "sourceIds": [
+        "GAL-AV-SR-15b"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 13163,
+      "executedAtUtc": "2026-11-17T09:01:05.431Z",
+      "correlationId": "11386580-90ba-454c-886e-0c67684d6392",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "11386580-90ba-454c-886e-0c67684d6392"
+      },
+      "requestFile": "C5_01_Availability_Request.json",
+      "responseFile": "C5_01_Availability_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "AMA-MST-SR-017",
+      "sourceIds": [
+        "GAL-AV-SR-15b"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 410,
+      "executedAtUtc": "2026-11-17T09:02:22.444Z",
+      "correlationId": "dd6bf0fc-3025-4ce9-96aa-ef234f6afded",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "dd6bf0fc-3025-4ce9-96aa-ef234f6afded"
+      },
+      "requestFile": "C5_02_SelectAvailability_Request.json",
+      "responseFile": "C5_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "AMA-MST-SR-017",
+      "sourceIds": [
+        "GAL-AV-SR-15b"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 25957,
+      "executedAtUtc": "2026-11-17T09:02:48.402Z",
+      "correlationId": "3eb947e5-5f07-4230-8f15-42874909c533",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "3eb947e5-5f07-4230-8f15-42874909c533"
+      },
+      "requestFile": "C5_03_FareConfirm_Request.json",
+      "responseFile": "C5_03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "AMA-MST-SR-017",
+      "sourceIds": [
+        "GAL-AV-SR-15b"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 289,
+      "executedAtUtc": "2026-11-17T09:02:48.692Z",
+      "correlationId": "5a0abab7-3c3f-48f4-bc84-cd4a2cdbf8af",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5a0abab7-3c3f-48f4-bc84-cd4a2cdbf8af"
+      },
+      "requestFile": "C5_04_AddPax_Request.json",
+      "responseFile": "C5_04_AddPax_Response.json"
+    },
+    {
+      "scenario": 5,
+      "testCase": "AMA-MST-SR-017",
+      "sourceIds": [
+        "GAL-AV-SR-15b"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 186,
+      "executedAtUtc": "2026-11-17T09:02:48.881Z",
+      "correlationId": "2df4d072-d6cc-4823-95d0-3e4db7a4dcbb",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2df4d072-d6cc-4823-95d0-3e4db7a4dcbb"
+      },
+      "requestFile": "C5_05_SeatMap_Request.json",
+      "responseFile": "C5_05_SeatMap_Response.json"
+    }
+  ]
+}

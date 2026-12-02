@@ -1,0 +1,54 @@
+{
+  "bug": "BUG-24",
+  "title": "[SabreNDC][V2][SelectAvailability] – SelectAvailability bookingClassIds type differs per supplier (SabreNDC requires arrays, Galileo requires strings)",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-SF-052",
+      "sourceIds": [
+        "SB-SEL-STRING-FORMAT"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 7967,
+      "executedAtUtc": "2026-11-16T15:09:07.862Z",
+      "correlationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-SF-052",
+      "sourceIds": [
+        "SB-SEL-STRING-FORMAT"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 400,
+      "durationMs": 181,
+      "executedAtUtc": "2026-11-16T15:10:45.641Z",
+      "correlationId": "2b3e18ab-a0b0-4cf8-a907-f04dab23478e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2b3e18ab-a0b0-4cf8-a907-f04dab23478e"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    }
+  ]
+}

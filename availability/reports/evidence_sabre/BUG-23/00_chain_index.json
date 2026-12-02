@@ -1,0 +1,152 @@
+{
+  "bug": "BUG-23",
+  "title": "[SabreNDC][V2][Availability] – Availability offers booking classes with fewer seats than the requested seated passengers",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PM-005",
+      "sourceIds": [
+        "SB-PM-05"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4283,
+      "executedAtUtc": "2026-11-16T15:13:24.726Z",
+      "correlationId": "a724e698-166a-468e-922d-c2dc4e410c78",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a724e698-166a-468e-922d-c2dc4e410c78"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PM-005",
+      "sourceIds": [
+        "SB-PM-05"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 2063,
+      "executedAtUtc": "2026-11-16T15:13:26.791Z",
+      "correlationId": "03e9f3de-0425-4501-8ee8-ab70acc7a0be",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "03e9f3de-0425-4501-8ee8-ab70acc7a0be"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PM-005",
+      "sourceIds": [
+        "SB-PM-05"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2540,
+      "executedAtUtc": "2026-11-16T15:13:29.335Z",
+      "correlationId": "451de2c4-b5be-4811-adc4-63c79e33d0ff",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "451de2c4-b5be-4811-adc4-63c79e33d0ff"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PM-005",
+      "sourceIds": [
+        "SB-PM-05"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 245,
+      "executedAtUtc": "2026-11-16T15:13:29.581Z",
+      "correlationId": "e3b90d8f-46b3-4e93-87dc-e6bb7f38fd8e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e3b90d8f-46b3-4e93-87dc-e6bb7f38fd8e"
+      },
+      "requestFile": "04_AddPax_Request.json",
+      "responseFile": "04_AddPax_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PM-005",
+      "sourceIds": [
+        "SB-PM-05"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 194,
+      "executedAtUtc": "2026-11-16T15:13:29.778Z",
+      "correlationId": "0fc3b8c2-6241-4029-8379-0b87cffb5dbf",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "0fc3b8c2-6241-4029-8379-0b87cffb5dbf"
+      },
+      "requestFile": "05_SeatMap_Request.json",
+      "responseFile": "05_SeatMap_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-SR-015",
+      "sourceIds": [
+        "GAL-AV-SR-14",
+        "TC-AVAIL-EDGE-43",
+        "TC-AV-002"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4338,
+      "executedAtUtc": "2026-11-16T15:02:57.234Z",
+      "correlationId": "a139afd9-3c43-4dc9-bff5-78706941ebed",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a139afd9-3c43-4dc9-bff5-78706941ebed"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    }
+  ]
+}

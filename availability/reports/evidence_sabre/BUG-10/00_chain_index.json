@@ -1,0 +1,251 @@
+{
+  "bug": "BUG-10",
+  "title": "[SabreNDC][V2][GetAncillary] – GetAncillary returns 409 OperationNotSupported 'SabreNdc does not exists'",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PS-022",
+      "sourceIds": [
+        "TC-ANC-001"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 7967,
+      "executedAtUtc": "2026-11-16T15:09:07.862Z",
+      "correlationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PS-022",
+      "sourceIds": [
+        "TC-ANC-001"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 972,
+      "executedAtUtc": "2026-11-16T15:11:36.211Z",
+      "correlationId": "b7da2c7f-b1d7-42dd-ae08-a4e2e99c566e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b7da2c7f-b1d7-42dd-ae08-a4e2e99c566e"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PS-022",
+      "sourceIds": [
+        "TC-ANC-001"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2228,
+      "executedAtUtc": "2026-11-16T15:11:38.440Z",
+      "correlationId": "a5fe6daf-8ce8-48cd-a54f-a478df9cb1cf",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a5fe6daf-8ce8-48cd-a54f-a478df9cb1cf"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PS-022",
+      "sourceIds": [
+        "TC-ANC-001"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 226,
+      "executedAtUtc": "2026-11-16T15:11:38.670Z",
+      "correlationId": "80574cf8-cc90-41d0-9ce1-29fd40a0b482",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "80574cf8-cc90-41d0-9ce1-29fd40a0b482"
+      },
+      "requestFile": "04_AddPax_Request.json",
+      "responseFile": "04_AddPax_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-PS-022",
+      "sourceIds": [
+        "TC-ANC-001"
+      ],
+      "step": 5,
+      "endpoint": "GetAncillary",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Ancillary/GetAncillary",
+      "httpStatus": 409,
+      "durationMs": 169,
+      "executedAtUtc": "2026-11-16T15:11:38.844Z",
+      "correlationId": "a6837031-e751-41a9-96d3-31f4fa07f8a3",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a6837031-e751-41a9-96d3-31f4fa07f8a3"
+      },
+      "requestFile": "05_GetAncillary_Request.json",
+      "responseFile": "05_GetAncillary_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-HR-004",
+      "sourceIds": [
+        "TC-FLOW-V2-GALBOOK-11",
+        "TC-ANC-002"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 7967,
+      "executedAtUtc": "2026-11-16T15:09:07.862Z",
+      "correlationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6eaa3a8a-69ca-4b9f-8bec-9c5d6d04ba34"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-HR-004",
+      "sourceIds": [
+        "TC-FLOW-V2-GALBOOK-11",
+        "TC-ANC-002"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 972,
+      "executedAtUtc": "2026-11-16T15:11:36.211Z",
+      "correlationId": "b7da2c7f-b1d7-42dd-ae08-a4e2e99c566e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b7da2c7f-b1d7-42dd-ae08-a4e2e99c566e"
+      },
+      "requestFile": "C2_02_SelectAvailability_Request.json",
+      "responseFile": "C2_02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-HR-004",
+      "sourceIds": [
+        "TC-FLOW-V2-GALBOOK-11",
+        "TC-ANC-002"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 2228,
+      "executedAtUtc": "2026-11-16T15:11:38.440Z",
+      "correlationId": "a5fe6daf-8ce8-48cd-a54f-a478df9cb1cf",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a5fe6daf-8ce8-48cd-a54f-a478df9cb1cf"
+      },
+      "requestFile": "C2_03_FareConfirm_Request.json",
+      "responseFile": "C2_03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-HR-004",
+      "sourceIds": [
+        "TC-FLOW-V2-GALBOOK-11",
+        "TC-ANC-002"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 226,
+      "executedAtUtc": "2026-11-16T15:11:38.670Z",
+      "correlationId": "80574cf8-cc90-41d0-9ce1-29fd40a0b482",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "80574cf8-cc90-41d0-9ce1-29fd40a0b482"
+      },
+      "requestFile": "C2_04_AddPax_Request.json",
+      "responseFile": "C2_04_AddPax_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "SAB-MST-HR-004",
+      "sourceIds": [
+        "TC-FLOW-V2-GALBOOK-11",
+        "TC-ANC-002"
+      ],
+      "step": 5,
+      "endpoint": "Hold",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightBooking/Hold",
+      "httpStatus": 200,
+      "durationMs": 12925,
+      "executedAtUtc": "2026-11-16T15:11:51.939Z",
+      "correlationId": "d604c265-1253-4b93-b953-21960b646702",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "d604c265-1253-4b93-b953-21960b646702"
+      },
+      "requestFile": "C2_05_Hold_Request.json",
+      "responseFile": "C2_05_Hold_Response.json"
+    }
+  ]
+}

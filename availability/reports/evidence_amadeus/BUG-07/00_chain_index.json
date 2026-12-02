@@ -1,0 +1,78 @@
+{
+  "bug": "BUG-07",
+  "title": "[Amadeus][V2][Availability] – Search date with a time-zone offset returns flights for the previous day",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-051",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 4392,
+      "executedAtUtc": "2026-11-17T09:03:53.015Z",
+      "correlationId": "b2506ce4-f914-46dc-affe-ff53ac0c1e5c",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b2506ce4-f914-46dc-affe-ff53ac0c1e5c"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-051",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-02"
+      ],
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 5262,
+      "executedAtUtc": "2026-11-17T09:03:53.301Z",
+      "correlationId": "ff8721bf-d4ad-4b8b-87df-f4bd61d97671",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ff8721bf-d4ad-4b8b-87df-f4bd61d97671"
+      },
+      "requestFile": "02_Availability_Request.json",
+      "responseFile": "02_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-051",
+      "sourceIds": [
+        "TC-AVAIL-EDGE-02"
+      ],
+      "step": 3,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 6395,
+      "executedAtUtc": "2026-11-17T09:03:54.888Z",
+      "correlationId": "9f2a35da-9179-4227-9641-fa541e02250f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "9f2a35da-9179-4227-9641-fa541e02250f"
+      },
+      "requestFile": "03_Availability_Request.json",
+      "responseFile": "03_Availability_Response.json"
+    }
+  ]
+}

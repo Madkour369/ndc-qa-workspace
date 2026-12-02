@@ -1,0 +1,126 @@
+{
+  "bug": "BUG-01",
+  "title": "[Amadeus][V2][FareConfirm] – Codeshare operating flight number replaced by the marketing number at FareConfirm (AA6930 op BA117 → BA6930)",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-CS-002",
+      "sourceIds": [
+        "GAL-AV-CS-02"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 7653,
+      "executedAtUtc": "2026-11-17T09:00:59.951Z",
+      "correlationId": "1889cbce-b1e5-456b-a775-435e25054add",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "1889cbce-b1e5-456b-a775-435e25054add"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-CS-002",
+      "sourceIds": [
+        "GAL-AV-CS-02"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 355,
+      "executedAtUtc": "2026-11-17T09:02:22.465Z",
+      "correlationId": "6c88c858-6a1e-4713-a3c1-bb84d6c6d42d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "6c88c858-6a1e-4713-a3c1-bb84d6c6d42d"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-CS-002",
+      "sourceIds": [
+        "GAL-AV-CS-02"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 25881,
+      "executedAtUtc": "2026-11-17T09:02:48.347Z",
+      "correlationId": "044fa554-b36b-4d8a-a368-0e4d55158035",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "044fa554-b36b-4d8a-a368-0e4d55158035"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-CS-002",
+      "sourceIds": [
+        "GAL-AV-CS-02"
+      ],
+      "step": 4,
+      "endpoint": "AddPax",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/Passenger/AddPassengerDetails",
+      "httpStatus": 200,
+      "durationMs": 205,
+      "executedAtUtc": "2026-11-17T09:02:48.555Z",
+      "correlationId": "380ba6ae-6493-4e0f-9748-5ff16d6c21e4",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "380ba6ae-6493-4e0f-9748-5ff16d6c21e4"
+      },
+      "requestFile": "04_AddPax_Request.json",
+      "responseFile": "04_AddPax_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-CS-002",
+      "sourceIds": [
+        "GAL-AV-CS-02"
+      ],
+      "step": 5,
+      "endpoint": "SeatMap",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/SeatMap/Seat",
+      "httpStatus": 409,
+      "durationMs": 264,
+      "executedAtUtc": "2026-11-17T09:02:48.821Z",
+      "correlationId": "a31392d8-82d8-46d2-860b-9149032118b0",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a31392d8-82d8-46d2-860b-9149032118b0"
+      },
+      "requestFile": "05_SeatMap_Request.json",
+      "responseFile": "05_SeatMap_Response.json"
+    }
+  ]
+}

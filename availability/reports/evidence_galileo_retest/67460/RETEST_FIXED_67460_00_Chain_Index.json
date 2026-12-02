@@ -1,0 +1,33 @@
+{
+  "bug": 67460,
+  "title": "[Galileo][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "origin 'cai' / destination 'jed' → HTTP 200 (2702 ms); originDestinations[0] echoed 'CAI-JED'.",
+  "expected": "Codes are normalised to upper case (originDestinations[0] = CAI-JED) or rejected with 400.",
+  "focusCorrelationId": "8dc363ee-fed2-47d4-9b6a-f4715758ea9e",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2702,
+      "executedAtUtc": "2026-11-19T09:22:07.416Z",
+      "correlationId": "8dc363ee-fed2-47d4-9b6a-f4715758ea9e",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "8dc363ee-fed2-47d4-9b6a-f4715758ea9e"
+      },
+      "requestFile": "RETEST_FIXED_67460_01_Availability_LowerCase_Request.json",
+      "responseFile": "RETEST_FIXED_67460_01_Availability_LowerCase_Response.json",
+      "recordedAs": "B67460_Availability_LowerCase"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "bug": 67457,
+  "verdict": "REPRODUCING",
+  "summary": "Departure 2027-11-29 (+365 days) → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"-1\",\"Value\":\"REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE\"}] (494 ms); expected HTTP 400 with a clear booking-window message.",
+  "chainNote": null,
+  "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "note": "date +365 (2027-11-29)",
+      "httpStatus": 409,
+      "correlationId": "79c93e76-5fe6-4243-9b70-05dca6188a63",
+      "durationMs": 494,
+      "sentAtUtc": "2026-11-29T12:04:06.359Z",
+      "files": [
+        "01_Availability_Request.json",
+        "01_Availability_Response.json"
+      ]
+    }
+  ],
+  "screenshotExcerpt": null
+}

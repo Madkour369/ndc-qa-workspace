@@ -1,0 +1,30 @@
+{
+  "bug": "BUG-16",
+  "title": "[SabreNDC][V2][Availability] – operatingFlightNumber is null on every flight segment, including codeshares",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "SAB-MST-CS-001",
+      "sourceIds": [
+        "GAL-AV-CS-01"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 21321,
+      "executedAtUtc": "2026-11-16T15:02:30.277Z",
+      "correlationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "7c520b78-20d8-4d56-a67b-0124c70cb13d"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    }
+  ]
+}

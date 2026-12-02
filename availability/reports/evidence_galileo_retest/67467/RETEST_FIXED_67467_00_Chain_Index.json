@@ -1,0 +1,93 @@
+{
+  "bug": 67467,
+  "title": "[Galileo][V2][Availability] – Re-using page-1 ids after page 2 was fetched returns 409 'A bad availability specification was found'",
+  "environment": "https://ndc-integration-stg-ne-9.azurewebsites.net/",
+  "supplier": "Galileo (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "Page 1 → page 2 HTTP 200 (1562 ms); page-1 ids reused → HTTP 200 (363 ms); reused again → HTTP 200 (367 ms).",
+  "expected": "Re-sending the page-1 availabilityId/responseId after page 2 was fetched returns HTTP 200 again (idempotent), not 409 'A bad availability specification was found'.",
+  "focusCorrelationId": "592e949e-5cef-48db-b43f-a7ca4261a743",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted; Galileo TargetBranch values masked in raw SOAP.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1740,
+      "executedAtUtc": "2026-11-19T09:22:13.424Z",
+      "correlationId": "5a3118cf-8e5f-47da-a915-0e4e974443fd",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "5a3118cf-8e5f-47da-a915-0e4e974443fd"
+      },
+      "requestFile": "RETEST_FIXED_67467_01_Availability_P1_Request.json",
+      "responseFile": "RETEST_FIXED_67467_01_Availability_P1_Response.json",
+      "recordedAs": "B67467_Availability_P1"
+    },
+    {
+      "step": 2,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1562,
+      "executedAtUtc": "2026-11-19T09:22:14.988Z",
+      "correlationId": "e7491e1a-28cd-4e3c-b59c-ef55e1ad561f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "e7491e1a-28cd-4e3c-b59c-ef55e1ad561f"
+      },
+      "requestFile": "RETEST_FIXED_67467_02_NextAvailability_P2_Request.json",
+      "responseFile": "RETEST_FIXED_67467_02_NextAvailability_P2_Response.json",
+      "recordedAs": "B67467_NextAvailability_P2"
+    },
+    {
+      "step": 3,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 363,
+      "executedAtUtc": "2026-11-19T09:22:15.352Z",
+      "correlationId": "592e949e-5cef-48db-b43f-a7ca4261a743",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "592e949e-5cef-48db-b43f-a7ca4261a743"
+      },
+      "requestFile": "RETEST_FIXED_67467_03_NextAvailability_ReusePage1Ids_1_Request.json",
+      "responseFile": "RETEST_FIXED_67467_03_NextAvailability_ReusePage1Ids_1_Response.json",
+      "recordedAs": "B67467_NextAvailability_ReusePage1Ids_1"
+    },
+    {
+      "step": 4,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 367,
+      "executedAtUtc": "2026-11-19T09:22:15.720Z",
+      "correlationId": "486e60cf-5d93-4039-a83a-c2f85f498ec3",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "486e60cf-5d93-4039-a83a-c2f85f498ec3"
+      },
+      "requestFile": "RETEST_FIXED_67467_04_NextAvailability_ReusePage1Ids_2_Request.json",
+      "responseFile": "RETEST_FIXED_67467_04_NextAvailability_ReusePage1Ids_2_Response.json",
+      "recordedAs": "B67467_NextAvailability_ReusePage1Ids_2"
+    }
+  ]
+}

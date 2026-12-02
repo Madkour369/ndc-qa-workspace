@@ -1,0 +1,73 @@
+{
+  "bug": 67562,
+  "title": "[Amadeus][V2][Availability] – Departure dates beyond the booking window return 409 A08 'CHECK DATE' instead of a validation error",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "Dates beyond the booking window: OW 2027-11-16 → HTTP 400 NDC-INT-TEC-A0001 'Departure date must be within the bookable window (361 days).' (3035 ms); OW 2027-12-24 → HTTP 400 NDC-INT-TEC-A0001 'Departure date must be within the bookable window (361 days).' (244 ms); RT return 2027-12-11 → HTTP 400 NDC-INT-TEC-A0001 'Departure date must be within the bookable window (361 days).' (272 ms).",
+  "expected": "HTTP 400 with a clear validation message ('departure date must be within the bookable window'), validated before calling Amadeus – not 409 A08 'CHECK DATE'.",
+  "focusCorrelationId": "24e05dee-978b-4402-91f8-73f9ecc8cf41",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 3035,
+      "executedAtUtc": "2026-11-19T12:47:43.012Z",
+      "correlationId": "24e05dee-978b-4402-91f8-73f9ecc8cf41",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "24e05dee-978b-4402-91f8-73f9ecc8cf41"
+      },
+      "requestFile": "RETEST_FIXED_67562_01_Availability_OW_2027-11-16_Request.json",
+      "responseFile": "RETEST_FIXED_67562_01_Availability_OW_2027-11-16_Response.json",
+      "recordedAs": "B67562_01_Availability_OW_2027-11-16"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 244,
+      "executedAtUtc": "2026-11-19T12:47:43.258Z",
+      "correlationId": "49271380-7a21-466d-97c0-37e62d34a7f2",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "49271380-7a21-466d-97c0-37e62d34a7f2"
+      },
+      "requestFile": "RETEST_FIXED_67562_02_Availability_OW_2027-12-24_Request.json",
+      "responseFile": "RETEST_FIXED_67562_02_Availability_OW_2027-12-24_Response.json",
+      "recordedAs": "B67562_02_Availability_OW_2027-12-24"
+    },
+    {
+      "step": 3,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 400,
+      "durationMs": 272,
+      "executedAtUtc": "2026-11-19T12:47:43.530Z",
+      "correlationId": "fc215a43-d472-458e-9837-ed9974abf9c7",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "fc215a43-d472-458e-9837-ed9974abf9c7"
+      },
+      "requestFile": "RETEST_FIXED_67562_03_Availability_RT_return_2027-12-11_Request.json",
+      "responseFile": "RETEST_FIXED_67562_03_Availability_RT_return_2027-12-11_Response.json",
+      "recordedAs": "B67562_03_Availability_RT_return_2027-12-11"
+    }
+  ]
+}

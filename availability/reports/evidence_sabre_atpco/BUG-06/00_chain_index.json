@@ -1,0 +1,78 @@
+{
+  "bug": "BUG-06",
+  "title": "[SabreAtpco][V2][FareConfirm] – FareConfirm reports a different cabin than Availability for the same booking class (EK926 F: FIRST → BUSINESS)",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-012",
+      "sourceIds": [
+        "GAL-AV-PT-06"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 14225,
+      "executedAtUtc": "2026-11-17T14:27:43.673Z",
+      "correlationId": "ce031e66-ef7f-4a62-9124-3dfa4e46b9cd",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "ce031e66-ef7f-4a62-9124-3dfa4e46b9cd"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-012",
+      "sourceIds": [
+        "GAL-AV-PT-06"
+      ],
+      "step": 2,
+      "endpoint": "SelectAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+      "httpStatus": 200,
+      "durationMs": 7616,
+      "executedAtUtc": "2026-11-17T14:28:21.532Z",
+      "correlationId": "bc820aa2-1c9f-4875-9364-dbd6d0f10165",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "bc820aa2-1c9f-4875-9364-dbd6d0f10165"
+      },
+      "requestFile": "02_SelectAvailability_Request.json",
+      "responseFile": "02_SelectAvailability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "ATP-MST-PT-012",
+      "sourceIds": [
+        "GAL-AV-PT-06"
+      ],
+      "step": 3,
+      "endpoint": "FareConfirm",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+      "httpStatus": 200,
+      "durationMs": 1337,
+      "executedAtUtc": "2026-11-17T14:28:22.871Z",
+      "correlationId": "d5997997-67bc-43df-9aed-fb02eb1f360b",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "d5997997-67bc-43df-9aed-fb02eb1f360b"
+      },
+      "requestFile": "03_FareConfirm_Request.json",
+      "responseFile": "03_FareConfirm_Response.json"
+    }
+  ]
+}

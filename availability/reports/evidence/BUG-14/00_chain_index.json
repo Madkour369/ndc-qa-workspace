@@ -1,0 +1,56 @@
+{
+  "bug": "BUG-14",
+  "title": "[Galileo][V2][Availability] – Unknown / invalid airport code returns HTTP 409 unclassified instead of a 400 validation error",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "GAL-MST-AV-034",
+      "sourceIds": [
+        "TC-AVAIL-NEG-14",
+        "GAL-AV-MC-24"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 1929,
+      "executedAtUtc": "2026-11-16T14:15:58.107Z",
+      "correlationId": "cb8636c2-0d32-4347-b126-80fdf1565b72",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "cb8636c2-0d32-4347-b126-80fdf1565b72"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 2,
+      "testCase": "GAL-MST-AV-042",
+      "sourceIds": [
+        "TC-AVAIL-NEG-22",
+        "TC_032"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 409,
+      "durationMs": 2885,
+      "executedAtUtc": "2026-11-16T14:15:59.934Z",
+      "correlationId": "2204a9f7-d830-4bcb-a8ce-9b23871d3a05",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2204a9f7-d830-4bcb-a8ce-9b23871d3a05"
+      },
+      "requestFile": "C2_01_Availability_Request.json",
+      "responseFile": "C2_01_Availability_Response.json"
+    }
+  ]
+}

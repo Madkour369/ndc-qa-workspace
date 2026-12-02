@@ -1,0 +1,1465 @@
+{
+ "userStory": 64105,
+ "supplier": "Galileo (credentialsSelector EGY)",
+ "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+ "runStartUtc": "2026-11-29T12:00:55.361Z",
+ "runEndUtc": "2026-11-29T12:05:37.452Z",
+ "scopeSource": "closed_bugs_64105.json — 20 bugs Closed per the latest local ADO record (2026-11-22); live ADO state not re-checked",
+ "note": "An earlier pass on ndc-supplier-integration-staging (wrong host) was discarded; nothing from it is used here.",
+ "counts": {
+  "Verified Closed": 13,
+  "Still Reproducing": 7
+ },
+ "totalCalls": 79,
+ "adoMutations": "none — reopen actions are drafts awaiting approval",
+ "results": [
+  {
+   "id": 65872,
+   "title": "[V2][Galileo][FlightSearch/Availability] – Request Timed Out When Retrieving Page 5",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "75ecb9ea-3d3a-4bb3-8f51-e3863087174d",
+   "summary": "CAI-JED 2026-12-19 (2 ADT + 1 INF): p1 200 more=true, p2 200 pageNumber=2 (4020 ms), p3 200 pageNumber=3 (4159 ms), p4 200 pageNumber=4 (4295 ms), p5 200 pageNumber=5 (4885 ms) — page 5 returned HTTP 200.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Page 5 is returned (HTTP 200, pageNumber 5) without a 'Request Timed Out or Canceled' error.",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "correlationId": "5b4d0ac0-2a32-4c45-9fef-7389a536ede7"
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 5",
+     "status": 200,
+     "correlationId": "75ecb9ea-3d3a-4bb3-8f51-e3863087174d"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "ms": 5827,
+     "at": "2026-11-29T12:00:55.361Z",
+     "correlationId": "5b4d0ac0-2a32-4c45-9fef-7389a536ede7",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 2",
+     "status": 200,
+     "ms": 4020,
+     "at": "2026-11-29T12:01:01.895Z",
+     "correlationId": "302ea1ef-5668-46d1-a78e-db5ee324853b",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 3",
+     "status": 200,
+     "ms": 4159,
+     "at": "2026-11-29T12:01:06.628Z",
+     "correlationId": "4ec5f96d-d686-49a2-acf3-06329eb456b4",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 4",
+     "status": 200,
+     "ms": 4295,
+     "at": "2026-11-29T12:01:11.497Z",
+     "correlationId": "0187d584-4131-4162-98f4-3c9438d2c41f",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 5",
+     "status": 200,
+     "ms": 4885,
+     "at": "2026-11-29T12:01:16.500Z",
+     "correlationId": "75ecb9ea-3d3a-4bb3-8f51-e3863087174d",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 65880,
+   "title": "[V2][Galileo][Availability] – OriginalSupplierRequest and OriginalSupplierResponse Exposed in Error Response with isDebug=false",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Still Reproducing",
+   "httpStatus": 409,
+   "correlationId": "91161c15-dfc6-4274-8230-92f06b6b5e84",
+   "summary": "origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"21\",\"Value\":\"No displayable flights. - No displayable flights.\"}] (408 ms); error body (isDebug=false) contains raw supplier payload (OriginalSupplierRequest/OriginalSupplierResponse).",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "With isDebug=false the error body carries no OriginalSupplierRequest / OriginalSupplierResponse.",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": "Developer: \"Not a Bug – OriginalSupplierRequest/Response on errors is expected\"; moved Active → Closed (Fixed and verified) by the QC owner, 2026-11-19 10:46 UTC.",
+   "evidenceDir": "evidence/65880/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "RETEST_STILL_REPRODUCING_65880.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "correlationId": "91161c15-dfc6-4274-8230-92f06b6b5e84"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "ms": 408,
+     "at": "2026-11-29T12:01:22.100Z",
+     "correlationId": "91161c15-dfc6-4274-8230-92f06b6b5e84",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 65974,
+   "title": "[V2][Galileo][Availability] – seatsAvailable Is Null for Every Economy Class of 3 of the 16 Journeys on CAI-JED +30",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "277f7c47-a4c9-46b2-b567-8c7cda2a7515",
+   "summary": "CAI-JED 2026-12-19 (2 ADT + 1 INF): 16 journeys, 214 booking classes; 0 with seatsAvailable null. Values: 0,3,5,6,7,8,9.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Every bookingClasses[].seatsAvailable is an integer (no null).",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "277f7c47-a4c9-46b2-b567-8c7cda2a7515"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2337,
+     "at": "2026-11-29T12:01:23.232Z",
+     "correlationId": "277f7c47-a4c9-46b2-b567-8c7cda2a7515",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 66459,
+   "title": "[V2][Galileo][FareConfirm] – selectedOffer Missing from FareConfirm Response for Round-Trip SelectAvailability Offers (409 NO VALID FARE)",
+   "endpoint": "api/v2/FlightSearch/FareConfirm",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "b715d35b-fb8a-4160-9427-a3b1c6907f4a",
+   "summary": "Round trip MS673 Y / MS644 Y → FareConfirm HTTP 200 (5191 ms); selectedOffer present, offerJourneys 2.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "FareConfirm returns HTTP 200 with a selectedOffer that contains both journeys.",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "round trip",
+     "status": 200,
+     "correlationId": "de13c132-c973-495c-a2b9-42de2656e44d"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y / MS644 Y",
+     "status": 200,
+     "correlationId": "f3cc7a20-873c-4328-af6d-1b656a31bbb3"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y / MS644 Y",
+     "status": 200,
+     "correlationId": "b715d35b-fb8a-4160-9427-a3b1c6907f4a"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "round trip",
+     "status": 200,
+     "ms": 4444,
+     "at": "2026-11-29T12:01:26.284Z",
+     "correlationId": "de13c132-c973-495c-a2b9-42de2656e44d",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y / MS644 Y",
+     "status": 200,
+     "ms": 389,
+     "at": "2026-11-29T12:01:31.429Z",
+     "correlationId": "f3cc7a20-873c-4328-af6d-1b656a31bbb3",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y / MS644 Y",
+     "status": 200,
+     "ms": 5191,
+     "at": "2026-11-29T12:01:32.526Z",
+     "correlationId": "b715d35b-fb8a-4160-9427-a3b1c6907f4a",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 66468,
+   "title": "[V2][Galileo][Availability] – ErrorMessage Equals ErrorCode and Business Errors Returned as 409 NDC-INT-UNC-Z9999",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Still Reproducing",
+   "httpStatus": 409,
+   "correlationId": "82d777b1-5447-4c42-bba6-bb63c4736786",
+   "summary": "origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"21\",\"Value\":\"No displayable flights. - No displayable flights.\"}] (484 ms); business error returned as HTTP 409 NDC-INT-UNC-Z9999 (unclassified) and ErrorMessage equals ErrorCode (both 'NDC-INT-UNC-Z9999'); the readable text is only in Context.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Specific HTTP status per cause (400 invalid input, 404 not found / expired ids, 422 no fare, 504 supplier timeout) with a classified errorCode (NDC-INT-…) and a human-readable errorMessage.",
+   "severity": "3 - Medium (Priority 2)",
+   "closedAs": "Moved Active → Closed (Fixed and verified) by the QC owner during the round-1 retest (2026-11-19); retest comment + evidence only.",
+   "evidenceDir": "evidence/66468/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "RETEST_STILL_REPRODUCING_66468.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "correlationId": "82d777b1-5447-4c42-bba6-bb63c4736786"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "ms": 484,
+     "at": "2026-11-29T12:01:38.442Z",
+     "correlationId": "82d777b1-5447-4c42-bba6-bb63c4736786",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67445,
+   "title": "[Galileo][V2][Availability] – flightTime on each segment of a connecting journey equals the whole journey duration",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "7d32f66d-90a3-443e-9360-8dc38cb2df86",
+   "summary": "CAI-JFK 2026-12-16: 7 connecting journeys; 0 carry the same flightTime on every segment. e.g. MS783 CAI-LHR 05:20→08:40 flightTime 320 / AA103 LHR-JFK 10:15→13:15 flightTime 480.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Each segment's flightTime equals that segment's own duration (consistent with FareConfirm); an optional journey-level total duration is provided separately.",
+   "severity": "2 - High (Priority 1)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "7d32f66d-90a3-443e-9360-8dc38cb2df86"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2835,
+     "at": "2026-11-29T12:01:39.645Z",
+     "correlationId": "7d32f66d-90a3-443e-9360-8dc38cb2df86",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67448,
+   "title": "[Galileo][V2][Hold] – Hold response returns pnr = null although the booking is created",
+   "endpoint": "api/v2/FlightBooking/Hold",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "9bd410dd-6755-47ea-840d-ef142ae894d1",
+   "summary": "Hold → HTTP 200 (12818 ms): pnr \"9QFLJB\", gdsPNR \"JJ7617\", holdExpirationDate 2026-12-16T23:59:00+04:00. Cleanup: CancelAfterHold HTTP 200 (3297 ms) cancelled=true 'Cancelled finished Successfully'; Retrieve HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"200\",\"Value\":\"This PNR has been cancelled\"}] (47762 ms). Cleanup order (cancel before retrieve) means Retrieve confirmed the PNR 9QFLJB exists and is cancelled rather than echoing it; no held PNR is left.",
+   "chainNote": null,
+   "cleanup": {
+    "pnr": "9QFLJB",
+    "gdsPNR": "JJ7617",
+    "cancel": "HTTP 200 (3297 ms) cancelled=true 'Cancelled finished Successfully'",
+    "retrieve": "HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"200\",\"Value\":\"This PNR has been cancelled\"}] (47762 ms)"
+   },
+   "expected": "Hold response contains the same non-null pnr that Retrieve returns.",
+   "severity": "2 - High (Priority 1)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "f0c50fc1-2088-42fe-9654-3270afb6527a"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y",
+     "status": 200,
+     "correlationId": "55b362e9-7da0-46ae-a36b-11cc0b2ed220"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y",
+     "status": 200,
+     "correlationId": "f16344ce-96bd-4d13-bb56-0e2ed4ddadfd"
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "",
+     "status": 200,
+     "correlationId": "e669b106-443e-41e2-a507-4000c3894894"
+    },
+    {
+     "ep": "SeatMap",
+     "note": "",
+     "status": 200,
+     "correlationId": "2c351a9a-ca86-495d-925d-21b35596423c"
+    },
+    {
+     "ep": "Hold",
+     "note": "with seats 20-C, 20-H",
+     "status": 200,
+     "correlationId": "9bd410dd-6755-47ea-840d-ef142ae894d1"
+    },
+    {
+     "ep": "CancelAfterHold",
+     "note": "cleanup",
+     "status": 200,
+     "correlationId": "a87d95c2-3526-45a0-b10d-a4094bc816b8"
+    },
+    {
+     "ep": "Retrieve",
+     "note": "cleanup check",
+     "status": 409,
+     "correlationId": "83a5b319-7d7b-4100-80b3-5c734e6cddb8"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2719,
+     "at": "2026-11-29T12:01:43.361Z",
+     "correlationId": "f0c50fc1-2088-42fe-9654-3270afb6527a",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y",
+     "status": 200,
+     "ms": 189,
+     "at": "2026-11-29T12:01:46.781Z",
+     "correlationId": "55b362e9-7da0-46ae-a36b-11cc0b2ed220",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y",
+     "status": 200,
+     "ms": 3371,
+     "at": "2026-11-29T12:01:47.682Z",
+     "correlationId": "f16344ce-96bd-4d13-bb56-0e2ed4ddadfd",
+     "echoed": true
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "",
+     "status": 200,
+     "ms": 395,
+     "at": "2026-11-29T12:01:51.753Z",
+     "correlationId": "e669b106-443e-41e2-a507-4000c3894894",
+     "echoed": true
+    },
+    {
+     "ep": "SeatMap",
+     "note": "",
+     "status": 200,
+     "ms": 1790,
+     "at": "2026-11-29T12:01:52.853Z",
+     "correlationId": "2c351a9a-ca86-495d-925d-21b35596423c",
+     "echoed": true
+    },
+    {
+     "ep": "Hold",
+     "note": "with seats 20-C, 20-H",
+     "status": 200,
+     "ms": 12818,
+     "at": "2026-11-29T12:01:55.354Z",
+     "correlationId": "9bd410dd-6755-47ea-840d-ef142ae894d1",
+     "echoed": true
+    },
+    {
+     "ep": "CancelAfterHold",
+     "note": "cleanup",
+     "status": 200,
+     "ms": 3297,
+     "at": "2026-11-29T12:02:08.877Z",
+     "correlationId": "a87d95c2-3526-45a0-b10d-a4094bc816b8",
+     "echoed": true
+    },
+    {
+     "ep": "Retrieve",
+     "note": "cleanup check",
+     "status": 409,
+     "ms": 47762,
+     "at": "2026-11-29T12:02:12.881Z",
+     "correlationId": "83a5b319-7d7b-4100-80b3-5c734e6cddb8",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67451,
+   "title": "[Galileo][V2][FareConfirm] – Codeshare operating flight number overwritten with the marketing flight number at FareConfirm",
+   "endpoint": "api/v2/FlightSearch/FareConfirm",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "06ea449f-18b5-4d3c-8f07-092b698afb62",
+   "summary": "AF6752: Availability operating VS3 → FareConfirm operating VS3 (FareConfirm HTTP 200 (3474 ms)). Scope as in round 1: FareConfirm compared; SeatMap not part of this chain.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "operatingCarrierCode + operatingFlightNumber in FareConfirm/SeatMap equal the Availability values (BA117).",
+   "severity": "2 - High (Priority 1)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "5f1f9ab3-1e8c-4bbc-83bc-7556983e206f"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "correlationId": "d3439671-b644-4cbe-b9ac-90a4384f12fc"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "correlationId": "06ea449f-18b5-4d3c-8f07-092b698afb62"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 3135,
+     "at": "2026-11-29T12:03:01.377Z",
+     "correlationId": "5f1f9ab3-1e8c-4bbc-83bc-7556983e206f",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "OS7791(op UA123) G",
+     "status": 200,
+     "ms": 191,
+     "at": "2026-11-29T12:03:05.214Z",
+     "correlationId": "f996e508-b2fb-4326-8c9b-758ebaa074c6",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "OS7791(op UA123) G",
+     "status": 409,
+     "ms": 1668,
+     "at": "2026-11-29T12:03:06.109Z",
+     "correlationId": "0987fe0f-bf40-45ef-bc9e-919a0702ac57",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "ms": 130,
+     "at": "2026-11-29T12:03:08.479Z",
+     "correlationId": "d3439671-b644-4cbe-b9ac-90a4384f12fc",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "ms": 3474,
+     "at": "2026-11-29T12:03:09.313Z",
+     "correlationId": "06ea449f-18b5-4d3c-8f07-092b698afb62",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67452,
+   "title": "[Galileo][V2][Availability] – Offers returned by Availability cannot be priced at FareConfirm (NO VALID FARE / NO VALIDATING CARRIER)",
+   "endpoint": "SelectAvailability → FareConfirm",
+   "result": "Still Reproducing",
+   "httpStatus": 409,
+   "correlationId": "c4ab871d-e981-4b86-bcbd-850d7edb71df",
+   "summary": "LHR-JFK 2026-12-16 (1 ADT): Availability offered B62220 economy class Y with seatsAvailable 7; SelectAvailability HTTP 200; FareConfirm → HTTP 409 NDC-INT-UNC-Z9999 (ErrorMessage 'NDC-INT-UNC-Z9999') Context 'Booking Class/Preference not avail, check availability. - 000276 BOOKING CLASS/PREFERENCE NOT AVAIL CHECK AVAILABILITY' (446 ms). The other 8 economy offers priced (UA123 O, IB3545(op BA117) W, AF6752(op VS3) W, VS3 W, UA905 O, IB3561(op BA175) W, DL2 P, VS4007(op DL2) W).",
+   "chainNote": "Chain taken from the pricing sweep: each offer was sent once; this is the single chain whose offer could not be priced.",
+   "cleanup": null,
+   "expected": "Availability returns only bookable/priceable inventory for the credentials used (or flags it), and FareConfirm errors are classified (e.g. 422 NDC-INT-FARE-NO_FARE).",
+   "severity": "2 - High (Priority 1)",
+   "closedAs": "Developer note: expected in staging – EGY credentials lack interline agreements; moved Active → Closed (Fixed and verified) by the QC owner, 2026-11-19 10:50 UTC.",
+   "evidenceDir": "evidence/67452/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "02_SelectAvailability_Request.json",
+    "02_SelectAvailability_Response.json",
+    "03_FareConfirm_Request.json",
+    "03_FareConfirm_Response.json",
+    "RETEST_STILL_REPRODUCING_67452.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "9e535b9f-4749-4aa8-b506-50e4b43772e3"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "B62220 Y",
+     "status": 200,
+     "correlationId": "64856784-0c63-4f77-8ade-591f7d11d264"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "B62220 Y",
+     "status": 409,
+     "correlationId": "c4ab871d-e981-4b86-bcbd-850d7edb71df"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2613,
+     "at": "2026-11-29T12:03:13.533Z",
+     "correlationId": "9e535b9f-4749-4aa8-b506-50e4b43772e3",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "B62220 Y",
+     "status": 200,
+     "ms": 326,
+     "at": "2026-11-29T12:03:16.850Z",
+     "correlationId": "64856784-0c63-4f77-8ade-591f7d11d264",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "B62220 Y",
+     "status": 409,
+     "ms": 446,
+     "at": "2026-11-29T12:03:17.880Z",
+     "correlationId": "c4ab871d-e981-4b86-bcbd-850d7edb71df",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "UA123 O",
+     "status": 200,
+     "ms": 240,
+     "at": "2026-11-29T12:03:19.035Z",
+     "correlationId": "bc3b50a1-f16c-4c86-91aa-d0766343f5f2",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "UA123 O",
+     "status": 200,
+     "ms": 3089,
+     "at": "2026-11-29T12:03:19.981Z",
+     "correlationId": "8d766517-8630-490a-afc0-73c6f75a9ff4",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "IB3545(op BA117) W",
+     "status": 200,
+     "ms": 242,
+     "at": "2026-11-29T12:03:23.783Z",
+     "correlationId": "7c414e45-4aab-4a32-8202-3209d25a9984",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "IB3545(op BA117) W",
+     "status": 200,
+     "ms": 3202,
+     "at": "2026-11-29T12:03:24.736Z",
+     "correlationId": "c36a2c93-50ab-4e0c-a6bc-c6cd4bedfacc",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "ms": 123,
+     "at": "2026-11-29T12:03:28.639Z",
+     "correlationId": "c7f56449-10f3-4dd6-a2d1-de7cbb20a09d",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "AF6752(op VS3) W",
+     "status": 200,
+     "ms": 3483,
+     "at": "2026-11-29T12:03:29.469Z",
+     "correlationId": "26dcf1f9-d09f-420a-9002-fa82ccef55fa",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "VS3 W",
+     "status": 200,
+     "ms": 542,
+     "at": "2026-11-29T12:03:33.656Z",
+     "correlationId": "1033f35f-67da-4ae0-b355-ed69e8056c27",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "VS3 W",
+     "status": 200,
+     "ms": 2900,
+     "at": "2026-11-29T12:03:34.908Z",
+     "correlationId": "e5d24064-4c8e-4551-8c21-1189e32c7597",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "UA905 O",
+     "status": 200,
+     "ms": 341,
+     "at": "2026-11-29T12:03:38.512Z",
+     "correlationId": "ea176daf-a172-4379-9792-3b740c8925b1",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "UA905 O",
+     "status": 200,
+     "ms": 2979,
+     "at": "2026-11-29T12:03:39.560Z",
+     "correlationId": "d080d1b5-a1df-42af-85b8-aa4ce33e5903",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "IB3561(op BA175) W",
+     "status": 200,
+     "ms": 333,
+     "at": "2026-11-29T12:03:43.242Z",
+     "correlationId": "53aeadad-1ebd-40e3-bf4d-f74c005d611a",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "IB3561(op BA175) W",
+     "status": 200,
+     "ms": 2670,
+     "at": "2026-11-29T12:03:44.276Z",
+     "correlationId": "4f4497e8-34a7-4bbd-9736-ecb772f0c1c3",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "DL2 P",
+     "status": 200,
+     "ms": 220,
+     "at": "2026-11-29T12:03:47.647Z",
+     "correlationId": "01eda92a-5e5e-4cb7-be19-6046d1251fd6",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "DL2 P",
+     "status": 200,
+     "ms": 1839,
+     "at": "2026-11-29T12:03:48.580Z",
+     "correlationId": "7ea15023-e9bf-4652-933f-6f9892b8d9ac",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "VS4007(op DL2) W",
+     "status": 200,
+     "ms": 248,
+     "at": "2026-11-29T12:03:51.135Z",
+     "correlationId": "160011ba-aefe-4dc5-b798-b78c51e6df84",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "VS4007(op DL2) W",
+     "status": 200,
+     "ms": 1992,
+     "at": "2026-11-29T12:03:52.084Z",
+     "correlationId": "e5dcea51-163b-4c39-82f0-925200b68acd",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67453,
+   "title": "[Galileo][V2][Availability] – Error responses expose raw Galileo SOAP (OriginalSupplierRequest/Response incl. TargetBranch)",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Still Reproducing",
+   "httpStatus": 409,
+   "correlationId": "eed6ced6-3830-4640-92e5-9fd1000f4525",
+   "summary": "origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"21\",\"Value\":\"No displayable flights. - No displayable flights.\"}] (834 ms); client-facing error contains raw Galileo SOAP (OriginalSupplierRequest/Response, TargetBranch).",
+   "chainNote": "Also observed during the #67448 cleanup: Retrieve of the cancelled PNR returned HTTP 409 with OriginalSupplierRequest in the body (CorrelationId 83a5b319-7d7b-4100-80b3-5c734e6cddb8) — observation only, not attached.",
+   "cleanup": null,
+   "expected": "Client-facing errors contain only the classified errorCode, errorMessage and TransactionId; raw supplier payloads are logged server-side only (or returned exclusively when isDebug=true for authorised clients).",
+   "severity": "2 - High (Priority 1)",
+   "closedAs": "Resolved As Designed (kept Resolved in round 1, comment + evidence); Closed by 2026-11-22.",
+   "evidenceDir": "evidence/67453/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "RETEST_STILL_REPRODUCING_67453.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "correlationId": "eed6ced6-3830-4640-92e5-9fd1000f4525"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "origin XXX",
+     "status": 409,
+     "ms": 834,
+     "at": "2026-11-29T12:03:54.827Z",
+     "correlationId": "eed6ced6-3830-4640-92e5-9fd1000f4525",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67454,
+   "title": "[Galileo][V2][SeatMap] – SeatMap labels Business and First cabins as ECONOMY in cabinLayoutsByDeck",
+   "endpoint": "api/v2/SeatMap/Seat",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "043e08ee-2e5b-4656-b7e5-5a061a0dcf1d",
+   "summary": "MS673 C (Availability cabin BUSINESS) → SeatMap cabinLayoutsByDeck zones: BUSINESS[ACHK] (HTTP 200 (901 ms)).",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "cabinClass reflects the real cabin (BUSINESS / FIRST / PREMIUM_ECONOMY / ECONOMY).",
+   "severity": "3 - Medium (Priority 2)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "73797631-2f99-44d4-b016-2f246793db4a"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 C",
+     "status": 200,
+     "correlationId": "1c7ca070-83ee-4f93-8689-42d54c673027"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 C",
+     "status": 200,
+     "correlationId": "ae3c0208-78e9-4398-8f7a-f0138d3bc13a"
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "",
+     "status": 200,
+     "correlationId": "5821e787-3c62-4ead-8211-4ffeff3ab44a"
+    },
+    {
+     "ep": "SeatMap",
+     "note": "",
+     "status": 200,
+     "correlationId": "043e08ee-2e5b-4656-b7e5-5a061a0dcf1d"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2236,
+     "at": "2026-11-29T12:03:56.402Z",
+     "correlationId": "73797631-2f99-44d4-b016-2f246793db4a",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 C",
+     "status": 200,
+     "ms": 199,
+     "at": "2026-11-29T12:03:59.350Z",
+     "correlationId": "1c7ca070-83ee-4f93-8689-42d54c673027",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 C",
+     "status": 200,
+     "ms": 2791,
+     "at": "2026-11-29T12:04:00.251Z",
+     "correlationId": "ae3c0208-78e9-4398-8f7a-f0138d3bc13a",
+     "echoed": true
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "",
+     "status": 200,
+     "ms": 266,
+     "at": "2026-11-29T12:04:03.752Z",
+     "correlationId": "5821e787-3c62-4ead-8211-4ffeff3ab44a",
+     "echoed": true
+    },
+    {
+     "ep": "SeatMap",
+     "note": "",
+     "status": 200,
+     "ms": 901,
+     "at": "2026-11-29T12:04:04.720Z",
+     "correlationId": "043e08ee-2e5b-4656-b7e5-5a061a0dcf1d",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67457,
+   "title": "[Galileo][V2][Availability] – Departure dates beyond the GDS booking window return HTTP 409 'REQUESTED DATE OUTSIDE SYSTEM RANGE'",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Still Reproducing",
+   "httpStatus": 409,
+   "correlationId": "79c93e76-5fe6-4243-9b70-05dca6188a63",
+   "summary": "Departure 2027-11-29 (+365 days) → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"-1\",\"Value\":\"REQUESTED DATE OUTSIDE SYSTEM RANGE - REQUESTED DATE OUTSIDE SYSTEM RANGE\"}] (494 ms); expected HTTP 400 with a clear booking-window message.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "HTTP 400 with a clear message such as 'Departure date must be within 331 days' (the Galileo window), validated before the supplier call.",
+   "severity": "3 - Medium (Priority 2)",
+   "closedAs": "Moved Active → Closed (Fixed and verified) by the QC owner during the round-1 retest (2026-11-19); retest comment + evidence only.",
+   "evidenceDir": "evidence/67457/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "RETEST_STILL_REPRODUCING_67457.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "date +365 (2027-11-29)",
+     "status": 409,
+     "correlationId": "79c93e76-5fe6-4243-9b70-05dca6188a63"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "date +365 (2027-11-29)",
+     "status": 409,
+     "ms": 494,
+     "at": "2026-11-29T12:04:06.359Z",
+     "correlationId": "79c93e76-5fe6-4243-9b70-05dca6188a63",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67459,
+   "title": "[Galileo][V2][FareConfirm] – Cabin enumeration differs between Availability (FIRST/BUSINESS) and FareConfirm (FirstClass/Business)",
+   "endpoint": "api/v2/FlightSearch/FareConfirm",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "c3e15e7d-55ad-4b31-a7d8-a19ddca93f18",
+   "summary": "EK11 F: Availability cabin FIRST → FareConfirm cabinCode=FIRST (HTTP 200 (2229 ms)).",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "One cabin enumeration across all V2 endpoints.",
+   "severity": "4 - Low (Priority 3)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "1373b0ac-6e82-42ae-b9ac-171b3dddeeb8"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "EK11 F",
+     "status": 200,
+     "correlationId": "2b10915a-4622-4f4f-9fe3-ed5183f9b479"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "EK11 F",
+     "status": 200,
+     "correlationId": "c3e15e7d-55ad-4b31-a7d8-a19ddca93f18"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 3441,
+     "at": "2026-11-29T12:04:07.650Z",
+     "correlationId": "1373b0ac-6e82-42ae-b9ac-171b3dddeeb8",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "EK11 F",
+     "status": 200,
+     "ms": 238,
+     "at": "2026-11-29T12:04:11.797Z",
+     "correlationId": "2b10915a-4622-4f4f-9fe3-ed5183f9b479",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "EK11 F",
+     "status": 200,
+     "ms": 2229,
+     "at": "2026-11-29T12:04:12.744Z",
+     "correlationId": "c3e15e7d-55ad-4b31-a7d8-a19ddca93f18",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67460,
+   "title": "[Galileo][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "e7394ec9-ec87-4eb7-874d-6feb1007456c",
+   "summary": "origin 'cai' / destination 'jed' → HTTP 200 (2583 ms); originDestinations[0] = 'CAI-JED'; 0 lower-case code(s) in the response. Whole response scanned: every origin/destination field is upper case (\"CAI\", \"JED\").",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Codes normalised to upper case everywhere in the response (or the request rejected with 400).",
+   "severity": "4 - Low (Priority 3)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "lower-case codes",
+     "status": 200,
+     "correlationId": "e7394ec9-ec87-4eb7-874d-6feb1007456c"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "lower-case codes",
+     "status": 200,
+     "ms": 2583,
+     "at": "2026-11-29T12:04:15.732Z",
+     "correlationId": "e7394ec9-ec87-4eb7-874d-6feb1007456c",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67463,
+   "title": "[Galileo][V2][AddPassengerDetails] – AddPassengerDetails returns HTTP 500 for an invalid SelectedOfferId",
+   "endpoint": "api/v2/Passenger/AddPassengerDetails",
+   "result": "Verified Closed",
+   "httpStatus": 400,
+   "correlationId": "365e802b-b760-4e3f-85fa-aa03df6e6d14",
+   "summary": "AddPassengerDetails with SelectedOfferId 'abc' → HTTP 400 NDC-INT-TEC-A0001 'Invalid request. Please check the request parameters and try again.' [{\"Name\":\"AsyncPredicateValidator\",\"Value\":\"SelectedOfferId is invalid or expired.\"}] (327 ms).",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "HTTP 400/404 'Invalid or unknown SelectedOfferId'.",
+   "severity": "2 - High (Priority 2)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "c41afe86-0cad-4e04-a02e-8c9e96589399"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y",
+     "status": 200,
+     "correlationId": "03a847b9-4bee-4d56-a496-f4ce494fce63"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y",
+     "status": 200,
+     "correlationId": "aa534df2-0bbc-48f8-b6b2-5fa42531a7b0"
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "SelectedOfferId 'abc'",
+     "status": 400,
+     "correlationId": "365e802b-b760-4e3f-85fa-aa03df6e6d14"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2294,
+     "at": "2026-11-29T12:04:19.070Z",
+     "correlationId": "c41afe86-0cad-4e04-a02e-8c9e96589399",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "MS673 Y",
+     "status": 200,
+     "ms": 494,
+     "at": "2026-11-29T12:04:22.078Z",
+     "correlationId": "03a847b9-4bee-4d56-a496-f4ce494fce63",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "MS673 Y",
+     "status": 200,
+     "ms": 2788,
+     "at": "2026-11-29T12:04:23.279Z",
+     "correlationId": "aa534df2-0bbc-48f8-b6b2-5fa42531a7b0",
+     "echoed": true
+    },
+    {
+     "ep": "AddPassengerDetails",
+     "note": "SelectedOfferId 'abc'",
+     "status": 400,
+     "ms": 327,
+     "at": "2026-11-29T12:04:26.769Z",
+     "correlationId": "365e802b-b760-4e3f-85fa-aa03df6e6d14",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67467,
+   "title": "[Galileo][V2][Availability] – Re-using page-1 ids after page 2 was fetched returns 409 'A bad availability specification was found'",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "144e9ef1-7a5a-4d6b-9fb4-868aa92d83dd",
+   "summary": "Page 1 → page 2 HTTP 200 (3112 ms); page-1 ids reused → HTTP 200 (1491 ms) pageNumber 2; reused again → HTTP 200 (1430 ms).",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Repeating a next-page call with the same ids returns the same page (idempotent), or a classified 4xx (e.g. 410 'page already retrieved – use the latest ids') without supplier payloads.",
+   "severity": "3 - Medium (Priority 2)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "correlationId": "605df7ed-f138-42fd-a374-4dd2129a6938"
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "reuse page-1 ids #1",
+     "status": 200,
+     "correlationId": "144e9ef1-7a5a-4d6b-9fb4-868aa92d83dd"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "ms": 2447,
+     "at": "2026-11-29T12:04:27.855Z",
+     "correlationId": "605df7ed-f138-42fd-a374-4dd2129a6938",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 2",
+     "status": 200,
+     "ms": 3112,
+     "at": "2026-11-29T12:04:31.004Z",
+     "correlationId": "f1b203af-5918-4b54-897a-511e860285ac",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "reuse page-1 ids #1",
+     "status": 200,
+     "ms": 1491,
+     "at": "2026-11-29T12:04:34.823Z",
+     "correlationId": "144e9ef1-7a5a-4d6b-9fb4-868aa92d83dd",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "reuse page-1 ids #2",
+     "status": 200,
+     "ms": 1430,
+     "at": "2026-11-29T12:04:37.022Z",
+     "correlationId": "7a28c262-19e5-497f-87ea-a122efe3f523",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67469,
+   "title": "[Galileo][V2][SelectAvailability] – SelectAvailability accepts unknown journeyRefId/segmentRefId and a bookingClassId from another journey",
+   "endpoint": "api/V2/FlightSearch/SelectAvailability",
+   "result": "Verified Closed",
+   "httpStatus": 400,
+   "correlationId": "6a5eb851-2937-4d63-a0a3-8ad08286aaef",
+   "summary": "unknown journeyRefId → HTTP 400 NDC-INT-TEC-A0001 'Invalid request. Please check the request parameters and try again.' [{\"Value\":\"Booking class 'mUXRQHUqWDKAB/2ejAAAAA==~mUXRQHUqWDKAB/2ejAAAAA==~C&yAFdY9IAAAIO/zud2SQ0NTJiYzFlMC0wZmI1LTQxM2EtYWNjYi0xMDU0OWY4NzI0NTnAwAEAAJGRAIG4bV (281 ms); unknown segmentRefId → HTTP 400 NDC-INT-TEC-A0001 'Invalid request. Please check the request parameters and try again.' [{\"Value\":\"Booking class 'mUXRQHUqWDKAB/2ejAAAAA==~mUXRQHUqWDKAB/2ejAAAAA==~C&yAFdY9IAAAIO/zud2SQ0NTJiYzFlMC0wZmI1LTQxM2EtYWNjYi0xMDU0OWY4NzI0NTnAwAEAAJGRAIG4bV (200 ms); bookingClassId from another journey → HTTP 400 NDC-INT-TEC-A0001 'Invalid request. Please check the request parameters and try again.' [{\"Value\":\"Booking class 'mUXRQHUqWDKAD/2ejAAAAA==~mUXRQHUqWDKAD/2ejAAAAA==~J&yAFdY9IAAAIO/zud2SQ0NTJiYzFlMC0wZmI1LTQxM2EtYWNjYi0xMDU0OWY4NzI0NTnAwAEAAJGRAIG4bV (488 ms)",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "HTTP 400 naming the invalid journeyRefId/segmentRefId/bookingClassId.",
+   "severity": "3 - Medium (Priority 2)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "correlationId": "d0f758ba-e3f2-407a-a3f7-cb1acd31850f"
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "unknown journeyRefId",
+     "status": 400,
+     "correlationId": "6a5eb851-2937-4d63-a0a3-8ad08286aaef"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "",
+     "status": 200,
+     "ms": 2078,
+     "at": "2026-11-29T12:04:39.209Z",
+     "correlationId": "d0f758ba-e3f2-407a-a3f7-cb1acd31850f",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "unknown journeyRefId",
+     "status": 400,
+     "ms": 281,
+     "at": "2026-11-29T12:04:41.988Z",
+     "correlationId": "6a5eb851-2937-4d63-a0a3-8ad08286aaef",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "unknown segmentRefId",
+     "status": 400,
+     "ms": 200,
+     "at": "2026-11-29T12:04:42.973Z",
+     "correlationId": "70e0fcfc-5b72-4e2a-9ce7-912f9f6ed52d",
+     "echoed": true
+    },
+    {
+     "ep": "SelectAvailability",
+     "note": "bookingClassId from another journey",
+     "status": 400,
+     "ms": 488,
+     "at": "2026-11-29T12:04:43.875Z",
+     "correlationId": "1b496cd0-0905-49b1-85bb-cf7b35f84d15",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 67470,
+   "title": "[Galileo][V2][SelectAvailability] – SelectAvailability/FareConfirm accept ids that are more than 2 hours old",
+   "endpoint": "api/V2/FlightSearch/SelectAvailability",
+   "result": "Still Reproducing",
+   "httpStatus": 200,
+   "correlationId": "684e8b77-c0fb-40ca-953e-48d3a22391ad",
+   "summary": "Ids from local artifacts, created 2026-11-19T09:16:06.877Z on stg-ne-9 (~243 h old): SelectAvailability → HTTP 200 (208 ms); FareConfirm → HTTP 200 (3085 ms). Ids far older than 2 hours were accepted.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "Ids older than the documented TTL are rejected with a classified 4xx (e.g. 410 'Search expired – search again').",
+   "severity": "4 - Low (Priority 3)",
+   "closedAs": "Resolved As Designed (kept Resolved in round 1, comment + evidence); Closed by 2026-11-22.",
+   "evidenceDir": "evidence/67470/",
+   "evidenceFiles": [
+    "01_SelectAvailability_Request.json",
+    "01_SelectAvailability_Response.json",
+    "02_FareConfirm_Request.json",
+    "02_FareConfirm_Response.json",
+    "RETEST_STILL_REPRODUCING_67470.png"
+   ],
+   "chain": [
+    {
+     "ep": "SelectAvailability",
+     "note": "ids created 2026-11-19T09:16:06.877Z (stg-ne-9)",
+     "status": 200,
+     "correlationId": "c1822b3c-33f6-4dd9-bb2e-5c7019c1d298"
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "offer selected 2026-11-19T09:16:06.877Z (stg-ne-9)",
+     "status": 200,
+     "correlationId": "684e8b77-c0fb-40ca-953e-48d3a22391ad"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "SelectAvailability",
+     "note": "ids created 2026-11-19T09:16:06.877Z (stg-ne-9)",
+     "status": 200,
+     "ms": 208,
+     "at": "2026-11-29T12:04:45.118Z",
+     "correlationId": "c1822b3c-33f6-4dd9-bb2e-5c7019c1d298",
+     "echoed": true
+    },
+    {
+     "ep": "FareConfirm",
+     "note": "offer selected 2026-11-19T09:16:06.877Z (stg-ne-9)",
+     "status": 200,
+     "ms": 3085,
+     "at": "2026-11-29T12:04:46.040Z",
+     "correlationId": "684e8b77-c0fb-40ca-953e-48d3a22391ad",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 68214,
+   "title": "[Galileo][V2][Availability] – Next-page request accepts an availabilityId and a responseId from two different searches",
+   "endpoint": "api/V2/FlightSearch/Availability (availabilityId + responseId)",
+   "result": "Still Reproducing",
+   "httpStatus": 200,
+   "correlationId": "84df58b0-4a94-4152-acf8-a8d1ada7aba9",
+   "summary": "availabilityId A + responseId B → HTTP 200 (3401 ms); availabilityId B + responseId A → HTTP 200 (15421 ms). Mixed ids from two different searches accepted with HTTP 200 (expected 4xx).",
+   "chainNote": "Two Availability searches are required by the scenario (ids A and B).",
+   "cleanup": null,
+   "expected": "HTTP 400 – availabilityId and responseId do not belong to the same search; no page is returned and no search is reported as finished.",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": "Developer: \"Not a bug – responseId is not required for the next-page request and is not used\"; closed (Fixed and verified) by the QC owner, 2026-11-19 10:45 UTC.",
+   "evidenceDir": "evidence/68214/",
+   "evidenceFiles": [
+    "01_Availability_Request.json",
+    "01_Availability_Response.json",
+    "02_Availability_2_Request.json",
+    "02_Availability_2_Response.json",
+    "03_NextAvailability_Request.json",
+    "03_NextAvailability_Response.json",
+    "RETEST_STILL_REPRODUCING_68214.png"
+   ],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "search A CAI-JED",
+     "status": 200,
+     "correlationId": "3b51e069-5293-4ce2-a6fa-915e3a609208"
+    },
+    {
+     "ep": "Availability",
+     "note": "search B CAI-DXB",
+     "status": 200,
+     "correlationId": "51a205eb-a36b-497c-892e-0b452ab4d3b5"
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "availabilityId A + responseId B",
+     "status": 200,
+     "correlationId": "84df58b0-4a94-4152-acf8-a8d1ada7aba9"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "search A CAI-JED",
+     "status": 200,
+     "ms": 2222,
+     "at": "2026-11-29T12:04:49.893Z",
+     "correlationId": "3b51e069-5293-4ce2-a6fa-915e3a609208",
+     "echoed": true
+    },
+    {
+     "ep": "Availability",
+     "note": "search B CAI-DXB",
+     "status": 200,
+     "ms": 2499,
+     "at": "2026-11-29T12:04:52.816Z",
+     "correlationId": "51a205eb-a36b-497c-892e-0b452ab4d3b5",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "availabilityId A + responseId B",
+     "status": 200,
+     "ms": 3401,
+     "at": "2026-11-29T12:04:56.030Z",
+     "correlationId": "84df58b0-4a94-4152-acf8-a8d1ada7aba9",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "availabilityId B + responseId A",
+     "status": 200,
+     "ms": 15421,
+     "at": "2026-11-29T12:05:00.136Z",
+     "correlationId": "918470f0-06ef-4c59-a23a-009ea03265e8",
+     "echoed": true
+    }
+   ]
+  },
+  {
+   "id": 66458,
+   "title": "[V2][Galileo][NextAvailability] – hasMoreResults Stays true on the Last Page: Page 7 of JED-CAI +30 Fails With \"A bad availability specification was found\"",
+   "endpoint": "api/V2/FlightSearch/Availability",
+   "result": "Verified Closed",
+   "httpStatus": 200,
+   "correlationId": "2d8ab4ae-e400-496d-bab1-8874282d2c66",
+   "summary": "JED-CAI 2026-12-22 (2 ADT + 1 INF): p1 200 16j more=true, p2 200 14j more=true, p3 200 8j more=true, p4 200 8j more=true, p5 200 8j more=true, p6 200 0j more=false — paging ends with hasMoreResults=false, every page HTTP 200.",
+   "chainNote": null,
+   "cleanup": null,
+   "expected": "The last page returns HTTP 200 with hasMoreResults=false; no page request fails with 'A bad availability specification was found'.",
+   "severity": "unchanged (as recorded on the ADO work item)",
+   "closedAs": null,
+   "evidenceDir": null,
+   "evidenceFiles": [],
+   "chain": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "correlationId": "a61fc451-1e97-4792-8558-0f2c35d01390"
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 6",
+     "status": 200,
+     "correlationId": "2d8ab4ae-e400-496d-bab1-8874282d2c66"
+    }
+   ],
+   "calls": [
+    {
+     "ep": "Availability",
+     "note": "page 1",
+     "status": 200,
+     "ms": 3054,
+     "at": "2026-11-29T12:05:16.347Z",
+     "correlationId": "a61fc451-1e97-4792-8558-0f2c35d01390",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 2",
+     "status": 200,
+     "ms": 3520,
+     "at": "2026-11-29T12:05:20.104Z",
+     "correlationId": "2c11640d-4962-45c3-8a01-87110e6503c1",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 3",
+     "status": 200,
+     "ms": 4279,
+     "at": "2026-11-29T12:05:24.327Z",
+     "correlationId": "abe6f784-7161-4496-b488-14aab2eb27e2",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 4",
+     "status": 200,
+     "ms": 3284,
+     "at": "2026-11-29T12:05:29.309Z",
+     "correlationId": "a6d910b4-d5ae-4042-825a-e5bc4ac561fa",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 5",
+     "status": 200,
+     "ms": 3449,
+     "at": "2026-11-29T12:05:33.297Z",
+     "correlationId": "4e275668-dbb6-47b9-8a1b-1eafcf2e0376",
+     "echoed": true
+    },
+    {
+     "ep": "NextAvailability",
+     "note": "page 6",
+     "status": 200,
+     "ms": 15200,
+     "at": "2026-11-29T12:05:37.452Z",
+     "correlationId": "2d8ab4ae-e400-496d-bab1-8874282d2c66",
+     "echoed": true
+    }
+   ]
+  }
+ ]
+}

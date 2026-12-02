@@ -1,0 +1,93 @@
+{
+  "bug": 67574,
+  "title": "[Amadeus][V2][Availability (next page)] – Next-page call accepts an availabilityId from one search with a responseId from another",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "Amadeus (V2, credentialsSelector EGY)",
+  "retestVerdict": "Verified fixed",
+  "observed": "Next page with availabilityId of search A + responseId of search B → HTTP 404 NotFoundResource 'Availability search was not found.' (246 ms); control next page with search B's own ids → HTTP 200 (2629 ms).",
+  "expected": "HTTP 400/404 'responseId does not belong to availabilityId'.",
+  "focusCorrelationId": "dc13ada4-4510-40e5-9f45-64af5a6a1f4a",
+  "note": "Full, untruncated request/response bodies. x-api-key redacted.",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2992,
+      "executedAtUtc": "2026-11-19T12:48:18.737Z",
+      "correlationId": "540dfdd4-749a-4f79-a759-bf5a32ac67e7",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "540dfdd4-749a-4f79-a759-bf5a32ac67e7"
+      },
+      "requestFile": "RETEST_FIXED_67574_01_Availability_SearchA_Request.json",
+      "responseFile": "RETEST_FIXED_67574_01_Availability_SearchA_Response.json",
+      "recordedAs": "B67574_01_Availability_SearchA"
+    },
+    {
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 1980,
+      "executedAtUtc": "2026-11-19T12:48:20.718Z",
+      "correlationId": "2d1a5e52-75ae-4882-8ce1-b96aa303e28d",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "2d1a5e52-75ae-4882-8ce1-b96aa303e28d"
+      },
+      "requestFile": "RETEST_FIXED_67574_02_Availability_SearchB_Request.json",
+      "responseFile": "RETEST_FIXED_67574_02_Availability_SearchB_Response.json",
+      "recordedAs": "B67574_02_Availability_SearchB"
+    },
+    {
+      "step": 3,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 404,
+      "durationMs": 246,
+      "executedAtUtc": "2026-11-19T12:48:20.969Z",
+      "correlationId": "dc13ada4-4510-40e5-9f45-64af5a6a1f4a",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "dc13ada4-4510-40e5-9f45-64af5a6a1f4a"
+      },
+      "requestFile": "RETEST_FIXED_67574_03_NextAvailability_AvailabilityIdA_ResponseIdB_Request.json",
+      "responseFile": "RETEST_FIXED_67574_03_NextAvailability_AvailabilityIdA_ResponseIdB_Response.json",
+      "recordedAs": "B67574_03_NextAvailability_AvailabilityIdA_ResponseIdB"
+    },
+    {
+      "step": 4,
+      "endpoint": "NextAvailability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 2629,
+      "executedAtUtc": "2026-11-19T12:48:23.602Z",
+      "correlationId": "b87d2c0e-8348-4489-ad00-da0c630b0eb1",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "b87d2c0e-8348-4489-ad00-da0c630b0eb1"
+      },
+      "requestFile": "RETEST_FIXED_67574_04_NextAvailability_Control_SearchB_Request.json",
+      "responseFile": "RETEST_FIXED_67574_04_NextAvailability_Control_SearchB_Response.json",
+      "recordedAs": "B67574_04_NextAvailability_Control_SearchB"
+    }
+  ]
+}

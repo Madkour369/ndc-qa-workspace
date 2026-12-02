@@ -1,0 +1,17 @@
+# Store every file byte-for-byte (no line-ending conversion), so availability/MANIFEST.sha256.csv hashes stay valid.
+* -text
+
+# Mask supplier credential identifiers (PCC, TargetBranch, SOAP Username/Organization) in the committed copy.
+# See tools/git-filters/mask-supplier-credentials.js. Working-tree files are not modified.
+availability/**/*.json filter=maskcreds
+availability/**/*.md   filter=maskcreds
+availability/**/*.html filter=maskcreds
+availability/**/*.csv  filter=maskcreds
+availability/**/*.txt  filter=maskcreds
+availability/**/*.xml  filter=maskcreds
+reissue/**/*.json filter=maskcreds
+reissue/**/*.md   filter=maskcreds
+reissue/**/*.html filter=maskcreds
+reissue/**/*.csv  filter=maskcreds
+reissue/**/*.txt  filter=maskcreds
+reissue/**/*.xml  filter=maskcreds

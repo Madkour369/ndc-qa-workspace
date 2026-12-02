@@ -1,0 +1,23 @@
+{
+  "bug": 66468,
+  "verdict": "REPRODUCING",
+  "summary": "origin XXX → HTTP 409 NDC-INT-UNC-Z9999 'NDC-INT-UNC-Z9999' [{\"Name\":\"21\",\"Value\":\"No displayable flights. - No displayable flights.\"}] (484 ms); business error returned as HTTP 409 NDC-INT-UNC-Z9999 (unclassified) and ErrorMessage equals ErrorCode (both 'NDC-INT-UNC-Z9999'); the readable text is only in Context.",
+  "chainNote": null,
+  "environment": "https://ndc-integration-stg-ne.azurewebsites.net/",
+  "steps": [
+    {
+      "step": 1,
+      "endpoint": "Availability",
+      "note": "origin XXX",
+      "httpStatus": 409,
+      "correlationId": "82d777b1-5447-4c42-bba6-bb63c4736786",
+      "durationMs": 484,
+      "sentAtUtc": "2026-11-29T12:01:38.442Z",
+      "files": [
+        "01_Availability_Request.json",
+        "01_Availability_Response.json"
+      ]
+    }
+  ],
+  "screenshotExcerpt": null
+}

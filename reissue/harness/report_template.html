@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmanAirV17 Reissue Test Report</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2430;--mute:#5d6877;--line:#dde2e9;--accent:#1f5fbf;--pass:#177a3c;--passbg:#e3f4e9;--fail:#b3261e;--failbg:#fbe6e4;--block:#8a5a00;--blockbg:#fff0d2;--extra:#5a3fa0;--extrabg:#ece6fa;--code:#f0f2f5}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1b212a;--ink:#e6eaf0;--mute:#98a3b3;--line:#2c3541;--accent:#6aa6ff;--pass:#5fd38a;--passbg:#183225;--fail:#ff8a80;--failbg:#3a1c1a;--block:#f2c46b;--blockbg:#3a2e14;--extra:#b9a2ff;--extrabg:#2a2347;--code:#10141a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1b212a;--ink:#e6eaf0;--mute:#98a3b3;--line:#2c3541;--accent:#6aa6ff;--pass:#5fd38a;--passbg:#183225;--fail:#ff8a80;--failbg:#3a1c1a;--block:#f2c46b;--blockbg:#3a2e14;--extra:#b9a2ff;--extrabg:#2a2347;--code:#10141a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:1280px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:0 16px 40px}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:24px}
+.tile.p b{color:var(--pass)}.tile.f b{color:var(--fail)}.tile.b b{color:var(--block)}.tile.x b{color:var(--extra)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.bars .row{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:4px 0}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.bar .p{background:var(--pass)}.bar .f{background:var(--fail)}.bar .b{background:var(--block)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:sticky;top:0;background:var(--panel)}
+tr.case{cursor:pointer}
+tr.case:hover{background:var(--code)}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.PASS{background:var(--passbg);color:var(--pass)}.badge.FAIL{background:var(--failbg);color:var(--fail)}.badge.BLOCKED{background:var(--blockbg);color:var(--block)}.badge.NOTRUN{background:var(--code);color:var(--mute)}.badge.EXTRA{background:var(--extrabg);color:var(--extra)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;color:var(--mute);margin-right:4px}
+.detail td{background:var(--code)}
+.detail dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:4px 12px}
+.detail dt{color:var(--mute)}
+.detail dd{margin:0;word-break:break-word}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel)}
+.card h3{margin:0 0 6px;font-size:15px}
+.sev{font-weight:700}.sev.High{color:var(--fail)}.sev.Medium{color:var(--block)}.sev.Low{color:var(--mute)}
+.muted{color:var(--mute)}
+.scroll{overflow:auto}
+.note{border-left:3px solid var(--accent);padding:6px 10px;background:var(--code);margin:8px 0}
+@media (max-width:640px){.bars .row{grid-template-columns:100px 1fr 70px}.detail dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>OmanAirV17 Reissue &ndash; Test Execution &amp; Audit</h1>
+    <div class="sub" id="meta"></div>
+  </div>
+  <div><button id="themeBtn" type="button">Toggle theme</button></div>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+  <div class="panel bars"><b>Results by category</b><div id="bars"></div></div>
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+</main>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function () {
+  "use strict";
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById("data").textContent); } catch (e) { document.getElementById("view").textContent = "Report data could not be read: " + e.message; return; }
+  var TABS = [["cases", "Test cases"], ["bugs", "Candidate bugs"], ["obs", "Observations"], ["twox", "2-exchange check"], ["pnr", "PNR cleanup"]];
+  var st = { tab: "cases", status: "ALL", category: "ALL", scope: "active", q: "", open: {} };
+
+  function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function el(id) { return document.getElementById(id); }
+  function badge(s) { var k = String(s).replace(/\s+/g, ""); return '<span class="badge ' + esc(k) + '">' + esc(s) + "</span>"; }
+
+  // theme
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("reissue-theme"); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) { /* storage unavailable */ }
+  el("themeBtn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("reissue-theme", next); } catch (e) { /* ignore */ }
+  });
+
+  el("meta").textContent = DATA.meta.host + " | supplier " + DATA.meta.supplier + " / selector " + DATA.meta.selector + " | run " + DATA.meta.runDate + " | " + DATA.meta.note;
+
+  var active = DATA.cases.filter(function (c) { return c.scope === "active"; });
+  function count(list, s) { return list.filter(function (c) { return c.status === s; }).length; }
+  el("tiles").innerHTML =
+    '<div class="tile"><b>' + active.length + '</b>Active cases</div>' +
+    '<div class="tile p"><b>' + count(active, "PASS") + '</b>Passed</div>' +
+    '<div class="tile f"><b>' + count(active, "FAIL") + '</b>Failed</div>' +
+    '<div class="tile b"><b>' + count(active, "BLOCKED") + '</b>Blocked</div>' +
+    '<div class="tile x"><b>' + DATA.bugs.length + '</b>Candidate bugs / questions</div>' +
+    '<div class="tile"><b>' + DATA.pnrs.length + '</b>PNRs created</div>' +
+    '<div class="tile"><b>' + DATA.pnrs.filter(function (p) { return p.voided; }).length + '/' + DATA.pnrs.length + '</b>Voided / cancelled</div>';
+
+  var cats = {};
+  active.forEach(function (c) { var k = c.category; cats[k] = cats[k] || { PASS: 0, FAIL: 0, BLOCKED: 0, n: 0 }; cats[k][c.status] = (cats[k][c.status] || 0) + 1; cats[k].n++; });
+  el("bars").innerHTML = Object.keys(cats).sort().map(function (k) {
+    var v = cats[k], w = function (x) { return (100 * x / v.n).toFixed(1) + "%"; };
+    return '<div class="row"><span>' + esc(k) + '</span><div class="bar"><i class="p" style="width:' + w(v.PASS) + '"></i><i class="f" style="width:' + w(v.FAIL) + '"></i><i class="b" style="width:' + w(v.BLOCKED) + '"></i></div><span class="muted">' + v.PASS + "/" + v.n + " pass</span></div>";
+  }).join("");
+
+  function renderTabs() {
+    el("tabs").innerHTML = TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (st.tab === t[0] ? "on" : "") + '">' + esc(t[1]) + "</button>"; }).join("");
+    Array.prototype.forEach.call(el("tabs").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { st.tab = b.getAttribute("data-tab"); render(); }); });
+  }
+
+  function viewCases() {
+    var catList = Object.keys(cats).sort();
+    var h = '<div class="filters">' +
+      ["ALL", "PASS", "FAIL", "BLOCKED"].map(function (s) { return '<button type="button" data-status="' + s + '" class="' + (st.status === s ? "on" : "") + '">' + s + "</button>"; }).join("") +
+      '<select id="fCat"><option value="ALL">All categories</option>' + catList.map(function (c) { return '<option value="' + esc(c) + '"' + (st.category === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>" +
+      '<select id="fScope"><option value="active"' + (st.scope === "active" ? " selected" : "") + '>Active (176)</option><option value="extra"' + (st.scope === "extra" ? " selected" : "") + '>Extra checks</option><option value="pending"' + (st.scope === "pending" ? " selected" : "") + '>Pending (not run)</option><option value="all"' + (st.scope === "all" ? " selected" : "") + ">All</option></select>" +
+      '<input id="fQ" type="search" placeholder="Search id, title, note" value="' + esc(st.q) + '" style="min-width:220px">' +
+      '<span class="muted" id="fCount"></span></div>';
+    h += '<div class="panel scroll"><table><thead><tr><th>ID</th><th>Category</th><th>Title</th><th>Status</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>';
+    return h;
+  }
+  function visibleCases() {
+    var q = st.q.toLowerCase();
+    return DATA.cases.filter(function (c) {
+      if (st.scope !== "all" && c.scope !== st.scope) return false;
+      if (st.status !== "ALL" && c.status !== st.status) return false;
+      if (st.category !== "ALL" && c.category !== st.category) return false;
+      if (q && (c.id + " " + c.title + " " + c.actual + " " + c.observation).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function fillRows() {
+    var list = visibleCases(), out = [];
+    list.forEach(function (c) {
+      out.push('<tr class="case" data-id="' + esc(c.id) + '"><td><code>' + esc(c.id) + "</code></td><td>" + esc(c.category) + "</td><td>" + esc(c.title) + "</td><td>" + badge(c.status) + "</td><td>" + esc((c.actual || "").slice(0, 140)) + (c.bug ? ' <span class="tag">' + esc(c.bug) + "</span>" : "") + "</td></tr>");
+      if (st.open[c.id]) {
+        out.push('<tr class="detail"><td colspan="5"><dl>' +
+          "<dt>Expected</dt><dd>" + esc(c.expected) + "</dd>" +
+          "<dt>Actual</dt><dd>" + esc(c.actual) + "</dd>" +
+          (c.observation ? "<dt>Observation</dt><dd>" + esc(c.observation) + "</dd>" : "") +
+          "<dt>Source</dt><dd>" + esc(c.source) + " &middot; " + esc(c.spec) + " &middot; priority " + esc(c.priority) + "</dd>" +
+          "<dt>CorrelationIds</dt><dd><code>" + esc((c.cids || []).join(", ") || "n/a") + "</code></dd>" +
+          (c.bug ? "<dt>Candidate bug</dt><dd>" + esc(c.bug) + "</dd>" : "") +
+          "</dl></td></tr>");
+      }
+    });
+    el("rows").innerHTML = out.join("") || '<tr><td colspan="5" class="muted">No cases match the filters.</td></tr>';
+    el("fCount").textContent = list.length + " shown";
+    Array.prototype.forEach.call(el("rows").querySelectorAll("tr.case"), function (r) { r.addEventListener("click", function () { var id = r.getAttribute("data-id"); st.open[id] = !st.open[id]; fillRows(); }); });
+  }
+  function bindCases() {
+    Array.prototype.forEach.call(document.querySelectorAll(".filters button"), function (b) { b.addEventListener("click", function () { st.status = b.getAttribute("data-status"); render(); }); });
+    el("fCat").addEventListener("change", function (e) { st.category = e.target.value; fillRows(); });
+    el("fScope").addEventListener("change", function (e) { st.scope = e.target.value; fillRows(); });
+    el("fQ").addEventListener("input", function (e) { st.q = e.target.value; fillRows(); });
+    fillRows();
+  }
+
+  function viewBugs() {
+    var h = '<div class="note">Drafts only. Nothing has been created in Azure DevOps. Entries typed <b>Bug</b> are failures against a stated rule; entries typed <b>Question</b> failed against an INFERRED expectation and need the owner to confirm the rule first.</div>';
+    DATA.bugs.forEach(function (b) {
+      h += '<div class="card"><h3>' + esc(b.id) + " &middot; " + esc(b.title) + '</h3><div><span class="sev ' + esc(b.severity) + '">' + esc(b.severity) + "</span> &middot; " + esc(b.type) + " &middot; cases " + esc(b.cases.join(", ")) + "</div>" +
+        "<p><b>Flow</b></p><ol>" + b.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+        "<p><b>Expected</b><br>" + esc(b.expected) + "</p><p><b>Actual</b><br>" + esc(b.actual) + "</p>" +
+        '<p class="muted">CorrelationIds: <code>' + esc(b.correlationIds.join(", ")) + "</code><br>Evidence: <code>" + esc(b.evidenceDir) + "</code> (" + esc(b.evidenceFiles.join(", ")) + ")</p></div>";
+    });
+    return h;
+  }
+  function viewObs() {
+    var h = '<div class="note">Behaviours observed while running. These cases did not fail, but the behaviour is worth a decision.</div><div class="panel"><ul>';
+    DATA.observations.forEach(function (o) { h += "<li><b>" + esc(o.title) + "</b> &ndash; " + esc(o.text) + (o.cases ? ' <span class="muted">(' + esc(o.cases) + ")</span>" : "") + "</li>"; });
+    return h + "</ul></div>";
+  }
+  function viewTwox() {
+    var t = DATA.twoExchange;
+    if (!t) return "<p>No data.</p>";
+    var rows = Object.keys(t).map(function (k) { var v = t[k]; return "<tr><td><code>" + esc(k) + "</code></td><td>" + esc(typeof v === "object" ? JSON.stringify(v) : v) + "</td></tr>"; }).join("");
+    return '<div class="note">Approved substitute for EXCHANGE-BND-02 / BND-03: two consecutive exchanges on one PNR (Exchange #1 then Eligibility, Reshop, Reprice, Exchange #2). The 30-minute wait and the 6-exchange run were not executed.</div><div class="panel scroll"><table><tbody>' + rows + "</tbody></table></div>";
+  }
+  function viewPnr() {
+    var rows = DATA.pnrs.map(function (p) {
+      return "<tr><td>" + esc(p.key) + "</td><td><code>" + esc(p.pnr) + "</code></td><td>" + esc(p.purpose) + "</td><td>" + esc(p.pax) + "</td><td>" + esc(p.tickets.join(", ")) + "</td><td>" + badge(p.voided ? "PASS" : "FAIL").replace(">PASS<", ">" + (p.voided ? "Voided" : "ACTIVE") + "<") + "</td><td>" + esc(p.finalStatus) + "</td><td><code>" + esc(p.voidCid || "") + "</code></td></tr>";
+    }).join("");
+    return '<div class="panel scroll"><table><thead><tr><th>Key</th><th>PNR</th><th>Purpose</th><th>Pax</th><th>Tickets</th><th>Status</th><th>Detail</th><th>Void CorrelationId</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function render() {
+    renderTabs();
+    var v = el("view");
+    if (st.tab === "cases") { v.innerHTML = viewCases(); bindCases(); }
+    else if (st.tab === "bugs") v.innerHTML = viewBugs();
+    else if (st.tab === "obs") v.innerHTML = viewObs();
+    else if (st.tab === "twox") v.innerHTML = viewTwox();
+    else v.innerHTML = viewPnr();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

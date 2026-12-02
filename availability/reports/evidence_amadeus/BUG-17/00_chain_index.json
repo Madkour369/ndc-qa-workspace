@@ -1,0 +1,54 @@
+{
+  "bug": "BUG-17",
+  "title": "[Amadeus][V2][Availability] – Intermittent supplier failure is returned as 200 with no flights (round trip LHR-JFK)",
+  "scenarios": [
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-077",
+      "sourceIds": [
+        "SB-SILENT-EMPTY"
+      ],
+      "step": 1,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 17556,
+      "executedAtUtc": "2026-11-17T09:01:22.990Z",
+      "correlationId": "a2c3a703-eb5f-404c-a560-b2e25b8888cb",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "a2c3a703-eb5f-404c-a560-b2e25b8888cb"
+      },
+      "requestFile": "01_Availability_Request.json",
+      "responseFile": "01_Availability_Response.json"
+    },
+    {
+      "scenario": 1,
+      "testCase": "AMA-MST-AV-077",
+      "sourceIds": [
+        "SB-SILENT-EMPTY"
+      ],
+      "step": 2,
+      "endpoint": "Availability",
+      "method": "POST",
+      "url": "https://ndc-integration-stg-ne-9.azurewebsites.net/api/V2/FlightSearch/Availability",
+      "httpStatus": 200,
+      "durationMs": 3663,
+      "executedAtUtc": "2026-11-17T09:09:50.797Z",
+      "correlationId": "171b62db-9f8d-4a8d-b5d6-0b575683e64f",
+      "correlationIdEchoed": true,
+      "requestHeaders": {
+        "x-api-key": "<redacted>",
+        "Client-Id": "NDC-Core",
+        "Content-Type": "application/json",
+        "CorrelationId": "171b62db-9f8d-4a8d-b5d6-0b575683e64f"
+      },
+      "requestFile": "02_Availability_Request.json",
+      "responseFile": "02_Availability_Response.json"
+    }
+  ]
+}
