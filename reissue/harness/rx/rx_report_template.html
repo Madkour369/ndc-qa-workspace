@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="moustafa madkour">
+<title>RiyadhAir Reissue (ne7) - Bug &amp; Execution Report</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2430;--mute:#5d6877;--line:#dde2e9;--accent:#1f5fbf;--pass:#177a3c;--passbg:#e3f4e9;--fail:#b3261e;--failbg:#fbe6e4;--block:#8a5a00;--blockbg:#fff0d2;--extra:#5a3fa0;--extrabg:#ece6fa;--code:#f0f2f5}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1b212a;--ink:#e6eaf0;--mute:#98a3b3;--line:#2c3541;--accent:#6aa6ff;--pass:#5fd38a;--passbg:#183225;--fail:#ff8a80;--failbg:#3a1c1a;--block:#f2c46b;--blockbg:#3a2e14;--extra:#b9a2ff;--extrabg:#2a2347;--code:#10141a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1b212a;--ink:#e6eaf0;--mute:#98a3b3;--line:#2c3541;--accent:#6aa6ff;--pass:#5fd38a;--passbg:#183225;--fail:#ff8a80;--failbg:#3a1c1a;--block:#f2c46b;--blockbg:#3a2e14;--extra:#b9a2ff;--extrabg:#2a2347;--code:#10141a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:1320px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:0 16px 40px}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:26px;line-height:1.2}
+.tile small{display:block;color:var(--mute);font-size:12px}
+.tile.p b{color:var(--pass)}.tile.f b{color:var(--fail)}.tile.b b{color:var(--block)}.tile.x b{color:var(--extra)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.bars .row{display:grid;grid-template-columns:170px 1fr 110px;gap:8px;align-items:center;margin:4px 0}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.bar .p{background:var(--pass)}.bar .f{background:var(--fail)}.bar .b{background:var(--block)}
+.legend{font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:sticky;top:0;background:var(--panel)}
+tr.row{cursor:pointer}
+tr.row:hover{background:var(--code)}
+.badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.PASS{background:var(--passbg);color:var(--pass)}.badge.FAIL,.badge.SPEC{background:var(--failbg);color:var(--fail)}.badge.BLOCKED{background:var(--blockbg);color:var(--block)}.badge.INFERRED{background:var(--extrabg);color:var(--extra)}.badge.NA{background:var(--code);color:var(--mute)}.badge.RESOLVED{background:var(--passbg);color:var(--pass);outline:1px dashed var(--pass)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;color:var(--mute);margin:0 4px 2px 0}
+a.tag{color:var(--accent);text-decoration:none}
+.detail>td{background:var(--code)}
+.detail dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:6px 12px}
+.detail dt{color:var(--mute)}
+.detail dd{margin:0;word-break:break-word}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:4px 0;max-height:420px}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:var(--panel)}
+details summary{cursor:pointer;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sev{font-weight:700}.sev.Critical,.sev.High{color:var(--fail)}.sev.Medium{color:var(--block)}.sev.Low{color:var(--mute)}
+.muted{color:var(--mute)}
+.scroll{overflow:auto}
+.note{border-left:3px solid var(--accent);padding:6px 10px;background:var(--code);margin:8px 0}
+footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font-size:12px}
+@media (max-width:760px){.bars .row{grid-template-columns:110px 1fr 80px}.detail dl{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+@media print{.tabs,.filters,#themeBtn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>RiyadhAir / KSA Reissue on ne7 &ndash; Bug &amp; Execution Report</h1>
+    <div class="sub" id="meta"></div>
+  </div>
+  <div><button id="themeBtn" type="button">Toggle theme</button></div>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+  <div class="panel bars"><b>Results by area</b><div id="bars"></div><div class="legend"><i style="background:var(--pass)"></i>Pass<i style="background:var(--fail)"></i>Fail<i style="background:var(--block)"></i>Blocked</div></div>
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+</main>
+<footer id="foot"></footer>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function () {
+  "use strict";
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById("data").textContent); } catch (e) { document.getElementById("view").textContent = "Report data could not be read: " + e.message; return; }
+  var TABS = [["bugs", "Bugs & questions (" + DATA.bugs.length + ")"], ["matrix", "Route matrix coverage"], ["cases", "All cases (" + DATA.cases.length + ")"], ["pnr", "PNR cleanup (" + DATA.pnrs.length + ")"]];
+  var st = { tab: "bugs", cls: "ALL", sev: "ALL", q: "", open: {}, cStatus: "ALL", cSet: "ALL", cq: "", cOpen: {} };
+
+  function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function el(id) { return document.getElementById(id); }
+  function badge(s, label) { var k = String(s || "NA").replace(/\s+/g, ""); return '<span class="badge ' + esc(k) + '">' + esc(label || s || "n/a") + "</span>"; }
+  function each(sel, root, fn) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+  function pretty(s) { if (!s) return ""; try { return JSON.stringify(JSON.parse(s), null, 2); } catch (e) { return String(s); } }
+
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("rx-report-theme"); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) { /* storage unavailable */ }
+  el("themeBtn").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("rx-report-theme", next); } catch (e) { /* ignore */ }
+  });
+
+  var M = DATA.meta;
+  el("meta").innerHTML = esc(M.host) + " &middot; supplier " + esc(M.supplier) + " / selector " + esc(M.selector) + " &middot; run " + esc(M.runDate) + " &middot; author <b>" + esc(M.author) + "</b>";
+  el("foot").innerHTML = esc(M.note) + "<br>Generated " + esc(M.generated) + " &middot; authored by " + esc(M.author) + ".";
+
+  var K = DATA.kpi;
+  el("tiles").innerHTML =
+    '<div class="tile"><b>' + K.executed + '</b>Total executed<small>' + K.suite + ' suite + ' + K.edge + ' RX-EDGE + ' + K.life + ' TC-LIFE; ' + K.pending + ' pending (not run)</small></div>' +
+    '<div class="tile p"><b>' + K.pass + '</b>Pass<small>' + (100 * K.pass / K.executed).toFixed(1) + '% of executed</small></div>' +
+    '<div class="tile f"><b>' + K.spec + '</b>Spec bugs<small>Notion status New</small></div>' +
+    '<div class="tile x"><b>' + K.inferred + ' / ' + K.blocked + '</b>Inferred / blocked<small>Notion status Need info' + (K.resolved ? '; +' + K.resolved + ' resolved (PASS)' : '') + '</small></div>' +
+    '<div class="tile"><b>' + K.voided + '/' + K.pnrs + '</b>PNRs voided<small>' + (K.pnrs - K.voided) + ' still active</small></div>';
+
+  var areas = {};
+  DATA.cases.forEach(function (c) { var k = c.area; areas[k] = areas[k] || { PASS: 0, FAIL: 0, BLOCKED: 0, n: 0 }; areas[k][c.status] = (areas[k][c.status] || 0) + 1; areas[k].n++; });
+  el("bars").innerHTML = Object.keys(areas).sort().map(function (k) {
+    var v = areas[k], w = function (x) { return (100 * (x || 0) / v.n).toFixed(1) + "%"; };
+    return '<div class="row"><span>' + esc(k) + '</span><div class="bar"><i class="p" style="width:' + w(v.PASS) + '"></i><i class="f" style="width:' + w(v.FAIL) + '"></i><i class="b" style="width:' + w(v.BLOCKED) + '"></i></div><span class="muted">' + v.PASS + "/" + v.n + " pass</span></div>";
+  }).join("");
+
+  function renderTabs() {
+    el("tabs").innerHTML = TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (st.tab === t[0] ? "on" : "") + '">' + esc(t[1]) + "</button>"; }).join("");
+    each("button", el("tabs"), function (b) { b.addEventListener("click", function () { st.tab = b.getAttribute("data-tab"); render(); }); });
+  }
+
+  // ---------- Bugs & questions ----------
+  function bugStatus(b) { return b.cls === "SPEC" ? "FAIL" : b.cls; }
+  function firstErr(b) {
+    var c = b.calls.filter(function (x) { return x.status >= 400; })[0] || b.calls[b.calls.length - 1];
+    if (!c) return "no request sent";
+    return "HTTP " + c.status + (c.errorCode ? " &middot; " + esc(c.errorCode) : "");
+  }
+  function viewBugs() {
+    return '<div class="note"><b>SPEC</b> = failed against a stated rule (Notion status <i>New</i>). <b>INFERRED</b> = failed against an inferred expectation, so it is a Product/Dev question (<i>Need info</i>). <b>BLOCKED</b> = could not be run as written (<i>Need info</i>). <b>RESOLVED</b> = an earlier BLOCKED row that a later run (TC-LIFE) unblocked and that now passes; the Notion row stays <i>Need info</i> until the QC owner closes it. Nothing has been pushed to Azure DevOps. All payloads are masked: no API key, bookingToken, PCC, ticket number or passenger name.</div>' +
+      '<div class="filters">' + ["ALL", "SPEC", "INFERRED", "BLOCKED", "RESOLVED"].map(function (s) { return '<button type="button" data-cls="' + s + '" class="' + (st.cls === s ? "on" : "") + '">' + s + "</button>"; }).join("") +
+      '<select id="fSev"><option value="ALL">All severities</option>' + ["High", "Medium", "Low"].map(function (s) { return '<option' + (st.sev === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select>" +
+      '<input id="fQ" type="search" placeholder="Search RXQC, case, title, correlation id" value="' + esc(st.q) + '" style="min-width:260px">' +
+      '<button type="button" id="expAll">Expand all</button><button type="button" id="colAll">Collapse all</button><span class="muted" id="fCount"></span></div>' +
+      '<div class="panel scroll"><table><thead><tr><th>RXQC</th><th>Class</th><th>Severity</th><th>Test case</th><th>Title</th><th>Step</th><th>HTTP / ErrorCode</th><th>Notion</th></tr></thead><tbody id="bRows"></tbody></table></div>';
+  }
+  function visibleBugs() {
+    var q = st.q.toLowerCase();
+    return DATA.bugs.filter(function (b) {
+      if (st.cls !== "ALL" && b.cls !== st.cls) return false;
+      if (st.sev !== "ALL" && b.severity !== st.sev) return false;
+      if (q && [b.rxqc, b.caseId, b.title, b.route, b.pnr, b.calls.map(function (c) { return c.cid + " " + c.errorCode; }).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function bugDetail(b) {
+    var calls = b.calls.map(function (c, i) {
+      return '<details><summary>' + (i + 1) + ". " + esc(c.endpoint) + " &middot; HTTP " + esc(c.status) + (c.errorCode ? " &middot; " + esc(c.errorCode) : "") + ' &middot; <code>' + esc(c.cid) + "</code></summary>" +
+        (c.context ? '<div class="muted">Context: ' + esc(c.context) + "</div>" : "") +
+        '<div class="pair"><div><b>Request (masked)</b><pre>' + esc(pretty(c.req)) + '</pre></div><div><b>Response (masked)</b><pre>' + esc(pretty(c.res)) + "</pre></div></div>" +
+        '<div class="muted">Evidence: ' + c.files.map(function (f) { return "<code>" + esc(f) + "</code>"; }).join(", ") + "</div></details>";
+    }).join("");
+    return '<tr class="detail"><td colspan="8"><dl>' +
+      "<dt>Route / itinerary</dt><dd>" + esc(b.route || "n/a") + (b.pnr ? " &middot; PNR <code>" + esc(b.pnr) + "</code>" : "") + "</dd>" +
+      "<dt>Type</dt><dd>" + esc(b.type) + "</dd>" +
+      "<dt>Steps to reproduce</dt><dd><pre>" + esc(b.steps) + "</pre></dd>" +
+      "<dt>Expected</dt><dd>" + esc(b.expected) + "</dd>" +
+      "<dt>Actual</dt><dd><pre>" + esc(b.actual) + "</pre></dd>" +
+      "<dt>Correlation IDs</dt><dd>" + (b.calls.length ? b.calls.map(function (c) { return "<code>" + esc(c.cid) + "</code>"; }).join("<br>") : "n/a (no request sent)") + "</dd>" +
+      "<dt>Payloads</dt><dd>" + (calls || '<span class="muted">No request was sent for this case.</span>') + "</dd>" +
+      "<dt>Evidence folder</dt><dd><code>" + esc(b.evidenceDir) + "</code></dd>" +
+      "<dt>Notion</dt><dd>" + (b.notionUrl ? '<a class="tag" href="' + esc(b.notionUrl) + '" target="_blank" rel="noopener">' + esc(b.rxqc) + " (" + esc(b.notionStatus) + ")</a>" : "not logged") + " &middot; Azure Bug: not created</dd>" +
+      "</dl></td></tr>";
+  }
+  function fillBugs() {
+    var list = visibleBugs(), out = [];
+    list.forEach(function (b) {
+      out.push('<tr class="row" data-id="' + esc(b.caseId) + '"><td><b>' + esc(b.rxqc || "-") + "</b></td><td>" + badge(b.cls) + '</td><td><span class="sev ' + esc(b.severity) + '">' + esc(b.severity) + "</span></td><td><code>" + esc(b.caseId) + "</code></td><td>" + esc(b.title) + "</td><td>" + esc(b.step) + "</td><td>" + firstErr(b) + "</td><td>" + esc(b.notionStatus) + "</td></tr>");
+      if (st.open[b.caseId]) out.push(bugDetail(b));
+    });
+    el("bRows").innerHTML = out.join("") || '<tr><td colspan="8" class="muted">No items match the filters.</td></tr>';
+    el("fCount").textContent = list.length + " shown";
+    each("tr.row", el("bRows"), function (r) { r.addEventListener("click", function () { var id = r.getAttribute("data-id"); st.open[id] = !st.open[id]; fillBugs(); }); });
+  }
+  function bindBugs() {
+    each(".filters button[data-cls]", null, function (b) { b.addEventListener("click", function () { st.cls = b.getAttribute("data-cls"); render(); }); });
+    el("fSev").addEventListener("change", function (e) { st.sev = e.target.value; fillBugs(); });
+    el("fQ").addEventListener("input", function (e) { st.q = e.target.value; fillBugs(); });
+    el("expAll").addEventListener("click", function () { visibleBugs().forEach(function (b) { st.open[b.caseId] = true; }); fillBugs(); });
+    el("colAll").addEventListener("click", function () { st.open = {}; fillBugs(); });
+    fillBugs();
+  }
+
+  // ---------- Route matrix ----------
+  var byId = {}; DATA.cases.forEach(function (c) { byId[c.id] = c; });
+  var bugBy = {}; DATA.bugs.forEach(function (b) { bugBy[b.caseId] = b; });
+  function caseChip(id) {
+    var c = byId[id], s = c ? c.status : "NA", b = bugBy[id];
+    return '<span class="tag" title="' + esc(c ? c.note : "") + '">' + esc(id) + " " + badge(c && c.cls === "INFERRED" ? "INFERRED" : s, s) + (b && b.rxqc ? " " + esc(b.rxqc) : "") + "</span>";
+  }
+  function viewMatrix() {
+    var rows = DATA.matrix.map(function (m) {
+      var st2 = m.cases.map(function (id) { return byId[id] ? byId[id].status : "NA"; });
+      var verdict = m.verdict || (st2.indexOf("FAIL") >= 0 ? "FAIL" : st2.indexOf("BLOCKED") >= 0 ? "BLOCKED" : st2.every(function (x) { return x === "PASS"; }) ? "PASS" : "NA");
+      return "<tr><td><b>" + esc(m.route) + "</b><div class=\"muted\">" + esc(m.booking) + "</div></td><td>" + esc(m.change) + "</td><td>" + m.cases.map(caseChip).join("") + "</td><td>" + badge(verdict) + "</td><td>" + esc(m.finding) + "</td></tr>";
+    }).join("");
+    return '<div class="note">Coverage of itinerary shapes and change types on ne7 (RiyadhAir, KSA). Hover a case chip for its result note. RT and multi-city bookings cannot be reissued yet: every Reshop on them returns 409 NDC-INT-UNC-Z9999 BUSINESS_CONFLICT.</div>' +
+      '<div class="panel scroll"><table><thead><tr><th>Itinerary</th><th>Change</th><th>Cases</th><th>Coverage</th><th>Finding</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  // ---------- All cases ----------
+  function viewCases() {
+    return '<div class="filters">' + ["ALL", "PASS", "FAIL", "BLOCKED"].map(function (s) { return '<button type="button" data-st="' + s + '" class="' + (st.cStatus === s ? "on" : "") + '">' + s + "</button>"; }).join("") +
+      '<select id="cSet"><option value="ALL">All sets</option><option value="Suite"' + (st.cSet === "Suite" ? " selected" : "") + '>Suite only</option><option value="RX-EDGE"' + (st.cSet === "RX-EDGE" ? " selected" : "") + '>RX-EDGE only</option><option value="TC-LIFE"' + (st.cSet === "TC-LIFE" ? " selected" : "") + ">TC-LIFE only</option></select>" +
+      '<input id="cQ" type="search" placeholder="Search id, title, note" value="' + esc(st.cq) + '" style="min-width:240px"><span class="muted" id="cCount"></span></div>' +
+      '<div class="panel scroll"><table><thead><tr><th>ID</th><th>Set</th><th>Area</th><th>Title</th><th>Result</th><th>Note</th></tr></thead><tbody id="cRows"></tbody></table></div>';
+  }
+  function fillCases() {
+    var q = st.cq.toLowerCase();
+    var list = DATA.cases.filter(function (c) {
+      if (st.cStatus !== "ALL" && c.status !== st.cStatus) return false;
+      if (st.cSet !== "ALL" && c.set !== st.cSet) return false;
+      if (q && (c.id + " " + c.title + " " + c.note).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    el("cRows").innerHTML = list.map(function (c) {
+      var b = bugBy[c.id];
+      return '<tr class="row" data-id="' + esc(c.id) + '"><td><code>' + esc(c.id) + "</code></td><td>" + esc(c.set) + "</td><td>" + esc(c.area) + "</td><td>" + esc(c.title) + "</td><td>" + badge(c.status) + (c.cls ? " " + badge(c.cls) : "") + (b && b.rxqc ? ' <span class="tag">' + esc(b.rxqc) + "</span>" : "") + "</td><td>" + esc(st.cOpen[c.id] ? c.note : c.note.slice(0, 160) + (c.note.length > 160 ? " ..." : "")) + "</td></tr>";
+    }).join("") || '<tr><td colspan="6" class="muted">No cases match the filters.</td></tr>';
+    el("cCount").textContent = list.length + " shown (click a row for the full note)";
+    each("tr.row", el("cRows"), function (r) { r.addEventListener("click", function () { var id = r.getAttribute("data-id"); st.cOpen[id] = !st.cOpen[id]; fillCases(); }); });
+  }
+  function bindCases() {
+    each(".filters button[data-st]", null, function (b) { b.addEventListener("click", function () { st.cStatus = b.getAttribute("data-st"); render(); }); });
+    el("cSet").addEventListener("change", function (e) { st.cSet = e.target.value; fillCases(); });
+    el("cQ").addEventListener("input", function (e) { st.cq = e.target.value; fillCases(); });
+    fillCases();
+  }
+
+  // ---------- PNR cleanup ----------
+  function viewPnr() {
+    var rows = DATA.pnrs.map(function (p) {
+      return "<tr><td>" + esc(p.key) + "</td><td><code>" + esc(p.pnr) + "</code></td><td>" + esc(p.routeType) + "<div class=\"muted\">" + esc(p.itinerary) + "</div></td><td>" + esc(p.pax) + "</td><td>" + esc(p.purpose) + "</td><td>" + esc(p.tickets) + "</td><td>" + badge(p.voided ? "PASS" : "FAIL", p.voided ? "Voided" : "ACTIVE") + '<div class="muted">' + esc(p.voidStatus) + "</div></td><td><code>" + esc(p.voidCid) + "</code></td></tr>";
+    }).join("");
+    return '<div class="note">Every PNR created in this run was voided (or the hold cancelled) on the same day. Ticket numbers are not shown. Void returns ticketStatus "Refunded" and a later Retrieve returns 409 NDC-INT-BYP-A0008: see RXQC-3.</div>' +
+      '<div class="panel scroll"><table><thead><tr><th>Key</th><th>PNR</th><th>Itinerary</th><th>Pax</th><th>Purpose</th><th>Tickets</th><th>Cleanup</th><th>Void CorrelationId</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function render() {
+    renderTabs();
+    var v = el("view");
+    if (st.tab === "bugs") { v.innerHTML = viewBugs(); bindBugs(); }
+    else if (st.tab === "matrix") v.innerHTML = viewMatrix();
+    else if (st.tab === "cases") { v.innerHTML = viewCases(); bindCases(); }
+    else v.innerHTML = viewPnr();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

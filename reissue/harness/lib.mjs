@@ -1,30 +1,84 @@
-﻿// Reissue test harness core. The API key is read from process.env.NDC_API_KEY at runtime ONLY.
-// It is never written to disk: call records store the request body and non-secret headers only.
+// Reissue test harness core. The API key is read at runtime ONLY, from NDC_API_KEY or from a key file outside the
+// workspace (NDC_KEY_FILE, default %USERPROFILE%\.ndc\ne9.key). It is never written to disk: call records store the
+// request body and non-secret headers only, and mask() strips it from anything saved.
+// Target defaults (2026-12-02 run): ne7 App Service (ne9 returned Azure 503), RiyadhAir / KSA.
+// Override with NDC_BASE, NDC_SUPPLIER, NDC_SELECTOR. The same key file is used for ne7 unless NDC_KEY_FILE is set.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
-export const BASE = 'https://ndc-supplier-integration-uat.azurewebsites.net/';
-export const SUPPLIER = 'OmanAirV17';
-export const SELECTOR = 'EGY';
+export const BASE = (process.env.NDC_BASE || 'https://ndc-integration-stg-ne-7.azurewebsites.net/').replace(/\/?$/, '/');
+// Short environment tag from the host (ne-7 -> ne7), used for evidence and PNR-log paths: riyadhair-ne7, riyadhair_ne7_pnr_log.md
+export const ENV_TAG = (BASE.match(/-(ne)-(\d+)\./i) || []).slice(1).join('') || new URL(BASE).hostname.split('.')[0];
+export const SUPPLIER = process.env.NDC_SUPPLIER || 'RiyadhAir';
+export const SELECTOR = process.env.NDC_SELECTOR || 'KSA';
 export const SCRATCH = process.env.NDC_SCRATCH || '.';
-const KEY = process.env.NDC_API_KEY;
-if (!KEY) throw new Error('NDC_API_KEY env var missing');
+const KEY_FILE = process.env.NDC_KEY_FILE || path.join(os.homedir(), '.ndc', 'ne9.key');
+const KEY = (process.env.NDC_API_KEY || (fs.existsSync(KEY_FILE) ? fs.readFileSync(KEY_FILE, 'utf8') : '')).trim();
+if (!KEY) throw new Error(`API key missing: set NDC_API_KEY or create ${KEY_FILE}`);
 
 export const calls = []; // every call, in order
 let currentCase = null;
 export const setCase = (id) => { currentCase = id; };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-export function mask(obj) {
-  // Masks secrets inside saved evidence.
-  const s = JSON.stringify(obj, (k, v) => {
-    if (typeof v === 'string' && /^(bookingToken)$/.test(k)) return v.length > 12 ? v.slice(0, 6) + '…<masked>' : '<masked>';
-    if (/^(x-api-key|apiKey|password|pcc)$/i.test(k)) return '<masked>';
-    return v;
-  });
-  return JSON.parse(s ?? 'null');
+// ---- Masking (applied to every saved call record, evidence file and Notion text) ----
+// Masks: API key, bookingToken, PCC / agent / agency identifiers and passwords, ticket numbers, passenger names and
+// travel-document numbers. Literal values seen at runtime (tokens, ticket numbers, names) are also replaced wherever they
+// appear inside other strings, e.g. raw supplier SOAP/XML echoed in an error body.
+const literals = new Map(); // value -> replacement
+export function registerSecret(value, label) {
+  if (typeof value !== 'string' || value.trim().length < 3) return;
+  literals.set(value.trim(), `<${label}>`);
 }
+registerSecret(KEY, 'masked-api-key');
+const KEY_MASK = /^(x-api-key|apiKey|api_key|password|pwd|agtpwd|pcc|pseudoCityCode|agentId|agencyId|agentUser|agentSine|authorization|documentNumber)$/i;
+const NAME_KEYS = /^(first|middle|last|firstName|middleName|lastName|givenName|surName|surname|fullName|passengerName|paxName)$/i;
+const TICKET_KEYS = /^(ticketNumber|ticketNo|eTicketNumber|documentNo|originalTicketNumber|newTicketNumber|emdTicketNumber|connectedTicketNumber|emdNumber|documentNumberEmd)$/i;
+const INLINE_SECRET = /((?:pcc|pseudoCityCode|PseudoCityCode|agentId|AgentID|agencyId|AgencyID|AgentSine|agtpwd|pwd|password|[\s<]u|[\s<]p)\s*(?:=|:)\s*["']?)([^"'\s<>,}]+)/g;
+const TICKET_IN_TEXT = /\b\d{3}-?\d{10}\b/g; // 13-digit e-ticket numbers (3-digit airline prefix + 10)
+
+function collect(o, parentKey) { // first pass: learn literal values that must be hidden everywhere
+  if (Array.isArray(o)) { o.forEach(x => collect(x, parentKey)); return; }
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) {
+    if (/^(tickets|emdTickets)$/i.test(parentKey || '') && /^\d{6,}$/.test(k)) registerSecret(k, 'ticket');
+    if (typeof v === 'string') {
+      if (/^bookingToken$/i.test(k)) registerSecret(v, 'masked-bookingToken');
+      else if (TICKET_KEYS.test(k)) registerSecret(v, 'ticket');
+      else if (NAME_KEYS.test(k)) registerSecret(v, 'name');
+    } else collect(v, k);
+  }
+}
+function scrubText(s) {
+  let out = s;
+  for (const [val, rep] of [...literals.entries()].sort((a, b) => b[0].length - a[0].length)) out = out.split(val).join(rep);
+  return out.replace(XML_SENSITIVE, '$1<masked>$4').replace(INLINE_SECRET, '$1<masked>').replace(TICKET_IN_TEXT, '<ticket>');
+}
+// Raw supplier XML (OriginalSupplierRequest/Response): names, contact, agency/org ids, ticket/document numbers.
+// Groups: $1 open tag (with $2 = element name), $3 value, $4 close tag.
+const XML_SENSITIVE = /(<(?:[\w-]+:)?(GivenName|Surname|MiddleName|NamePrefix|OrgID|IATA_Number|AgencyID|PseudoCityID|AgentUserID|EmailAddressText|ContactNumber|PhoneNumberText|TicketNumber|TicketDocNbr|IdentityDocID|BirthDate|OwnerPassword)(?:\s[^>]*)?>)([^<]*)(<\/(?:[\w-]+:)?\2>)/g;
+export function mask(obj) {
+  collect(obj);
+  const walk = (o, parentKey) => {
+    if (Array.isArray(o)) return o.map(x => walk(x, parentKey));
+    if (typeof o === 'string') return scrubText(o);
+    if (!o || typeof o !== 'object') return o;
+    const out = {};
+    let i = 0;
+    for (const [k, v] of Object.entries(o)) {
+      const key = (/^(tickets|emdTickets)$/i.test(parentKey || '') && /^\d{6,}$/.test(k)) ? `<ticket-${++i}>` : scrubText(k);
+      if (KEY_MASK.test(k)) out[key] = v == null || v === '' ? v : '<masked>';
+      else if (/^bookingToken$/i.test(k)) out[key] = v == null || v === '' ? v : '<masked-bookingToken>';
+      else if ((NAME_KEYS.test(k) || TICKET_KEYS.test(k)) && typeof v === 'string' && v) out[key] = NAME_KEYS.test(k) ? '<name>' : '<ticket>';
+      else out[key] = walk(v, k);
+    }
+    return out;
+  };
+  return walk(obj);
+}
+export const maskText = (s) => scrubText(String(s)); // for Notion text and reports
 
 export async function call(method, route, body, opts = {}) {
   const cid = opts.correlationId || crypto.randomUUID();
@@ -71,7 +125,13 @@ export const reprice = (b, o) => call('POST', 'api/v2/Reissue/Reprice', base(b),
 export const exchange = (b, o) => call('POST', 'api/v2/Reissue/Exchange', base(b), o);
 
 // ---- Dates ----
-export const TODAY = new Date(Date.UTC(2026, 10, 29)); // run date 2026-11-29
+// Run date = today (UTC midnight), so every dplus(n) is a future date on the day the run happens.
+// Pin it with NDC_RUN_DATE=YYYY-MM-DD to re-run a staged block with the same dates.
+export const TODAY = (() => {
+  const pinned = process.env.NDC_RUN_DATE;
+  if (pinned) return new Date(pinned + 'T00:00:00Z');
+  const n = new Date(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()));
+})();
 export const dplus = (n) => new Date(TODAY.getTime() + n * 86400000).toISOString().slice(0, 10) + 'T00:00:00';
 
 // ---- Passengers (mirrors the Postman collection builder) ----
@@ -149,9 +209,10 @@ export async function voidBooking(bk) {
 }
 
 // ---- Persistent state between staged runs (runtime data only; never contains the API key) ----
-export const STATE_FILE = process.env.NDC_STATE || 'state.json';
-export function loadState() { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { return { bookings: {}, results: {}, callsIndex: [] }; } }
-export function saveState(st) { fs.writeFileSync(STATE_FILE, JSON.stringify(st, null, 1)); }
+// Resolved at call time (not import time) so a caller can set NDC_STATE after importing this module.
+const stateFile = () => process.env.NDC_STATE || 'state.json';
+export function loadState() { try { return JSON.parse(fs.readFileSync(stateFile(), 'utf8')); } catch { return { bookings: {}, results: {}, callsIndex: [] }; } }
+export function saveState(st) { fs.writeFileSync(stateFile(), JSON.stringify(st, null, 1)); }
 // results: id -> {status, note, cids:[...], evidence:[call refs]}
 export function result(st, id, status, note, extra = {}) {
   st.results[id] = { id, status, note, ...extra, cids: extra.cids || [...new Set(calls.filter(c => c.case === id).map(c => c.correlationId))] };

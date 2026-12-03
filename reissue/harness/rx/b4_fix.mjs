@@ -1,0 +1,14 @@
+﻿import fs from 'node:fs';
+import { st, PASS, FAIL, runCase, save } from './cfg.mjs';
+const log = fs.readFileSync(process.env.NDC_LOG, 'utf8').trim().split('\n').map(l => JSON.parse(l));
+const grade = (caseId) => { const calls = log.filter(c => c.case === caseId); const v = calls.find(c => c.route.endsWith('FlightBooking/Void')); const r = calls.filter(c => c.route.endsWith('FlightBooking/Retrieve')).pop();
+  const vs = (v?.res?.voidedTickets || []).map(t => t.ticketStatus); const retrShows = r?.status === 200 && Object.values(r.res?.tickets || {}).every(t => t.ticketStatus === 'Voided');
+  const ok = v?.status === 200 && v.res?.voided === true && ((vs.length && vs.every(s => s === 'Voided')) || retrShows);
+  const detail = `Void HTTP ${v?.status} voided=${v?.res?.voided}; voidedTickets[].ticketStatus = ${JSON.stringify(vs)} (expected "Voided"); Retrieve after Void: HTTP ${r?.status} ${r?.status === 200 ? 'ticket statuses ' + Object.values(r.res.tickets || {}).map(t => t.ticketStatus) : `${r?.res?.ErrorCode} "${r?.res?.ErrorMessage}" ${JSON.stringify(r?.res?.Context)}`}; Void CorrelationId ${v?.correlationId}, Retrieve CorrelationId ${r?.correlationId}`;
+  return { ok, detail, ev: [v, r].filter(Boolean) }; };
+const g3 = grade('TC-REISSUE-REG-03');
+await runCase(st, 'TC-REISSUE-REG-03', async () => g3.ok ? PASS(g3.detail) : FAIL(`never-reissued ticket: Void returns 200 but the ticket is reported as "Refunded", and Retrieve does not show voided tickets. ${g3.detail}`, { ev: g3.ev }));
+const g2 = grade('TC-EXCHANGE-INT-02');
+await runCase(st, 'TC-EXCHANGE-INT-02', async () => g2.ok ? PASS(g2.detail) : FAIL(`reissued ticket: Void 200 but not shown as voided. ${g2.detail}`, { ev: g2.ev, inferred: true }));
+await runCase(st, 'FLOW-V2-RI-07', async () => g2.ok ? PASS(g2.detail) : FAIL(`reissue -> Void: Void 200 but the final Retrieve does not show the reissued tickets voided. ${g2.detail}`, { ev: g2.ev, inferred: true }));
+save();
