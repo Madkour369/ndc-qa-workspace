@@ -83,7 +83,8 @@ Result: 34/34 PNRs voided; every RXQC-2..27 page has a `[Retest 2026-12-04 on ne
 and 26,27 (SeatAfterHold seat service) -> Closed, banner "✅ [CLOSED - Outside Reissue Scope (Booking/Void/Seat service)]";
 RXQC-21 (AegeanV21) and 22 (AJet) were first moved back to New, then (user, 2026-12-05) **Closed**: current testing scope
 is strictly RiyadhAir (RX) only; banner "✅ [CLOSED - Outside Current Scope (RiyadhAir-only testing) | 2026-12-05]".
-No row has Status = Out of scope any more.
+No row has Status = Out of scope any more. RXQC-28 (ne7 reissue 409) **Closed** by the user on 2026-12-05: "Not a code
+bug; verified working end-to-end on ne5" (ne7 itself still returned the 409 at the last check, 2026-12-04).
 `build_html_ne5.mjs` maps these in `STATUS_20261205` for the report. New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
 decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: ne5 rows use `ne9` + `[Env: ne5]` in the title.
 
