@@ -1,0 +1,29 @@
+{
+ "note": "New ne5 findings logged to Notion QC Bugs on 2026-12-04/05 (Environment=ne9 because the select has no ne5 option; title starts with [Env: ne5]; Azure Bug blank).",
+ "items": [
+  {
+   "caseId": "NE5-MC-SCOPE", "rxqc": "RXQC-32", "notionUrl": "https://app.notion.com/p/42c02e1b8718818d9a5af9e754550839", "notionStatus": "Need info", "bodyAppended": true,
+   "cls": "INFERRED", "result": "FAIL", "severity": "Low", "type": "Response field", "step": "Reprice", "pnr": "YEPGZ9",
+   "title": "[Env: ne5] [Reprice] Multi-city single-leg reissue: Reshop/Reprice selectedOffer.priceDetails cover only the changed journey while Exchange/Retrieve cover the whole order",
+   "route": "ne5 retest 2026-12-04 (RiyadhAir KSA), RXQC-15/16 chains",
+   "steps": "[Env: ne5] [INFERRED] Fresh 2-leg multi-city booking per case (YEPGZ9 leg 2 changed, RUSBBA leg 1 changed); Eligibility; Reshop with only the changed leg; Reprice; Exchange; Retrieve. Both PNRs voided the same day.",
+   "expected": "[Env: ne5] [INFERRED] Reprice priceDetails describe the same scope as Exchange/Retrieve (whole new order), or the response states they cover only the repriced journey.",
+   "actual": "[Env: ne5] [INFERRED] YEPGZ9: Reprice total 1004 SAR vs Exchange 1564.9 SAR; RUSBBA: 560.81 vs 1155.81 SAR. Amount charged equal (609 / 114.91 SAR) and modifyPrice reconciles against the whole order.",
+   "note": "",
+   "cids": ["2363173f-d31a-40e4-a14c-49dd5eda0c1c", "8f2c3dd5-7984-484e-a4c8-431eb99b92f8", "bea0a51f-adad-4e9b-aef3-11a35c27f64c", "737772e7-7abc-43c9-bccd-b2bd88446e58"],
+   "evidenceDir": "reissue/evidence/riyadhair-ne5/retest-2026-12-04/"
+  },
+  {
+   "caseId": "NE5-YQ-CREDIT", "rxqc": "RXQC-33", "notionUrl": "https://app.notion.com/p/42c02e1b871881cb8f90f3d13831d62a", "notionStatus": "Need info", "bodyAppended": true,
+   "cls": "INFERRED", "result": "FAIL", "severity": "Medium", "type": "Pricing / Money", "step": "Reprice", "pnr": "SZFA1J",
+   "title": "[Env: ne5] [Reprice] modifyPrice does not credit a lower YQ (YQ difference = 0) while lower K7/T2 are credited",
+   "route": "ne5 retest 2026-12-04 (RiyadhAir KSA), RXQC-14 and RXQC-13 chains",
+   "steps": "[Env: ne5] [INFERRED] SZFA1J: fresh 1 ADT Business RUH-JED, Reshop D+44 Economy, Reprice, Exchange. 96X47Q: fresh connecting mixed-pax booking, Reshop 2nd segment only, Reprice, Exchange. Compare per-code taxes original vs new vs modifyPrice. Both PNRs voided the same day.",
+   "expected": "[Env: ne5] [INFERRED] modifyPrice per code = new - original for every code including YQ; taxDifference = new tax - original tax; or the response states that YQ is non-refundable.",
+   "actual": "[Env: ne5] [INFERRED] SZFA1J: YQ 180 -> 60 but modifyPrice YQ 0 (K7 -79.1 credited); taxDifference -79.1 instead of -199.1; payable without penalty 40.9 SAR instead of a -79.1 SAR residual (totalPayable 500.9 SAR). 96X47Q: YQ 303 -> 300 not credited (T2 -15 credited); taxDifference 240 instead of 237.",
+   "note": "May be a carrier rule (YQ non-refundable on downgrade); QC owner / developer to confirm.",
+   "cids": ["a7fec043-5b64-43a5-9ddb-36c542395cfa", "6afc5337-bdaa-4fcc-b336-892361991db7", "75e1ec9f-0ae9-47b0-9824-4268ad65def9", "f0c5c667-b6a4-4182-8c66-89fc3dda9ffd"],
+   "evidenceDir": "reissue/evidence/riyadhair-ne5/retest-2026-12-04/"
+  }
+ ]
+}

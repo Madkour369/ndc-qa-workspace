@@ -103,11 +103,42 @@ const kpi = {
   pass: cnt(cases, c => c.status === 'PASS'), spec: cnt(doc.items, i => i.cls === 'SPEC'), inferred: cnt(doc.items, i => i.cls === 'INFERRED'), blocked: cnt(doc.items, i => i.cls === 'BLOCKED'), resolved: cnt(doc.items, i => i.cls === 'RESOLVED'),
   pnrs: pnrs.length, voided: cnt(pnrs, p => p.voided),
 };
+// ---- Retest 2026-12-04 (masked: reports/riyadhair_ne7_retest_2026-12-04*.json, evidence/.../retest-2026-12-04/) ----
+const RT_DIR = path.join(WS, 'evidence', 'riyadhair-ne7', 'retest-2026-12-04');
+const retestDoc = JSON.parse(fs.readFileSync(path.join(REP, 'riyadhair_ne7_retest_2026-12-04.json'), 'utf8'));
+const retestNotion = JSON.parse(fs.readFileSync(path.join(REP, 'riyadhair_ne7_retest_2026-12-04_notion.json'), 'utf8'));
+const rtCalls = {};
+for (const line of fs.readFileSync(path.join(RT_DIR, 'calls.masked.jsonl'), 'utf8').split('\n')) if (line.trim()) { const c = JSON.parse(line); rtCalls[c.correlationId] ||= c; }
+const clip = (o) => { const s = JSON.stringify(o ?? null); return s.length > 6000 ? s.slice(0, 6000) + ` ... [${s.length - 6000} chars omitted; full masked body in calls.masked.jsonl]` : s; };
+// New Notion rows created on 2026-12-04 (Bug IDs read back from QC Bugs, rows mode).
+const NEW_ROWS = { 'NEW-ENV': ['RXQC-28', '42c02e1b871881f8ad7ac9ba27b88033'], 'NEW-RBD': ['RXQC-29', '42c02e1b87188188abd4f961984afd7f'], 'NEW-REFUND': ['RXQC-30', '42c02e1b871881c48a63d0b11cd03462'], 'NEW-RULES': ['RXQC-31', '42c02e1b87188150bfc6daf221a8665f'] };
+const newItems = retestNotion.newRows.map(r => {
+  const p = r.properties, [rxqc, pid] = NEW_ROWS[r.key];
+  const cids = [...new Set(r.body.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g) || [])].filter(c => rtCalls[c]).slice(0, 4);
+  return {
+    caseId: r.key, cls: p.Status === 'New' ? 'SPEC' : 'INFERRED', result: 'FAIL', title: p.Title, severity: p.Severity, type: p.Type, step: p.Step, pnr: p.PNR,
+    route: 'Retest 2026-12-04 (ne7, RiyadhAir KSA)', expected: p.Expected, steps: p['Steps to reproduce'], actual: p.Actual, note: '',
+    calls: cids.map(c => { const k = rtCalls[c]; return { endpoint: `${k.method} ${k.route}`, status: k.status, cid: c, errorCode: k.res?.ErrorCode || '', context: k.res?.Context ? JSON.stringify(k.res.Context) : '', req: clip(k.req), res: clip(k.res), files: ['reissue/evidence/riyadhair-ne7/retest-2026-12-04/calls.masked.jsonl'] }; }),
+    evidenceDir: 'reissue/evidence/riyadhair-ne7/retest-2026-12-04/', rxqc, notionUrl: `https://app.notion.com/p/${pid}`, notionStatus: p.Status, bodyAppended: true,
+  };
+});
+const titleOf = Object.fromEntries(doc.items.map(i => [i.rxqc, i.title]));
+const retest = {
+  date: retestDoc.date,
+  intro: 'Retest of RXQC-2..27 on ne7 (RiyadhAir, KSA) on 2026-12-04. Every Reissue call (Eligibility, Reshop, Reprice) returned 409 OperationNotSupported "RiyadhAir does not exists" for every credentialsSelector (RXQC-28, Critical), so the reissue fixes could not be verified: those rows are BLOCKED, not failed. Booking-side calls (Search, FareConfirm, Book, Retrieve, Void) worked. No Notion status was changed; each page has a [Retest 2026-12-04] section for the QC owner.',
+  rows: retestDoc.rows.map(r => ({ ...r, title: titleOf[r.id] || '' }))
+    .concat((retestDoc.extra || []).map(x => ({ id: x.id, title: 'Search-only observation (no PNR)', notionStatus: 'not logged', dev: '', result: x.result, note: x.note, http: x.http || [], cids: x.cids || [] }))),
+};
+const audit = {
+  intro: 'Price and flag reconciliation for every booking and shopping flow of the 2026-12-04 run. Each step checks total = base + tax, the sum of taxes = tax, per-pax rows x count = total, and that segment / price class / baggage refs resolve. Cross checks compare price and flags between steps. Reissue steps (Reshop, Reprice, Exchange) are missing because of RXQC-28.',
+  flows: Object.entries(retestDoc.audit).map(([flow, f]) => ({ flow, steps: f.steps, cross: f.cross, issueCount: f.steps.reduce((n, s) => n + (s.priceIssues || []).length + ((s.flags && s.flags.issues) || []).length, 0) + f.cross.reduce((n, c) => n + c.issues.length, 0) })),
+};
+doc.items.push(...newItems);
 const bugs = [...doc.items].sort((a, b) => Number(a.rxqc.slice(5)) - Number(b.rxqc.slice(5)));
 const data = {
   meta: { host: L.BASE, supplier: L.SUPPLIER, selector: L.SELECTOR, runDate: doc.run?.date || L.TODAY.toISOString().slice(0, 10), author: AUTHOR, generated: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
-    note: 'Scope: active Reissue cases + AC-03 (AC-04 and AC-10 pending, not run), EXTRA-2XCHG, plus 28 RX-EDGE route-matrix cases and the supplier-agnostic TC-LIFE suite (7 cases, TestCases/Integration/Lifecycle_Seat_Ancillary_Reissue.md). Notion QC Bugs rows RXQC-2 to RXQC-27 (Environment ne9, [Env: ne7] prefix); RXQC-18 is resolved (PASS) and can be closed by the QC owner. Nothing pushed to Azure DevOps.' },
-  kpi, bugs, cases, matrix, pnrs,
+    note: 'Scope: active Reissue cases + AC-03 (AC-04 and AC-10 pending, not run), EXTRA-2XCHG, plus 28 RX-EDGE route-matrix cases and the supplier-agnostic TC-LIFE suite (7 cases, TestCases/Integration/Lifecycle_Seat_Ancillary_Reissue.md). Notion QC Bugs rows RXQC-2 to RXQC-27 (Environment ne9, [Env: ne7] prefix); RXQC-18 is resolved (PASS) and can be closed by the QC owner. Retest 2026-12-04: reissue retests blocked by RXQC-28 (ne7 Reissue 409 "RiyadhAir does not exists"); new rows RXQC-28 (New) and RXQC-29..31 (Need info); 3 new PNRs, all voided. Nothing pushed to Azure DevOps.' },
+  kpi, bugs, cases, matrix, pnrs, retest, audit,
 };
 
 // ---- render (JSON is masked again and '<' escaped so it cannot close the script element) ----
@@ -119,7 +150,9 @@ const html = tpl.replace('/*__DATA__*/', () => json);
 // ---- leak scan ----
 const secrets = [];
 const kf = path.join(os.homedir(), '.ndc', 'ne9.key'); if (fs.existsSync(kf)) secrets.push(['api key', fs.readFileSync(kf, 'utf8').trim()]);
-for (const b of Object.values(st.bookings)) {
+const st2Path = path.join(os.homedir(), '.ndc', 'rx_ne7_state_20261204.json'); // 2026-12-04 retest state (separate file)
+const allBookings = [...Object.values(st.bookings), ...(fs.existsSync(st2Path) ? Object.values(JSON.parse(fs.readFileSync(st2Path, 'utf8')).bookings || {}) : [])];
+for (const b of allBookings) {
   if (b.bookingToken) secrets.push(['bookingToken', b.bookingToken]);
   if (b.surName) secrets.push(['surname', b.surName]);
   for (const t of b.tickets || []) if (t.n) secrets.push(['ticket', t.n]);

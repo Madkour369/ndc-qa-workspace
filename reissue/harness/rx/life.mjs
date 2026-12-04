@@ -97,7 +97,8 @@ const money = (o) => { const m = o?.modifyPrice; if (!m) return 'no modifyPrice'
 async function retr(b) { let r; for (let i = 0; i < 3; i++) { r = await L.retrieve(ord(b)); if (r.status === 200 || (r.status === 409 && /cancel/i.test(bodyText(r)))) return r; await sleep(4000); } return r; }
 /** Search -> FareConfirm -> AddPassengerDetails -> [GetAncillary] -> [SeatMap] -> [FareCheck] -> Book|Hold. */
 async function arrange(key, id, { mode = 'Book', seat = false, anc = false, purpose }) {
-  if (st.bookings[key] && !st.bookings[key].voided) throw new Error(`${key} exists and is still active; void it first`);
+  key += E.LIFE_KEY_SUFFIX || ''; // e.g. LIFE05-R17: one fresh PNR per retested bug, each kept as its own row in the PNR log
+  if (st.bookings[key]) throw new Error(`${key} already used by PNR ${st.bookings[key].pnr}; every case books a fresh PNR (set a new LIFE_KEY_SUFFIX)`);
   L.setCase(id);
   const ev = {}; const out = { key, ev };
   const blocked = (step, r, why) => Object.assign(out, { blocked: `${step}: ${why || t(r)} (Correlation ID ${cidOf(r)})`, blockedCall: r });

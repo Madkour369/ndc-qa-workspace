@@ -1,0 +1,2327 @@
+{
+ "date": "2026-12-04",
+ "host": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+ "env": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector",
+ "rows": [
+  {
+   "id": "RXQC-2",
+   "pageId": "42a02e1b871881c39fc9fc895678f5ca",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in b9653e7b8: a foreign selector must get 409 \"The booking does not belong to the account of the selected credentialsSelector.\"; KSA 200.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Eligibility with UAE, EGY and KSA (own selector) all answer this 409, and so does Reshop with UAE. The fix (b9653e7b8) cannot be verified: the expected 409 \"does not belong to the account of the selected credentialsSelector\" never appears, and KSA no longer gets 200.",
+   "http": [
+    "Eligibility 409",
+    "Eligibility 409",
+    "Eligibility 409",
+    "Reshop 409"
+   ],
+   "cids": [
+    "Eligibility=8c052fea-29de-46ff-b225-e20ad079cd4e",
+    "Eligibility=b3ce2a03-d9be-4268-bc95-90316e661b39",
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4",
+    "Reshop=2f6dbefc-3e9a-419e-b882-b816c076b7d8"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:05:59.567Z\",\n  \"CorrelationId\": \"8c052fea-29de-46ff-b225-e20ad079cd4e\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"UAE\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"8c052fea-29de-46ff-b225-e20ad079cd4e\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-3",
+   "pageId": "42a02e1b871881e5ac79cf5fb117dcde",
+   "notionStatus": "Out of scope",
+   "dev": "Booking service (RiyadhAirVoidServiceV2); booking-team ticket.",
+   "result": "UNCHANGED (out of scope – booking service)",
+   "note": "Void of never-reissued 9K9VSA: Void 200 with voidedTickets ticketStatus \"Refunded\"; Retrieve after 409 NDC-INT-BYP-A0008 \"Booking is no longer permitted as the hold period has expired\" (ctx CLOSED \"Order is Cancelled\"). Same as 2026-12-02. Q63GCK and NCABPV (not reissued: reissue blocked) give the same result.",
+   "http": [
+    "Retrieve 200",
+    "Void 200",
+    "Retrieve 409"
+   ],
+   "cids": [
+    "Retrieve=8c1c9453-b250-4a68-8274-aa210aae8106",
+    "Void=2d1900f8-fe7a-45d9-b5ea-9a33e4ff15f6",
+    "Retrieve=2194f32b-9e46-4379-a498-5d38273d082e"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-3.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/FlightBooking/Retrieve\",\n  \"at\": \"2026-12-04T20:06:32.269Z\",\n  \"CorrelationId\": \"2194f32b-9e46-4379-a498-5d38273d082e\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"9K9VSA\",\n   \"gdsPNR\": \"RX1223C5RKU87\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"surName\": \"<name>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"2194f32b-9e46-4379-a498-5d38273d082e\",\n   \"ErrorCode\": \"NDC-INT-BYP-A0008\",\n   \"ErrorMessage\": \"Booking is no longer permitted as the hold period has expired.\",\n   \"Context\": [\n    {\n     \"Name\": \"CLOSED\",\n     \"Value\": \"Order is Cancelled | Order id : RX1223C5RKU87\"\n    }\n   ],\n   \"OriginalSupplierRequest\": \"<raw supplier text, 1557 chars omitted; full masked body in the evidence file>\",\n   \"OriginalSupplierResponse\": \"<raw supplier text, 34182 chars omitted; full masked body in the evidence file>\"\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-4",
+   "pageId": "42a02e1b871881dc9172dfb990c5f415",
+   "notionStatus": "Ready for retest",
+   "dev": "Works as designed: without gdsPNR 200; without pnr 400 \"PNR is required\"; raw order id as bookingToken 400 \"Invalid Booking Token\".",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Dev expected results not verifiable: without gdsPNR, without pnr and with a raw order id as bookingToken all return the same 409 instead of 200 / 400 \"PNR is required\" / 400 \"Invalid Booking Token\".",
+   "http": [
+    "Eligibility 409",
+    "Eligibility 409",
+    "Eligibility 409"
+   ],
+   "cids": [
+    "Eligibility=9b4049f6-1de7-4b4f-ae27-bb6c5bb2fbfc",
+    "Eligibility=975abdbf-b51f-41f9-9b51-969537fd5bd3",
+    "Eligibility=55e453c5-cca3-4999-9737-bb4ef48c0b16"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-4.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.523Z\",\n  \"CorrelationId\": \"9b4049f6-1de7-4b4f-ae27-bb6c5bb2fbfc\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"9b4049f6-1de7-4b4f-ae27-bb6c5bb2fbfc\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-5",
+   "pageId": "42a02e1b871881fd8841c193fd9c6705",
+   "notionStatus": "Blocked",
+   "dev": "Works as designed: no maximum-exchange rule; QC to verify repeated reissues each charge the Reprice amount.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. No exchange could be made on Q63GCK (Eligibility and Reshop 409 three times), so repeated reissue and per-exchange Reprice charging could not be verified.",
+   "http": [
+    "Retrieve 200",
+    "Eligibility 409",
+    "Reshop 409",
+    "Retrieve 200",
+    "Eligibility 409",
+    "Reshop 409",
+    "Eligibility 409",
+    "Reshop 409"
+   ],
+   "cids": [
+    "Retrieve=ce8cae5e-887c-4e70-b02a-1c46d7697b5c",
+    "Eligibility=89fe1129-e436-431c-8d52-b24848b7ed09",
+    "Reshop=7d552cbf-16e0-486d-bec0-60a8f6f258d5",
+    "Retrieve=3dd373fa-611c-4728-b4b6-7aa87224a696",
+    "Eligibility=941f1b7d-116b-4457-ae22-d3350ecb8cf2",
+    "Reshop=84227e2f-1ab6-4725-8e48-84cf9894a127",
+    "Eligibility=8f60f504-9d4e-402d-b2ce-bacf7a2e8a19",
+    "Reshop=d5db58b1-515b-4734-bd76-c07a76b41ec9"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-5.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:06.901Z\",\n  \"CorrelationId\": \"89fe1129-e436-431c-8d52-b24848b7ed09\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"89fe1129-e436-431c-8d52-b24848b7ed09\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-6",
+   "pageId": "42a02e1b871881cd9272e0520e92e0b2",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in da38f97d0; ready for QC retest after deploy.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Reshop on Q63GCK (D+37) 409, so modifyPrice.taxesAndFees could not be read. Original ticket taxes for the comparison: T2 5.00, K7 66.90, IO 25.00, YQ 60.00 (total 156.90 SAR).",
+   "http": [
+    "Reshop 409"
+   ],
+   "cids": [
+    "Reshop=39094f06-8bbd-4ddc-b148-21175679fc49"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-6.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Reshop\",\n  \"at\": \"2026-12-04T20:06:01.371Z\",\n  \"CorrelationId\": \"39094f06-8bbd-4ddc-b148-21175679fc49\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"searchCriteria\": [\n    {\n     \"origin\": \"RUH\",\n     \"destination\": \"JED\",\n     \"date\": \"2027-01-10T00:00:00\"\n    }\n   ],\n   \"passengers\": [\n    {\n     \"passengerTypeCode\": \"ADT\",\n     \"count\": 1\n    }\n   ]\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"39094f06-8bbd-4ddc-b148-21175679fc49\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-7",
+   "pageId": "42a02e1b8718810abbd2d149b1e880a3",
+   "notionStatus": "Ready for retest",
+   "dev": "Not reproduced (58/58 equal). Compare by flight + family + fare level; attach both raw responses with call times if it repeats.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Reshop 409 at 2026-12-04T20:06:01.371Z; V2 Search at 2026-12-04T20:06:01.858Z returned 59 offers. The fare-level comparison the developer asked for is not possible from the API: rbd is null on every offer of every endpoint (both runs) and no fare basis / price-class code is returned (see RXQC-29).",
+   "http": [
+    "Reshop 409",
+    "Search 200"
+   ],
+   "cids": [
+    "Reshop=39094f06-8bbd-4ddc-b148-21175679fc49",
+    "Search=0c4a89e4-5a0b-423c-90fa-3e4c95eb7090"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-7.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Reshop\",\n  \"at\": \"2026-12-04T20:06:01.371Z\",\n  \"CorrelationId\": \"39094f06-8bbd-4ddc-b148-21175679fc49\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"searchCriteria\": [\n    {\n     \"origin\": \"RUH\",\n     \"destination\": \"JED\",\n     \"date\": \"2027-01-10T00:00:00\"\n    }\n   ],\n   \"passengers\": [\n    {\n     \"passengerTypeCode\": \"ADT\",\n     \"count\": 1\n    }\n   ]\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"39094f06-8bbd-4ddc-b148-21175679fc49\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-8",
+   "pageId": "42a02e1b8718815c9c5fc9e14b015143",
+   "notionStatus": "Ready for retest",
+   "dev": "Works as designed: without gdsPNR 200 with offers; without pnr 400.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Reshop without gdsPNR and without pnr both return the same 409 instead of 200 with offers / 400.",
+   "http": [
+    "Reshop 409",
+    "Reshop 409"
+   ],
+   "cids": [
+    "Reshop=6c8e9cd9-eb92-4279-8157-3dd7a14c6c8d",
+    "Reshop=83230005-0a7e-4a23-97de-527638dc15ae"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-8.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Reshop\",\n  \"at\": \"2026-12-04T20:06:01.056Z\",\n  \"CorrelationId\": \"6c8e9cd9-eb92-4279-8157-3dd7a14c6c8d\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"searchCriteria\": [\n    {\n     \"origin\": \"RUH\",\n     \"destination\": \"JED\",\n     \"date\": \"2027-01-10T00:00:00\"\n    }\n   ],\n   \"passengers\": [\n    {\n     \"passengerTypeCode\": \"ADT\",\n     \"count\": 1\n    }\n   ]\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"6c8e9cd9-eb92-4279-8157-3dd7a14c6c8d\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-9",
+   "pageId": "42a02e1b871881f8a6facf1b6c231c62",
+   "notionStatus": "Out of scope",
+   "dev": "Booking service; booking-team ticket.",
+   "result": "NOT RETESTED (no reissued ticket)",
+   "note": "Needs a reissued ticket; no Exchange was possible on ne7 (RXQC-28). Void + Retrieve on a non-reissued ticket behave as in RXQC-3.",
+   "http": [
+    "Retrieve 409"
+   ],
+   "cids": [
+    "Retrieve=3a24cbe7-a077-4aa5-bbda-15fe0c8511af"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-9.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/FlightBooking/Retrieve\",\n  \"at\": \"2026-12-04T20:06:35.590Z\",\n  \"CorrelationId\": \"3a24cbe7-a077-4aa5-bbda-15fe0c8511af\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"surName\": \"<name>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"3a24cbe7-a077-4aa5-bbda-15fe0c8511af\",\n   \"ErrorCode\": \"NDC-INT-BYP-A0008\",\n   \"ErrorMessage\": \"Booking is no longer permitted as the hold period has expired.\",\n   \"Context\": [\n    {\n     \"Name\": \"CLOSED\",\n     \"Value\": \"Order is Cancelled | Order id : <masked-bookingToken>\"\n    }\n   ],\n   \"OriginalSupplierRequest\": \"<raw supplier text, 1557 chars omitted; full masked body in the evidence file>\",\n   \"OriginalSupplierResponse\": \"<raw supplier text, 34215 chars omitted; full masked body in the evidence file>\"\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-10",
+   "pageId": "42a02e1b871881db995bf27501a41bb7",
+   "notionStatus": "Out of scope",
+   "dev": "Booking service; booking-team ticket.",
+   "result": "NOT RETESTED (no reissued ticket)",
+   "note": "Needs a reissued ticket; no Exchange was possible on ne7 (RXQC-28). Void of Q63GCK (not reissued) returned Void 200 \"Refunded\" and Retrieve 409 A0008, as in RXQC-3.",
+   "http": [
+    "Retrieve 200",
+    "Void 200",
+    "Retrieve 409"
+   ],
+   "cids": [
+    "Retrieve=999dbaf9-ccc0-4772-8310-5275cf6d802b",
+    "Void=f41a5c83-c405-4a79-82ef-e41243467ec4",
+    "Retrieve=3a24cbe7-a077-4aa5-bbda-15fe0c8511af"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-10.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/FlightBooking/Retrieve\",\n  \"at\": \"2026-12-04T20:06:35.590Z\",\n  \"CorrelationId\": \"3a24cbe7-a077-4aa5-bbda-15fe0c8511af\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"surName\": \"<name>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"3a24cbe7-a077-4aa5-bbda-15fe0c8511af\",\n   \"ErrorCode\": \"NDC-INT-BYP-A0008\",\n   \"ErrorMessage\": \"Booking is no longer permitted as the hold period has expired.\",\n   \"Context\": [\n    {\n     \"Name\": \"CLOSED\",\n     \"Value\": \"Order is Cancelled | Order id : <masked-bookingToken>\"\n    }\n   ],\n   \"OriginalSupplierRequest\": \"<raw supplier text, 1557 chars omitted; full masked body in the evidence file>\",\n   \"OriginalSupplierResponse\": \"<raw supplier text, 34215 chars omitted; full masked body in the evidence file>\"\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-11",
+   "pageId": "42a02e1b871881e19c96c1c61d4212c9",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in 46b9c1bc3 (send BOTH legs; unchanged leg with its date). \"Deployed to ne7: no\" (2026-12-03).",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a round-trip booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV). The developer also noted commit 46b9c1bc3 was not deployed to ne7 on 2026-12-03.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-12",
+   "pageId": "42a02e1b87188159a7d2e25afc606a6b",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in 46b9c1bc3. \"Deployed to ne7: no\" (2026-12-03).",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a round-trip booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV). The developer also noted commit 46b9c1bc3 was not deployed to ne7 on 2026-12-03.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-13",
+   "pageId": "42a02e1b871881fb8ce5eb41d8203207",
+   "notionStatus": "Ready for retest",
+   "dev": "Works as designed: a route change to one segment is a valid reissue; verify offers and Exchange = Reprice.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a connecting booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV).",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-14",
+   "pageId": "42a02e1b8718813c8434d554152a3093",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in da38f97d0; ready for QC retest after deploy.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Business booking NCABPV (RX15 2027-01-05, total 2280.45 SAR) was created, but Eligibility and Reshop for the downgrade return the 409, so Reprice vs Exchange could not be compared.",
+   "http": [
+    "Retrieve 200",
+    "Eligibility 409",
+    "Reshop 409"
+   ],
+   "cids": [
+    "Retrieve=dbbe520e-5038-47b2-9b29-dbe407d7ceb9",
+    "Eligibility=3c4dda7d-fb8e-425b-b75c-5741eb1aa9ac",
+    "Reshop=733bd822-2ae6-4e11-9275-bcdb4b17b143"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-14.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:19.304Z\",\n  \"CorrelationId\": \"3c4dda7d-fb8e-425b-b75c-5741eb1aa9ac\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"NCABPV\",\n   \"gdsPNR\": \"RX1223CT9PWQ3\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"3c4dda7d-fb8e-425b-b75c-5741eb1aa9ac\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-15",
+   "pageId": "42a02e1b8718813da07dc8bdad1ded1f",
+   "notionStatus": "Ready for retest",
+   "dev": "Works with 46b9c1bc3 when only the changed leg is sent; Exchange on multi-city not run by dev.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a multi-city booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV). The developer also noted commit 46b9c1bc3 was not deployed to ne7 on 2026-12-03.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-16",
+   "pageId": "42a02e1b871881a2b7edd8e154daee78",
+   "notionStatus": "Ready for retest",
+   "dev": "Works with 46b9c1bc3 when only the changed leg is sent; Exchange on multi-city not run by dev.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a multi-city booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV). The developer also noted commit 46b9c1bc3 was not deployed to ne7 on 2026-12-03.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-17",
+   "pageId": "42a02e1b871881caaa75e0c7a670f996",
+   "notionStatus": "Blocked",
+   "dev": "Supplier behaviour (seat becomes seat-less service); QC to confirm on ne7 and decide.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: the seat + ancillary booking (TC-LIFE-05) was not created because the reissue that this case needs cannot run (Eligibility/Reshop/Reprice 409 on Q63GCK). The confirmation the developer asked for (post-exchange Retrieve without SeatOnLeg) is still open.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-18",
+   "pageId": "42a02e1b87188196b442f058ee504b51",
+   "notionStatus": "Ready for retest",
+   "dev": "\"QC verified PASS; closed.\"",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: the TC-LIFE-05 seat + ancillary reissue cannot run. RXQC-18 was a PASS on 2026-12-02 (seat/ancillary value carried, totals reconcile) and the developer comment says \"QC verified PASS; closed\"; closing is left to the QC owner.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-19",
+   "pageId": "42a02e1b87188144902ee9ec8d2b3367",
+   "notionStatus": "Blocked",
+   "dev": "Blocked by test data; not a reissue defect.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Reshop on D+31..D+36 for Q63GCK: all 6 calls 409; no zero-difference offer could be looked for.",
+   "http": [
+    "Reshop 409",
+    "Reshop 409",
+    "Reshop 409",
+    "Reshop 409",
+    "Reshop 409",
+    "Reshop 409"
+   ],
+   "cids": [
+    "Reshop=69ce0204-b484-4bdf-85b8-5ca8f92c665b",
+    "Reshop=23074148-9dae-43ad-9361-b82082b34695",
+    "Reshop=f0fe2a69-cf23-45eb-8ea4-a255f0e4092e",
+    "Reshop=ae6a0eab-7480-4cc2-b70e-f4d47dacbc6d",
+    "Reshop=e931a89a-b106-4bbd-9f14-b8535ff84435",
+    "Reshop=700adbd6-51a6-470f-9125-b172a7a2f8cd"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-19.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Reshop\",\n  \"at\": \"2026-12-04T20:06:04.403Z\",\n  \"CorrelationId\": \"69ce0204-b484-4bdf-85b8-5ca8f92c665b\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"searchCriteria\": [\n    {\n     \"origin\": \"RUH\",\n     \"destination\": \"JED\",\n     \"date\": \"2027-01-04T00:00:00\"\n    }\n   ],\n   \"passengers\": [\n    {\n     \"passengerTypeCode\": \"ADT\",\n     \"count\": 1\n    }\n   ]\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"69ce0204-b484-4bdf-85b8-5ca8f92c665b\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-20",
+   "pageId": "42a02e1b8718812ba963e43a03c21595",
+   "notionStatus": "Blocked",
+   "dev": "Blocked by test data; not a reissue defect.",
+   "result": "STILL BLOCKED (test data + ne7 environment)",
+   "note": "No partly flown booking can be produced on staging, and ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector.",
+   "http": [],
+   "cids": [],
+   "evidence": null,
+   "excerpt": null
+  },
+  {
+   "id": "RXQC-21",
+   "pageId": "42a02e1b871881838438f7689d5c8ae2",
+   "notionStatus": "Out of scope",
+   "dev": "Other supplier (AegeanV21, ADO 66444).",
+   "result": "NOT RETESTED (out of scope – other supplier)",
+   "note": "AegeanV21 is outside this RiyadhAir-only run; no request sent.",
+   "http": [],
+   "cids": [],
+   "evidence": null,
+   "excerpt": null
+  },
+  {
+   "id": "RXQC-22",
+   "pageId": "42a02e1b8718811aafc4d2e6812092f5",
+   "notionStatus": "Out of scope",
+   "dev": "Other supplier (AJet).",
+   "result": "NOT RETESTED (out of scope – other supplier)",
+   "note": "AJet is outside this RiyadhAir-only run; no request sent.",
+   "http": [],
+   "cids": [],
+   "evidence": null,
+   "excerpt": null
+  },
+  {
+   "id": "RXQC-23",
+   "pageId": "42a02e1b87188134b9d1c6399e34c8b9",
+   "notionStatus": "Ready for retest",
+   "dev": "Fixed in 46b9c1bc3: 409 \"The journeys must stay in date order...\". \"Deployed to ne7: no\".",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: a round-trip booking was not created because every Reissue call fails before the supplier is reached (Eligibility/Reshop/Reprice 409 on Q63GCK and NCABPV). The developer also noted commit 46b9c1bc3 was not deployed to ne7 on 2026-12-03.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-24",
+   "pageId": "42a02e1b87188175a2f4d86ac3d7c7ae",
+   "notionStatus": "Blocked",
+   "dev": "Supplier behaviour, no code change; confirm on ne7 that the post-exchange raw OrderRetrieve has no SeatOnLeg.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: the seat + ancillary booking (TC-LIFE-05) was not created because the reissue that this case needs cannot run (Eligibility/Reshop/Reprice 409 on Q63GCK). The confirmation the developer asked for (post-exchange Retrieve without SeatOnLeg) is still open.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-25",
+   "pageId": "42a02e1b871881b0a53dc7b1c599aa27",
+   "notionStatus": "Blocked",
+   "dev": "Supplier behaviour, no code change; confirm on ne7.",
+   "result": "BLOCKED (ne7 environment)",
+   "note": "ne7 blocker (RXQC-28): every RiyadhAir Reissue call (Eligibility, Reshop, Reprice) returns 409 OperationNotSupported \"RiyadhAir does not exists\" for any credentialsSelector. Not executed: the seat + ancillary booking (TC-LIFE-05) was not created because the reissue that this case needs cannot run (Eligibility/Reshop/Reprice 409 on Q63GCK). The confirmation the developer asked for (post-exchange Retrieve without SeatOnLeg) is still open.",
+   "http": [
+    "Eligibility 409 (representative KSA call on Q63GCK; this case was not executed)"
+   ],
+   "cids": [
+    "Eligibility=58904dfd-fdf4-466a-868a-793f225234b4"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-2.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/Reissue/Eligibility\",\n  \"at\": \"2026-12-04T20:06:00.091Z\",\n  \"CorrelationId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"RX1223CXGKG8F\",\n   \"bookingToken\": \"<masked-bookingToken>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"58904dfd-fdf4-466a-868a-793f225234b4\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-26",
+   "pageId": "42a02e1b871881318addf234650a4059",
+   "notionStatus": "Out of scope",
+   "dev": "Seat service (IPostSeatMapService not registered for Riyadh Air).",
+   "result": "UNCHANGED (out of scope – seat service)",
+   "note": "SeatAfterHold on Q63GCK: 409 OperationNotSupported \"RiyadhAir does not exists\" (same as 2026-12-02).",
+   "http": [
+    "SeatAfterHold 409"
+   ],
+   "cids": [
+    "SeatAfterHold=2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-26.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/SeatMap/SeatAfterHold\",\n  \"at\": \"2026-12-04T20:06:08.671Z\",\n  \"CorrelationId\": \"2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"surName\": \"<name>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  },
+  {
+   "id": "RXQC-27",
+   "pageId": "42a02e1b87188196b740cf6750f7b1c6",
+   "notionStatus": "Out of scope",
+   "dev": "Seat service (IPostSeatMapService not registered for Riyadh Air).",
+   "result": "UNCHANGED (out of scope – seat service)",
+   "note": "SeatAfterHold (post-order seat) on Q63GCK: 409 OperationNotSupported \"RiyadhAir does not exists\" (same as 2026-12-02).",
+   "http": [
+    "SeatAfterHold 409"
+   ],
+   "cids": [
+    "SeatAfterHold=2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7"
+   ],
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/RXQC-27.masked.json",
+   "excerpt": "{\n \"request\": {\n  \"method\": \"POST\",\n  \"route\": \"api/v2/SeatMap/SeatAfterHold\",\n  \"at\": \"2026-12-04T20:06:08.671Z\",\n  \"CorrelationId\": \"2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7\",\n  \"x-api-key\": \"<masked>\",\n  \"body\": {\n   \"supplier\": \"RiyadhAir\",\n   \"credentialsSelector\": \"KSA\",\n   \"pnr\": \"Q63GCK\",\n   \"gdsPNR\": \"<masked-bookingToken>\",\n   \"bookingToken\": \"<masked-bookingToken>\",\n   \"surName\": \"<name>\"\n  }\n },\n \"response\": {\n  \"status\": 409,\n  \"body\": {\n   \"Status\": 409,\n   \"TransactionId\": \"2c4ed9ee-0003-4e5b-8f0c-5d78aed0a8e7\",\n   \"ErrorCode\": \"OperationNotSupported\",\n   \"ErrorMessage\": \"This action is not currently supported by the selected supplier.\",\n   \"Context\": [\n    {\n     \"Name\": \"OperationNotSupported\",\n     \"Value\": \"RiyadhAir does not exists\"\n    }\n   ]\n  }\n }\n}"
+  }
+ ],
+ "extra": [
+  {
+   "id": "PAX-MAX",
+   "result": "OBSERVED",
+   "note": "Search 6ADT+2CHD+2INF (10 pax, 8 seats): HTTP 200 48 offers; 7ADT+2CHD (9 seats): HTTP 200 48 offers; 1ADT+2INF (more infants than adults): HTTP 400 NDC-INT-TEC-A0001 Invalid request. Please check the request parameters and try again. ctx=[{\"Value\":\"INF count must be less than or equal to ADT count.\"}] | {\"ADT\":9} -> 200 48 offers (086a3849-bb5a-43d4-886d-459f1dd3ae5f) | {\"ADT\":10} -> 400 1001 Validation errors occurred. Please check your request. ctx=[{\"name\":\"Passengers[0].Count\",\"value\":\"Passenger count must be between 1 and 9\"}] (85f8f833-7389-40d9-b229-ff2d493f95da) | {\"ADT\":8,\"CHD\":2} -> 400 NDC-INT-TEC-A0001 Invalid request. Please check the request parameters and try again. ctx=[{\"Name\":\"PredicateValidator\",\"Value\":\"Total passengers (ADT + CHD) ca (2903c863-d46c-4a4b-803c-5be52b6b1027) | {\"ADT\":9,\"INF\":1} -> 200 48 offers (be244a25-8f11-42da-b2bd-f0987f187a2a)",
+   "http": [
+    "Search 200",
+    "Search 200",
+    "Search 400"
+   ],
+   "cids": [
+    "Search=8ae8dbce-7ead-4eec-a404-fbdc8062fe9d",
+    "Search=f095748d-3729-465d-9b01-7914df9e0531",
+    "Search=e4c89c9a-5319-4e3d-9ae6-7931fd9a5f3d"
+   ],
+   "at": "2026-12-04T20:05:28.489Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/PAX-MAX.masked.json"
+  },
+  {
+   "id": "STOPS-2",
+   "result": "NO 2-STOP OFFERS",
+   "note": "JED-DXB: HTTP 200 stops {\"1\":137}; DXB-CAI: HTTP 200 stops {\"1\":10}; CAI-DXB: HTTP 200 stops {\"1\":8}; DMM-CAI: HTTP 200 stops {\"1\":40}; JED-LHR: HTTP 200 stops {\"1\":143}; DXB-LHR: HTTP 200 stops {\"1\":91}",
+   "http": [
+    "Search 200",
+    "Search 200",
+    "Search 200",
+    "Search 200",
+    "Search 200",
+    "Search 200"
+   ],
+   "cids": [
+    "Search=6eb98c2e-8af0-4320-a9f3-095e1bb3a11a",
+    "Search=2caaafb5-4694-4bb0-a53d-618e37bdb0c7",
+    "Search=e7f818cd-094d-4e15-85cf-905fde6f3164",
+    "Search=780200a0-1f21-4c0a-af96-4db2ce8b46e5",
+    "Search=7d8dd172-f217-488b-a115-2906a4c8c84e",
+    "Search=149e443f-5b02-4a14-a59b-ebaed6359e46"
+   ],
+   "at": "2026-12-04T20:05:42.600Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/STOPS-2.masked.json"
+  },
+  {
+   "id": "SHOP-4ADT",
+   "result": "PASS",
+   "note": "4ADT one-way RUH-JED: Search HTTP 200 (53 offers, 24 matching); FareConfirm HTTP 200; chosen {\"total\":1591.6,\"base\":1024,\"tax\":567.6,\"anc\":null}; segments ADT RUH-JED RX9005 2027-01-04T09:00 Economy/Lite; journeys RUH-JED stops 0; issues: none (rbd empty everywhere)",
+   "http": [
+    "Search 200",
+    "FareConfirm 200"
+   ],
+   "cids": [
+    "Search=839e225b-c899-4742-82a1-e73d32335058",
+    "FareConfirm=33cf5d11-6c97-4ff4-b7d2-013d6325c455"
+   ],
+   "at": "2026-12-04T20:08:00.546Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-4ADT.masked.json"
+  },
+  {
+   "id": "SHOP-9MIX",
+   "result": "PASS",
+   "note": "5ADT+2CHD+2INF one-way RUH-JED: Search HTTP 200 (48 offers, 24 matching); FareConfirm HTTP 200; chosen {\"total\":2605.9,\"base\":1636,\"tax\":969.9,\"anc\":null}; segments ADT RUH-JED RX9001 2027-01-06T01:00 Economy/Lite; CHD RUH-JED RX9001 2027-01-06T01:00 Economy/Lite; INF RUH-JED RX9001 2027-01-06T01:00 Economy/Lite; journeys RUH-JED stops 0; issues: none (rbd empty everywhere)",
+   "http": [
+    "Search 200",
+    "FareConfirm 200"
+   ],
+   "cids": [
+    "Search=aec71989-7cd9-4e43-bf59-dec17bc84c06",
+    "FareConfirm=2e735533-348d-4bfd-b1a2-630ad1ccaca7"
+   ],
+   "at": "2026-12-04T20:08:05.837Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-9MIX.masked.json"
+  },
+  {
+   "id": "SHOP-CONN",
+   "result": "PASS",
+   "note": "2ADT+CHD+INF 1-stop JED-RUH-DXB: Search HTTP 200 (137 offers, 63 matching); FareConfirm HTTP 200; chosen {\"total\":3905,\"base\":3252,\"tax\":653,\"anc\":null}; segments ADT JED-RUH RX9002 2027-01-03T04:20 Economy/Lite; ADT RUH-DXB RX9240 2027-01-03T14:00 Economy/Lite; CHD JED-RUH RX9002 2027-01-03T04:20 Economy/Lite; CHD RUH-DXB RX9240 2027-01-03T14:00 Economy/Lite; INF JED-RUH RX9002 2027-01-03T04:20 Economy/Lite; INF RUH-DXB RX9240 2027-01-03T14:00 Economy/Lite; journeys JED-DXB stops 1; issues: none (rbd empty everywhere)",
+   "http": [
+    "Search 200",
+    "FareConfirm 200"
+   ],
+   "cids": [
+    "Search=82af2033-26e5-483b-86a5-7aba7e376795",
+    "FareConfirm=3c2acc97-6eb8-4c8f-8fc3-a4c32286c77d"
+   ],
+   "at": "2026-12-04T20:08:13.792Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-CONN.masked.json"
+  },
+  {
+   "id": "SHOP-CONN2",
+   "result": "BLOCKED",
+   "note": "1ADT 1-stop RUH-JED-CAI (via JED requested): Search HTTP 200 (9 offers, 0 matching); FareConfirm not sent; chosen -; segments -; journeys -; issues: FareConfirm not sent",
+   "http": [
+    "Search 200"
+   ],
+   "cids": [
+    "Search=1f7a7aed-8241-488e-aa58-766ab679f6cb"
+   ],
+   "at": "2026-12-04T20:08:14.422Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-CONN2.masked.json"
+  },
+  {
+   "id": "SHOP-RT",
+   "result": "PASS",
+   "note": "2ADT+CHD+INF round trip RUH-CAI: Search HTTP 200 (27 offers, 9 matching); FareConfirm HTTP 200; chosen {\"total\":6453,\"base\":4669,\"tax\":1784,\"anc\":null}; segments ADT RUH-CAI RX9330 2027-01-03T16:00 Economy/Lite; ADT CAI-RUH RX9331 2027-01-10T20:30 Economy/Lite; CHD RUH-CAI RX9330 2027-01-03T16:00 Economy/Lite; CHD CAI-RUH RX9331 2027-01-10T20:30 Economy/Lite; INF RUH-CAI RX9330 2027-01-03T16:00 Economy/Lite; INF CAI-RUH RX9331 2027-01-10T20:30 Economy/Lite; journeys RUH-CAI stops 0, CAI-RUH stops 0; issues: none (rbd empty everywhere)",
+   "http": [
+    "Search 200",
+    "FareConfirm 200"
+   ],
+   "cids": [
+    "Search=cdd0180a-3f21-4357-bd8c-6997510fac49",
+    "FareConfirm=79fcad1d-c847-4f21-b1d8-9571b5ac6f9e"
+   ],
+   "at": "2026-12-04T20:08:16.839Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-RT.masked.json"
+  },
+  {
+   "id": "SHOP-MC3",
+   "result": "BLOCKED",
+   "note": "1ADT multi-city RUH-JED / JED-CAI / CAI-RUH: Search HTTP 200 (0 offers, 0 matching); FareConfirm not sent; chosen -; segments -; journeys -; issues: FareConfirm not sent",
+   "http": [
+    "Search 200"
+   ],
+   "cids": [
+    "Search=58ca3809-66e9-448c-a5db-6a5420d59473"
+   ],
+   "at": "2026-12-04T20:08:33.420Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-MC3.masked.json"
+  },
+  {
+   "id": "SHOP-BUS",
+   "result": "PASS",
+   "note": "2ADT+INF Business RUH-JED: Search HTTP 200 (54 offers, 18 matching); FareConfirm HTTP 200; chosen {\"total\":5032.4,\"base\":3956,\"tax\":1076.4,\"anc\":null}; segments ADT RUH-JED RX15 2027-01-05T09:30 Business/Smart; INF RUH-JED RX15 2027-01-05T09:30 Business/Smart; journeys RUH-JED stops 0; issues: none (rbd empty everywhere)",
+   "http": [
+    "Search 200",
+    "FareConfirm 200"
+   ],
+   "cids": [
+    "Search=597b8f4e-1f94-4dbc-9fa4-aea0e244b902",
+    "FareConfirm=1836ef98-7c59-4f47-b9cf-6ae0e2dbc764"
+   ],
+   "at": "2026-12-04T20:08:36.565Z",
+   "evidence": "reissue/evidence/riyadhair-ne7/retest-2026-12-04/SHOP-BUS.masked.json"
+  }
+ ],
+ "audit": {
+  "A1 1ADT one-way": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:05:49.312Z",
+     "http": 200,
+     "cid": "ca641c04-d1d4-4529-8acf-5892d6002498",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:05:51.699Z",
+     "http": 200,
+     "cid": "0f6abf39-71bc-4f9f-988a-7da474a2f4d8",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Book",
+     "at": "2026-12-04T20:05:52.498Z",
+     "http": 200,
+     "cid": "9b7d259b-d666-4c0b-846a-799755dc11e1",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "NotRefundable",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve after Book",
+     "at": "2026-12-04T20:05:58.827Z",
+     "http": 200,
+     "cid": "03abd2de-9896-4a33-bf4a-1a2b2c974443",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve before reissue",
+     "at": "2026-12-04T20:06:05.478Z",
+     "http": 200,
+     "cid": "ce8cae5e-887c-4e70-b02a-1c46d7697b5c",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Eligibility",
+     "at": "2026-12-04T20:06:06.901Z",
+     "http": 409,
+     "cid": "89fe1129-e436-431c-8d52-b24848b7ed09",
+     "money": null,
+     "flags": null,
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve before reissue",
+     "at": "2026-12-04T20:06:07.321Z",
+     "http": 200,
+     "cid": "3dd373fa-611c-4728-b4b6-7aa87224a696",
+     "money": {
+      "total": 560.9,
+      "base": 404,
+      "tax": 156.9,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9003 2027-01-03T07:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Eligibility",
+     "at": "2026-12-04T20:06:08.013Z",
+     "http": 409,
+     "cid": "941f1b7d-116b-4457-ae22-d3350ecb8cf2",
+     "money": null,
+     "flags": null,
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "FareConfirm -> Retrieve after Book price",
+     "issues": []
+    },
+    {
+     "label": "Search -> Retrieve after Book flags",
+     "issues": [
+      "only before: ADT|RUH-JED RX9003 2027-01-03T07:00|Economy|null|Smart|PublicFare|Type: CHECKED | Weight: 25 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM|[\"Smart bundle for Domestic Economy\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. \"]",
+      "only after: ADT|RUH-JED RX9003 2027-01-03T07:00|Economy|null|Smart|PublicFare|Type: CHECKED | Weight: 25 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM|[\"C090 - Personal item - All cabins(r)\",\"C0C4 - Check-in baggage allowance of 25kg(r)\",\"C0M3 - Carry-on Bag - 7kg\",\"ququ - test\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.\",\"Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.\",\"No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .\",\"After departure policy: Cancellation is allowed with a 0% refund at no fee. \",\"Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.\",\"Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.\",\"Rebooking is not allowed. Valid 1 hour before departure until moment of departure.\",\"After departure policy: Rebooking is not allowed. \",\"Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.\",\"Name change is not allowed. Valid 1 hour before departure until moment of departure.\"]"
+     ]
+    }
+   ]
+  },
+  "F1 1ADT Business downgrade": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:06:08.900Z",
+     "http": 200,
+     "cid": "960ba803-dcb3-4c3d-b69c-7b8de32c476c",
+     "money": {
+      "total": 2280.45,
+      "base": 1773,
+      "tax": 507.45,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:06:11.025Z",
+     "http": 200,
+     "cid": "84cb33d9-c2e8-4240-83b9-1797f505f6a2",
+     "money": {
+      "total": 2280.45,
+      "base": 1773,
+      "tax": 507.45,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Book",
+     "at": "2026-12-04T20:06:11.891Z",
+     "http": 200,
+     "cid": "e3bc01c2-4fe7-4f34-83aa-dd950307b501",
+     "money": {
+      "total": 2280.45,
+      "base": 1773,
+      "tax": 507.45,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "NotRefundable",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "I056 - Business Class Standard Seat",
+         "FTRK - Complementary Fast Track Security service",
+         "C090 - Personal item - All cabins(r)",
+         "C0MK - Cabin Baggage - Business, maximum 1 piece allowed",
+         "LOUN - Complementary access to RX Hub Lounge at RUH",
+         "PRIO - Complementary priority check-in boarding and baggage",
+         "C0C8 - Check-in baggage allowance of 40kg(r)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 400 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve after Book",
+     "at": "2026-12-04T20:06:17.638Z",
+     "http": 200,
+     "cid": "b4a97e10-6fa1-4c57-a29a-a5b030dd2aea",
+     "money": {
+      "total": 2280.45,
+      "base": 1773,
+      "tax": 507.45,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "I056 - Business Class Standard Seat",
+         "FTRK - Complementary Fast Track Security service",
+         "C090 - Personal item - All cabins(r)",
+         "C0MK - Cabin Baggage - Business, maximum 1 piece allowed",
+         "LOUN - Complementary access to RX Hub Lounge at RUH",
+         "PRIO - Complementary priority check-in boarding and baggage",
+         "C0C8 - Check-in baggage allowance of 40kg(r)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 400 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve before reissue",
+     "at": "2026-12-04T20:06:18.727Z",
+     "http": 200,
+     "cid": "dbbe520e-5038-47b2-9b29-dbe407d7ceb9",
+     "money": {
+      "total": 2280.45,
+      "base": 1773,
+      "tax": 507.45,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "I056 - Business Class Standard Seat",
+         "FTRK - Complementary Fast Track Security service",
+         "C090 - Personal item - All cabins(r)",
+         "C0MK - Cabin Baggage - Business, maximum 1 piece allowed",
+         "LOUN - Complementary access to RX Hub Lounge at RUH",
+         "PRIO - Complementary priority check-in boarding and baggage",
+         "C0C8 - Check-in baggage allowance of 40kg(r)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 400 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Eligibility",
+     "at": "2026-12-04T20:06:19.304Z",
+     "http": 409,
+     "cid": "3c4dda7d-fb8e-425b-b75c-5741eb1aa9ac",
+     "money": null,
+     "flags": null,
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "FareConfirm -> Retrieve after Book price",
+     "issues": []
+    },
+    {
+     "label": "Search -> Retrieve after Book flags",
+     "issues": [
+      "only before: ADT|RUH-JED RX15 2027-01-05T09:30|Business|null|Smart|PublicFare|Type: CHECKED | Weight: 40 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM|[\"Smart bundle for Domestic Business\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. \"]",
+      "only after: ADT|RUH-JED RX15 2027-01-05T09:30|Business|null|Smart|PublicFare|Type: CHECKED | Weight: 40 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM|[\"I056 - Business Class Standard Seat\",\"FTRK - Complementary Fast Track Security service\",\"C090 - Personal item - All cabins(r)\",\"C0MK - Cabin Baggage - Business, maximum 1 piece allowed\",\"LOUN - Complementary access to RX Hub Lounge at RUH\",\"PRIO - Complementary priority check-in boarding and baggage\",\"C0C8 - Check-in baggage allowance of 40kg(r)\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.\",\"Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure.\",\"No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .\",\"After departure policy: Cancellation is allowed with a 0% refund at no fee. \",\"Rebooking allowed with a 0% refund at a fee of 400 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.\",\"Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.\",\"Rebooking is not allowed. Valid 1 hour before departure until moment of departure.\",\"After departure policy: Rebooking is not allowed. \",\"Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.\",\"Name change is not allowed. Valid 1 hour before departure until moment of departure.\"]"
+     ]
+    }
+   ]
+  },
+  "V1 1ADT void only": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:06:19.593Z",
+     "http": 200,
+     "cid": "2a1e83c8-7508-47df-ba31-c515427688f2",
+     "money": {
+      "total": 616.1,
+      "base": 452,
+      "tax": 164.1,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX17 2027-01-07T13:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:06:21.645Z",
+     "http": 200,
+     "cid": "2959a95c-dee1-4783-bde2-4fffe0b5c310",
+     "money": {
+      "total": 616.1,
+      "base": 452,
+      "tax": 164.1,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX17 2027-01-07T13:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Book",
+     "at": "2026-12-04T20:06:22.298Z",
+     "http": 200,
+     "cid": "8e3d38af-10b3-43a4-940f-79d685e6ec0c",
+     "money": {
+      "total": 616.1,
+      "base": 452,
+      "tax": 164.1,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "NotRefundable",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX17 2027-01-07T13:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "Retrieve after Book",
+     "at": "2026-12-04T20:06:28.611Z",
+     "http": 200,
+     "cid": "cc5e6565-0bea-4f6b-b7d2-4dbc02f292cd",
+     "money": {
+      "total": 616.1,
+      "base": 452,
+      "tax": 164.1,
+      "anc": 0
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX17 2027-01-07T13:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "C090 - Personal item - All cabins(r)",
+         "C0C4 - Check-in baggage allowance of 25kg(r)",
+         "C0M3 - Carry-on Bag - 7kg",
+         "ququ - test",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.",
+         "Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.",
+         "No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .",
+         "After departure policy: Cancellation is allowed with a 0% refund at no fee. ",
+         "Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.",
+         "Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.",
+         "Rebooking is not allowed. Valid 1 hour before departure until moment of departure.",
+         "After departure policy: Rebooking is not allowed. ",
+         "Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.",
+         "Name change is not allowed. Valid 1 hour before departure until moment of departure."
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "FareConfirm -> Retrieve after Book price",
+     "issues": []
+    },
+    {
+     "label": "Search -> Retrieve after Book flags",
+     "issues": [
+      "only before: ADT|RUH-JED RX17 2027-01-07T13:20|Economy|null|Smart|PublicFare|Type: CHECKED | Weight: 25 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM|[\"Smart bundle for Domestic Economy\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. \"]",
+      "only after: ADT|RUH-JED RX17 2027-01-07T13:20|Economy|null|Smart|PublicFare|Type: CHECKED | Weight: 25 KGM|Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM|[\"C090 - Personal item - All cabins(r)\",\"C0C4 - Check-in baggage allowance of 25kg(r)\",\"C0M3 - Carry-on Bag - 7kg\",\"ququ - test\",\"After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking.\",\"Cancellation is allowed with a 100% refund at a fee of 150 SAR. Valid 24 hours after booking until 3 hours before departure.\",\"No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure .\",\"After departure policy: Cancellation is allowed with a 0% refund at no fee. \",\"Rebooking allowed with a 0% refund at a fee of 100 SAR allowing for date, flight number, origin, destination and cabin changes. Valid after booking until 3 hours before departure.\",\"Rebooking allowed with a 0% refund at no fee allowing for cabin changes. Date, flight number, origin and destination changes are not allowed. Valid 3 hours before departure until 1 hour before departure.\",\"Rebooking is not allowed. Valid 1 hour before departure until moment of departure.\",\"After departure policy: Rebooking is not allowed. \",\"Name change is allowed 1 time(s) with in total max 20 characters at a fee of 120 SAR. Valid after booking until 1 hour before departure.\",\"Name change is not allowed. Valid 1 hour before departure until moment of departure.\"]"
+     ]
+    }
+   ]
+  },
+  "SHOP-4ADT 4ADT one-way RUH-JED": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:07:56.401Z",
+     "http": 200,
+     "cid": "839e225b-c899-4742-82a1-e73d32335058",
+     "money": {
+      "total": 1591.6,
+      "base": 1024,
+      "tax": 567.6,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9005 2027-01-04T09:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:07:59.747Z",
+     "http": 200,
+     "cid": "33cf5d11-6c97-4ff4-b7d2-013d6325c455",
+     "money": {
+      "total": 1591.6,
+      "base": 1024,
+      "tax": 567.6,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9005 2027-01-04T09:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 53 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-9MIX 5ADT+2CHD+2INF one-way RUH-JED": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:00.564Z",
+     "http": 200,
+     "cid": "aec71989-7cd9-4e43-bf59-dec17bc84c06",
+     "money": {
+      "total": 2605.9,
+      "base": 1636,
+      "tax": 969.9,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "CHD rbd empty",
+       "INF rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:08:05.273Z",
+     "http": 200,
+     "cid": "2e735533-348d-4bfd-b1a2-630ad1ccaca7",
+     "money": {
+      "total": 2605.9,
+      "base": 1636,
+      "tax": 969.9,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-JED RX9001 2027-01-06T01:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Lite bundle for Domestic Economy(c)",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 200 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": null,
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "INF rbd empty",
+       "CHD rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 48 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-CONN 2ADT+CHD+INF 1-stop JED-RUH-DXB": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:05.840Z",
+     "http": 200,
+     "cid": "82af2033-26e5-483b-86a5-7aba7e376795",
+     "money": {
+      "total": 3905,
+      "base": 3252,
+      "tax": 653,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "ADT",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "CHD rbd empty",
+       "INF rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:08:13.196Z",
+     "http": 200,
+     "cid": "3c2acc97-6eb8-4c8f-8fc3-a4c32286c77d",
+     "money": {
+      "total": 3905,
+      "base": 3252,
+      "tax": 653,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "ADT",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "JED-RUH RX9002 2027-01-03T04:20",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-DXB RX9240 2027-01-03T14:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "INF rbd empty",
+       "CHD rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 137 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-CONN2 1ADT 1-stop RUH-JED-CAI (via JED requested)": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:13.795Z",
+     "http": 200,
+     "cid": "1f7a7aed-8241-488e-aa58-766ab679f6cb",
+     "money": null,
+     "flags": null,
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": [
+      "FareConfirm not sent"
+     ]
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 9 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-RT 2ADT+CHD+INF round trip RUH-CAI": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:14.425Z",
+     "http": 200,
+     "cid": "cdd0180a-3f21-4357-bd8c-6997510fac49",
+     "money": {
+      "total": 6453,
+      "base": 4669,
+      "tax": 1784,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "ADT",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "CHD rbd empty",
+       "INF rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:08:16.272Z",
+     "http": 200,
+     "cid": "79fcad1d-c847-4f21-b1d8-9571b5ac6f9e",
+     "money": {
+      "total": 6453,
+      "base": 4669,
+      "tax": 1784,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "ADT",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "RUH-CAI RX9330 2027-01-03T16:00",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "CHD",
+        "seg": "CAI-RUH RX9331 2027-01-10T20:30",
+        "cabin": "Economy",
+        "rbd": null,
+        "priceClass": "Lite",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Economy Lite - International Economy",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 300 SAR. Valid 24 hours after booking until 6 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 6 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 7 KGM",
+        "checkIn": "Type: CHECKED | Weight: 25 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "INF rbd empty",
+       "CHD rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 27 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-MC3 1ADT multi-city RUH-JED / JED-CAI / CAI-RUH": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:16.843Z",
+     "http": 200,
+     "cid": "58ca3809-66e9-448c-a5db-6a5420d59473",
+     "money": null,
+     "flags": null,
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": [
+      "FareConfirm not sent"
+     ]
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 0 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  },
+  "SHOP-BUS 2ADT+INF Business RUH-JED": {
+   "steps": [
+    {
+     "step": "Search (chosen offer)",
+     "at": "2026-12-04T20:08:33.423Z",
+     "http": 200,
+     "cid": "597b8f4e-1f94-4dbc-9fa4-aea0e244b902",
+     "money": {
+      "total": 5032.4,
+      "base": 3956,
+      "tax": 1076.4,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "INF rbd empty"
+      ]
+     },
+     "priceIssues": []
+    },
+    {
+     "step": "FareConfirm",
+     "at": "2026-12-04T20:08:35.995Z",
+     "http": 200,
+     "cid": "1836ef98-7c59-4f47-b9cf-6ae0e2dbc764",
+     "money": {
+      "total": 5032.4,
+      "base": 3956,
+      "tax": 1076.4,
+      "anc": null
+     },
+     "flags": {
+      "refundability": "UnKnown",
+      "canBeHeld": true,
+      "seg": [
+       {
+        "pax": "ADT",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       },
+       {
+        "pax": "INF",
+        "seg": "RUH-JED RX15 2027-01-05T09:30",
+        "cabin": "Business",
+        "rbd": null,
+        "priceClass": "Smart",
+        "fareDescription": "PublicFare",
+        "rules": [
+         "Smart bundle for Domestic Business",
+         "After booking policy: Cancellation is allowed with a 100% refund at no fee. Valid after booking until 24 hours after booking. | Cancellation is allowed with a 100% refund at a fee of 500 SAR. Valid 24 hours after booking until 3 hours before departure. | No show policy: Cancellation is allowed with a 0% refund at no fee. Valid 3 hours before departure . | After departure policy: Cancellation is allowed with a 0% refund at no fee. "
+        ],
+        "carryOn": "Type: CARRY_ON | Weight: 5 KGM + Type: CARRY_ON | Weight: 15 KGM",
+        "checkIn": "Type: CHECKED | Weight: 40 KGM",
+        "fareBasis": null
+       }
+      ],
+      "extraKeys": [],
+      "issues": [
+       "ADT rbd empty",
+       "INF rbd empty"
+      ]
+     },
+     "priceIssues": []
+    }
+   ],
+   "cross": [
+    {
+     "label": "Search -> FareConfirm price",
+     "issues": []
+    },
+    {
+     "label": "Search -> FareConfirm flags",
+     "issues": []
+    },
+    {
+     "label": "all 54 Search offers: price math / ref integrity",
+     "issues": []
+    }
+   ]
+  }
+ },
+ "meta": {
+  "rxqc7": {
+   "reshopAt": "2026-12-04T20:06:01.371Z",
+   "searchAt": "2026-12-04T20:06:01.858Z",
+   "searchOffers": 59,
+   "matched": 0,
+   "diffs": [],
+   "ambiguousFam": 0,
+   "famOnlyDiff": 0
+  },
+  "rxqc6": {
+   "original": {
+    "T2": 5,
+    "K7": 66.9,
+    "IO": 25,
+    "YQ": 60
+   },
+   "newOffer": {},
+   "modifyPrice": {}
+  }
+ }
+}

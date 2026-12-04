@@ -1,5 +1,30 @@
 # RiyadhAir ne7 Reissue run: PNR log
 
+Host: https://ndc-integration-stg-ne-7.azurewebsites.net/  |  supplier RiyadhAir, selector KSA  |  run date 2026-12-04
+
+Ticket numbers are not written here (masking rule). Counts and statuses only. "KEEP" = kept unvoided for follow-up/retest.
+
+**3 PNRs created. 3 voided/cancelled. 0 still active.**
+
+| Key | PNR | Order ID (gdsPNR) | Route type | Itinerary (booked) | Pax | Cabin/family | Purpose | Tickets (count: status) | Booking status | Void status | Void CorrelationId |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | Q63GCK | RX1223CXGKG8F | one-way direct | RUH-JED 2027-01-03 | 1 ADT | Economy/Smart | Core retest: RXQC-2/4/6/7/8/19, repeated reissue (RXQC-5), price/flag audit, SeatAfterHold (RXQC-26/27) | 1: 1 Voided (Void 200) | Retrieve 409 NDC-INT-BYP-A0008 Booking is no longer permitted a | **Voided** (Void 200, 1 tickets; Void reports Refunded; Retrieve after 409 NDC-INT-BYP-A0008 Booking is no longer permitted a) | f41a5c83-c405-4a79-82ef-e41243467ec4 |
+| F1 | NCABPV | RX1223CT9PWQ3 | one-way direct | RUH-JED 2027-01-05 | 1 ADT | Business/Smart | RXQC-14 Business -> Economy downgrade | 1: 1 Voided (Void 200) | Retrieve 409 NDC-INT-BYP-A0008 Booking is no longer permitted a | **Voided** (Void 200, 1 tickets; Void reports Refunded; Retrieve after 409 NDC-INT-BYP-A0008 Booking is no longer permitted a) | 2684a45c-355e-4b15-929e-95fff540aaab |
+| V1 | 9K9VSA | RX1223C5RKU87 | one-way direct | RUH-JED 2027-01-07 | 1 ADT | Economy/Smart | RXQC-3 void of a never-reissued ticket | 1: 1 Voided (Void 200) | Retrieve 409 NDC-INT-BYP-A0008 Booking is no longer permitted a | **Voided** (Void 200, 1 tickets; Void reports Refunded; Retrieve after 409 NDC-INT-BYP-A0008 Booking is no longer permitted a) | 2d1900f8-fe7a-45d9-b5ea-9a33e4ff15f6 |
+
+## History
+
+- **A1 Q63GCK**: 20:06:36 cleanup void 200 (f41a5c83-c405-4a79-82ef-e41243467ec4)
+- **F1 NCABPV**: 20:06:39 cleanup void 200 (2684a45c-355e-4b15-929e-95fff540aaab)
+- **V1 9K9VSA**: 20:06:32 cleanup void 200 (2d1900f8-fe7a-45d9-b5ea-9a33e4ff15f6)
+
+
+---
+
+## Earlier runs (separate state file)
+
+### RiyadhAir ne7 Reissue run: PNR log
+
 Host: https://ndc-integration-stg-ne-7.azurewebsites.net/  |  supplier RiyadhAir, selector KSA  |  run date 2026-12-02
 
 Ticket numbers are not written here (masking rule). Counts and statuses only. "KEEP" = kept unvoided for follow-up/retest.

@@ -80,8 +80,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
   "use strict";
   var DATA;
   try { DATA = JSON.parse(document.getElementById("data").textContent); } catch (e) { document.getElementById("view").textContent = "Report data could not be read: " + e.message; return; }
-  var TABS = [["bugs", "Bugs & questions (" + DATA.bugs.length + ")"], ["matrix", "Route matrix coverage"], ["cases", "All cases (" + DATA.cases.length + ")"], ["pnr", "PNR cleanup (" + DATA.pnrs.length + ")"]];
-  var st = { tab: "bugs", cls: "ALL", sev: "ALL", q: "", open: {}, cStatus: "ALL", cSet: "ALL", cq: "", cOpen: {} };
+  var TABS = [].concat(DATA.retest ? [["retest", "Retest " + DATA.retest.date + " (" + DATA.retest.rows.length + ")"], ["audit", "Price & flag audit (" + DATA.audit.flows.length + " flows)"]] : []).concat([["bugs", "Bugs & questions (" + DATA.bugs.length + ")"], ["matrix", "Route matrix coverage"], ["cases", "All cases (" + DATA.cases.length + ")"], ["pnr", "PNR cleanup (" + DATA.pnrs.length + ")"]]);
+  var st = { tab: DATA.retest ? "retest" : "bugs", cls: "ALL", sev: "ALL", q: "", open: {}, cStatus: "ALL", cSet: "ALL", cq: "", cOpen: {} };
 
   function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function el(id) { return document.getElementById(id); }
@@ -100,12 +100,13 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
   });
 
   var M = DATA.meta;
+  if (M.env) { document.title = 'RiyadhAir Reissue (' + M.env + ') - Bug & Execution Report'; document.querySelector('h1').innerHTML = 'RiyadhAir / KSA Reissue on ' + esc(M.env) + ' &ndash; Bug &amp; Execution Report'; }
   el("meta").innerHTML = esc(M.host) + " &middot; supplier " + esc(M.supplier) + " / selector " + esc(M.selector) + " &middot; run " + esc(M.runDate) + " &middot; author <b>" + esc(M.author) + "</b>";
   el("foot").innerHTML = esc(M.note) + "<br>Generated " + esc(M.generated) + " &middot; authored by " + esc(M.author) + ".";
 
   var K = DATA.kpi;
   el("tiles").innerHTML =
-    '<div class="tile"><b>' + K.executed + '</b>Total executed<small>' + K.suite + ' suite + ' + K.edge + ' RX-EDGE + ' + K.life + ' TC-LIFE; ' + K.pending + ' pending (not run)</small></div>' +
+    '<div class="tile"><b>' + K.executed + '</b>Total executed<small>' + (K.label ? esc(K.label) : K.suite + ' suite + ' + K.edge + ' RX-EDGE + ' + K.life + ' TC-LIFE; ' + K.pending + ' pending (not run)') + '</small></div>' +
     '<div class="tile p"><b>' + K.pass + '</b>Pass<small>' + (100 * K.pass / K.executed).toFixed(1) + '% of executed</small></div>' +
     '<div class="tile f"><b>' + K.spec + '</b>Spec bugs<small>Notion status New</small></div>' +
     '<div class="tile x"><b>' + K.inferred + ' / ' + K.blocked + '</b>Inferred / blocked<small>Notion status Need info' + (K.resolved ? '; +' + K.resolved + ' resolved (PASS)' : '') + '</small></div>' +
@@ -198,7 +199,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
       var verdict = m.verdict || (st2.indexOf("FAIL") >= 0 ? "FAIL" : st2.indexOf("BLOCKED") >= 0 ? "BLOCKED" : st2.every(function (x) { return x === "PASS"; }) ? "PASS" : "NA");
       return "<tr><td><b>" + esc(m.route) + "</b><div class=\"muted\">" + esc(m.booking) + "</div></td><td>" + esc(m.change) + "</td><td>" + m.cases.map(caseChip).join("") + "</td><td>" + badge(verdict) + "</td><td>" + esc(m.finding) + "</td></tr>";
     }).join("");
-    return '<div class="note">Coverage of itinerary shapes and change types on ne7 (RiyadhAir, KSA). Hover a case chip for its result note. RT and multi-city bookings cannot be reissued yet: every Reshop on them returns 409 NDC-INT-UNC-Z9999 BUSINESS_CONFLICT.</div>' +
+    return '<div class="note">' + esc(DATA.matrixNote || 'Coverage of itinerary shapes and change types on ne7 (RiyadhAir, KSA). Hover a case chip for its result note. RT and multi-city bookings cannot be reissued yet: every Reshop on them returns 409 NDC-INT-UNC-Z9999 BUSINESS_CONFLICT.') + '</div>' +
       '<div class="panel scroll"><table><thead><tr><th>Itinerary</th><th>Change</th><th>Cases</th><th>Coverage</th><th>Finding</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   }
 
@@ -236,14 +237,38 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
     var rows = DATA.pnrs.map(function (p) {
       return "<tr><td>" + esc(p.key) + "</td><td><code>" + esc(p.pnr) + "</code></td><td>" + esc(p.routeType) + "<div class=\"muted\">" + esc(p.itinerary) + "</div></td><td>" + esc(p.pax) + "</td><td>" + esc(p.purpose) + "</td><td>" + esc(p.tickets) + "</td><td>" + badge(p.voided ? "PASS" : "FAIL", p.voided ? "Voided" : "ACTIVE") + '<div class="muted">' + esc(p.voidStatus) + "</div></td><td><code>" + esc(p.voidCid) + "</code></td></tr>";
     }).join("");
-    return '<div class="note">Every PNR created in this run was voided (or the hold cancelled) on the same day. Ticket numbers are not shown. Void returns ticketStatus "Refunded" and a later Retrieve returns 409 NDC-INT-BYP-A0008: see RXQC-3.</div>' +
+    return '<div class="note">' + esc(DATA.pnrNote || 'Every PNR created in this run was voided (or the hold cancelled) on the same day. Ticket numbers are not shown. Void returns ticketStatus "Refunded" and a later Retrieve returns 409 NDC-INT-BYP-A0008: see RXQC-3.') + '</div>' +
       '<div class="panel scroll"><table><thead><tr><th>Key</th><th>PNR</th><th>Itinerary</th><th>Pax</th><th>Purpose</th><th>Tickets</th><th>Cleanup</th><th>Void CorrelationId</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+
+  // ---------- Retest / price & flag audit ----------
+  function viewRetest() {
+    var R = DATA.retest;
+    var rows = R.rows.map(function (r) {
+      var cls = /^(FIXED|NOT REPRODUCED|WORKS AS DESIGNED|UNBLOCKED: PASS|PASS)/.test(r.result) ? "PASS" : /^(STILL|DIFFERS|NOT DEPLOYED|FAIL|UNBLOCKED: FAIL)/.test(r.result) ? "FAIL" : "BLOCKED";
+      return '<tr class="row"><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.title) + '<div class="muted">Notion status: ' + esc(r.notionStatus || "") + (r.dev ? " · Dev: " + esc(r.dev) : "") + '</div></td><td>' + badge(cls, r.result) + '</td><td>' + esc(r.note) + '<div class="muted">' + esc((r.http || []).join(", ")) + '</div></td><td><code>' + (r.cids || []).map(esc).join("<br>") + '</code></td></tr>';
+    }).join("");
+    return '<div class="note">' + esc(R.intro) + '</div><div class="panel scroll"><table><thead><tr><th>ID</th><th>Item</th><th>Retest result</th><th>Observed</th><th>Correlation IDs</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+  function viewAudit() {
+    var A = DATA.audit;
+    return '<div class="note">' + esc(A.intro) + '</div>' + A.flows.map(function (f) {
+      var steps = f.steps.map(function (s) {
+        var m = s.money || {}, fl = (s.flags && s.flags.seg && s.flags.seg[0]) || {};
+        return '<tr><td>' + esc(s.step) + '<div class="muted">' + esc(s.at || "") + '</div></td><td>' + esc(s.http) + '</td><td>' + ["total", "base", "tax", "baseDiff", "taxDiff", "penalty", "payable"].filter(function (k) { return m[k] !== undefined && m[k] !== null; }).map(function (k) { return k + " " + m[k]; }).join("<br>") + '</td><td>' + esc([fl.cabin, fl.rbd, fl.priceClass, fl.fareDescription].filter(Boolean).join(" / ")) + '<div class="muted">' + esc([fl.checkIn, s.flags ? "refundability " + s.flags.refundability : ""].filter(Boolean).join(" · ")) + '</div></td><td>' + ((s.priceIssues || []).concat((s.flags && s.flags.issues) || []).length ? badge("FAIL", "issues") + '<div class="muted">' + esc((s.priceIssues || []).concat((s.flags && s.flags.issues) || []).join("; ")) + '</div>' : badge("PASS", "ok")) + '</td></tr>';
+      }).join("");
+      var cross = f.cross.map(function (c) { return '<li>' + (c.issues.length ? badge("FAIL", "diff") : badge("PASS", "equal")) + ' ' + esc(c.label) + (c.issues.length ? ': <span class="muted">' + esc(c.issues.join("; ")) + '</span>' : "") + '</li>'; }).join("");
+      return '<details class="panel"' + (f.issueCount ? " open" : "") + '><summary><b>' + esc(f.flow) + '</b> ' + (f.issueCount ? badge("FAIL", f.issueCount + " issue(s)") : badge("PASS", "no issue")) + '</summary><div class="scroll"><table><thead><tr><th>Step</th><th>HTTP</th><th>Money (SAR)</th><th>Cabin / RBD / price class</th><th>Checks</th></tr></thead><tbody>' + steps + '</tbody></table></div><ul>' + cross + '</ul></details>';
+    }).join("");
   }
 
   function render() {
     renderTabs();
     var v = el("view");
-    if (st.tab === "bugs") { v.innerHTML = viewBugs(); bindBugs(); }
+    if (st.tab === "retest") v.innerHTML = viewRetest();
+    else if (st.tab === "audit") v.innerHTML = viewAudit();
+    else if (st.tab === "bugs") { v.innerHTML = viewBugs(); bindBugs(); }
     else if (st.tab === "matrix") v.innerHTML = viewMatrix();
     else if (st.tab === "cases") { v.innerHTML = viewCases(); bindCases(); }
     else v.innerHTML = viewPnr();

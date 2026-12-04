@@ -57,6 +57,29 @@ to RESOLVED (PASS); both were unblocked by TC-LIFE-05 and stay `Need info` until
 HTML report: `reissue/reports/riyadhair_ne7_bugs_report.html` (generator `reissue/harness/rx/build_html.mjs`; new Notion
 rows must be added to its `RXQC_BY_PAGE` map).
 
+**Retest 2026-12-04 (ne7):** every RiyadhAir Reissue call (Eligibility/Reshop/Reprice) returned 409 OperationNotSupported
+"RiyadhAir does not exists" → logged as RXQC-28 (Critical, New); reissue retests of RXQC-2..27 are BLOCKED, statuses
+unchanged, each page has a `[Retest 2026-12-04]` section. New Need-info rows: RXQC-29 (rbd null), RXQC-30 (refundability
+inconsistent), RXQC-31 (Search rules vs Retrieve rules). Runner `reissue/harness/rx/retest_20261204.mjs core|rtmc|pax|probe|shop`
+(rtmc and pax batches NOT run yet: re-run once RXQC-28 is fixed), grader `retest_20261204_grade.mjs`, Notion payload
+builder `retest_20261204_notion.mjs`; separate state file `~/.ndc/rx_ne7_state_20261204.json` (set `NDC_STATE`).
+`build_html.mjs` reads both state files for its leak scan and maps RXQC-28..31 in `NEW_ROWS`.
+**ne5 gate (2026-12-04):** `NDC_BASE=https://ndc-integration-stg-ne-5.azurewebsites.net/ node retest_20261204.mjs gate`
+(one booking + full reissue chain; stops on the RXQC-28 409). Attempt 1 (21:00 UTC) got the 409 (LYVQ1K voided; RXQC-28
+has a gate section); attempt 2 (`GATE_KEY=G2`, 928WJU) PASSED, so the full ne5 suite ran the same night. ne7 stays broken.
+Re-run the gate first before any further ne5/ne7 reissue run.
+**ne5 full run (2026-12-04):** env `unset NDC_STATE NDC_LOG; export NDC_BASE=https://ndc-integration-stg-ne-5.azurewebsites.net/`
+(state `~/.ndc/rx_ne5_state.json`, evidence `reissue/evidence/riyadhair-ne5/`, log `reissue/riyadhair_ne5_pnr_log.md`).
+**Rule (user, 2026-12-04): every case/retest books its own fresh PNR (Search -> FareConfirm -> Book) and voids it the same
+day; never reuse a PNR.** Enforced in code: `cfg.book()` throws if the key was used before; `life.mjs` throws likewise
+(use `LIFE_KEY_SUFFIX` for a new key). Batches: `retest_20261204.mjs gate|core2|rtmc|pax|probe|shop|cleanup`
+(`core` = old shared-PNR batch, do not use); TC-LIFE per bug: `life.mjs` + `life_snapshot.mjs <RXQC> <TC-LIFE> <key>`.
+Grader `retest_ne5_grade.mjs` -> `reports/riyadhair_ne5_retest_2026-12-04.json`; Notion payload `retest_ne5_notion.mjs`;
+HTML `build_html_ne5.mjs` -> `reports/riyadhair_ne5_bugs_report.html` (new rows from `reports/riyadhair_ne5_new_bugs.json`).
+Result: 34/34 PNRs voided; every RXQC-2..27 page has a `[Retest 2026-12-04 on ne5]` section (statuses unchanged; fixed
+ones flagged for QC-owner review). New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
+decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: ne5 rows use `ne9` + `[Env: ne5]` in the title.
+
 ## TC-LIFE suite (supplier-agnostic lifecycle / seat / ancillary reissue cases)
 - Cases: `reissue/TestCases/Integration/Lifecycle_Seat_Ancillary_Reissue.md` (TC-LIFE-01..07; picked up by `report.mjs`
   and `notion_items.mjs`).

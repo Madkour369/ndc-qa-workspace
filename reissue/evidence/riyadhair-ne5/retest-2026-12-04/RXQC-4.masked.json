@@ -1,0 +1,69 @@
+[
+ {
+  "n": 18,
+  "at": "2026-12-04T21:36:09.311Z",
+  "route": "api/v2/Reissue/Eligibility",
+  "status": 200,
+  "correlationId": "cc5c0947-f1ab-4876-b89c-ede52d5654ec",
+  "req": {
+   "supplier": "RiyadhAir",
+   "credentialsSelector": "KSA",
+   "pnr": "D2LL12",
+   "bookingToken": "<masked-bookingToken>"
+  },
+  "res": {
+   "isChangeable": true
+  }
+ },
+ {
+  "n": 19,
+  "at": "2026-12-04T21:36:10.162Z",
+  "route": "api/v2/Reissue/Eligibility",
+  "status": 400,
+  "correlationId": "d45b014c-ff8f-4828-91e5-88d5ff47a7ee",
+  "req": {
+   "supplier": "RiyadhAir",
+   "credentialsSelector": "KSA",
+   "gdsPNR": "<masked-bookingToken>",
+   "bookingToken": "<masked-bookingToken>"
+  },
+  "res": {
+   "Status": 400,
+   "TransactionId": "d45b014c-ff8f-4828-91e5-88d5ff47a7ee",
+   "ErrorCode": "NDC-INT-TEC-A0001",
+   "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+   "Context": [
+    {
+     "Name": "NotEmptyValidator",
+     "Value": "PNR is required."
+    }
+   ]
+  }
+ },
+ {
+  "n": 20,
+  "at": "2026-12-04T21:36:10.274Z",
+  "route": "api/v2/Reissue/Eligibility",
+  "status": 400,
+  "correlationId": "c993615d-6c48-4420-a082-6c2025965519",
+  "req": {
+   "supplier": "RiyadhAir",
+   "credentialsSelector": "KSA",
+   "pnr": "D2LL12",
+   "gdsPNR": "<masked-bookingToken>",
+   "bookingToken": "<masked-bookingToken>"
+  },
+  "res": {
+   "Status": 400,
+   "TransactionId": "c993615d-6c48-4420-a082-6c2025965519",
+   "ErrorCode": "NDC-INT-TEC-A0001",
+   "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+   "Context": [
+    {
+     "Name": "BookingToken",
+     "Value": "Invalid Booking Token"
+    }
+   ]
+  }
+ }
+]

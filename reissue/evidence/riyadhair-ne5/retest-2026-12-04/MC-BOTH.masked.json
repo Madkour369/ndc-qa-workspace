@@ -1,0 +1,48 @@
+[
+ {
+  "n": 89,
+  "at": "2026-12-04T21:51:15.537Z",
+  "route": "api/v2/Reissue/Reshop",
+  "status": 409,
+  "correlationId": "e34ed987-1323-4a56-865a-16c7f416736c",
+  "req": {
+   "supplier": "RiyadhAir",
+   "credentialsSelector": "KSA",
+   "pnr": "JE332Y",
+   "gdsPNR": "RX1223CSE1LA5",
+   "bookingToken": "<masked-bookingToken>",
+   "searchCriteria": [
+    {
+     "origin": "RUH",
+     "destination": "JED",
+     "date": "2027-01-06T00:00:00"
+    },
+    {
+     "origin": "JED",
+     "destination": "CAI",
+     "date": "2027-01-10T00:00:00"
+    }
+   ],
+   "passengers": [
+    {
+     "passengerTypeCode": "ADT",
+     "count": 1
+    }
+   ]
+  },
+  "res": {
+   "Status": 409,
+   "TransactionId": "e34ed987-1323-4a56-865a-16c7f416736c",
+   "ErrorCode": "NDC-INT-UNC-Z9999",
+   "ErrorMessage": "NDC-INT-UNC-Z9999",
+   "Context": [
+    {
+     "Name": "793",
+     "Value": "Not supported trip type: only round trips are allowed for change"
+    }
+   ],
+   "OriginalSupplierRequest": "<IATA_OrderReshopRQ xmlns:ns2=\"http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes\" xmlns:ns3=\"http://www.w3.org/2000/09/xmldsig#\" xmlns=\"http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage\">\n  <DistributionChain>\n    <ns2:DistributionChainLink>\n      <ns2:Ordinal>1</ns2:Ordinal>\n      <ns2:OrgRole>Seller</ns2:OrgRole>\n      <ns2:ParticipatingOrg>\n        <ns2:OrgID><masked></ns2:OrgID>\n      </ns2:ParticipatingOrg>\n      <ns2:SalesBranch>\n        <ns2:SalesBranchID>RUH</ns2:SalesBranchID>\n      </ns2:SalesBranch>\n    </ns2:DistributionChainLink>\n    <ns2:DistributionChainLink>\n      <ns2:Ordinal>2</ns2:Ordinal>\n      <ns2:OrgRole>Distributor</ns2:OrgRole>\n      <ns2:ParticipatingOrg>\n        <ns2:OrgID><masked></ns2:OrgID>\n      </ns2:ParticipatingOrg>\n      <ns2:SalesBranch>\n        <ns2:SalesBranchID>NDC</ns2:SalesBranchID>\n      </ns2:SalesBranch>\n    </ns2:DistributionChainLink>\n    <ns2:DistributionChainLink>\n      <ns2:Ordinal>3</ns2:Ordinal>\n      <ns2:OrgRole>Carrier</ns2:OrgRole>\n      <ns2:ParticipatingOrg>\n        <ns2:OrgID><masked></ns2:OrgID>\n      </ns2:ParticipatingOrg>\n    </ns2:DistributionChainLink>\n  </DistributionChain>\n  <POS>\n    <ns2:Country>\n      <ns2:CountryCode>SA</ns2:CountryCode>\n    </ns2:Country>\n    <ns2:OnlineTrxInd>true</ns2:OnlineTrxInd>\n  </POS>\n  <Request>\n    <ns2:OrderRefID>RX1223CSE1LA5</ns2:OrderRefID>\n    <ns2:ResponseParameters>\n      <ns2:CurParameter>\n        <ns2:CurCode>SAR</ns2:CurCode>\n      </ns2:CurParameter>\n    </ns2:ResponseParameters>\n    <ns2:UpdateOrder>\n      <ns2:ReshopOrder>\n        <ns2:ReshopOrderChoice>\n          <ns2:ServiceOrder>\n            <ns2:AddOfferItems>\n              <ns2:FlightRequest>\n                <ns2:FlightRequestOriginDestinationsCriteria>\n                  <ns2:OriginDestCriteria>\n                    <ns2:DestArrivalCriteria>\n                      <ns2:IATA_LocationCode>JED</ns2:IATA_LocationCode>\n                    </ns2:DestArrivalCriteria>\n                    <ns2:OriginDepCriteria>\n                      <ns2:Date>2027-01-06</ns2:Date>\n                      <ns2:IATA_LocationCode>RUH</ns2:IATA_LocationCode>\n                    </ns2:OriginDepCriteria>\n                  </ns2:OriginDestCriteria>\n                  <ns2:OriginDestCriteria>\n                    <ns2:DestArrivalCriteria>\n                      <ns2:IATA_LocationCode>CAI</ns2:IATA_LocationCode>\n                    </ns2:DestArrivalCriteria>\n                    <ns2:OriginDepCriteria>\n                      <ns2:Date>2027-01-10</ns2:Date>\n                      <ns2:IATA_LocationCode>JED</ns2:IATA_LocationCode>\n                    </ns2:OriginDepCriteria>\n                  </ns2:OriginDestCriteria>\n                </ns2:FlightRequestOriginDestinationsCriteria>\n              </ns2:FlightRequest>\n              <ns2:PaxList>\n                <ns2:Pax>\n                  <ns2:PaxID>T1</ns2:PaxID>\n                  <ns2:PTC>ADT</ns2:PTC>\n                </ns2:Pax>\n              </ns2:PaxList>\n            </ns2:AddOfferItems>\n            <ns2:DeleteOrderItem>\n              <ns2:OrderItemRefID>bd8706a91d47464daa1d2e0e22038a80_OFI001</ns2:OrderItemRefID>\n            </ns2:DeleteOrderItem>\n            <ns2:DeleteOrderItem>\n              <ns2:OrderItemRefID>bd8706a91d47464daa1d2e0e22038a80_OFI002</ns2:OrderItemRefID>\n            </ns2:DeleteOrderItem>\n          </ns2:ServiceOrder>\n        </ns2:ReshopOrderChoice>\n      </ns2:ReshopOrder>\n    </ns2:UpdateOrder>\n  </Request>\n</IATA_OrderReshopRQ>",
+   "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<ns2:IATA_OrderReshopRS xmlns:ns2=\"http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersMessage\" xmlns:dsig=\"http://www.w3.org/2000/09/xmldsig#\" xmlns=\"http://www.iata.org/IATA/2015/EASD/00/IATA_OffersAndOrdersCommonTypes\"><ns2:PayloadAttributes><Timestamp>2026-12-04T21:51:15.796056636Z</Timestamp><TrxID>c420f9460a3cf27fd2fc5496c3e60d4c</TrxID><VersionNumber>21.3</VersionNumber></ns2:PayloadAttributes><ns2:Error><Code>793</Code><DescText>Not supported trip type: only round trips are allowed for change</DescText><LangCode>EN</LangCode><OwnerName>FLYR</OwnerName><TypeCode>E</TypeCode></ns2:Error></ns2:IATA_OrderReshopRS>"
+  }
+ }
+]

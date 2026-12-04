@@ -99,7 +99,7 @@ export async function call(method, route, body, opts = {}) {
     } catch (e) { err = String(e.cause?.code || e.message); await sleep(1500); } // network error only; never retry on HTTP status
   }
   let json = null; try { json = JSON.parse(text); } catch { /* non-json */ }
-  const rec = { n: calls.length + 1, case: currentCase, method, route, ms: Date.now() - t0, correlationId: cid,
+  const rec = { n: calls.length + 1, case: currentCase, method, route, at: new Date(t0).toISOString(), ms: Date.now() - t0, correlationId: cid,
     respCorrelationId: rh['correlationid'] || rh['x-correlation-id'] || null, status, networkError: err,
     req: body === undefined ? (opts.raw ?? null) : body, res: json ?? text, reqHeaders: { 'Client-Id': headers['Client-Id'], CorrelationId: cid, 'x-api-key': headers['x-api-key'] ? '<masked>' : '<absent>' } };
   calls.push(rec);

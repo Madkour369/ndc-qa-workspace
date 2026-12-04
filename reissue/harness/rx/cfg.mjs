@@ -73,7 +73,7 @@ export async function retr(b) { let r; for (let i = 0; i < 4; i++) { r = await L
 
 /** Search -> FareConfirm -> AddPassengerDetails -> Book|Hold (-> Retrieve). legs: [[o,d,dplusDays],...] */
 export async function book(key, { pax = { ADT: 1 }, legs = [[MAIN.o, MAIN.d, 30]], cabin = ECO, fam = FAM, stops, mode = 'Book', routeType = 'one-way direct', purpose = '', skip = 0 }) {
-  if (st.bookings[key]) { console.log(key, 'exists', st.bookings[key].pnr); return st.bookings[key]; }
+  if (st.bookings[key]) throw new Error(`book(${key}): key already used by PNR ${st.bookings[key].pnr}; every case books a fresh PNR (pick a new key)`);
   L.setCase('ARRANGE-' + key);
   const criteria = legs.map(([o, d, k]) => crit(o, d, k));
   const out = { key, ok: false, steps: {} };
@@ -116,6 +116,9 @@ export function writePnrLog() {
     ...rows.map(b => `| ${b.key} | ${b.pnr} | ${b.gdsPNR ?? ''}${b.orderId ? ' / ' + b.orderId : ''} | ${b.routeType} | ${b.itinerary} | ${Object.entries(b.pax).filter(([, v]) => v).map(([k, v]) => v + ' ' + k).join(' + ')} | ${b.cabin} | ${b.purpose} | ${tstat(b)} | ${b.bookingStatus ?? ''} | ${b.keep ? '**KEEP (follow-up)**' : (b.voided ? '**Voided**' : 'Active, not voided yet')}${b.voidNote ? ' ' + b.voidNote : ''} | ${b.voidCid ?? ''} |`),
     '', '## History', '', ...rows.flatMap(b => b.history.length ? [`- **${b.key} ${b.pnr}**: ${b.history.join('; ')}`] : []), '',
   ];
+  // NDC_PNR_LOG_PREVIOUS: an earlier run's log (separate state file), kept in the same PNR log file under "Earlier runs".
+  const prev = process.env.NDC_PNR_LOG_PREVIOUS && fs.existsSync(process.env.NDC_PNR_LOG_PREVIOUS) ? fs.readFileSync(process.env.NDC_PNR_LOG_PREVIOUS, 'utf8') : '';
+  if (prev) lines.push('', '---', '', '## Earlier runs (separate state file)', '', prev.replace(/^# /m, '### '));
   fs.writeFileSync(PNR_LOG, L.maskText(lines.join('\n')));
 }
 
