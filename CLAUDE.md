@@ -76,8 +76,14 @@ day; never reuse a PNR.** Enforced in code: `cfg.book()` throws if the key was u
 (`core` = old shared-PNR batch, do not use); TC-LIFE per bug: `life.mjs` + `life_snapshot.mjs <RXQC> <TC-LIFE> <key>`.
 Grader `retest_ne5_grade.mjs` -> `reports/riyadhair_ne5_retest_2026-12-04.json`; Notion payload `retest_ne5_notion.mjs`;
 HTML `build_html_ne5.mjs` -> `reports/riyadhair_ne5_bugs_report.html` (new rows from `reports/riyadhair_ne5_new_bugs.json`).
-Result: 34/34 PNRs voided; every RXQC-2..27 page has a `[Retest 2026-12-04 on ne5]` section (statuses unchanged; fixed
-ones flagged for QC-owner review). New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
+Result: 34/34 PNRs voided; every RXQC-2..27 page has a `[Retest 2026-12-04 on ne5]` section. On 2026-12-05 the user
+(QC owner) set statuses and a top banner line: RXQC-2,4,5,6,8,11..16,18,19,23 Closed (✅); 17,24,25 Blocked (⏸️ pending PO);
+7 set to In fix (🔴 still failing); 32,33 banner 🆕. Same day, out-of-scope audit against the strict **reissue scope**
+(Eligibility, Reshop, Reprice, Exchange, post-exchange Retrieve of the active order): RXQC-3,9,10 (booking Void/Retrieve)
+and 26,27 (SeatAfterHold seat service) -> Closed, banner "✅ [CLOSED - Outside Reissue Scope (Booking/Void/Seat service)]";
+RXQC-21 (AegeanV21) and 22 (AJet) are date-change (reissue) flows on other suppliers -> moved back to New (not run yet;
+their `Scope` label still says "Out of scope – Other supplier"). No row has Status = Out of scope any more.
+`build_html_ne5.mjs` maps these in `STATUS_20261205` for the report. New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
 decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: ne5 rows use `ne9` + `[Env: ne5]` in the title.
 
 ## TC-LIFE suite (supplier-agnostic lifecycle / seat / ancillary reissue cases)
