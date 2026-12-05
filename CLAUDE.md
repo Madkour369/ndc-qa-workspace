@@ -85,6 +85,13 @@ RXQC-21 (AegeanV21) and 22 (AJet) were first moved back to New, then (user, 2026
 is strictly RiyadhAir (RX) only; banner "✅ [CLOSED - Outside Current Scope (RiyadhAir-only testing) | 2026-12-05]".
 No row has Status = Out of scope any more. RXQC-28 (ne7 reissue 409) **Closed** by the user on 2026-12-05: "Not a code
 bug; verified working end-to-end on ne5" (ne7 itself still returned the 409 at the last check, 2026-12-04).
+**Open-row audit (2026-12-05):** the developer now writes a "Dev/QA notes" section at the top of each page and moves
+statuses itself; re-read statuses before acting. QC evidence posted for dev requests: RXQC-7 (TVCW24: Retrieve 560.9 /
+base 404; all 6 Reshop Lite offers base 404 = original base vs Search 253–268 → supplier prices at the original fare),
+RXQC-17/24/25 (V2 Retrieve before/after cids; seat 14A -> seat-less I053). Raw supplier XML is NOT in our logs (V2 API
+does not return it on 200s). Closed: RXQC-29 (rbd null in all 11,059 ne5 entries; supplier sends no RBD), RXQC-30/31
+(Search/Booking mappers, outside reissue scope). Still open, all awaiting PO: RXQC-7, 17, 24, 25, 32, 33 (Blocked);
+RXQC-20 Blocked on test data.
 `build_html_ne5.mjs` maps these in `STATUS_20261205` for the report. New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
 decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: ne5 rows use `ne9` + `[Env: ne5]` in the title.
 
