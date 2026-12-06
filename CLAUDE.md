@@ -168,8 +168,14 @@ single-chain evidence from Search).
    Request/response bodies stay exactly as the API returned them: `offerId`, `pnr`, `gdsPNR`, emails, phones,
    addresses and every other payload field stay raw (PNRs raw in the description too). Only redact credentials:
    the `x-api-key` / `Authorization` header, PATs and tokens (`bookingToken` is a token and stays redacted).
-   Limitation: the harness (`reissue/harness/lib.mjs` `mask()`) masks passenger names, ticket/EMD numbers, passport
-   numbers and `bookingToken` at capture time, so attachments built from `calls.masked.jsonl` show `<name>`,
-   `<ticket>`, `<masked>` there; those values are not recoverable afterwards. Staging contact data is synthetic
-   (`automation@example.com`, `1001234567`, "Line 1"). Run a credential scan (API key, Authorization/Bearer, JWT,
-   PAT) on every file before upload.
+   **Raw capture from 2026-12-06:** `reissue/harness/lib.mjs` `mask()` now redacts credentials only (x-api-key,
+   Authorization/Bearer/Basic, PATs/access tokens, passwords/client secrets, `bookingToken`, PCC/agent/agency ids incl.
+   XML OrgID/IATA_Number/AgencyID/PseudoCityID/AgentUserID). Every new run, evidence file and future bug attachment keeps
+   names, ticket/EMD numbers, passport numbers, PNR/gdsPNR, emails, phones, addresses and offerIds raw. Self-test:
+   `NDC_API_KEY=<dummy> node reissue/harness/masktest.mjs` (fails if a credential survives or a payload field is masked).
+   Historical logs (`calls.masked.jsonl` and evidence captured before 2026-12-06) and the 12 existing ADO bugs
+   (#79720–#79732) keep their old capture-time masking (`<name>`, `<ticket>`, `<masked>`) and are not rewritten.
+   Note: the report builders' leak checks (`build_html*.mjs`: given-name list and 13-digit ticket regex) were written for
+   masked data and will refuse to write a report built from new raw runs until they are reduced to credential checks.
+   Staging contact data is synthetic (`automation@example.com`, `1001234567`, "Line 1"). Run a credential scan
+   (API key, Authorization/Bearer, JWT, PAT) on every file before upload.

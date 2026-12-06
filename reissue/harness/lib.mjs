@@ -1,6 +1,7 @@
 // Reissue test harness core. The API key is read at runtime ONLY, from NDC_API_KEY or from a key file outside the
 // workspace (NDC_KEY_FILE, default %USERPROFILE%\.ndc\ne9.key). It is never written to disk: call records store the
-// request body and non-secret headers only, and mask() strips it from anything saved.
+// request body and non-secret headers only, and mask() strips it from anything saved. Payloads are stored raw
+// (staging test data); mask() redacts credentials only (see "Credential redaction" below).
 // Target defaults (2026-12-02 run): ne7 App Service (ne9 returned Azure 503), RiyadhAir / KSA.
 // Override with NDC_BASE, NDC_SUPPLIER, NDC_SELECTOR. The same key file is used for ne7 unless NDC_KEY_FILE is set.
 import crypto from 'node:crypto';
@@ -23,56 +24,51 @@ let currentCase = null;
 export const setCase = (id) => { currentCase = id; };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-// ---- Masking (applied to every saved call record, evidence file and Notion text) ----
-// Masks: API key, bookingToken, PCC / agent / agency identifiers and passwords, ticket numbers, passenger names and
-// travel-document numbers. Literal values seen at runtime (tokens, ticket numbers, names) are also replaced wherever they
-// appear inside other strings, e.g. raw supplier SOAP/XML echoed in an error body.
+// ---- Credential redaction (applied to every saved call record, evidence file and Notion text) ----
+// Since 2026-12-06 (QC owner decision) the harness keeps staging payloads RAW: passenger names, ticket/EMD numbers,
+// passport/document numbers, PNR/gdsPNR, emails, phones, addresses, birth dates and offerIds are written as returned.
+// Only credentials are redacted: the API key (header and any literal occurrence), Authorization / Bearer values, PATs,
+// passwords / client secrets, bookingToken (CLAUDE.md rule 5) and PCC / agent / agency credential identifiers (rule 3).
+// Logs captured before 2026-12-06 keep their old masking and are not rewritten.
 const literals = new Map(); // value -> replacement
 export function registerSecret(value, label) {
   if (typeof value !== 'string' || value.trim().length < 3) return;
   literals.set(value.trim(), `<${label}>`);
 }
 registerSecret(KEY, 'masked-api-key');
-const KEY_MASK = /^(x-api-key|apiKey|api_key|password|pwd|agtpwd|pcc|pseudoCityCode|agentId|agencyId|agentUser|agentSine|authorization|documentNumber)$/i;
-const NAME_KEYS = /^(first|middle|last|firstName|middleName|lastName|givenName|surName|surname|fullName|passengerName|paxName)$/i;
-const TICKET_KEYS = /^(ticketNumber|ticketNo|eTicketNumber|documentNo|originalTicketNumber|newTicketNumber|emdTicketNumber|connectedTicketNumber|emdNumber|documentNumberEmd)$/i;
+const KEY_MASK = /^(x-api-key|apiKey|api_key|authorization|proxy-authorization|pat|personalAccessToken|accessToken|refreshToken|clientSecret|client_secret|password|pwd|agtpwd|pcc|pseudoCityCode|agentId|agencyId|agentUser|agentSine)$/i;
 const INLINE_SECRET = /((?:pcc|pseudoCityCode|PseudoCityCode|agentId|AgentID|agencyId|AgencyID|AgentSine|agtpwd|pwd|password|[\s<]u|[\s<]p)\s*(?:=|:)\s*["']?)([^"'\s<>,}]+)/g;
-const TICKET_IN_TEXT = /\b\d{3}-?\d{10}\b/g; // 13-digit e-ticket numbers (3-digit airline prefix + 10)
+const BEARER = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/g;
+// Raw supplier XML (OriginalSupplierRequest/Response): only agency/org credential ids and passwords.
+// Groups: $1 open tag (with $2 = element name), $3 value, $4 close tag.
+const XML_SENSITIVE = /(<(?:[\w-]+:)?(OrgID|IATA_Number|AgencyID|PseudoCityID|AgentUserID|OwnerPassword|Password)(?:\s[^>]*)?>)([^<]*)(<\/(?:[\w-]+:)?\2>)/g;
 
-function collect(o, parentKey) { // first pass: learn literal values that must be hidden everywhere
-  if (Array.isArray(o)) { o.forEach(x => collect(x, parentKey)); return; }
+function collect(o) { // first pass: learn credential values that must be hidden wherever they appear
+  if (Array.isArray(o)) { o.forEach(collect); return; }
   if (!o || typeof o !== 'object') return;
   for (const [k, v] of Object.entries(o)) {
-    if (/^(tickets|emdTickets)$/i.test(parentKey || '') && /^\d{6,}$/.test(k)) registerSecret(k, 'ticket');
     if (typeof v === 'string') {
       if (/^bookingToken$/i.test(k)) registerSecret(v, 'masked-bookingToken');
-      else if (TICKET_KEYS.test(k)) registerSecret(v, 'ticket');
-      else if (NAME_KEYS.test(k)) registerSecret(v, 'name');
-    } else collect(v, k);
+      else if (KEY_MASK.test(k)) registerSecret(v, 'masked');
+    } else collect(v);
   }
 }
 function scrubText(s) {
   let out = s;
   for (const [val, rep] of [...literals.entries()].sort((a, b) => b[0].length - a[0].length)) out = out.split(val).join(rep);
-  return out.replace(XML_SENSITIVE, '$1<masked>$4').replace(INLINE_SECRET, '$1<masked>').replace(TICKET_IN_TEXT, '<ticket>');
+  return out.replace(XML_SENSITIVE, '$1<masked>$4').replace(INLINE_SECRET, '$1<masked>').replace(BEARER, '$1 <masked>');
 }
-// Raw supplier XML (OriginalSupplierRequest/Response): names, contact, agency/org ids, ticket/document numbers.
-// Groups: $1 open tag (with $2 = element name), $3 value, $4 close tag.
-const XML_SENSITIVE = /(<(?:[\w-]+:)?(GivenName|Surname|MiddleName|NamePrefix|OrgID|IATA_Number|AgencyID|PseudoCityID|AgentUserID|EmailAddressText|ContactNumber|PhoneNumberText|TicketNumber|TicketDocNbr|IdentityDocID|BirthDate|OwnerPassword)(?:\s[^>]*)?>)([^<]*)(<\/(?:[\w-]+:)?\2>)/g;
 export function mask(obj) {
   collect(obj);
-  const walk = (o, parentKey) => {
-    if (Array.isArray(o)) return o.map(x => walk(x, parentKey));
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.map(walk);
     if (typeof o === 'string') return scrubText(o);
     if (!o || typeof o !== 'object') return o;
     const out = {};
-    let i = 0;
     for (const [k, v] of Object.entries(o)) {
-      const key = (/^(tickets|emdTickets)$/i.test(parentKey || '') && /^\d{6,}$/.test(k)) ? `<ticket-${++i}>` : scrubText(k);
-      if (KEY_MASK.test(k)) out[key] = v == null || v === '' ? v : '<masked>';
-      else if (/^bookingToken$/i.test(k)) out[key] = v == null || v === '' ? v : '<masked-bookingToken>';
-      else if ((NAME_KEYS.test(k) || TICKET_KEYS.test(k)) && typeof v === 'string' && v) out[key] = NAME_KEYS.test(k) ? '<name>' : '<ticket>';
-      else out[key] = walk(v, k);
+      if (KEY_MASK.test(k)) out[k] = v == null || v === '' ? v : '<masked>';
+      else if (/^bookingToken$/i.test(k)) out[k] = v == null || v === '' ? v : '<masked-bookingToken>';
+      else out[k] = walk(v);
     }
     return out;
   };
