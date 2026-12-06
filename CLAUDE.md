@@ -99,7 +99,9 @@ decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: n
 `[RiyadhAir][Reissue] ...`, child of User Story **#69742** "Implement RX Reissue", Area `Integration-1 Unit 3`, Iteration
 `Integration-1 Unit C - Sprint 2`, assigned to the RX reissue developer, System Info "Environment: ne7" (RXQC-32/33: reproduced
 on ne5 because ne7 reissue returned the RXQC-28 409). Repro Steps hold the Correlation ID table and the Notion Dev/QA notes;
-each bug has its own masked `RXQC-N_NN_<Endpoint>_req_res.json` per endpoint (51 files, no file shared between bugs).
+each bug has its own `RXQC-N_NN_<Endpoint>_req_res.json` per call. On 2026-12-06 (same day) the first 51 masked,
+partial files were replaced with the full raw chains per rules 4–5 (105 files, `01_Search` to the failing call; RXQC-14
+includes the Economy→Business upgrade exchange). Bugs sharing a booking (2/6, 11/12/23, 15/16) carry the same setup calls.
 | RXQC | ADO | State | RXQC | ADO | State |
 |---|---|---|---|---|---|
 | 2 | #79720 | Resolved | 16 | #79726 | Resolved |
@@ -127,7 +129,8 @@ Notion "Azure Bug" is set on all 12 rows; `build_html_ne5.mjs` maps them in `ADO
 
 Row rules from the database's sample row (RXQC-1, "[SAMPLE – example only]", keep it): one bug per row; request/response
 JSON goes in the page body with the API key, `bookingToken`, ticket numbers and passenger names removed. The
-bug-reporting rules below still apply (ADO writes only after the QC owner approves; masking; single-chain evidence).
+bug-reporting rules below still apply (ADO writes only after the QC owner approves; credential masking only; full
+single-chain evidence from Search).
 
 ## Bug-reporting rules for Reissue testing (set by the QC owner, 2026-11-29; mandatory)
 
@@ -141,11 +144,32 @@ bug-reporting rules below still apply (ADO writes only after the QC owner approv
    Then wait. Push only the bugs approved, exactly as approved (including the owner's edits); drop the rest.
 
 2. **Minimal single-chain evidence.**
-   Evidence comes from ONE clean reproduction chain. For each distinct endpoint in that chain, attach exactly one
-   request JSON and one response JSON, plus its Correlation ID. Never attach files from retries or redundant
+   Evidence comes from ONE clean reproduction chain. For each call in that chain (from Search, rule 4), attach exactly
+   one request/response JSON, plus its Correlation ID. Never attach files from retries or redundant
    attempts. If the chain needed retries, run one clean chain again before drafting the bug.
 
 3. **Authentic, supplier-backed content, sensitive data masked.**
    Every description and every PNG screenshot must show the actual response returned by the supplier (exact JSON
    fields, error codes/messages). No fabricated, generic or placeholder content. Mask API keys (`x-api-key`),
    PATs, tokens, raw PCCs and any other credential in every description, JSON attachment and screenshot.
+   Credentials only: staging payload data is NOT masked (rule 5).
+
+### Azure DevOps Bug Reporting Standards: attachments (set by the QC owner, 2026-12-06; mandatory)
+
+4. **Full end-to-end chain, from Search to the failing endpoint.**
+   Never attach only the failing endpoint. Attach one `<BUG>_NN_<Endpoint>_req_res.json` (request + response, with
+   its Correlation ID) for EVERY call of the clean chain, in exact execution order, starting at `01_Search`:
+   Search → FareConfirm → AddPassengerDetails → [GetAncillary / Seat / FareCheck] → Book → Retrieve → Eligibility
+   → Reshop → Reprice → Exchange → … up to the endpoint where the bug occurs (plus the post-exchange Retrieve when it
+   shows the defect). Include every precondition step, e.g. an earlier upgrade Exchange the bug depends on
+   (prefix `Upgrade_`). The Repro Steps table lists every step with endpoint, HTTP status, Correlation ID and file.
+
+5. **Never mask staging payload fields; only exclude credentials.**
+   Request/response bodies stay exactly as the API returned them: `offerId`, `pnr`, `gdsPNR`, emails, phones,
+   addresses and every other payload field stay raw (PNRs raw in the description too). Only redact credentials:
+   the `x-api-key` / `Authorization` header, PATs and tokens (`bookingToken` is a token and stays redacted).
+   Limitation: the harness (`reissue/harness/lib.mjs` `mask()`) masks passenger names, ticket/EMD numbers, passport
+   numbers and `bookingToken` at capture time, so attachments built from `calls.masked.jsonl` show `<name>`,
+   `<ticket>`, `<masked>` there; those values are not recoverable afterwards. Staging contact data is synthetic
+   (`automation@example.com`, `1001234567`, "Line 1"). Run a credential scan (API key, Authorization/Bearer, JWT,
+   PAT) on every file before upload.
