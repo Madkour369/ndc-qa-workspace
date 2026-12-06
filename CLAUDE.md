@@ -7,7 +7,8 @@
 
 ## Notion sync targets
 Workspace: **Abdo Mohamed's Space** (the claude.ai Notion connector was re-authorized to it on 2026-12-02).
-Purpose: sync `reissue/` bugs and PNR runs. Rows created so far: RXQC-2 to RXQC-27 (2026-12-02, RiyadhAir ne7 run + TC-LIFE suite).
+Purpose: sync `reissue/` bugs and PNR runs. Rows created so far: RXQC-2 to RXQC-33 (RXQC-2..27 on 2026-12-02, RiyadhAir ne7 run + TC-LIFE suite; 28..33 on 2026-12-04).
+`update_page` (properties) works: on 2026-12-06 it set "Azure Bug" on 12 rows after the free-block grace period.
 Project MCP config: `.mcp.json` registers `notion` (HTTP, `https://mcp.notion.com/mcp`). Approve it on first run.
 
 | Target | ID | Status (checked 2026-12-02) |
@@ -94,6 +95,24 @@ does not return it on 200s). Closed: RXQC-29 (rbd null in all 11,059 ne5 entries
 RXQC-20 Blocked on test data.
 `build_html_ne5.mjs` maps these in `STATUS_20261205` for the report. New Need-info rows: RXQC-32 (multi-city Reprice priceDetails scope), RXQC-33 (YQ
 decrease not credited in modifyPrice). Notion `Environment` has no ne5 option: ne5 rows use `ne9` + `[Env: ne5]` in the title.
+**Azure DevOps Bugs (created 2026-12-06, approved by the QC owner in chat):** 12 Bugs in NDCIntegrations, title
+`[RiyadhAir][Reissue] ...`, child of User Story **#69742** "Implement RX Reissue", Area `Integration-1 Unit 3`, Iteration
+`Integration-1 Unit C - Sprint 2`, assigned to the RX reissue developer, System Info "Environment: ne7" (RXQC-32/33: reproduced
+on ne5 because ne7 reissue returned the RXQC-28 409). Repro Steps hold the Correlation ID table and the Notion Dev/QA notes;
+each bug has its own masked `RXQC-N_NN_<Endpoint>_req_res.json` per endpoint (51 files, no file shared between bugs).
+| RXQC | ADO | State | RXQC | ADO | State |
+|---|---|---|---|---|---|
+| 2 | #79720 | Resolved | 16 | #79726 | Resolved |
+| 6 | #79721 | Resolved | 23 | #79727 | Resolved |
+| 11 | #79722 | Resolved | 24 | #79729 | Active (PO decision) |
+| 12 | #79723 | Resolved | 25 | #79730 | Active (PO decision) |
+| 14 | #79724 | Resolved | 32 | #79731 | Active (PO decision) |
+| 15 | #79725 | Resolved | 33 | #79732 | Active (PO decision) |
+The 8 fixed bugs carry a "QC verification (ne5)" comment and ResolvedReason "Fixed" ("Fixed and verified" was refused).
+**Closed is refused** by the process rule TF401320 "Completed Work is required"; QC does not fill in hours, so they stay
+Resolved until the developer/lead closes them. New tags cannot be created with the QC PAT (TF401289), so the bugs have no tags.
+Notion "Azure Bug" is set on all 12 rows; `build_html_ne5.mjs` maps them in `ADO_20261206`. `~/.ndc` now holds only
+`ado_pat.txt` (the ne9 key and state files are gone): offline report builds need `NDC_API_KEY=<any placeholder>`.
 
 ## TC-LIFE suite (supplier-agnostic lifecycle / seat / ancillary reissue cases)
 - Cases: `reissue/TestCases/Integration/Lifecycle_Seat_Ancillary_Reissue.md` (TC-LIFE-01..07; picked up by `report.mjs`

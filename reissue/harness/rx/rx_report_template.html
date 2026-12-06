@@ -164,7 +164,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
       "<dt>Correlation IDs</dt><dd>" + (b.calls.length ? b.calls.map(function (c) { return "<code>" + esc(c.cid) + "</code>"; }).join("<br>") : "n/a (no request sent)") + "</dd>" +
       "<dt>Payloads</dt><dd>" + (calls || '<span class="muted">No request was sent for this case.</span>') + "</dd>" +
       "<dt>Evidence folder</dt><dd><code>" + esc(b.evidenceDir) + "</code></dd>" +
-      "<dt>Notion</dt><dd>" + (b.notionUrl ? '<a class="tag" href="' + esc(b.notionUrl) + '" target="_blank" rel="noopener">' + esc(b.rxqc) + " (" + esc(b.notionStatus) + ")</a>" : "not logged") + " &middot; Azure Bug: not created</dd>" +
+      "<dt>Notion</dt><dd>" + (b.notionUrl ? '<a class="tag" href="' + esc(b.notionUrl) + '" target="_blank" rel="noopener">' + esc(b.rxqc) + " (" + esc(b.notionStatus) + ")</a>" : "not logged") + " &middot; Azure Bug: " + (b.azureUrl ? '<a class="tag" href="' + esc(b.azureUrl) + '" target="_blank" rel="noopener">#' + esc(b.azureId) + " (" + esc(b.azureState) + ")</a>" : "not created") + "</dd>" +
       "</dl></td></tr>";
   }
   function fillBugs() {
@@ -247,7 +247,7 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 24px;color:var(--mute);font
     var R = DATA.retest;
     var rows = R.rows.map(function (r) {
       var cls = /^(FIXED|NOT REPRODUCED|WORKS AS DESIGNED|UNBLOCKED: PASS|PASS)/.test(r.result) ? "PASS" : /^(STILL|DIFFERS|NOT DEPLOYED|FAIL|UNBLOCKED: FAIL)/.test(r.result) ? "FAIL" : "BLOCKED";
-      return '<tr class="row"><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.title) + '<div class="muted">Notion status: ' + esc(r.notionStatus || "") + (r.dev ? " · Dev: " + esc(r.dev) : "") + '</div></td><td>' + badge(cls, r.result) + '</td><td>' + esc(r.note) + '<div class="muted">' + esc((r.http || []).join(", ")) + '</div></td><td><code>' + (r.cids || []).map(esc).join("<br>") + '</code></td></tr>';
+      return '<tr class="row"><td><b>' + esc(r.id) + '</b></td><td>' + esc(r.title) + '<div class="muted">Notion status: ' + esc(r.notionStatus || "") + (r.dev ? " · Dev: " + esc(r.dev) : "") + (r.azureUrl ? ' · Azure Bug: <a href="' + esc(r.azureUrl) + '" target="_blank" rel="noopener">#' + esc(r.azureId) + "</a> (" + esc(r.azureState) + ")" : "") + '</div></td><td>' + badge(cls, r.result) + '</td><td>' + esc(r.note) + '<div class="muted">' + esc((r.http || []).join(", ")) + '</div></td><td><code>' + (r.cids || []).map(esc).join("<br>") + '</code></td></tr>';
     }).join("");
     return '<div class="note">' + esc(R.intro) + '</div><div class="panel scroll"><table><thead><tr><th>ID</th><th>Item</th><th>Retest result</th><th>Observed</th><th>Correlation IDs</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }

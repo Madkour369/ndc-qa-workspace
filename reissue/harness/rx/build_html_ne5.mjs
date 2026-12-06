@@ -18,6 +18,12 @@ const STATUS_20261205 = { 'RXQC-2':'Closed','RXQC-4':'Closed','RXQC-5':'Closed',
   'RXQC-3':'Closed (outside reissue scope)','RXQC-9':'Closed (outside reissue scope)','RXQC-10':'Closed (outside reissue scope)','RXQC-26':'Closed (outside reissue scope)','RXQC-27':'Closed (outside reissue scope)',
   'RXQC-17':'Blocked (pending PO decision)','RXQC-24':'Blocked (pending PO decision)','RXQC-25':'Blocked (pending PO decision)','RXQC-7':'Blocked (supplier pricing per dev; PO decision)','RXQC-20':'Blocked','RXQC-21':'Closed (outside current RiyadhAir-only scope)','RXQC-22':'Closed (outside current RiyadhAir-only scope)' };
 for (const r of RT.rows) if (STATUS_20261205[r.id]) r.notionStatus = STATUS_20261205[r.id];
+// Azure DevOps Bugs created 2026-12-06 under User Story #69742 (assigned to the RX reissue developer). Fixed ones are Resolved:
+// Close is refused by the process rule "Completed Work is required" (TF401320), which QC does not fill in.
+const ADO_20261206 = { 'RXQC-2':[79720,'Resolved'],'RXQC-6':[79721,'Resolved'],'RXQC-11':[79722,'Resolved'],'RXQC-12':[79723,'Resolved'],'RXQC-14':[79724,'Resolved'],'RXQC-15':[79725,'Resolved'],'RXQC-16':[79726,'Resolved'],'RXQC-23':[79727,'Resolved'],
+  'RXQC-24':[79729,'Active'],'RXQC-25':[79730,'Active'],'RXQC-32':[79731,'Active'],'RXQC-33':[79732,'Active'] };
+const adoOf = (id) => ADO_20261206[id] ? { azureId: ADO_20261206[id][0], azureState: ADO_20261206[id][1], azureUrl: 'https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/' + ADO_20261206[id][0] } : {};
+for (const r of RT.rows) Object.assign(r, adoOf(r.id));
 const NB = path.join(REP, 'riyadhair_ne5_new_bugs.json');
 const newBugs = fs.existsSync(NB) ? JSON.parse(fs.readFileSync(NB, 'utf8')).items : [];
 const calls = {}; for (const line of fs.readFileSync(path.join(WS, 'evidence', 'riyadhair-ne5', 'calls.masked.jsonl'), 'utf8').split('\n')) if (line.trim()) { const c = JSON.parse(line); calls[c.correlationId] ||= c; }
@@ -61,7 +67,7 @@ for (const line of fs.readFileSync(path.join(WS, 'riyadhair_ne5_pnr_log.md'), 'u
   pnrs.push({ key: c[1], pnr: c[2], routeType: c[4], itinerary: c[5], pax: c[6], purpose: c[8], tickets: c[9], voidStatus: c[11].replace(/\*\*/g, ''), voided: /Voided/.test(c[11]), voidCid: c[12] });
 }
 // ---- new ne5 bugs (RXQC-32+), with masked request/response per cited Correlation ID ----
-const bugs = newBugs.map(b => ({ ...b, calls: (b.cids || []).filter(c => calls[c]).slice(0, 4).map(c => { const k = calls[c]; return { endpoint: `${k.method} ${k.route}`, status: k.status, cid: c, errorCode: k.res?.ErrorCode || '', context: k.res?.Context ? JSON.stringify(k.res.Context) : '', req: clip(k.req), res: clip(k.res), files: ['reissue/evidence/riyadhair-ne5/calls.masked.jsonl'] }; }) }));
+const bugs = newBugs.map(b => ({ ...b, ...adoOf(b.rxqc), calls: (b.cids || []).filter(c => calls[c]).slice(0, 4).map(c => { const k = calls[c]; return { endpoint: `${k.method} ${k.route}`, status: k.status, cid: c, errorCode: k.res?.ErrorCode || '', context: k.res?.Context ? JSON.stringify(k.res.Context) : '', req: clip(k.req), res: clip(k.res), files: ['reissue/evidence/riyadhair-ne5/calls.masked.jsonl'] }; }) }));
 const cnt = (a, fn) => a.filter(fn).length;
 const executed = cases.filter(c => c.status !== 'BLOCKED');
 const kpi = { executed: executed.length, pass: cnt(executed, c => c.status === 'PASS'), spec: cnt(bugs, b => b.cls === 'SPEC'), inferred: cnt(bugs, b => b.cls === 'INFERRED'), blocked: cnt(cases, c => c.status === 'BLOCKED'), resolved: 0,
@@ -73,7 +79,7 @@ const audit = { intro: 'Price and flag reconciliation on ne5 for every booking a
   flows: Object.entries(RT.audit || {}).map(([flow, fl]) => ({ flow, steps: fl.steps, cross: fl.cross, issueCount: fl.steps.reduce((n, s) => n + (s.priceIssues || []).length + ((s.flags && s.flags.issues) || []).length, 0) + fl.cross.reduce((n, c) => n + c.issues.length, 0) })) };
 const data = {
   meta: { env: 'ne5', host: L.BASE, supplier: L.SUPPLIER, selector: L.SELECTOR, runDate: '2026-12-04', author: AUTHOR, generated: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
-    note: `ne5 run, 2026-12-04: gate check, retest of Notion QC Bugs RXQC-2..27 (sections "[Retest 2026-12-04 on ne5]"), reissue price & flag audit, passenger / itinerary matrix. One fresh PNR per case; ${cnt(pnrs, p => p.voided)}/${pnrs.length} PNRs voided the same day. New ne5 findings: ${bugs.map(b => b.rxqc).join(', ') || 'none'}. Azure DevOps untouched.` },
+    note: `ne5 run, 2026-12-04: gate check, retest of Notion QC Bugs RXQC-2..27 (sections "[Retest 2026-12-04 on ne5]"), reissue price & flag audit, passenger / itinerary matrix. One fresh PNR per case; ${cnt(pnrs, p => p.voided)}/${pnrs.length} PNRs voided the same day. New ne5 findings: ${bugs.map(b => b.rxqc).join(', ') || 'none'}. Azure DevOps (2026-12-06): Bugs #79720-#79727 (RXQC-2, 6, 11, 12, 14, 15, 16, 23; Resolved, verified on ne5) and #79729-#79732 (RXQC-24, 25, 32, 33; Active, pending PO) under User Story #69742.` },
   kpi, bugs, cases, matrix, pnrs, retest, audit,
   matrixNote: 'Coverage of itinerary shapes and change types on ne5 (RiyadhAir, KSA). Every row used its own fresh PNR. Hover a case chip for its result note.',
   pnrNote: 'One fresh PNR per test case; every PNR was voided (or the hold cancelled) the same day. Ticket numbers are not shown. On ne5, Void of a plain ticket reports ticketStatus "Voided"; a later Retrieve still returns 409 NDC-INT-BYP-A0008 (RXQC-3/9/10).',
