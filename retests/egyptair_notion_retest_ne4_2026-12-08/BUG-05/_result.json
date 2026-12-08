@@ -1,0 +1,99 @@
+{
+ "bug": 5,
+ "title": "Retrieve after Exchange - Booking price shows only the exchange charge (base 0); the new ticket fare is lost",
+ "verdict": "PASS",
+ "summary": "Retrieve after exchange: totalBase 2036, totalTax 9298, penalty ancillary 1500, total 12834 (before exchange total 11321)",
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "ec8e8292-2c45-4b81-b8c3-604baeed5abb",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "30662f4c-9c65-471a-b193-a29dab174e98",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "12a19a34-5627-4475-8c6b-24d02c3d861a",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "810e41e6-bf0c-4fb9-bdd1-b674eb5a919f",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "9e7f8ce8-9684-4ccf-b143-bd34dcd58842",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "5167adfa-c132-4450-bec7-230af0abf7f7",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "0b63047c-6469-41c8-84ab-2bb33b1ce801",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "31c743f1-68ae-46c3-9452-66a7d55dff1a",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "adcb110a-c63a-4079-ad24-510ff44697ad",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "80ab9402-a5a2-4c08-b706-50dbc4ef1b67",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00",
+  "PNR YE82FR / gdsPNR ",
+  "tickets before: MS-772453757327(Booked)",
+  "tickets after: MS-772453757328(Booked)",
+  "Reprice modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":1513,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":2,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":11,\"currency\":\"EGP\"}}],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":1513,\"currency\":\"EGP\"},\"paxBaseAmount\":{\"amount\":0,\"currency\":\"EGP\"},\"paxTotalTaxAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":2,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":11,\"currency\":\"EGP\"}}]}]}",
+  "Reshop offer modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":1513,\"currency\":\"EGP\"},\"taxesAndFees\":[],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":1513,\"currency\":\"EGP\"},\"paxBaseAmount\":{\"amount\":0,\"currency\":\"EGP\"},\"paxTotalTaxAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"taxesAndFees\":[]}]}",
+  "Exchange response keys: holdExpirationDate,supplier,pnr,gdsPNR,bookingToken,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks,emdTickets",
+  "Retrieve priceDetails: {\"totalAncillariesAmount\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPassengersAncillaries\":[{\"ancillaryCode\":\"PENF_1\",\"serviceCode\":\"PENF\",\"amount\":{\"amount\":1500,\"currency\":\"EGP\"}}],\"totalSelectedSeatsAmount\":{\"amount\":0,\"currency\":\"EGP\"},\"totalSelectedSeats\":[],\"totalAmount\":{\"amount\":12834,\"currency\":\"EGP\"},\"totalTaxAmount\":{\"amount\":9298,\"currency\":\"EGP\"},\"totalBaseAmount\":{\"amount\":2036,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"EG\",\"amount\":{\"amount\":150,\"currency\":\"EGP\"}},{\"code\":\"EQ\",\"amount\":{\"amount\":108,\"currency\":\"EGP\"}},{\"code\":\"JK\",\"amount\":{\"amount\":100,\"currency\":\"EGP\"}},{\"code\":\"O2\",\"amount\":{\"amount\":15,\"currency\":\"EGP\"}},{\"code\":\"O9\",\"amount\":{\"amount\":54,\"currency\":\"EGP\"}},{",
+  "cleanup YE82FR: void 409 cid 0dc9dd96-8157-4919-b69a-d7d5754bc123, tickets after: MS-772453757328(Booked), bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"0dc9dd96-8157-4919-b69a-d7d5754bc123\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Name\":\"400\",\"Value\":\"Error occurred while getting re"
+ ]
+}

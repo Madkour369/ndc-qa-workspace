@@ -1,0 +1,736 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-4.azurewebsites.net/",
+  "supplier": "EgyptAir",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T14:10:10.134Z",
+  "durationMs": 9916,
+  "correlationId": "a4417e34-1b13-440d-8de7-d913b997f862",
+  "responseCorrelationId": "a4417e34-1b13-440d-8de7-d913b997f862",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "a4417e34-1b13-440d-8de7-d913b997f862",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "YEBELT",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "DXB",
+          "date": "2027-02-06T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "responseId": "1d27265f-4d74-4d12-a4ad-c028a7c360bb",
+    "supplier": "EgyptAir",
+    "journeys": {
+      "FLT1-1": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG4"
+        ]
+      },
+      "FLT1-2": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG2"
+        ]
+      },
+      "FLT1-3": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG3"
+        ]
+      },
+      "FLT1-4": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG5"
+        ]
+      }
+    },
+    "flightSegments": {
+      "SEG2": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "departureDateTime": "2027-02-06T04:25:00",
+        "arrivalDateTime": "2027-02-06T09:40:00",
+        "departureTerminal": "3",
+        "arrivalTerminal": "1",
+        "flightTime": 195,
+        "operatingCarrierCode": "MS",
+        "operatingFlightNumber": "901",
+        "marketingCarrierCode": "MS",
+        "marketingFlightNumber": "901",
+        "equipment": "32N"
+      },
+      "SEG3": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "departureDateTime": "2027-02-06T09:45:00",
+        "arrivalDateTime": "2027-02-06T15:00:00",
+        "departureTerminal": "3",
+        "arrivalTerminal": "1",
+        "flightTime": 195,
+        "operatingCarrierCode": "MS",
+        "operatingFlightNumber": "912",
+        "marketingCarrierCode": "MS",
+        "marketingFlightNumber": "912",
+        "equipment": "359"
+      },
+      "SEG4": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "departureDateTime": "2027-02-06T13:45:00",
+        "arrivalDateTime": "2027-02-06T19:00:00",
+        "departureTerminal": "3",
+        "arrivalTerminal": "1",
+        "flightTime": 195,
+        "operatingCarrierCode": "MS",
+        "operatingFlightNumber": "905",
+        "marketingCarrierCode": "MS",
+        "marketingFlightNumber": "905",
+        "equipment": "738"
+      },
+      "SEG5": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "departureDateTime": "2027-02-06T22:30:00",
+        "arrivalDateTime": "2027-02-07T03:45:00",
+        "departureTerminal": "3",
+        "arrivalTerminal": "1",
+        "flightTime": 195,
+        "operatingCarrierCode": "MS",
+        "operatingFlightNumber": "910",
+        "marketingCarrierCode": "MS",
+        "marketingFlightNumber": "910",
+        "equipment": "7M8"
+      }
+    },
+    "priceClasses": {
+      "FULLYFLEX": {
+        "priceClassName": "ECONOMY FULLY FLEX",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      },
+      "BUSINESS": {
+        "priceClassName": "BUSINESS",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      }
+    },
+    "baggageDetails": {},
+    "offers": [
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-3&yARiY9IAAAg68nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtM5GSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS0zLTGRpFBBWDKRuE1TMDc3dwDxJDAwX0FJUi0xX1BBWDKlMTMuMDCjRUdQ1v9rGBbT2gdPeyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoiiQAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtMyJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAAGcAPcDLCJDdXJyZW5jeSI6IkVHUCJ9TgDwAFR5cGVDb2RlIjoiQURUIhoAAk0AP1RheFAAGl54QmFzZTIAHzCBAASwVGF4ZXNBbmRGZWXpAPABXSwiU2VnbWVudERldGFpbBQAAEcBARMAMlJlZjsBMEVHM6IAlHJpY2VDbGFzcxkA8wRGVUxMWUZMRVgiLCJCYWdnYWdlRwADIgCzbnVsbCwiQ2FiaW7tAPILRUNPTk9NWSIsIlJCRCI6IkIifV0sIkRpc2NEAQIyAAV1AQNIABAi8gEBKgABhQADZQAA4QEPgQEdATAAD2QBGwEzAA9mAS0K4gCRfSwiTW9kaWZ5zwAFyADwBlBheWFibGVXaXRob3V0UGVuYWx0eR4ABOABD1gCBlBUYXhEafUCT2VuY2UyABIA0QAPMwADDzsCBQ+QAAAPKwAFARcDA84AD44AEg6XAgUDAg94AwEDkwMPRQMAAxoAsFF1YW50aXR5IjoxSwACWwMERgEPUAEQD1gDHgRkAA9bAhsPUwEZCyIB4X1dfX0sIlJlc3BvbnNlqAOQIiwiU3VwcGxp/AQ2OCwi0QQUe9EEABMF8AlyaWdpbiI6IkNBSSIsIkRlc3RpbmF0aW8UAPUHRFhCIiwiTnVtYmVyT2ZTdG9wcyI6MCUEAY8DACQEAhQEAYMAY0ZsaWdodDMEAWwAATAED2oAE/ABRGVwYXJ0dXJlRGF0ZVRpbRAF/w4yMDI3LTAyLTA2VDA5OjQ1OjAwIiwiQXJyaXZhbCgAAxAxJQACKAAFUgCwVGVybWluYWwiOiK+BANAAAcWACQxIr0AAnkA8wYxOTUsIk9wZXJhdGluZ0NhcnJpZXK3BCBNUyYGBBwAAvMAAiYB7yI6IjkxMiIsIk1hcmtlOgAEBRwADzoAAlBFcXVpcIQFAKsAMDU5ItkBAegEAW0FAKgFF3trBSc6e4oFIU5hMwEDVgURICYAEyCSBQA5A3JEZXNjcmlw3gFhMCwiUnVs/wUCeQIQaVwAEVvGAQq/BYEiOnt9fcLCgYQH8CajQURU2SQyODQ2NGJkMy1hMDAxLTQxZTUtODdkNy1jNzlmYzMzYTdiMTOBpFNFRzGkRkxUMQ==",
+        "offerJourneys": [
+          "FLT1-3"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 13,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 13,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG3",
+                "priceClassRefId": "FULLYFLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "B"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 13,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 13,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-4&yARkY9IAAAg68nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtNJGSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS00LTGRpFBBWDKRuE1TMDc3dwDxJDAwX0FJUi0xX1BBWDKlMTMuMDCjRUdQ1v9rGBbT2gdPeyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoiiQAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtNCJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAAGcAPcDLCJDdXJyZW5jeSI6IkVHUCJ9TgDwAFR5cGVDb2RlIjoiQURUIhoAAk0AP1RheFAAGl54QmFzZTIAHzCBAASwVGF4ZXNBbmRGZWXpAPABXSwiU2VnbWVudERldGFpbBQAAEcBARMAMlJlZjsBMEVHNaIAlHJpY2VDbGFzcxkA8wRGVUxMWUZMRVgiLCJCYWdnYWdlRwADIgCzbnVsbCwiQ2FiaW7tAPILRUNPTk9NWSIsIlJCRCI6IkIifV0sIkRpc2NEAQIyAAV1AQNIABAi8gEBKgABhQADZQAA4QEPgQEdATAAD2QBGwEzAA9mAS0K4gCRfSwiTW9kaWZ5zwAFyADwBlBheWFibGVXaXRob3V0UGVuYWx0eR4ABOABD1gCBlBUYXhEafUCT2VuY2UyABIA0QAPMwADDzsCBQ+QAAAPKwAFARcDA84AD44AEg6XAgUDAg94AwEDkwMPRQMAAxoAsFF1YW50aXR5IjoxSwACWwMERgEPUAEQD1gDHgRkAA9bAhsPUwEZCyIB4X1dfX0sIlJlc3BvbnNlqAOQIiwiU3VwcGxp/AQ2OCwi0QQUe9EEABMF8AlyaWdpbiI6IkNBSSIsIkRlc3RpbmF0aW8UAPUHRFhCIiwiTnVtYmVyT2ZTdG9wcyI6MCUEAY8DACQEAhQEAYMAY0ZsaWdodDMEAWwAATAED2oAE/ABRGVwYXJ0dXJlRGF0ZVRpbRAF/w4yMDI3LTAyLTA2VDIyOjMwOjAwIiwiQXJyaXZhbCgAAXI3VDAzOjQ1KAAFUgDGVGVybWluYWwiOiIzQAAHFgAkMSK9AAJ5APMGMTk1LCJPcGVyYXRpbmdDYXJyaWVytwQgTVMmBgQcAALzAAImAVAiOiI5MaEAX01hcmtlOgAEBRwADzoAAlBFcXVpcIQFcCI6IjdNOCLZAQHoBAFtBQCoBRd7awUnOnuKBSFOYTMBA1YFESAmABMgkgUAOQNyRGVzY3JpcN4BYTAsIlJ1bP8FAnkCEGlcABFbxgEKvwWQIjp7fX3CwoGkeAXwJqNBRFTZJDI4NDY0YmQzLWEwMDEtNDFlNS04N2Q3LWM3OWZjMzNhN2IxM4GkU0VHMaRGTFQx",
+        "offerJourneys": [
+          "FLT1-4"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 13,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 13,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG5",
+                "priceClassRefId": "FULLYFLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "B"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 13,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 13,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 13,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-5&yAR6Y9IAAAhZ8nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtNZGSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS01LTGRpFBBWDKRuE1TMDc3dwDxJzAwX0FJUi0xX1BBWDKoMTUyMDUuMDCjRUdQ1v9rGBbT2gdreyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoijAAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtMSJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAPcLMTQ2MTEuMDAsIkN1cnJlbmN5IjoiRUdQIn1RAPAAVHlwZUNvZGUiOiJBRFQiGgACUAA+VGF4UwBPNDA5M1IABl54QmFzZTQAXzEwNTE4NQAEsFRheGVzQW5kRmVl8gDwAV0sIlNlZ21lbnREZXRhaWwUAABQAQETADJSZWZEATBFRzSoAJRyaWNlQ2xhc3MZAPMDQlVTSU5FU1MiLCJCYWdnYWdlRgADIQCzbnVsbCwiQ2FiaW7yAAcyAPIBUkJEIjoiWiJ9XSwiRGlzY00BAjMABX4BA0kAECL+AQEqAAGFAANmAADqAQ+KAQUDKQIPigEBATMAD20BHQE1AA9vAQRPMTExMm8BFgrrAJF9LCJNb2RpZnnYAAXRAPAGUGF5YWJsZVdpdGhvdXRQZW5hbHR5HgAE7QEPagIJUFRheERpCgNIZW5jZTUAD0wCCADaAA81AAMPTQIJD5kAAB8wCQEFADIDA9cACJQAD8kADAusAgUYAg+WAwEDsQMPYAMAAxoAYFF1YW50aUkBEDFLAAJ2AwRSAQ9cARMPdAMiBGsAD3QCHQ9fARkLKwHhfV19fSwiUmVzcG9uc2XGA5AiLCJTdXBwbGkjBTY4LCL4BBR7+AQAOgXwCXJpZ2luIjoiQ0FJIiwiRGVzdGluYXRpbxQA9QdEWEIiLCJOdW1iZXJPZlN0b3BzIjowQwQBrQMAQgQCMgQBgwBjRmxpZ2h0UQQBbAABTgQPagAT8AFEZXBhcnR1cmVEYXRlVGltNAX/DjIwMjctMDItMDZUMTM6NDU6MDAiLCJBcnJpdmFsKAAEQjk6MDAoAAVSAMZUZXJtaW5hbCI6IjNAAAcWACQxIr0AAnkA8wYxOTUsIk9wZXJhdGluZ0NhcnJpZXLWBBBNAgUFHAAC8wACJgHvIjoiOTA1IiwiTWFya2U6AAQFHAAPOgACUEVxdWlwogVwIjoiNzM4ItkBAQYFAYsFAMYFFntXBSc6e6cFIU5hMgEFHQAgLCI3A3JEZXNjcmlw0wFhMCwiUnVsEgYCbgIQaVEAEVu7AQrTBYEiOnt9fcLCgaMH8CajQURU2SQyODQ2NGJkMy1hMDAxLTQxZTUtODdkNy1jNzlmYzMzYTdiMTOBpFNFRzGkRkxUMQ==",
+        "offerJourneys": [
+          "FLT1-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 14611,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 4093,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 10518,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG4",
+                "priceClassRefId": "BUSINESS",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "Z"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 15205,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 4093,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 11112,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 14611,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 4093,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 10518,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 14611,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 14611,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 10518,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 4093,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-6&yAR4Y9IAAAhZ8nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtNpGSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS02LTGRpFBBWDKRuE1TMDc3dwDxJzAwX0FJUi0xX1BBWDKoMTUyMDUuMDCjRUdQ1v9rGBbT2gdreyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoijAAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtMiJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAPcLMTQ3MTkuMDAsIkN1cnJlbmN5IjoiRUdQIn1RAPAAVHlwZUNvZGUiOiJBRFQiGgACUAA+VGF4UwBPNDIwMVIABl54QmFzZTQAXzEwNTE4NQAEsFRheGVzQW5kRmVl8gDwAV0sIlNlZ21lbnREZXRhaWwUAABQAQETADJSZWZEATBFRzKoAJRyaWNlQ2xhc3MZAPMDQlVTSU5FU1MiLCJCYWdnYWdlRgADIQCzbnVsbCwiQ2FiaW7yAAcyAPIBUkJEIjoiWiJ9XSwiRGlzY00BAjMABX4BA0kAECL+AQEqAAGFAANmAADqAQ+KAQUDKQIPigEBATMAD20BHQE1AA9vAQRPMTAwNG8BFgrrAJF9LCJNb2RpZnnYAAXRAPAGUGF5YWJsZVdpdGhvdXRQZW5hbHR5HgAE7QEPagIJUFRheERpCgNIZW5jZTUAD0wCCADaAA81AAMPTQIJD5kAAB8wCQEFADIDA9cACJQAD8kADAusAgUYAg+WAwEDsQMPYAMAAxoAYFF1YW50aUkBEDFLAAJ2AwRSAQ9cARMPdAMiBGsAD3QCHQ9fARkLKwHhfV19fSwiUmVzcG9uc2XGA5AiLCJTdXBwbGkjBTY4LCL4BBR7+AQAOgXwCXJpZ2luIjoiQ0FJIiwiRGVzdGluYXRpbxQA9QdEWEIiLCJOdW1iZXJPZlN0b3BzIjowQwQBrQMAQgQCMgQBgwBjRmxpZ2h0UQQBbAABTgQPagAT8AFEZXBhcnR1cmVEYXRlVGltNAX/DjIwMjctMDItMDZUMDQ6MjU6MDAiLCJBcnJpdmFsKAAEQjk6NDAoAAVSAMZUZXJtaW5hbCI6IjNAAAcWACQxIr0AAnkA8wYxOTUsIk9wZXJhdGluZ0NhcnJpZXLWBBBNAgUFHAAC8wACJgFQIjoiOTBLAF9NYXJrZToABAUcAA86AAJQRXF1aXCiBQCrADAyTiLZAQEGBQGLBQDGBRZ7VwUnOnunBSFOYTIBBR0AICwiNwNyRGVzY3JpcNMBYTAsIlJ1bBIGAm4CEGlRABFbuwEK0wWBIjp7fX3CwoGjB/Amo0FEVNkkMjg0NjRiZDMtYTAwMS00MWU1LTg3ZDctYzc5ZmMzM2E3YjEzgaRTRUcxpEZMVDE=",
+        "offerJourneys": [
+          "FLT1-2"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 14719,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 4201,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 10518,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG2",
+                "priceClassRefId": "BUSINESS",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "Z"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 15205,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 4201,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 11004,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 14719,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 4201,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 10518,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 14719,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 14719,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 10518,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 4201,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-7&yARpY9IAAAhZ8nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtN5GSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS03LTGRpFBBWDKRuE1TMDc3dwDxJzAwX0FJUi0xX1BBWDKoMTUyMDUuMDCjRUdQ1v9rGBbT2gdreyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoijAAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtNCJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAASfAPcDLCJDdXJyZW5jeSI6IkVHUCJ9UQDwAFR5cGVDb2RlIjoiQURUIhoAAlAAPlRheFMATzQ2ODdSAAZeeEJhc2U0AF8xMDUxODUABLBUYXhlc0FuZEZlZfIA8AFdLCJTZWdtZW50RGV0YWlsFAAAUAEBEwAyUmVmRAEwRUc1qACUcmljZUNsYXNzGQDzA0JVU0lORVNTIiwiQmFnZ2FnZUYAAyEAs251bGwsIkNhYmlu8gAHMgDyAVJCRCI6IloifV0sIkRpc2NNAQIzAAV+AQNJABAi/gEBKgABhQADZgAA6gEPigEgATMAD20BHQE1AA9vATEK6wCRfSwiTW9kaWZ52AAF0QDwBlBheWFibGVXaXRob3V0UGVuYWx0eR4ABO0BD2oCCVBUYXhEaQoDSGVuY2U1AA9MAggA2gAPNQADD00CCQ+ZAAAfMHgCBQAyAwPXAAiUAA/JAAwLrAIFGAIPlgMBA7EDD2ADAAMaAGBRdWFudGlJARAxSwACdgMEUgEPXAETD3QDIgRrAA90Ah0PXwEZCysB4X1dfX0sIlJlc3BvbnNlxgOQIiwiU3VwcGxpIwU2OCwi+AQUe/gEADoF8AlyaWdpbiI6IkNBSSIsIkRlc3RpbmF0aW8UAPUHRFhCIiwiTnVtYmVyT2ZTdG9wcyI6MEMEAa0DAEIEAjIEAYMAY0ZsaWdodFEEAWwAAU4ED2oAE/ABRGVwYXJ0dXJlRGF0ZVRpbTQF/w4yMDI3LTAyLTA2VDIyOjMwOjAwIiwiQXJyaXZhbCgAAXI3VDAzOjQ1KAAFUgDGVGVybWluYWwiOiIzQAAHFgAkMSK9AAJ5APMGMTk1LCJPcGVyYXRpbmdDYXJyaWVy1gQQTQIFBRwAAvMAAiYBUCI6IjkxoQBfTWFya2U6AAQFHAAPOgACUEVxdWlwogVwIjoiN004ItkBAQYFAYsFAMYFFntXBSc6e6cFIU5hMgEFHQAgLCI3A3JEZXNjcmlw0wFhMCwiUnVsEgYCbgIQaVEAEVu7AQrTBZAiOnt9fcLCgaSLBfAmo0FEVNkkMjg0NjRiZDMtYTAwMS00MWU1LTg3ZDctYzc5ZmMzM2E3YjEzgaRTRUcxpEZMVDE=",
+        "offerJourneys": [
+          "FLT1-4"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 15205,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 4687,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 10518,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG5",
+                "priceClassRefId": "BUSINESS",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "Z"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 15205,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 4687,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 10518,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 15205,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 4687,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 10518,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 15205,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 15205,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 10518,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 4687,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "SSSB-2777930610083103071-8&yARnY9IAAAhZ8nncABKoRWd5cHRBaXKjRUdZpllFQkVMVLZUUEM2MDQzNjE1OTUwMkQ4MTIyMDI2r01TRjM5MjU0NTg2QUNDNKJNU7pTU1NCLTI3Nzc5MzA2MTAwODMxMDMwNzEtOJGSvFNTU0ItMjc3NzkzMDYxMDA4MzEwMzA3MS04LTGRpFBBWDKRuE1TMDc3dwDxJzAwX0FJUi0xX1BBWDKoMjYxMDIuMDCjRUdQ1v9rGBbT2gdreyJTZWxlY3RlZE9mZmVyIjp7IgkAX0lkIjoijAAHIiIsJwD0NEpvdXJuZXlzIjpbIkZMVDEtMyJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudCI6eyIKAASfAPcDLCJDdXJyZW5jeSI6IkVHUCJ9UQDwAFR5cGVDb2RlIjoiQURUIhoAAlAAPlRheFMATzQ2ODdSAAZeeEJhc2U0AF8yMTQxNTUABLBUYXhlc0FuZEZlZfIA8AFdLCJTZWdtZW50RGV0YWlsFAAAUAEBEwAyUmVmRAEwRUczqACUcmljZUNsYXNzGQDzA0JVU0lORVNTIiwiQmFnZ2FnZUYAAyEAs251bGwsIkNhYmlu8gAHMgDyAVJCRCI6IloifV0sIkRpc2NNAQIzAAV+AQNJABAi/gEBKgABhQADZgAA6gEPigEgATMAD20BHQE1AA9vATEK6wCRfSwiTW9kaWZ52AAF0QDwBlBheWFibGVXaXRob3V0UGVuYWx0eR4ABO0BD2oCCVBUYXhEaQoDSGVuY2U1AA9MAggA2gAPNQADD00CCQ+ZAAAfMHgCBQAyAwPXAAiUAA/JAAwLrAIFGAIPlgMBA7EDD2ADAAMaAGBRdWFudGlJARAxSwACdgMEUgEPXAETD3QDIgRrAA90Ah0PXwEZCysB4X1dfX0sIlJlc3BvbnNlxgOQIiwiU3VwcGxpIwU2OCwi+AQUe/gEADoF8AlyaWdpbiI6IkNBSSIsIkRlc3RpbmF0aW8UAPUHRFhCIiwiTnVtYmVyT2ZTdG9wcyI6MEMEAa0DAEIEAjIEAYMAY0ZsaWdodFEEAWwAAU4ED2oAE/ABRGVwYXJ0dXJlRGF0ZVRpbTQF/w4yMDI3LTAyLTA2VDA5OjQ1OjAwIiwiQXJyaXZhbCgAAxAxJQACKAAFUgCwVGVybWluYWwiOiLcBANAAAcWACQxIr0AAnkA8wYxOTUsIk9wZXJhdGluZ0NhcnJpZXLWBBBNAgUFHAAC8wACJgHvIjoiOTEyIiwiTWFya2U6AAQFHAAPOgACUEVxdWlwogUAqwAwNTki2QEBBgUBiwUAxgUWe1cFJzp7pwUhTmEyAQUdACAsIjcDckRlc2NyaXDTAWEwLCJSdWwSBgJuAhBpUQARW7sBCtMFgSI6e319wsKBowfwJqNBRFTZJDI4NDY0YmQzLWEwMDEtNDFlNS04N2Q3LWM3OWZjMzNhN2IxM4GkU0VHMaRGTFQx",
+        "offerJourneys": [
+          "FLT1-3"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 26102,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 4687,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 21415,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG3",
+                "priceClassRefId": "BUSINESS",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "Z"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 26102,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 4687,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 21415,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 26102,
+            "currency": "EGP"
+          },
+          "taxDifference": {
+            "amount": 4687,
+            "currency": "EGP"
+          },
+          "baseDifference": {
+            "amount": 21415,
+            "currency": "EGP"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPayable": {
+            "amount": 26102,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 26102,
+                "currency": "EGP"
+              },
+              "paxBaseAmount": {
+                "amount": 21415,
+                "currency": "EGP"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 4687,
+                "currency": "EGP"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "EGP"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

@@ -1,0 +1,71 @@
+{
+ "bug": 2,
+ "title": "Reshop - Offer priceDetails/passengerFareBreakdown do not add up (base/tax 0, currency null)",
+ "verdict": "PASS",
+ "summary": "16 offers; defects: 0",
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "5f534ba7-825f-4e89-b2ac-5ad63ddc27e6",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "4a100209-6303-46bb-87ef-0f94216a549d",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "87553763-3e4c-49c4-96c4-3b941c39bdfc",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "7982d32f-9e2b-4625-b293-801126391b15",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "673d845d-39d5-4164-8c7c-26a23df46d51",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "7335e01c-f04b-49ca-aee5-70bdb8a73260",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "184b5582-7fea-4770-bfe9-cdb95f003f89",
+   "file": "07_Reshop_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00",
+  "PNR YE5ISC / gdsPNR ",
+  "Reshop 200, 16 offers checked (priceDetails + passengerFareBreakdown): all have currency, base+tax=total, non-zero",
+  "offer0 priceDetails: {\"totalAmount\":{\"amount\":1513,\"currency\":\"EGP\"},\"totalTaxAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"totalBaseAmount\":{\"amount\":1500,\"currency\":\"EGP\"},\"taxesAndFees\":[],\"discount\":null}",
+  "cleanup YE5ISC: void 200 cid 4db71bec-5c8b-4c18-9c64-d5197d3646e9, tickets after: none, bookingStatus undefined => VOIDED"
+ ]
+}

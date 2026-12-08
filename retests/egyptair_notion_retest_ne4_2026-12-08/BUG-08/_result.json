@@ -1,0 +1,123 @@
+{
+ "bug": 8,
+ "title": "Eligibility - A wrong pnr/bookingToken pair returns 200 isChangeable=false instead of an error",
+ "verdict": "FAIL",
+ "summary": "Mismatched pairs returned HTTP 200 / 200; control 200 isChangeable=true",
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "463eb04a-de4d-49c9-9af5-08b7aca5f618",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "7c54b561-4bf3-412f-9d18-276d43869780",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "04899727-c86b-446b-9542-26666d7d8e2c",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "a3219867-68f2-4375-9c7b-80778d3c5c24",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "d6a2250c-2d1f-4010-9812-4e9a590372b5",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "65b3ac13-b9bd-44fe-8593-c0596668c6ee",
+   "file": "06_Search_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "3f27814d-51a4-4d19-a568-59dd50924b6b",
+   "file": "07_FareConfirm_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "65b4bab1-2c40-48c4-9697-0650667a96d8",
+   "file": "08_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "47b54ec6-92e0-4d7f-b67f-693e7002a26c",
+   "file": "09_Book_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "9651b97d-2813-4016-8a4d-d1c5a807e3fc",
+   "file": "10_Retrieve_req_res.json"
+  },
+  {
+   "n": 11,
+   "step": "Eligibility_PnrA_TokenB",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "60ef6479-28a0-4a68-a3fd-86472ab8a26d",
+   "file": "11_Eligibility_PnrA_TokenB_req_res.json"
+  },
+  {
+   "n": 12,
+   "step": "Eligibility_PnrB_TokenA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "44582c2f-7cde-4537-be5d-b38d54526344",
+   "file": "12_Eligibility_PnrB_TokenA_req_res.json"
+  },
+  {
+   "n": 13,
+   "step": "Eligibility_Control_PnrA_TokenA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "d561777c-f8eb-4916-9160-2fecb726c5e1",
+   "file": "13_Eligibility_Control_PnrA_TokenA_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00",
+  "PNR YE7W55 / gdsPNR ",
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00",
+  "PNR YE7RWD / gdsPNR ",
+  "Control (matching pair) HTTP 200 isChangeable=true",
+  "Mismatch A/B HTTP 200 {\"isChangeable\":true,\"isSplitSupported\":false}",
+  "Mismatch B/A HTTP 200 {\"isChangeable\":true,\"isSplitSupported\":false}",
+  "cleanup YE7RWD: void 200 cid 41936ae2-e64d-498a-8cf7-cc77c2c0f79c, tickets after: none, bookingStatus undefined => VOIDED",
+  "cleanup YE7W55: void 200 cid 521fdefa-ed3c-45ed-b3a3-64e2595b6a6b, tickets after: none, bookingStatus undefined => VOIDED"
+ ]
+}

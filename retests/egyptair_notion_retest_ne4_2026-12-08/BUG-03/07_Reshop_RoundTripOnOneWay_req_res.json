@@ -1,0 +1,60 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-4.azurewebsites.net/",
+  "supplier": "EgyptAir",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T13:40:02.078Z",
+  "durationMs": 7991,
+  "correlationId": "86cc0da0-c3ec-4c2d-becd-d3e220ee18d0",
+  "responseCorrelationId": "86cc0da0-c3ec-4c2d-becd-d3e220ee18d0",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "86cc0da0-c3ec-4c2d-becd-d3e220ee18d0",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "YE5QPQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "DXB",
+          "date": "2027-01-14T00:00:00"
+        },
+        {
+          "origin": "DXB",
+          "destination": "CAI",
+          "date": "2027-01-28T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "86cc0da0-c3ec-4c2d-becd-d3e220ee18d0",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "BUSINESS_CONFLICT",
+        "Value": "The request lists 2 journeys but the booking has only 1."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

@@ -1,0 +1,98 @@
+{
+ "bug": 1,
+ "title": "Retrieve after Exchange - Retrieve shows the OLD ticket number (carrierCode null) instead of the new ticket",
+ "verdict": "PASS",
+ "summary": "old ticket 772453757316 -> Retrieve after exchange shows MS-772453757317 (carrierCode MS); Exchange response ticket 772453757317. Void of the reissued PNR still 409 (separate bug, Pending).",
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "ece6f6af-28bf-4600-958e-a5bc4c8b4806",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "d76321c1-59b5-41ca-8b0a-76c9df97434a",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "36982f4d-17bc-4e1b-958a-05a5cf0c3260",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "e632d905-cc7a-4bae-b822-918183af622c",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "2786b2a3-a994-4d9b-b7c0-6dcfc0ba1cc0",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "3aa1b7ff-1058-42a2-9b97-1736cd232f9b",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "33db203c-2380-45ed-a607-dd0582e840dc",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "b5fabf49-00be-45e1-8164-061bbcdd5c80",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "22cf14ed-712d-45a5-b54e-efac9932cb47",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "9a6d07aa-4f45-40b9-b87f-d7b28808e9e9",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00",
+  "PNR YE5P89 / gdsPNR ",
+  "tickets before: MS-772453757316(Booked)",
+  "tickets after: MS-772453757317(Booked)",
+  "Reprice modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":1513,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":2,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":11,\"currency\":\"EGP\"}}],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":1513,\"currency\":\"EGP\"},\"paxBaseAmount\":{\"amount\":0,\"currency\":\"EGP\"},\"paxTotalTaxAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":2,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":11,\"currency\":\"EGP\"}}]}]}",
+  "Reshop offer modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":1513,\"currency\":\"EGP\"},\"taxesAndFees\":[],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":1513,\"currency\":\"EGP\"},\"paxBaseAmount\":{\"amount\":0,\"currency\":\"EGP\"},\"paxTotalTaxAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"taxesAndFees\":[]}]}",
+  "Exchange response keys: holdExpirationDate,supplier,pnr,gdsPNR,bookingToken,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks,emdTickets",
+  "cleanup YE5P89: void 409 cid 65078d8f-4834-4e66-ba8e-4a52d48cbdd0, tickets after: MS-772453757317(Booked), bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"65078d8f-4834-4e66-ba8e-4a52d48cbdd0\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Name\":\"400\",\"Value\":\"Error occurred while getting re"
+ ]
+}

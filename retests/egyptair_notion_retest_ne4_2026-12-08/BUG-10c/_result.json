@@ -1,0 +1,96 @@
+{
+ "bug": "10c",
+ "title": "Exchange - 409 could not create the payment (negative difference)",
+ "verdict": "PASS",
+ "summary": "Exchange 200; baseDifference 0 EGP; tickets after: MS-772453757336(Booked)",
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "1694b7f6-b412-4877-bddd-ecabf5f960ee",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "098d2f7b-2bfb-46ed-930c-c3948b418439",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "0bea8ec6-ee9d-45f7-82f5-60231e03fe72",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "6c939a73-411e-41cc-858f-bb7191eaa27b",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "96273e56-9365-47e6-805f-e182e1b57133",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "35966f0a-cd51-4c23-85c6-ed5aecb5eeec",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "a4417e34-1b13-440d-8de7-d913b997f862",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "f2fcd933-594c-48c2-be0a-c4da69ce7373",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "270bbbda-ac81-4462-aaa4-b0123c218c7f",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "45bd2719-96c1-408b-a64d-3c692b5e48e4",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  }
+ ],
+ "obs": [
+  "offer price 36321 EGP",
+  "booked offer: MS910 CAI-DXB 2027-01-07T22:30:00",
+  "PNR YEBELT / gdsPNR ",
+  "Reprice modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":0,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":13,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":2,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":11,\"currency\":\"EGP\"}}],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":13,\"currency\":\"EGP\"},\"paxBaseAmou",
+  "Exchange 200; baseDifference 0 EGP; tickets after: MS-772453757336(Booked)",
+  "cleanup YEBELT: void 409 cid 3ecb44b1-86b9-4797-a507-fae249baf9d8, tickets after: MS-772453757336(Booked), bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"3ecb44b1-86b9-4797-a507-fae249baf9d8\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Name\":\"400\",\"Value\":\"Error occurred while getting re"
+ ]
+}
