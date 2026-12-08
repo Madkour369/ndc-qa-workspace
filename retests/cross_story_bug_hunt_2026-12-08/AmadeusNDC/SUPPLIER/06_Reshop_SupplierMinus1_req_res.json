@@ -1,0 +1,55 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T16:16:34.687Z",
+  "durationMs": 222,
+  "correlationId": "29756c33-ceec-4479-b691-886768b7f920",
+  "responseCorrelationId": "29756c33-ceec-4479-b691-886768b7f920",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "29756c33-ceec-4479-b691-886768b7f920",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "-1",
+      "credentialsSelector": "EGY",
+      "pnr": "8AL6DR",
+      "gdsPNR": "8AKWOU",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "JED",
+          "date": "2027-01-14T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "29756c33-ceec-4479-b691-886768b7f920",
+    "ErrorCode": "OperationNotSupported",
+    "ErrorMessage": "This action is not currently supported by the selected supplier.",
+    "Context": [
+      {
+        "Name": "OperationNotSupported",
+        "Value": "-1 does not exists"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

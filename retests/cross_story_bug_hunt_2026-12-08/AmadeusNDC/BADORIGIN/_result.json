@@ -1,0 +1,80 @@
+{
+ "name": "BADORIGIN",
+ "title": "Reshop with an unknown origin airport (source 68621, 68613 OmanAir)",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "RESHOP-UNKNOWN-ORIGIN",
+   "src": "68621, 68613",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 offers 0 {\"Status\":409,\"TransactionId\":\"5b507d95-52ee-4b0c-ba9e-8191a2dc9d9a\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"41760\",\"Value\":\"UNABLE TO PROCESS RESHOP - FLIGHT NOT AVAILABLE FOR THE REQUESTED ROUTE\"}],\"OriginalSupplierRequest\":\"<soapenv:Envelope xmlns:sec=\\\"http://xml.amadeus.com/2010/06/Security_v1\\\" xmlns:typ=\\\"http://xml.amadeus.com/2010/06/Types_v1",
+   "cid": "5b507d95-52ee-4b0c-ba9e-8191a2dc9d9a"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "9e871518-505d-41da-bf39-56234ba301de",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "acbe97c0-1ee6-406e-b209-0fdd7b87edae",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "c26dce78-8fb2-4c8b-a007-90a5622190d3",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "c6537c43-5a7f-4122-abb5-9094142ffe62",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "632a552e-1ec6-428b-98fa-178c9423232c",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "aa2494d6-f1cf-4ca8-8789-14a46428e47e",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_UnknownOrigin",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "5b507d95-52ee-4b0c-ba9e-8191a2dc9d9a",
+   "file": "07_Reshop_UnknownOrigin_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: SM475 CAI-JED 2027-01-07T06:05:00 (10859.8 EGP)",
+  "PNR 8AKBLJ / gdsPNR 8AJ3AE",
+  "cleanup 8AKBLJ: void 200 cid f3b0b102-e3a5-4f0a-aab9-80be997a4e1b; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "8AKBLJ"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "void": {
+    "n": 38,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Void",
+    "at": "2026-12-08T16:16:40.260Z",
+    "ms": 11804,
+    "correlationId": "4e8876dd-b1a9-4910-9adc-47cddb56e5de",
+    "respCorrelationId": "4e8876dd-b1a9-4910-9adc-47cddb56e5de",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "8AL6DR",
+      "gdsPNR": "8AKWOU",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222409",
+          "carrierCode": "SM"
+        }
+      ]
+    },
+    "res": {
+      "voided": true,
+      "voidedTickets": [
+        {
+          "ticketStatus": "Voided",
+          "ticketNumber": "3812408222409",
+          "carrierCode": "SM"
+        }
+      ],
+      "passengersVoidedAncillaries": {},
+      "emdTickets": {}
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "4e8876dd-b1a9-4910-9adc-47cddb56e5de",
+      "x-api-key": "<masked>"
+    }
+  },
+  "retrieveAfter": {
+    "Status": 409,
+    "TransactionId": "6ea859e7-ccd8-450e-a331-d3ea1de7d0bd",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "41494",
+        "Value": "Amadeus PNR does not contain a valid Order"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>836c40478d76417e8ae46533974925c4</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<masked>\" AgentDutyCode=\"<masked>\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username>***</oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\">***</oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><masked></oas:Password>\n        <oas1:Created>2026-12-08T16:16:53.147Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>4eee135ddb334a489e3deb9f3c648ccd</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/Travel_OrderRetrieve_1.7</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <AMA_TravelOrderRetrieveRQ xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderRetrieveRQ_v1\">\n      <Party>\n        <Sender>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <PseudoCityID><masked></PseudoCityID>\n          </TravelAgency>\n        </Sender>\n      </Party>\n      <Request>\n        <OrderFilterCriteria>\n          <Order>\n            <OrderID>8AKWOU</OrderID>\n            <OwnerCode>1A</OwnerCode>\n          </Order>\n        </OrderFilterCriteria>\n      </Request>\n    </AMA_TravelOrderRetrieveRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soap:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/Travel_OrderRetrieve_1.7</wsa:Action><wsa:MessageID>urn:uuid:431d72b3-4fdb-5514-b170-b4820bf1d2bd</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">4eee135ddb334a489e3deb9f3c648ccd</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>836c40478d76417e8ae46533974925c4</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:4de15e6c-9342-55c3-912b-03fc59d3554e</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>03DHKLN6Z6</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soap:Header><soap:Body><AMA_TravelOrderViewRS xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderViewRS_v1\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><Errors><Error><Code>41494</Code><DescText>Amadeus PNR does not contain a valid Order</DescText><OwnerName>1A</OwnerName></Error></Errors></AMA_TravelOrderViewRS></soap:Body></soap:Envelope>"
+  }
+}

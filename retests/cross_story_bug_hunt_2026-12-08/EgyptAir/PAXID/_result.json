@@ -1,0 +1,110 @@
+{
+ "name": "PAXID",
+ "title": "Reshop with special-character paxIds reflected in errors (source 74909 AJet, 80806 OmanAir)",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "RESHOP-PAXID-SQL",
+   "src": "74909, 80806",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; value reflected: false; {\"responseId\":\"94f7971a-e131-451c-8f04-cfaaf889c3d1\",\"supplier\":\"EgyptAir\",\"journeys\":{\"FLT1-1\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG4\"]},\"FLT1-2\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG (regraded: nothing is reflected, which is good; FAIL because an unknown paxId is accepted with HTTP 200 and offers instead of being rejected - TC 80133; AmadeusNDC rejects the same request with 409)",
+   "cid": "b1e3b1bb-cb67-4e96-bd4e-b160d76d6e22"
+  },
+  {
+   "id": "RESHOP-PAXID-HTML",
+   "src": "74909, 80806",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; value reflected: false; {\"responseId\":\"7f5bcdf4-7f19-4812-85ce-091b2489a06d\",\"supplier\":\"EgyptAir\",\"journeys\":{\"FLT1-1\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG4\"]},\"FLT1-2\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG (regraded: nothing is reflected, which is good; FAIL because an unknown paxId is accepted with HTTP 200 and offers instead of being rejected - TC 80133; AmadeusNDC rejects the same request with 409)",
+   "cid": "d5ef131d-db26-480a-99d3-f00ea27e0280"
+  },
+  {
+   "id": "RESHOP-PAXID-LONG600",
+   "src": "74909, 80806",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; value reflected: false; {\"responseId\":\"ce4f03b7-bc2f-493b-bccd-4a92f97f6759\",\"supplier\":\"EgyptAir\",\"journeys\":{\"FLT1-1\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG4\"]},\"FLT1-2\":{\"origin\":\"CAI\",\"destination\":\"DXB\",\"numberOfStops\":0,\"segmentRefIds\":[\"SEG (regraded: nothing is reflected, which is good; FAIL because an unknown paxId is accepted with HTTP 200 and offers instead of being rejected - TC 80133; AmadeusNDC rejects the same request with 409)",
+   "cid": "b2c83dba-e7cf-4c02-863d-5089680eb85d"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "7f396855-9d58-443a-aa3c-cd000f00ec17",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "5f347cda-8e54-49dd-8fea-ed8c15f94f6a",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "3dc9ff73-ee01-446d-9085-10813acbd5da",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "8df20ce9-0ac2-40a0-a0b7-08dcb0177078",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "7769a22b-a408-4a4c-8034-de3f954f4cfe",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "efa217f0-d76b-4dc7-a10d-1fe6bdd4795f",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_PaxId_Sql",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "b1e3b1bb-cb67-4e96-bd4e-b160d76d6e22",
+   "file": "07_Reshop_PaxId_Sql_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reshop_PaxId_Html",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "d5ef131d-db26-480a-99d3-f00ea27e0280",
+   "file": "08_Reshop_PaxId_Html_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Reshop_PaxId_Long600",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "b2c83dba-e7cf-4c02-863d-5089680eb85d",
+   "file": "09_Reshop_PaxId_Long600_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00 (11321 EGP)",
+  "PNR YEPZEK / gdsPNR -",
+  "cleanup YEPZEK: void 200 cid f34696c1-793d-4934-ade9-7218b0cb710c; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "YEPZEK"
+ ]
+}

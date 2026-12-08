@@ -1,0 +1,82 @@
+{
+ "name": "SPLIT",
+ "title": "Split one of two adults via Reshop paxIds (source 74413 AJet, 80774/80784/80981 OmanAir; TC 79714/79699)",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "SPLIT-REJECTED-WHEN-UNSUPPORTED",
+   "src": "79699 (TC), 80981",
+   "verdict": "PASS",
+   "detail": "isSplitSupported=false; partial Reshop -> HTTP 409, 0 offers {\"Status\":409,\"TransactionId\":\"186ab186-e800-4388-9978-a600677e2f26\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"BUSINESS_CONFLICT\",\"Value\":\"The passengers must equal the booked passengers (type and count). All passengers change together.\"}]}",
+   "cid": "186ab186-e800-4388-9978-a600677e2f26"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "e1876b4c-def4-4058-a103-f58db2ef0107",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "5325ff8f-4166-484b-b378-3d39c531fa4b",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "84cddfb6-420a-4660-8de7-14f36bea4584",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "2e5fdb86-4982-46fe-84e7-f6d8b11aa89e",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "4db2b778-237d-4027-9574-b5bcf193441b",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "7d2eae62-4cca-4e76-a672-5ce6124510e5",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_1of2",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "186ab186-e800-4388-9978-a600677e2f26",
+   "file": "07_Reshop_Split_1of2_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00 (22642 EGP)",
+  "PNR YEN7W6 / gdsPNR -",
+  "passengers in Retrieve: [[\"PAX2\",\"ADT\"],[\"PAX3\",\"ADT\"]]; isSplitPnrSupported=undefined",
+  "Eligibility 200 {\"isChangeable\":true,\"isSplitSupported\":false}",
+  "cleanup YEN7W6: void 200 cid 797e95f1-ccee-417c-b55c-97b6fe937913; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "YEN7W6"
+ ]
+}

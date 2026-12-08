@@ -1,0 +1,241 @@
+{
+ "name": "AUDIT",
+ "title": "Response-contract audit of a full 1-ADT reissue chain",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "RETRIEVE-TICKETINGDATE",
+   "src": "77848",
+   "verdict": "PASS",
+   "detail": "Retrieve before reissue ticketingDate=\"2026-12-08T00:00:00\"",
+   "cid": "d8bc8f02-0ef7-42a7-800d-ccd6ec640873"
+  },
+  {
+   "id": "RESHOP-ROUTE-DATE",
+   "src": "69213, 68865",
+   "verdict": "PASS",
+   "detail": "0/16 offers not CAI-DXB on 2027-01-14",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RESHOP-RULES",
+   "src": "69240, 69132, 68772",
+   "verdict": "FAIL",
+   "detail": "rulesAndPenalties present (4); exchange/change rule NOT found: []",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RESHOP-BAGGAGE",
+   "src": "68773",
+   "verdict": "FAIL",
+   "detail": "16 baggageDetailsRefId: 16 null, 0 not in baggageDetails; baggageDetails={}",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RESHOP-ISREPRICEREQUIRED",
+   "src": "68774",
+   "verdict": "PASS",
+   "detail": "isRepriceRequired values: [true]",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RESHOP-PENALTY-PER-FAMILY",
+   "src": "78793, 78480",
+   "verdict": "PASS",
+   "detail": "penalties per fare family: BESTOFFER=1500; GOODDEAL=1500; BUSINESS=1500; FULLYFLEX=1500",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RESHOP-MODIFYPRICE-ADDS-UP",
+   "src": "68628, 78792",
+   "verdict": "PASS",
+   "detail": "0/16 offers where base+tax != totalPayableWithoutPenalty or +penalty != totalPayable",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "REPRICE-TOTAL-EQ-RESHOP",
+   "src": "73927",
+   "verdict": "PASS",
+   "detail": "Reshop offer total 1513 vs Reprice total 1513",
+   "cid": "4b941134-e716-4e47-b6e7-846b833b71a4"
+  },
+  {
+   "id": "REPRICE-MODIFYPRICE-EQ-RESHOP",
+   "src": "73929",
+   "verdict": "PASS",
+   "detail": "all modifyPrice amounts equal",
+   "cid": "4b941134-e716-4e47-b6e7-846b833b71a4"
+  },
+  {
+   "id": "EXCHANGE-VOIDCAPABILITY",
+   "src": "68540, 75240",
+   "verdict": "FAIL",
+   "detail": "voidCapability MISSING from the Exchange response",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "EXCHANGE-DATES",
+   "src": "68542, 68784",
+   "verdict": "PASS",
+   "detail": "creationDate=\"2026-12-08T00:00:00\" ticketingDate=\"2026-12-08T00:00:00\"",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "EXCHANGE-PRICE-RECONCILES",
+   "src": "69242, 69173, 79402, 73931",
+   "verdict": "PASS",
+   "detail": "base 2036 + tax 9298 + anc 1500 vs total 12834; passenger totals 12834 (passenger total includes paxTotalAncillaryAmount 1500: 2036+9298+1500=12834; regraded after a harness check fix)",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "EXCHANGE-OFFER-EQ-REPRICE",
+   "src": "80983",
+   "verdict": "PASS",
+   "detail": "Reprice flights [MS905 2027-01-14T13:45:00] vs Exchange [MS905 2027-01-14T13:45:00]; totalPayable 1513 vs 1513",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "EXCHANGE-PASSENGERREFID",
+   "src": "77846",
+   "verdict": "PASS",
+   "detail": "1 passengerRefId fields, 0 empty/null",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "EXCHANGE-BAGGAGE-REFS",
+   "src": "68545",
+   "verdict": "PASS",
+   "detail": "all baggage refs resolve",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "CURRENCY-BOOK-EQ-EXCHANGE",
+   "src": "68543",
+   "verdict": "PASS",
+   "detail": "Book currencies EGP vs Exchange EGP",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  },
+  {
+   "id": "AMOUNTS-2-DECIMALS",
+   "src": "78794",
+   "verdict": "PASS",
+   "detail": "all amounts have at most 2 decimals",
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15"
+  },
+  {
+   "id": "RETRIEVE-AFTER-ONLY-NEW",
+   "src": "69165, 69183, 68777, 75291",
+   "verdict": "PASS",
+   "detail": "segments after: MS905 2027-01-14T13:45:00; tickets MS-772453757345(Booked); old segments 0, old tickets still listed 0",
+   "cid": "b42bb3cb-f412-4fed-89ce-6ded5ffe157d"
+  },
+  {
+   "id": "RETRIEVE-AFTER-VOIDCAPABILITY",
+   "src": "68627",
+   "verdict": "PASS",
+   "detail": "Retrieve voidCapability=\"VoidNotAllowed\"",
+   "cid": "b42bb3cb-f412-4fed-89ce-6ded5ffe157d"
+  },
+  {
+   "id": "EXCHANGE-ORIGINALPNR-NONSPLIT",
+   "src": "79713 (TC), 80981",
+   "verdict": "PASS",
+   "detail": "non-split Exchange: pnr YENC2K, originalPnr undefined (field absent); expected null for a reissue without a split",
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "2e101cdc-db6c-4976-9059-5bff05ed8f0d",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "86f798e2-0162-467b-b709-0008d991fc84",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "98e1a990-2288-4292-8f5d-d6f8b20c7e61",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "46b3c813-523b-468f-9a5b-02cace1585ca",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "d8bc8f02-0ef7-42a7-800d-ccd6ec640873",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "6ac9dc87-cbd9-4e54-b587-901a618ac99c",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "c1fa2d8a-e6d7-4854-8b7f-77dbd8a30e15",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "4b941134-e716-4e47-b6e7-846b833b71a4",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "b7ebcb4d-3314-4291-8562-39014ad96aca",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "b42bb3cb-f412-4fed-89ce-6ded5ffe157d",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00 (11321 EGP)",
+  "PNR YENC2K / gdsPNR -",
+  "Eligibility 200 {\"isChangeable\":true,\"isSplitSupported\":false}",
+  "Reshop offers 16; response keys responseId,supplier,journeys,flightSegments,priceClasses,baggageDetails,offers; offer keys isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice",
+  "chosen Reshop offer: MS905 CAI-DXB 2027-01-14T13:45:00 modifyPrice {\"totalPayableWithoutPenalty\":{\"amount\":13,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":13,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":1500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":1513,\"currency\":\"EGP\"},\"taxesAndFees\":[],\"passengerFareBreakdown\":[{\"passenge",
+  "Exchange keys: holdExpirationDate,supplier,pnr,gdsPNR,bookingToken,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks,emdTickets",
+  "cleanup YENC2K: void 409 cid 8ddb65d7-efd2-47e8-8df4-53b5a2c9d71f; after: MS-772453757345(Booked) (retrieve 200) => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"8ddb65d7-efd2-47e8-8df4-53b5a2c9d71f\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Na"
+ ],
+ "pnrs": [
+  "YENC2K"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "name": "SELECTOR",
+ "title": "Eligibility with an unknown credentialsSelector (source 69129 Aegean)",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "ELIGIBILITY-UNKNOWN-SELECTOR",
+   "src": "69129",
+   "verdict": "PASS",
+   "detail": "HTTP 400 {\"status\":400,\"transactionId\":\"bf0bdd97-a527-4b69-85f8-ef8735630416\",\"errorCode\":\"1001\",\"errorMessage\":\"Validation errors occurred. Please check your request.\",\"context\":[{\"name\":\"request\",\"value\":\"The request field is required.\"},{\"name\":\"$.credentialsSelector\",\"value\":\"The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credenti",
+   "cid": "bf0bdd97-a527-4b69-85f8-ef8735630416"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c6f6767a-550f-4c7e-9065-713581d76111",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "daa8e24d-7366-412c-876e-8f9539bf887d",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "a67cc6e1-f5a7-4977-90d1-e0b3b62d34b8",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "29be05b9-cea1-4cec-90a9-5b2182463761",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "bda8e96a-4894-41f8-88c4-21c7b4d85024",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_UnknownSelector",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 400,
+   "cid": "bf0bdd97-a527-4b69-85f8-ef8735630416",
+   "file": "06_Eligibility_UnknownSelector_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: SM475 CAI-JED 2027-01-07T06:05:00 (10859.8 EGP)",
+  "PNR 8AKDMX / gdsPNR 8AJ9NT",
+  "cleanup 8AKDMX: void 200 cid 6077fdbd-f241-4a30-89f0-788db76f081f; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "8AKDMX"
+ ]
+}

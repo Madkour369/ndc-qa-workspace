@@ -1,0 +1,241 @@
+{
+ "name": "AUDIT",
+ "title": "Response-contract audit of a full 1-ADT reissue chain",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "RETRIEVE-TICKETINGDATE",
+   "src": "77848",
+   "verdict": "PASS",
+   "detail": "Retrieve before reissue ticketingDate=\"2026-12-08T00:00:00\"",
+   "cid": "87fcbcd9-1bc7-4f81-b97b-db0c88f4a475"
+  },
+  {
+   "id": "RESHOP-ROUTE-DATE",
+   "src": "69213, 68865",
+   "verdict": "PASS",
+   "detail": "0/36 offers not CAI-JED on 2027-01-14",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RESHOP-RULES",
+   "src": "69240, 69132, 68772",
+   "verdict": "FAIL",
+   "detail": "rulesAndPenalties present (4); exchange/change rule NOT found: []",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RESHOP-BAGGAGE",
+   "src": "68773",
+   "verdict": "FAIL",
+   "detail": "63 baggageDetailsRefId: 0 null, 63 not in baggageDetails; baggageDetails={}",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RESHOP-ISREPRICEREQUIRED",
+   "src": "68774",
+   "verdict": "PASS",
+   "detail": "isRepriceRequired values: [true]",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RESHOP-PENALTY-PER-FAMILY",
+   "src": "78793, 78480",
+   "verdict": "PASS",
+   "detail": "penalties per fare family: PROMOEU=2159; SPECIALEU=2159; PROMOEU+PROMOEU=2159; ECO FLEXEU+PROMOEU=2159; ECONOMYEU=2159; ECO FLEXEU+SPECIALEU=2159; SPECIALEU+SPECIALEU=2159; ECO FLEXEU+ECONOMYEU=2159; ECONOMYEU+ECONOMYEU=2159",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RESHOP-MODIFYPRICE-ADDS-UP",
+   "src": "68628, 78792",
+   "verdict": "FAIL",
+   "detail": "36/36 offers where base+tax != totalPayableWithoutPenalty or +penalty != totalPayable: {\"totalPayableWithoutPenalty\":{\"amount\":-2031.2,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":2159,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":127.8,\"currency\":\"EGP\"}",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "REPRICE-TOTAL-EQ-RESHOP",
+   "src": "73927",
+   "verdict": "PASS",
+   "detail": "Reshop offer total 10859.8 vs Reprice total 10859.8",
+   "cid": "0df77c0f-407b-4ac8-bf6d-d6f61f8ba4a8"
+  },
+  {
+   "id": "REPRICE-MODIFYPRICE-EQ-RESHOP",
+   "src": "73929",
+   "verdict": "PASS",
+   "detail": "all modifyPrice amounts equal",
+   "cid": "0df77c0f-407b-4ac8-bf6d-d6f61f8ba4a8"
+  },
+  {
+   "id": "EXCHANGE-VOIDCAPABILITY",
+   "src": "68540, 75240",
+   "verdict": "FAIL",
+   "detail": "voidCapability MISSING from the Exchange response",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "EXCHANGE-DATES",
+   "src": "68542, 68784",
+   "verdict": "PASS",
+   "detail": "creationDate=\"2026-12-08T16:09:19.3639887Z\" ticketingDate=\"2026-12-08T00:00:00\"",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "EXCHANGE-PRICE-RECONCILES",
+   "src": "69242, 69173, 79402, 73931",
+   "verdict": "FAIL",
+   "detail": "base 4300 + tax 6687.6 + anc 2159 vs total 2286.8; passenger totals 2286.8",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "EXCHANGE-OFFER-EQ-REPRICE",
+   "src": "80983",
+   "verdict": "PASS",
+   "detail": "Reprice flights [SM475 2027-01-14T06:05:00] vs Exchange [SM475 2027-01-14T06:05:00]; totalPayable 127.8 vs 127.8",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "EXCHANGE-PASSENGERREFID",
+   "src": "77846",
+   "verdict": "PASS",
+   "detail": "1 passengerRefId fields, 0 empty/null",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "EXCHANGE-BAGGAGE-REFS",
+   "src": "68545",
+   "verdict": "PASS",
+   "detail": "all baggage refs resolve",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "CURRENCY-BOOK-EQ-EXCHANGE",
+   "src": "68543",
+   "verdict": "PASS",
+   "detail": "Book currencies EGP vs Exchange EGP",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  },
+  {
+   "id": "AMOUNTS-2-DECIMALS",
+   "src": "78794",
+   "verdict": "PASS",
+   "detail": "all amounts have at most 2 decimals",
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b"
+  },
+  {
+   "id": "RETRIEVE-AFTER-ONLY-NEW",
+   "src": "69165, 69183, 68777, 75291",
+   "verdict": "FAIL",
+   "detail": "segments after: SM475 2027-01-14T06:05:00; tickets SM-3812408222400(Booked); old segments 0, old tickets still listed 1",
+   "cid": "c103deda-990f-4702-8e25-b3d128ccb36c"
+  },
+  {
+   "id": "RETRIEVE-AFTER-VOIDCAPABILITY",
+   "src": "68627",
+   "verdict": "N/A",
+   "detail": "Retrieve voidCapability=\"None\" (regraded: Void of this reissued PNR is refused with 409, so None is consistent; not counted as a bug)",
+   "cid": "c103deda-990f-4702-8e25-b3d128ccb36c"
+  },
+  {
+   "id": "EXCHANGE-ORIGINALPNR-NONSPLIT",
+   "src": "79713 (TC), 80981",
+   "verdict": "FAIL",
+   "detail": "non-split Exchange: pnr 8AI637, originalPnr \"8AI637\"; expected null for a reissue without a split",
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "71993827-e274-4a84-8aba-1b724ae73e62",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "54bd1842-fb52-4e75-a394-bbd4952011e7",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "649d98f7-7fcb-4847-a331-8a9f413e2df9",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "a968d7cc-b05a-4f72-991a-04e1d23b4212",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "87fcbcd9-1bc7-4f81-b97b-db0c88f4a475",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "6cb59acc-5b0e-434f-b6e9-5b5a6baf9659",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "89f9d346-538f-40f1-9896-6e0388f1604b",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "0df77c0f-407b-4ac8-bf6d-d6f61f8ba4a8",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "7def56f4-7362-42e2-b250-6992c9f8b4f4",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "c103deda-990f-4702-8e25-b3d128ccb36c",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: SM475 CAI-JED 2027-01-07T06:05:00 (10859.8 EGP)",
+  "PNR 8AI637 / gdsPNR 8AIEMT",
+  "Eligibility 200 {\"isChangeable\":true,\"isSplitSupported\":false}",
+  "Reshop offers 36; response keys responseId,supplier,journeys,flightSegments,priceClasses,baggageDetails,offers; offer keys isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice",
+  "chosen Reshop offer: SM475 CAI-JED 2027-01-14T06:05:00 modifyPrice {\"totalPayableWithoutPenalty\":{\"amount\":-2031.2,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":2159,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":127.8,\"currency\":\"EGP\"},\"taxesAndFees\":[],\"passengerFareBreakdown\":[{\"pas",
+  "Exchange keys: holdExpirationDate,supplier,pnr,gdsPNR,originalPnr,bookingToken,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks,emdTickets",
+  "cleanup 8AI637: void 409 cid 3905edd7-0352-41a5-a0b5-95b15c3073b0; after: SM-3812408222400(Booked) (retrieve 200) => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"3905edd7-0352-41a5-a0b5-95b15c3073b0\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"48009\",\"Value\":\"UNABLE TO PROCESS RESHOP - E"
+ ],
+ "pnrs": [
+  "8AI637"
+ ]
+}

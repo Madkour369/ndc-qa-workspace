@@ -1,0 +1,43 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/FlightBooking/Retrieve",
+  "url": "https://ndc-integration-stg-ne-4.azurewebsites.net/api/v2/FlightBooking/Retrieve",
+  "environment": "https://ndc-integration-stg-ne-4.azurewebsites.net/",
+  "supplier": "EgyptAir",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T16:01:58.626Z",
+  "durationMs": 273,
+  "correlationId": "31b64ea8-b25c-4298-8622-6b50d0c4f156",
+  "responseCorrelationId": "31b64ea8-b25c-4298-8622-6b50d0c4f156",
+  "httpStatus": 401,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "31b64ea8-b25c-4298-8622-6b50d0c4f156",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "YEOT7I",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    }
+  },
+  "response": {
+    "Status": 401,
+    "TransactionId": "31b64ea8-b25c-4298-8622-6b50d0c4f156",
+    "ErrorCode": "AuthenticationError",
+    "ErrorMessage": "Authentication error. Please check your credentials.",
+    "Context": [
+      {
+        "Name": "Authentication error. Please check your credentials.",
+        "Value": "Invalid authorization header"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

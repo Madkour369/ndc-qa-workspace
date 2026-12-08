@@ -1,0 +1,87 @@
+{
+ "name": "NOKEY",
+ "title": "Retrieve without / with an invalid x-api-key (source 69136 Aegean)",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "RETRIEVE-NO-KEY",
+   "src": "69136",
+   "verdict": "PASS",
+   "detail": "no key -> HTTP 401 {\"Status\":401,\"TransactionId\":\"7ce899da-69fa-4e71-b0f8-d452fcb1b4e5\",\"ErrorCode\":\"AuthenticationError\",\"ErrorMessage\":\"Authentication error. Please ch",
+   "cid": "7ce899da-69fa-4e71-b0f8-d452fcb1b4e5"
+  },
+  {
+   "id": "RETRIEVE-INVALID-KEY",
+   "src": "69136",
+   "verdict": "PASS",
+   "detail": "invalid key -> HTTP 401 {\"Status\":401,\"TransactionId\":\"6bf517ea-07c6-429e-885b-c393d7d80570\",\"ErrorCode\":\"AuthenticationError\",\"ErrorMessage\":\"Authentication error. Please ch",
+   "cid": "6bf517ea-07c6-429e-885b-c393d7d80570"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "074ca422-2642-4377-9751-d0ad7936e8b3",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "fafe9505-cdef-43d3-8242-6a8e3d0d0149",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "901039bf-48e7-4d31-9120-c776b76df0d5",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "f5ca10bb-f17f-4f90-8822-2261b77db530",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "f6da4f36-8928-4d5b-b6a7-e62e3c54cde9",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_NoApiKey",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 401,
+   "cid": "7ce899da-69fa-4e71-b0f8-d452fcb1b4e5",
+   "file": "06_Retrieve_NoApiKey_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_InvalidApiKey",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 401,
+   "cid": "6bf517ea-07c6-429e-885b-c393d7d80570",
+   "file": "07_Retrieve_InvalidApiKey_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: SM475 CAI-JED 2027-01-07T06:05:00 (10859.8 EGP)",
+  "PNR 8ALEHM / gdsPNR 8AKQJO",
+  "cleanup 8ALEHM: void 200 cid 63da86f1-d748-400f-b2b9-f3663cb5c239; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "8ALEHM"
+ ]
+}

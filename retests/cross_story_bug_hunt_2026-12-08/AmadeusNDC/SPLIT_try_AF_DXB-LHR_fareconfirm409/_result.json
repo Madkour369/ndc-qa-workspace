@@ -1,0 +1,29 @@
+{
+ "name": "SPLIT",
+ "title": "Split one of two adults via Reshop paxIds (source 74413 AJet, 80774/80784/80981 OmanAir; TC 79714/79699)",
+ "verdict": "BLOCKED",
+ "blocked": "FareConfirm 409",
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "fe590254-e080-48a9-b532-e7998efd8433",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 409,
+   "cid": "1971181f-b080-4618-9986-b9c807a0232c",
+   "file": "02_FareConfirm_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: AF655 DXB-CDG 2027-01-07T01:30:00 | AF1680 CDG-LHR 2027-01-07T07:25:00 (49514.04 EGP)"
+ ],
+ "pnrs": []
+}

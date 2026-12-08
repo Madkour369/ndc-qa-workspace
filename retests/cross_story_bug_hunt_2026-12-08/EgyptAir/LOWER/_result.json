@@ -1,0 +1,88 @@
+{
+ "name": "LOWER",
+ "title": "Reshop with lowercase airport codes (source 75239 AJet, 69131 Aegean)",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "RESHOP-LOWERCASE",
+   "src": "75239, 69131",
+   "verdict": "PASS",
+   "detail": "uppercase 200/16 offers; lowercase 200/16 offers ",
+   "cid": "d713e23b-d7b5-4d8e-bcf0-cfe41da18372"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "01cc467f-ffec-4f04-a36f-df04f5e4f0dc",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "6af57f05-f8b6-46a9-b878-495451a67d7e",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "6ade46ef-1dc3-4bed-8c45-bdcc10cb215e",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "3df9b880-a488-45af-9e47-57c5d1f4138b",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "5c58a62c-dc8f-4550-85ac-5d383e03799f",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "c1cc3ebe-d144-43ff-af1f-81cd7fbd420b",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Uppercase",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "cd2ca466-2152-4383-88f1-ec1075293945",
+   "file": "07_Reshop_Uppercase_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Lowercase",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "d713e23b-d7b5-4d8e-bcf0-cfe41da18372",
+   "file": "08_Reshop_Lowercase_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00 (11321 EGP)",
+  "PNR YEPOC2 / gdsPNR -",
+  "cleanup YEPOC2: void 200 cid e921d1b2-f721-45c9-ae67-e1f6bd6f0157; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "YEPOC2"
+ ]
+}

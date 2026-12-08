@@ -1,0 +1,80 @@
+{
+ "name": "BADORIGIN",
+ "title": "Reshop with an unknown origin airport (source 68621, 68613 OmanAir)",
+ "verdict": "FAIL",
+ "checks": [
+  {
+   "id": "RESHOP-UNKNOWN-ORIGIN",
+   "src": "68621, 68613",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 offers 0 {\"Status\":409,\"TransactionId\":\"516d95a0-ba1e-473f-9772-4f1354b26dc5\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Value\":\"UNABLE TO PROCESS SHOPPING: NO ITINERARY FOUND FOR REQUESTED SEGMENT 1\"}],\"OriginalSupplierRequest\":\"<soapenv:Envelope xmlns:iata=\\\"http://www.iata.org/IATA/2015/00/2018.2/request\\\" xmlns:xsi=\\\"http://www.w3.org/2001/XMLSchema-instance\\\" xmlns",
+   "cid": "516d95a0-ba1e-473f-9772-4f1354b26dc5"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f0fa1902-0833-41dd-9148-e80cb7be1328",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "9121ff49-a45d-472f-9d53-ec7343207465",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "200ac49e-9be5-4489-a2d3-60bac4c553bc",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "e14846a2-bcd0-4d84-86c7-73de06239ec6",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "f2fd9156-6ee8-4730-9e40-19bd9636f90e",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "e9ceefcd-c5df-4296-9fda-6e772ee7c753",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_UnknownOrigin",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "516d95a0-ba1e-473f-9772-4f1354b26dc5",
+   "file": "07_Reshop_UnknownOrigin_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: MS905 CAI-DXB 2027-01-07T13:45:00 (11321 EGP)",
+  "PNR YEPNNW / gdsPNR -",
+  "cleanup YEPNNW: void 200 cid b1638f07-ff16-4c0f-a93e-7510249ed43f; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "YEPNNW"
+ ]
+}

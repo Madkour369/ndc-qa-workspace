@@ -1,0 +1,45 @@
+{
+ "name": "AUDIT",
+ "title": "Response-contract audit of a full 1-ADT reissue chain",
+ "verdict": "BLOCKED",
+ "blocked": "Book 409",
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "259fc012-6b6c-4222-9732-c053225d0169",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "ca175be5-55ae-4bad-bb3e-c930eb65f02a",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "d56c083d-f3b2-4b40-af5c-4a41f94b5d48",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "b892c411-0f10-4ddd-94a9-9a050666f855",
+   "file": "04_Book_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: KL2361 CAI-CDG 2027-01-07T02:10:00 | KL2008 CDG-AMS 2027-01-07T11:40:00 | KL1011 AMS-LHR 2027-01-07T15:45:00 (37867.03 EGP)"
+ ],
+ "pnrs": []
+}

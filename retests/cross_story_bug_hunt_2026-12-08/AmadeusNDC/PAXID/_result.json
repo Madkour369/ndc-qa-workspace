@@ -1,0 +1,110 @@
+{
+ "name": "PAXID",
+ "title": "Reshop with special-character paxIds reflected in errors (source 74909 AJet, 80806 OmanAir)",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "RESHOP-PAXID-SQL",
+   "src": "74909, 80806",
+   "verdict": "PASS",
+   "detail": "HTTP 409; value reflected: false; {\"Status\":409,\"TransactionId\":\"d95d6679-e796-4008-a1d0-6eb7382a58d7\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"BUSINESS_CONFLICT\",\"Value\":\"All passengers on the booking must change together. Changing only some of th",
+   "cid": "d95d6679-e796-4008-a1d0-6eb7382a58d7"
+  },
+  {
+   "id": "RESHOP-PAXID-HTML",
+   "src": "74909, 80806",
+   "verdict": "PASS",
+   "detail": "HTTP 409; value reflected: false; {\"Status\":409,\"TransactionId\":\"786ba469-3d4c-4398-b799-78538485b8d8\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"BUSINESS_CONFLICT\",\"Value\":\"All passengers on the booking must change together. Changing only some of th",
+   "cid": "786ba469-3d4c-4398-b799-78538485b8d8"
+  },
+  {
+   "id": "RESHOP-PAXID-LONG600",
+   "src": "74909, 80806",
+   "verdict": "PASS",
+   "detail": "HTTP 409; value reflected: false; {\"Status\":409,\"TransactionId\":\"d7df0976-21e2-411d-b1b8-fd6e697e9ca5\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"BUSINESS_CONFLICT\",\"Value\":\"All passengers on the booking must change together. Changing only some of th",
+   "cid": "d7df0976-21e2-411d-b1b8-fd6e697e9ca5"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f6fbba2c-cfbe-4bb0-91f0-113298e6e3b3",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "0f239540-6f22-478f-be1d-1a281a58f702",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "b9e54d8f-cb50-4ca5-a9de-3e4d3c93a08c",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "afe359c4-cdd5-4edc-8cc6-5ee48bb13a29",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "b32ec748-2e61-4a2c-bf7f-f8cb4a53e6e9",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "3a83be35-3a01-4117-83ec-a048b0081cdd",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_PaxId_Sql",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "d95d6679-e796-4008-a1d0-6eb7382a58d7",
+   "file": "07_Reshop_PaxId_Sql_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reshop_PaxId_Html",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "786ba469-3d4c-4398-b799-78538485b8d8",
+   "file": "08_Reshop_PaxId_Html_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Reshop_PaxId_Long600",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "d7df0976-21e2-411d-b1b8-fd6e697e9ca5",
+   "file": "09_Reshop_PaxId_Long600_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer: SM475 CAI-JED 2027-01-07T06:05:00 (10859.8 EGP)",
+  "PNR 8ALHKI / gdsPNR 8ALOK9",
+  "cleanup 8ALHKI: void 200 cid ca2f0e20-f39b-459d-87ed-adb84e59fe5d; after: no tickets (retrieve 409) => VOIDED"
+ ],
+ "pnrs": [
+  "8ALHKI"
+ ]
+}

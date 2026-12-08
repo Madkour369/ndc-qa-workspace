@@ -1,0 +1,57 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T16:07:00.383Z",
+  "durationMs": 5969,
+  "correlationId": "f380831b-3f22-4fcc-b1d9-41210140f1df",
+  "responseCorrelationId": "f380831b-3f22-4fcc-b1d9-41210140f1df",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "f380831b-3f22-4fcc-b1d9-41210140f1df",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "5PKZYI",
+      "gdsPNR": "8AIRAR",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "SIN",
+          "date": "2027-01-14T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "f380831b-3f22-4fcc-b1d9-41210140f1df",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "710",
+        "Value": "NO CFF INFO FOUND FOR THE FIRST BOUND BASED ON THE PROVIDED CABIN CODES"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>7b977876f3be4ce2813e68d4585bce8e</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<masked>\" AgentDutyCode=\"<masked>\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username>***</oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\">***</oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><masked></oas:Password>\n        <oas1:Created>2026-12-08T16:07:05.470Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>a90d3304814a4e8bb66c8a7d6b1cdfe0</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/Travel_OrderReshop_1.6</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <AMA_TravelOrderReshopRQ xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderReshopRQ_v1\">\n      <Party>\n        <Sender>\n          <TravelAgency>\n            <AgencyID />\n            <PseudoCityID />\n          </TravelAgency>\n        </Sender>\n      </Party>\n      <Request>\n        <OrderItemRefID>SQ6185PKZYI00</OrderItemRefID>\n        <BookingRef>\n          <BookingEntity>\n            <Carrier>\n              <AirlineDesigCode>SQ</AirlineDesigCode>\n            </Carrier>\n          </BookingEntity>\n        </BookingRef>\n        <ReshopParameters>\n          <Notices>\n            <PricingParameters AutoExchRequestInd=\"true\" />\n          </Notices>\n        </ReshopParameters>\n        <UpdateOrder>\n          <ReshopOrder>\n            <ServiceOrder>\n              <AddOfferItems>\n                <FlightRequest>\n                  <OriginDestRequest>\n                    <DestArrivalRequest>\n                      <IATA_LocationCode>SIN</IATA_LocationCode>\n                    </DestArrivalRequest>\n                    <OriginDepRequest>\n                      <IATA_LocationCode>DXB</IATA_LocationCode>\n                      <Date>2027-01-14</Date>\n                    </OriginDepRequest>\n                  </OriginDestRequest>\n                </FlightRequest>\n              </AddOfferItems>\n              <DeleteOrderItem>\n                <OrderItemRefID>SQ6185PKZYI00_AIR-1_1APAX_PAX2</OrderItemRefID>\n              </DeleteOrderItem>\n            </ServiceOrder>\n          </ReshopOrder>\n        </UpdateOrder>\n      </Request>\n    </AMA_TravelOrderReshopRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soap:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/Travel_OrderReshop_1.6</wsa:Action><wsa:MessageID>urn:uuid:454781d7-d56c-42e4-e155-578275d0cd81</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">a90d3304814a4e8bb66c8a7d6b1cdfe0</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>7b977876f3be4ce2813e68d4585bce8e</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:74d8c60d-93c0-59de-aa37-9a72eb1fdccf</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>01LMBT8BGL</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soap:Header><soap:Body><ns2:AMA_TravelOrderReshopRS xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderReshopRQ_v1\" xmlns:ns2=\"http://xml.amadeus.com/2010/06/Travel_OrderReshopRS_v1\"><ns2:Errors><ns2:Code>710</ns2:Code><ns2:DescText>NO CFF INFO FOUND FOR THE FIRST BOUND BASED ON THE PROVIDED CABIN CODES</ns2:DescText><ns2:OwnerName>SQ</ns2:OwnerName></ns2:Errors></ns2:AMA_TravelOrderReshopRS></soap:Body></soap:Envelope>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

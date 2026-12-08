@@ -1,0 +1,43 @@
+{
+  "step": 2,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-7.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "https://ndc-integration-stg-ne-7.azurewebsites.net/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-08T16:04:37.686Z",
+  "durationMs": 2055,
+  "correlationId": "1971181f-b080-4618-9986-b9c807a0232c",
+  "responseCorrelationId": "1971181f-b080-4618-9986-b9c807a0232c",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "1971181f-b080-4618-9986-b9c807a0232c",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "responseId": "1a1cd182-7f02-442f-9e0e-b6612dfc16cf",
+      "selectedOfferId": "TOBQW-9Iq3S5ay5NkhwE0OHD.5_1A_b6893108-a72f-4f13-b1ae-00ebdf4ce040_1A_d38f5e45-493e-43f6-8f5e-45493ed30001&yAEWY9IAAAES8OvcABDZalRPQlFXLTlJcTNTNWF5NU5raHdFME9IRC41XzFBX2I2ODkzMTA4LWE3MmYtNGYxMy1iMWFlLTAwZWJkZjRjZTA0MF8xQV9kMzhmNWU0NS00OTNlLTQzZjYtOGY1ZS00NTQ5M2VkMzAwMDGiQUbZJGQ0ZGI3Y2M5LTZmOGYtNWYyMS05YjdjLWM5NmY4ZjNmMTExMpGT2SRjNDZlZGU2Yi02MzJlLTQ2NjctYWVkZS02YjYzMmVjNjY3ZTOSoTGhMgCSmaExo0FEVMDHDP8AAAAA////8YhuCQDAwMDAwJmhMqNBRFTAxwz/AAAAAP////GIbgkAGwAhwJgGANDCwMLAAgAAwICAA8Cg"
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "1971181f-b080-4618-9986-b9c807a0232c",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "65010",
+        "Value": "UNABLE TO PRICE OFFER - EXTERNAL PROVIDER ERROR"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>033f7767a1f243a5a827e768a762696a</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<masked>\" AgentDutyCode=\"<masked>\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username>***</oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\">***</oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><masked></oas:Password>\n        <oas1:Created>2026-12-08T16:04:38.769Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>4ddc0685c721411dbf1127f9626cb675</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/Travel_OfferPrice_1.3</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <AMA_TravelOfferPriceRQ xmlns=\"http://xml.amadeus.com/2010/06/Travel_OfferPriceRQ_v1\">\n      <Party>\n        <Sender>\n          <TravelAgency>\n            <AgencyID />\n            <PseudoCityID />\n          </TravelAgency>\n        </Sender>\n      </Party>\n      <Request>\n        <DataLists>\n          <PaxList>\n            <Pax>\n              <PTC>ADT</PTC>\n              <PaxID>1</PaxID>\n            </Pax>\n            <Pax>\n              <PTC>ADT</PTC>\n              <PaxID>2</PaxID>\n            </Pax>\n          </PaxList>\n        </DataLists>\n        <PricedOffer>\n          <SelectedOffer>\n            <OfferRefID>TOBQW-9Iq3S5ay5NkhwE0OHD.5_1A_b6893108-a72f-4f13-b1ae-00ebdf4ce040_1A_d38f5e45-493e-43f6-8f5e-45493ed30001</OfferRefID>\n            <OwnerCode>AF</OwnerCode>\n            <ShoppingResponseRefID>d4db7cc9-6f8f-5f21-9b7c-c96f8f3f1112</ShoppingResponseRefID>\n            <SelectedOfferItem>\n              <OfferItemRefID>c46ede6b-632e-4667-aede-6b632ec667e3</OfferItemRefID>\n              <PaxRefID>1</PaxRefID>\n              <PaxRefID>2</PaxRefID>\n            </SelectedOfferItem>\n          </SelectedOffer>\n        </PricedOffer>\n      </Request>\n    </AMA_TravelOfferPriceRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soap:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/Travel_OfferPrice_1.3</wsa:Action><wsa:MessageID>urn:uuid:63829136-7857-3674-755e-0867f1a36a70</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">4ddc0685c721411dbf1127f9626cb675</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>033f7767a1f243a5a827e768a762696a</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:0a4ad898-66b4-5530-bf23-043253ae2e87</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>02CIAX95MA</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soap:Header><soap:Body><ns2:AMA_TravelOfferPriceRS xmlns=\"http://xml.amadeus.com/2010/06/Travel_OfferPriceRQ_v1\" xmlns:ns2=\"http://xml.amadeus.com/2010/06/Travel_OfferPriceRS_v1\"><ns2:Error><ns2:Code>65010</ns2:Code><ns2:DescText>UNABLE TO PRICE OFFER - EXTERNAL PROVIDER ERROR</ns2:DescText><ns2:OwnerName>1A</ns2:OwnerName></ns2:Error><ns2:Error><ns2:Code>490</ns2:Code><ns2:DescText>The offer has been invalidated because the price is no longer available : faretype PUBLISHED</ns2:DescText><ns2:OwnerName>AF</ns2:OwnerName></ns2:Error></ns2:AMA_TravelOfferPriceRS></soap:Body></soap:Envelope>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}
