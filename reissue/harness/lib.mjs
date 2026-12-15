@@ -41,7 +41,7 @@ const INLINE_SECRET = /((?:pcc|pseudoCityCode|PseudoCityCode|agentId|AgentID|age
 const BEARER = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/g;
 // Raw supplier XML (OriginalSupplierRequest/Response): only agency/org credential ids and passwords.
 // Groups: $1 open tag (with $2 = element name), $3 value, $4 close tag.
-const XML_SENSITIVE = /(<(?:[\w-]+:)?(OrgID|IATA_Number|AgencyID|PseudoCityID|AgentUserID|OwnerPassword|Password)(?:\s[^>]*)?>)([^<]*)(<\/(?:[\w-]+:)?\2>)/g;
+const XML_SENSITIVE = /(<(?:[\w-]+:)?(OrgID|IATA_Number|IATANumber|AgencyID|PseudoCityID|AgentUserID|TravelAgentID|apiKey|secretKey|OwnerPassword|Password)(?:\s[^>]*)?>)([^<]*)(<\/(?:[\w-]+:)?\2>)/g;
 
 function collect(o) { // first pass: learn credential values that must be hidden wherever they appear
   if (Array.isArray(o)) { o.forEach(collect); return; }
@@ -78,7 +78,7 @@ export const maskText = (s) => scrubText(String(s)); // for Notion text and repo
 
 export async function call(method, route, body, opts = {}) {
   const cid = opts.correlationId || crypto.randomUUID();
-  const headers = { 'Content-Type': 'application/json', 'Client-Id': opts.clientId ?? 'NDC-Core', CorrelationId: cid };
+  const headers = { 'Content-Type': opts.contentType ?? 'application/json', 'Client-Id': opts.clientId ?? 'NDC-Core', CorrelationId: cid };
   if (opts.key !== 'omit') headers['x-api-key'] = opts.key ?? KEY;
   if (opts.clientId === null) delete headers['Client-Id'];
   const url = BASE + route.replace(/^\//, '');
