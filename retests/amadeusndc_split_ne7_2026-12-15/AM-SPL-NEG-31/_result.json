@@ -1,0 +1,242 @@
+{
+ "id": "AM-SPL-NEG-31",
+ "title": "A child cannot be left alone on the parent by two single-adult splits in a row",
+ "area": "Split pairing",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:37:45.321Z",
+ "end": "2026-12-15T14:39:44.963Z",
+ "verdict": "FAIL",
+ "summary": "Split_FirstAdult 200, Split_SecondAdult_ChildLeftAlone 200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 43087.4,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FOIXM",
+   "gdsPNR": "9FPJ2N",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-09T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-31",
+   "createdAt": "2026-12-15T14:38:08.501Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDGZH AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARXEN AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAMADP AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "900dd0fc-f387-49e1-a6e2-f3abb54a2120",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDGZH AUTOMATION"
+    }
+   ],
+   "pnr": "9FP8BC",
+   "gdsPNR": "9FOKU4",
+   "surName": "Automation",
+   "pax": null,
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-31",
+   "createdAt": "2026-12-15T14:38:34.575Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FOIXM",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "8cbba092-b868-42ae-b4ee-71190a53499b",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARXEN AUTOMATION"
+    }
+   ],
+   "pnr": "9FPHQS",
+   "gdsPNR": "9FOFSF",
+   "surName": "Automation",
+   "pax": null,
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-31",
+   "createdAt": "2026-12-15T14:38:52.849Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FOIXM",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "aca4537d-6129-4d68-8147-98252e5dec56",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "first adult split allowed (the other adult stays with the child): 200 with a new PNR",
+   "verdict": "PASS",
+   "detail": "HTTP 200",
+   "cid": "6195bb64-5b34-4c6d-8f68-fd0947bc7344"
+  },
+  {
+   "name": "second adult split rejected: the child would be left alone on the parent",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; NEW PNR CREATED 9FPHQS",
+   "cid": "b3ea5cfb-fe93-4314-af33-bc5304ca6e08"
+  },
+  {
+   "name": "original booking keeps every passenger not moved by the accepted split (PAX2 moved) and their tickets",
+   "verdict": "FAIL",
+   "detail": "passengers [\"PAX4\"]; tickets {\"PAX4\":\"3812408222839(Booked)\"}",
+   "cid": "e5d6b936-3b9c-4c5f-8b05-61ab3070f0bf"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "646697ca-b3b9-4a9c-bb4f-c15bf8fe5c3e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:37:45.322Z",
+   "ms": 3665,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "9c42c508-f797-4928-a72b-e185526bd6c0",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:37:49.004Z",
+   "ms": 781,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "f5e4c6ba-d6a1-4602-8c6c-488fe291975e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:37:49.788Z",
+   "ms": 183,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "caf72d0c-ed79-4e5e-9ad1-60cf8b74a746",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:37:49.976Z",
+   "ms": 18519,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "85eb14af-2afc-4b85-96c8-6eae75cccd3f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:38:08.501Z",
+   "ms": 6027,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_FirstAdult",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "6195bb64-5b34-4c6d-8f68-fd0947bc7344",
+   "file": "06_Split_FirstAdult_req_res.json",
+   "at": "2026-12-15T14:38:14.535Z",
+   "ms": 20036,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Split_SecondAdult_ChildLeftAlone",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "b3ea5cfb-fe93-4314-af33-bc5304ca6e08",
+   "file": "07_Split_SecondAdult_ChildLeftAlone_req_res.json",
+   "at": "2026-12-15T14:38:34.576Z",
+   "ms": 18270,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e5d6b936-3b9c-4c5f-8b05-61ab3070f0bf",
+   "file": "08_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:38:52.850Z",
+   "ms": 4508,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 43087.4 EGP canBeHeld true: SM471 CAI-JED 2027-02-09T01:25:00",
+  "PNR 9FOIXM gdsPNR 9FPJ2N; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:CHD\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222837(Booked)\",\"PAX3\":\"3812408222838(Booked)\",\"PAX4\":\"3812408222839(Booked)\"}",
+  "Split_FirstAdult: NEW PNR 9FP8BC created with [\"PAX2:ADT\"]",
+  "Split_SecondAdult_ChildLeftAlone: NEW PNR 9FPHQS created with [\"PAX3:ADT\"]",
+  "cleanup 9FOIXM: Void 200 cid 900dd0fc-f387-49e1-a6e2-f3abb54a2120 ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FP8BC: Void 200 cid 8cbba092-b868-42ae-b4ee-71190a53499b ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FPHQS: Void 200 cid aca4537d-6129-4d68-8147-98252e5dec56 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

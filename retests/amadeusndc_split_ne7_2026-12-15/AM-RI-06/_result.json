@@ -1,0 +1,308 @@
+{
+ "id": "AM-RI-06",
+ "title": "Round-trip booking: change only the return date",
+ "area": "Reissue partial journey",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:43:15.708Z",
+ "end": "2026-12-15T14:44:45.489Z",
+ "verdict": "FAIL",
+ "summary": "Exchange 200; payable 4783.8",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 24628.8,
+    "family": "KEGRT-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FOZGW",
+   "gdsPNR": "9FPZ56",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-09T00:00:00"
+    ],
+    [
+     "JED",
+     "CAI",
+     "2027-02-15T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-06",
+   "createdAt": "2026-12-15T14:43:39.707Z",
+   "voided": false,
+   "exchanged": true,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDDYC AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 409,
+    "cid": "6feef23f-dcc5-406c-b49a-4d5dd5a6e63f",
+    "err": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDER ERROR | 911: REFUND REJECTED - DOCUMENT NOT CONFIRMED SALE USE TRDC TO CANCEL",
+    "after": "Booked SM-3812408222856(Booked)"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Eligibility isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "f1d721bb-6b09-4415-9a92-3699faca3663"
+  },
+  {
+   "name": "Reshop offer: priceDetails and passengerFareBreakdown add up",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees [] while totalTaxAmount 13378.8; ADT: taxesAndFees [] while paxTotalTaxAmount 13378.8",
+   "cid": "d8cbd3b2-6f55-4744-9415-54c3d608cfb2"
+  },
+  {
+   "name": "Reshop offer: modifyPrice adds up",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees [] while taxDifference 244.8",
+   "cid": "d8cbd3b2-6f55-4744-9415-54c3d608cfb2"
+  },
+  {
+   "name": "Reshop baseDifference = new base - original base",
+   "verdict": "PASS",
+   "detail": "new base 14167 - original 11250 = 2917; reported 2917",
+   "cid": "d8cbd3b2-6f55-4744-9415-54c3d608cfb2"
+  },
+  {
+   "name": "Reshop taxDifference = new tax - original tax",
+   "verdict": "FAIL",
+   "detail": "new tax 13378.8 - original 13378.8 = 0; reported 244.8",
+   "cid": "d8cbd3b2-6f55-4744-9415-54c3d608cfb2"
+  },
+  {
+   "name": "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+   "verdict": "FAIL",
+   "detail": "sum(taxesAndFees) 13623.6 != totalTaxAmount 13378.8; ADT: sum(taxesAndFees) 13623.6 != paxTotalTaxAmount 13378.8",
+   "cid": "34aca09f-d234-4234-971f-16efc1db46bc"
+  },
+  {
+   "name": "Reprice: modifyPrice adds up",
+   "verdict": "PASS",
+   "detail": "totalPayable 4783.8 = base 2917 + tax 244.8 + penalty 1622; ADTx1: 4783.8 (pen 1622)",
+   "cid": "34aca09f-d234-4234-971f-16efc1db46bc"
+  },
+  {
+   "name": "Reprice amounts = Reshop offer amounts",
+   "verdict": "PASS",
+   "detail": "Reshop 27545.8 = base 14167 + tax 13378.8, payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8) | Reprice 27545.8 = base 14167 + tax 13378.8, payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8)",
+   "cid": "34aca09f-d234-4234-971f-16efc1db46bc"
+  },
+  {
+   "name": "Exchange on the same PNR, originalPnr null",
+   "verdict": "PASS",
+   "detail": "pnr 9FOZGW (booking 9FOZGW); originalPnr ",
+   "cid": "e3c7bda3-6951-4a80-af2e-315d15e95fa1"
+  },
+  {
+   "name": "Exchange charges what Reprice quoted",
+   "verdict": "PASS",
+   "detail": "Reprice payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8) | Exchange payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8)",
+   "cid": "e3c7bda3-6951-4a80-af2e-315d15e95fa1"
+  },
+  {
+   "name": "Exchange: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "29412.6 = base 14167 + tax 13623.6; 1 passenger entries add up; tax codes 15",
+   "cid": "e3c7bda3-6951-4a80-af2e-315d15e95fa1"
+  },
+  {
+   "name": "Retrieve after Exchange: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "29412.6 = base 14167 + tax 13623.6; 1 passenger entries add up; tax codes 15",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  },
+  {
+   "name": "post-exchange booking price = new fare quoted by Reprice",
+   "verdict": "FAIL",
+   "detail": "Retrieve 29412.6 = base 14167 + tax 13623.6 vs Reprice 27545.8 = base 14167 + tax 13378.8",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  },
+  {
+   "name": "Reprice taxDifference = tax of the reissued booking - original tax",
+   "verdict": "PASS",
+   "detail": "real 244.8 (per code {\"E3\":232,\"Q7\":2,\"XL\":10.8}); Reprice 244.8",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  },
+  {
+   "name": "Reprice baseDifference = base of the reissued booking - original base",
+   "verdict": "PASS",
+   "detail": "real 2917; Reprice 2917",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  },
+  {
+   "name": "every passenger has a new ticket number after the Exchange",
+   "verdict": "PASS",
+   "detail": "before {\"PAX2\":\"3812408222854(Booked)\"} after {\"PAX2\":\"3812408222856(Booked)\"}",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  },
+  {
+   "name": "post-exchange booking shows the new itinerary",
+   "verdict": "PASS",
+   "detail": "want [\"CAI-JED 2027-02-09\",\"JED-CAI 2027-02-19\"] have [\"SM471 CAI-JED 2027-02-09T01:25\",\"SM480 JED-CAI 2027-02-19T02:45\"]",
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "853ed1a8-a123-49e6-bacd-5c1f055ce98f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:43:15.709Z",
+   "ms": 3888,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "b1ccf2ba-c59b-48c5-a16f-3fe013dc61b5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:43:19.632Z",
+   "ms": 916,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "9c4bc138-3f97-48d6-b6be-f61dcc35a353",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:43:20.553Z",
+   "ms": 133,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "1a7a8f14-b6a5-44dc-856e-1f870b921d06",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:43:20.692Z",
+   "ms": 19012,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "be2caea3-423b-4bbd-afa1-e5fe8ab502c6",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:43:39.708Z",
+   "ms": 6162,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "f172d445-f546-4b65-8809-93ffdd8c7948",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-15T14:43:45.873Z",
+   "ms": 4110,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "f1d721bb-6b09-4415-9a92-3699faca3663",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-15T14:43:49.986Z",
+   "ms": 2328,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "d8cbd3b2-6f55-4744-9415-54c3d608cfb2",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-15T14:43:52.315Z",
+   "ms": 5865,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "34aca09f-d234-4234-971f-16efc1db46bc",
+   "file": "09_Reprice_req_res.json",
+   "at": "2026-12-15T14:43:58.196Z",
+   "ms": 2154,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "e3c7bda3-6951-4a80-af2e-315d15e95fa1",
+   "file": "10_Exchange_req_res.json",
+   "at": "2026-12-15T14:44:00.359Z",
+   "ms": 22352,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "83c0e986-a382-4d80-ac81-179a89b134f5",
+   "file": "11_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-15T14:44:22.716Z",
+   "ms": 5021,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Search_NewItinerary_Reference",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "cdd6a373-5b41-470f-af32-b73040da4dc1",
+   "file": "12_Search_NewItinerary_Reference_req_res.json",
+   "at": "2026-12-15T14:44:27.741Z",
+   "ms": 2491,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 24628.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-09T01:25:00 | SM480 JED-CAI 2027-02-15T01:55:00",
+  "PNR 9FOZGW gdsPNR 9FPZ56; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222854(Booked)\"}",
+  "Reshop 24 offers (24 SM); chosen SM471 CAI-JED 2027-02-09T01:25:00 | SM480 JED-CAI 2027-02-19T02:45:00 family SPECIALEU rbd K; priceDetails 27545.8 = base 14167 + tax 13378.8; payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8)",
+  "Reprice priceDetails 27545.8 = base 14167 + tax 13378.8; payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8)",
+  "Exchange pnr 9FOZGW originalPnr  voidCapability None; priceDetails 29412.6 = base 14167 + tax 13623.6; payable 4783.8 (base 2917, tax 244.8, penalty 1622, withoutPenalty 3161.8); tickets {\"PAX2\":\"3812408222856(Booked)\"}",
+  "tax/base difference original -> reissued booking: base 2917, tax 244.8, per code {\"E3\":232,\"Q7\":2,\"XL\":10.8}; original 24628.8 = base 11250 + tax 13378.8 -> reissued 29412.6 = base 14167 + tax 13623.6",
+  "voidCapability after Exchange: None; isSplitPnrSupported false",
+  "V2 Search for the same flight/family: not found vs reissued booking 29412.6 = base 14167 + tax 13623.6",
+  "cleanup 9FOZGW: Void 409 cid 6feef23f-dcc5-406c-b49a-4d5dd5a6e63f NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDER ERROR | 911: REFUND REJECTED - DOCUMENT NOT CONFIRMED SALE USE TRDC TO CANCEL; after: Booked SM-3812408222856(Booked) => STILL ACTIVE"
+ ]
+}

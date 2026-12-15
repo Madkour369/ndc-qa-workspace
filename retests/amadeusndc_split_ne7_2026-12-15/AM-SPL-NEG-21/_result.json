@@ -1,0 +1,178 @@
+{
+ "id": "AM-SPL-NEG-21",
+ "title": "Split with an unknown or missing credentialsSelector",
+ "area": "Split selector",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:09:52.867Z",
+ "end": "2026-12-15T14:10:44.009Z",
+ "verdict": "PASS",
+ "summary": "Split_SelectorXXX 400, Split_NoSelector 400",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 21741.6,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FLCFT",
+   "gdsPNR": "9FLBJL",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-21",
+   "createdAt": "2026-12-15T14:10:15.265Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDKMB AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARVIF AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "6449e0aa-c37c-4b2c-96d7-bb4714a44a80",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "selector XXX: 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | splitBookingRequestDto: The splitBookingRequestDto field is required. | $.credentialsSelector: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credentialsSelector | LineNumber: 0 | BytePositionInLine: 52.",
+   "cid": "cba87d2a-6ee9-4cdc-962f-b036fe52c936",
+   "regraded": "2026-12-15: raw-payload detector fixed (field name with null value is not a payload); FAIL -> PASS"
+  },
+  {
+   "name": "missing selector: 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | CredentialsSelector: Select a valid CredentialsSelector",
+   "cid": "6caf0fbe-5fc6-4d02-b783-69dff0f37aa1",
+   "regraded": "2026-12-15: raw-payload detector fixed (field name with null value is not a payload); FAIL -> PASS"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\",\"PAX3\"]; tickets {\"PAX2\":\"3812408222716(Booked)\",\"PAX3\":\"3812408222717(Booked)\"}",
+   "cid": "bbf27d42-e61e-47fc-8901-4f21e713c599"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "702ecd1d-b28e-4476-b701-295ea0163a25",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:09:52.867Z",
+   "ms": 2085,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "c459f6f6-8a8a-404e-b8e5-4f8de54a21f7",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:09:54.974Z",
+   "ms": 1370,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "35ee9467-bd3b-4da4-a388-bc61ab9ef039",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:09:56.348Z",
+   "ms": 180,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "a23671f6-736e-466b-8d97-0d60391e9da1",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:09:56.533Z",
+   "ms": 18729,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "81de7df6-d584-4e53-b553-e367156932bf",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:10:15.265Z",
+   "ms": 5407,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_SelectorXXX",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 400,
+   "cid": "cba87d2a-6ee9-4cdc-962f-b036fe52c936",
+   "file": "06_Split_SelectorXXX_req_res.json",
+   "at": "2026-12-15T14:10:20.676Z",
+   "ms": 151,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Split_NoSelector",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 400,
+   "cid": "6caf0fbe-5fc6-4d02-b783-69dff0f37aa1",
+   "file": "07_Split_NoSelector_req_res.json",
+   "at": "2026-12-15T14:10:20.830Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "bbf27d42-e61e-47fc-8901-4f21e713c599",
+   "file": "08_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:10:20.956Z",
+   "ms": 4890,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM477 CAI-JED 2027-01-14T14:00:00",
+  "PNR 9FLCFT gdsPNR 9FLBJL; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222716(Booked)\",\"PAX3\":\"3812408222717(Booked)\"}",
+  "cleanup 9FLCFT: Void 200 cid 6449e0aa-c37c-4b2c-96d7-bb4714a44a80 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ],
+ "regradedVerdict": "FAIL -> PASS (raw-payload detector fix, 2026-12-15)"
+}

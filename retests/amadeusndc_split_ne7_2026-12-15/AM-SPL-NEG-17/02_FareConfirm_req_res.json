@@ -1,0 +1,347 @@
+{
+  "step": 2,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightSearch/FareConfirm",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:30:00.576Z",
+  "durationMs": 876,
+  "correlationId": "444e3320-a91f-42bf-a100-ea30aef8c058",
+  "responseCorrelationId": "444e3320-a91f-42bf-a100-ea30aef8c058",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "444e3320-a91f-42bf-a100-ea30aef8c058",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "responseId": "45b4cc13-3e10-4b5e-a36d-65c3ff8e84f2",
+      "selectedOfferId": "TOStsUs6dhTvSvSlwtsdlxjC.31_1A_27c7012b-1a20-4e4f-94d4-f4260cefebe7_1A_1H2SMZ_TVRSE7ACCI5JKXLB2E83A5WQQSCK&x99j0gAAATDwOdwAENlqVE9TdHNVczZkaFR2U3ZTbHd0c2RseGpDLjMxXzFBXzI3YzcwMTJiLTFhMjAtNGU0Zi05NGQ0LWY0MjYwY2VmZWJlNygA9RwxSDJTTVpfVFZSU0U3QUNDSTVKS1hMQjJFODNBNVdRUVNDS6JTTdkjMkgzKAAQOCgAETYoAGIzRTk0QTYoAE+Rk9klTwAQ8BQtMZOhMaEyoTMAk5mhMaNBRFTAxwz/AAAAAP////GIbgkAwAEAP5mhMhwACB8zHAAGEJg9AODAwsDCwAMAAMCAgAHAoA=="
+    }
+  },
+  "response": {
+    "responseId": "190846a2-743d-4381-a0d3-5b6aabd4c6d5",
+    "supplier": "AmadeusNDC",
+    "journeys": {
+      "FLT1": {
+        "origin": "CAI",
+        "destination": "JED",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG3"
+        ]
+      }
+    },
+    "flightSegments": {
+      "SEG3": {
+        "origin": "CAI",
+        "destination": "JED",
+        "departureDateTime": "2027-01-26T01:25:00",
+        "arrivalDateTime": "2027-01-26T04:30:00",
+        "departureTerminal": "S",
+        "arrivalTerminal": "N",
+        "flightTime": 125,
+        "operatingCarrierCode": "SM",
+        "operatingFlightNumber": "471",
+        "marketingCarrierCode": "SM",
+        "marketingFlightNumber": "471",
+        "equipment": "320"
+      }
+    },
+    "priceClasses": {
+      "SPECIALEU": {
+        "priceClassName": "SPECIAL",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": [
+          "Carry on baggage - 1 HANDBAG 7Kg",
+          "CHECKED BAGGAGE - 1 PC",
+          "CANCEL AFTER DEPARTURE - 40 USD",
+          "CANCEL BEFORE DEPARTURE - 40 USD",
+          "CHANGE - 30 USD",
+          "NO SHOW - 55 USD",
+          "SEAT SELECTION - FEES APPLY",
+          "Cancel before departure: Allowed with Restriction",
+          "Cancel MAX 5135",
+          "Cancel MIN 2162",
+          "Cancel before departure - No Show: Allowed with Restriction",
+          "Cancel MIN 5135",
+          "Cancel after departure: Not Allowed",
+          "Cancel MAX 0",
+          "Cancel MIN 0",
+          "Cancel after departure - No Show: Not Allowed",
+          "Change before departure: Allowed with Restriction",
+          "Change MAX 2973",
+          "Change MIN 1622",
+          "Change before departure - No Show: Allowed with Restriction",
+          "Change MIN 2973",
+          "Change after departure: Not Allowed",
+          "Change MAX 0",
+          "Change MIN 0",
+          "Change after departure - No Show: Not Allowed"
+        ]
+      }
+    },
+    "baggageDetails": {
+      "FBA1?FLT1": {
+        "carryOnBaggage": "Check Fare Rule!",
+        "checkInBaggage": "30 - Kilogram"
+      }
+    },
+    "selectedOffer": {
+      "offerId": "TOZQ6MjIxmSUOZ7eh-DaEFCB.1_1A_14df9d1c-080d-4d05-90f5-aaf912befa90_1A_1A_TPID_CikIAhIjMUgyU01aX1RWUlNFN0FDQ0k1SktYTEIyRTgzQTVXUVFTQ0sYAQ==&yAGTY9IAAAHk8TjcABDZilRPWlE2TWpJeG1TVU9aN2VoLURhRUZDQi4xXzFBXzE0ZGY5ZDFjLTA4MGQtNGQwNS05MGY1LWFhZjkxMmJlZmE5MCgA9URBX1RQSURfQ2lrSUFoSWpNVWd5VTAxYVgxUldVbE5GTjBGRFEwazFTa3RZVEVJeVJUZ3pRVFZYVVZGVFEwc1lBUT09olNNqE5PVF9VU0VEkZPZQFQA/mlBRVNKVEZJTWxOTldsOVVWbEpUUlRkQlEwTkpOVXBMV0V4Q01rVTRNMEUxVjFGUlUwTkxMVEU9k6ExoTKhMwCTmaExo0FEVMDHDP8AAAAA////8YhuCQDAwMDAl8CgwMcM/wAAAAD////xiG4JAMDAwpmhMqNBRFQaAA8xAAcfMzEAGxCYTADzHMDCwMKBpFNFRzOco0NBSaNKRUTW/2tX9ezW/2tYIUihU6FOfaJTTaM0NzEHAPAjozMyMAMAAMCAgAHA2SQxOTA4NDZhMi03NDNkLTQzODEtYTBkMy01YjZhYWJkNGM2ZDU=",
+      "offerJourneys": [
+        "FLT1"
+      ],
+      "passengerFareBreakdown": [
+        {
+          "paxTotalAmount": {
+            "amount": 14370.8,
+            "currency": "EGP"
+          },
+          "passengerTypeCode": "ADT",
+          "paxTotalTaxAmount": {
+            "amount": 6570.8,
+            "currency": "EGP"
+          },
+          "paxBaseAmount": {
+            "amount": 7800,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 188,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 3946,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 2,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1622,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 10.8,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "E3",
+              "amount": {
+                "amount": 116,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "segmentDetails": [
+            {
+              "segmentRefId": "SEG3",
+              "priceClassRefId": "SPECIALEU",
+              "baggageDetailsRefId": "FBA1?FLT1",
+              "cabinCode": "Economy",
+              "rbd": "V"
+            }
+          ],
+          "discount": null
+        }
+      ],
+      "priceDetails": {
+        "totalAmount": {
+          "amount": 43112.4,
+          "currency": "EGP"
+        },
+        "totalTaxAmount": {
+          "amount": 19712.4,
+          "currency": "EGP"
+        },
+        "totalBaseAmount": {
+          "amount": 23400,
+          "currency": "EGP"
+        },
+        "taxesAndFees": [
+          {
+            "code": "YQ",
+            "amount": {
+              "amount": 564,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "YR",
+            "amount": {
+              "amount": 11838,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "EG",
+            "amount": {
+              "amount": 450,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "EQ",
+            "amount": {
+              "amount": 327,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "JK",
+            "amount": {
+              "amount": 300,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "O2",
+            "amount": {
+              "amount": 45,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "O9",
+            "amount": {
+              "amount": 162,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "Q7",
+            "amount": {
+              "amount": 6,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "QH",
+            "amount": {
+              "amount": 4866,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "S4",
+            "amount": {
+              "amount": 324,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "XK",
+            "amount": {
+              "amount": 450,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "XL",
+            "amount": {
+              "amount": 32.4,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "E3",
+            "amount": {
+              "amount": 348,
+              "currency": "EGP"
+            }
+          }
+        ],
+        "discount": null
+      },
+      "refundability": "PartiallyRefundable",
+      "haveBundles": false,
+      "canBeHeld": true,
+      "isDealCodeApplied": false,
+      "appliedDealCode": "",
+      "isPromoted": false,
+      "appliedPromotionCode": "",
+      "isAncillaryRequired": false,
+      "offerHasAncillary": true,
+      "offerHasSeat": true,
+      "isBaggageRequired": false,
+      "isMealRequired": false,
+      "isSeatMapRequired": false,
+      "isBundleRequired": false,
+      "sellBundleRequiresAncillary": null
+    }
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

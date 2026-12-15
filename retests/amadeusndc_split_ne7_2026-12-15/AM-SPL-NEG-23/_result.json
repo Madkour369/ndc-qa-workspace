@@ -1,0 +1,158 @@
+{
+ "id": "AM-SPL-NEG-23",
+ "title": "Split of an AmadeusNDC PNR with supplier GulfAir",
+ "area": "Split supplier",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:31:54.773Z",
+ "end": "2026-12-15T14:32:45.770Z",
+ "verdict": "PASS",
+ "summary": "Split_SupplierGulfAir 409",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 28741.6,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FOSMO",
+   "gdsPNR": "9FOEDR",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-23",
+   "createdAt": "2026-12-15T14:32:16.219Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDLZE AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARWBI AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "52c54462-4ac4-4c7a-90c6-7073308aaafa",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "AmadeusNDC PNR with supplier GulfAir rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: GulfAir does not exists",
+   "cid": "7945fd39-50c6-4553-b738-715d878d4d88"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\",\"PAX3\"]; tickets {\"PAX2\":\"3812408222823(Booked)\",\"PAX3\":\"3812408222824(Booked)\"}",
+   "cid": "dac187b0-da3f-435f-a3b7-0dab516ed82a"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "610469a9-7aab-4f0d-89b4-796cfede6c3e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:31:54.773Z",
+   "ms": 1527,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "77f86959-7807-469b-8cd6-9adaa68c82f6",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:31:56.332Z",
+   "ms": 771,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "17011982-deaf-40c6-acfe-5f7476f98bd5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:31:57.108Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "b3c2a385-158a-4f26-b651-6a29c7d032de",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:31:57.283Z",
+   "ms": 18916,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "077e0911-ec03-4c03-bb84-660b27bef316",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:32:16.223Z",
+   "ms": 6192,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_SupplierGulfAir",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "7945fd39-50c6-4553-b738-715d878d4d88",
+   "file": "06_Split_SupplierGulfAir_req_res.json",
+   "at": "2026-12-15T14:32:22.422Z",
+   "ms": 153,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "dac187b0-da3f-435f-a3b7-0dab516ed82a",
+   "file": "07_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:32:22.576Z",
+   "ms": 4845,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 28741.6 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FOSMO gdsPNR 9FOEDR; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222823(Booked)\",\"PAX3\":\"3812408222824(Booked)\"}",
+  "cleanup 9FOSMO: Void 200 cid 52c54462-4ac4-4c7a-90c6-7073308aaafa ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

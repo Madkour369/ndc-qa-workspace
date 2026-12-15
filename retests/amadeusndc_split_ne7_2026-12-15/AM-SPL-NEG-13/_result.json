@@ -1,0 +1,253 @@
+{
+ "id": "AM-SPL-NEG-13",
+ "title": "A passengerId that exists only on another booking is rejected",
+ "area": "Split cross-booking",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:13:12.063Z",
+ "end": "2026-12-15T14:14:52.449Z",
+ "verdict": "PASS",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passenger id(s) 'PAX4' are not on booking 9FKXO5. Use the passenger ids returned by Retrieve for this booking.",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 21741.6,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FL8XT",
+   "gdsPNR": "9FKXO5",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-13",
+   "createdAt": "2026-12-15T14:13:34.720Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDFIS AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARGXA AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "5dc36cc6-4b5e-4483-8a47-e8b2a3bb0fbc",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "searchOffer": {
+    "total": 32612.4,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FL3Y2",
+   "gdsPNR": "9FLEUC",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 3
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-13",
+   "createdAt": "2026-12-15T14:14:03.593Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDLKW AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARCUI AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "KHALEDJVG AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "4ae00fea-a60d-4ca9-a63f-c5b3c962b236",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "id of another booking rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passenger id(s) 'PAX4' are not on booking 9FKXO5. Use the passenger ids returned by Retrieve for this booking.",
+   "cid": "0b6adef4-acd2-47a2-afd8-85a7ac417485"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "A_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "5d1894f3-305e-46db-a828-8d189272f0ba",
+   "file": "01_A_Search_req_res.json",
+   "at": "2026-12-15T14:13:12.063Z",
+   "ms": 3545,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "A_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "16b3b3f1-4bed-4d44-b7ed-70d33e1013e2",
+   "file": "02_A_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:13:15.621Z",
+   "ms": 735,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "A_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "730f346e-2fa5-40a2-b171-fcaedf96f5a8",
+   "file": "03_A_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:13:16.365Z",
+   "ms": 132,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "A_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "aaab2da0-488f-45aa-9b53-b57e6d91b395",
+   "file": "04_A_Book_req_res.json",
+   "at": "2026-12-15T14:13:16.502Z",
+   "ms": 18214,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "A_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "bd0474ca-597b-41ad-b5c8-74bc434782c7",
+   "file": "05_A_Retrieve_req_res.json",
+   "at": "2026-12-15T14:13:34.721Z",
+   "ms": 5644,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "B_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f6cdbb94-5f28-40fd-b8e9-cbfdb8917580",
+   "file": "06_B_Search_req_res.json",
+   "at": "2026-12-15T14:13:40.369Z",
+   "ms": 1743,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "B_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "1235a7c2-8fa0-44b3-92b1-d697fbd8c4a9",
+   "file": "07_B_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:13:42.125Z",
+   "ms": 812,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "B_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "bcd1309c-1540-4d1c-86c7-dcdd3082e1d5",
+   "file": "08_B_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:13:42.940Z",
+   "ms": 174,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "B_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "7565094e-acfa-48a3-b8af-ab193976ae55",
+   "file": "09_B_Book_req_res.json",
+   "at": "2026-12-15T14:13:43.115Z",
+   "ms": 20474,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "B_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "c8dfe2eb-4ab4-4f0b-8898-aa19417de799",
+   "file": "10_B_Retrieve_req_res.json",
+   "at": "2026-12-15T14:14:03.594Z",
+   "ms": 6029,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Split_A_with_B_Id",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "0b6adef4-acd2-47a2-afd8-85a7ac417485",
+   "file": "11_Split_A_with_B_Id_req_res.json",
+   "at": "2026-12-15T14:14:09.627Z",
+   "ms": 2571,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "A_offer 21741.6 EGP canBeHeld true: SM479 CAI-JED 2027-01-14T22:40:00",
+  "A_PNR 9FL8XT gdsPNR 9FKXO5; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222744(Booked)\",\"PAX3\":\"3812408222745(Booked)\"}",
+  "B_offer 32612.4 EGP canBeHeld true: SM479 CAI-JED 2027-01-14T22:40:00",
+  "B_PNR 9FL3Y2 gdsPNR 9FLEUC; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222749(Booked)\",\"PAX3\":\"3812408222751(Booked)\",\"PAX4\":\"3812408222750(Booked)\"}",
+  "A [\"PAX2\",\"PAX3\"]; B [\"PAX2\",\"PAX3\",\"PAX4\"]; foreign PAX4",
+  "cleanup 9FL8XT: Void 200 cid 5dc36cc6-4b5e-4483-8a47-e8b2a3bb0fbc ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FL3Y2: Void 200 cid 4ae00fea-a60d-4ca9-a63f-c5b3c962b236 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

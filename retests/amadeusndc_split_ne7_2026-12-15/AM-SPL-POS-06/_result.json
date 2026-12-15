@@ -1,0 +1,148 @@
+{
+ "id": "AM-SPL-POS-06",
+ "title": "An adult and a child are split together, leaving the other adult on the parent",
+ "area": "Split",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:16:29.049Z",
+ "end": "2026-12-15T14:17:23.007Z",
+ "verdict": "FAIL",
+ "summary": "Split HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 43286: Unable to Split the Order - Multiple passenger split is not allowed. Please try again with single passenger.",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 43087.4,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FLZGT",
+   "gdsPNR": "9FKW56",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-06",
+   "createdAt": "2026-12-15T14:16:50.922Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDEGQ AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARKXP AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAMOTU AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "965d2c7e-b305-4f77-9da5-b9ae61ada034",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split 200 with a new PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 43286: Unable to Split the Order - Multiple passenger split is not allowed. Please try again with single passenger.",
+   "cid": "24b49fe5-3bab-4a71-83c0-05c514c8bd48"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "8d2c2ac0-5f01-406b-89a9-4cb9f9241255",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:16:29.049Z",
+   "ms": 1952,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "a128bd56-4028-44d8-9f44-53862349ac8c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:16:31.014Z",
+   "ms": 828,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "756bb4d7-139d-45bc-8c50-b7dddd8e8f7e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:16:31.846Z",
+   "ms": 173,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "5fa1bf83-6b21-4bb8-8fac-e4857ee6d791",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:16:32.024Z",
+   "ms": 18894,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "989cd3b9-3c76-42e5-bf2b-e6c2de65f782",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:16:50.923Z",
+   "ms": 6531,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_AdultAndChild",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "24b49fe5-3bab-4a71-83c0-05c514c8bd48",
+   "file": "06_Split_AdultAndChild_req_res.json",
+   "at": "2026-12-15T14:16:57.467Z",
+   "ms": 4452,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 43087.4 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FLZGT gdsPNR 9FKW56; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:CHD\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222759(Booked)\",\"PAX3\":\"3812408222760(Booked)\",\"PAX4\":\"3812408222761(Booked)\"}",
+  "cleanup 9FLZGT: Void 200 cid 965d2c7e-b305-4f77-9da5-b9ae61ada034 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

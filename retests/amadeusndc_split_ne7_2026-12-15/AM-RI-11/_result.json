@@ -1,0 +1,144 @@
+{
+ "id": "AM-RI-11",
+ "title": "Penalty matches the fare rules of the booked fare",
+ "area": "Reissue penalty rules",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:46:41.914Z",
+ "end": "2026-12-15T14:47:27.804Z",
+ "verdict": "PASS",
+ "summary": "penalty [1622]; rule [\"CHANGE - 30 USD\"]",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 15070.8,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FPD27",
+   "gdsPNR": "9FQIHE",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-09T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-11",
+   "createdAt": "2026-12-15T14:47:01.783Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDDBS AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "b4eedc22-403e-4bd5-baf3-0bc867ee97b9",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "booked fare has a change rule",
+   "verdict": "PASS",
+   "detail": "[\"CHANGE - 30 USD\"]",
+   "cid": "88c4ed18-8744-440c-a754-efbb5de91669"
+  },
+  {
+   "name": "one penalty for every offer (penalty depends on the booked fare, not on the new offer)",
+   "verdict": "PASS",
+   "detail": "penalties [1622]",
+   "cid": "7c90b9b5-e535-4558-a150-77bb2168dfb2"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "efea8f30-d508-4bee-885b-eca3cf05fa5c",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:46:41.915Z",
+   "ms": 1821,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "d7e3ad95-f5ca-4922-8317-131eb4bc3195",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:46:43.751Z",
+   "ms": 823,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "e1f4e891-2c80-44a6-a470-6b0536704e51",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:46:44.576Z",
+   "ms": 139,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "1ed786d7-2532-4953-b583-7ced5384cd1f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:46:44.719Z",
+   "ms": 17061,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "88c4ed18-8744-440c-a754-efbb5de91669",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:47:01.784Z",
+   "ms": 4984,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "7c90b9b5-e535-4558-a150-77bb2168dfb2",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T14:47:06.771Z",
+   "ms": 5006,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 15070.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-09T01:25:00",
+  "PNR 9FPD27 gdsPNR 9FQIHE; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222866(Booked)\"}",
+  "booked fare rules: [\"Carry on baggage - 1 HANDBAG 7Kg\",\"CHECKED BAGGAGE - 1 PC\",\"CANCEL AFTER DEPARTURE - 40 USD\",\"CANCEL BEFORE DEPARTURE - 40 USD\",\"CHANGE - 30 USD\",\"NO SHOW - 55 USD\",\"SEAT SELECTION - FEES APPLY\",\"CAI SM JED156.00NUC156.00END ROE54.486\",\"FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL FLIGHTS WILL BE FROM\"]",
+  "Reshop penalties [1622] EGP; Reshop change rules [\"CHANGE - 30 USD\",\"CHANGE - 20 USD\",\"CHANGE - Permitted\"]",
+  "change fee rule 30 USD vs penalty 1622 EGP -> implied 54.07 EGP per USD",
+  "cleanup 9FPD27: Void 200 cid b4eedc22-403e-4bd5-baf3-0bc867ee97b9 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

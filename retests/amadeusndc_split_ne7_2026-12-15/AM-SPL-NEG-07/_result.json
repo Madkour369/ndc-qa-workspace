@@ -1,0 +1,190 @@
+{
+ "id": "AM-SPL-NEG-07",
+ "title": "passengerId in a different letter case",
+ "area": "Split validation",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:22:32.415Z",
+ "end": "2026-12-15T14:23:54.946Z",
+ "verdict": "PASS",
+ "summary": "Split_LowerCaseId 200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 30141.6,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FN2KE",
+   "gdsPNR": "9FMLFS",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-07",
+   "createdAt": "2026-12-15T14:22:56.053Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDIFL AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARHUY AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "ad93293a-105f-4ab5-9952-6648f7418334",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARHUY AUTOMATION"
+    }
+   ],
+   "pnr": "9FNRVZ",
+   "gdsPNR": "9FNOLT",
+   "surName": "Automation",
+   "pax": null,
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-07",
+   "createdAt": "2026-12-15T14:23:18.761Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FN2KE",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "442877de-013f-4bbd-8875-e17f8cfde258",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "lower-case id: 4xx, or 200 moving exactly that passenger; no 5xx",
+   "verdict": "PASS",
+   "detail": "HTTP 200 new PNR 9FNRVZ [\"PAX3\"]",
+   "cid": "33f5c950-6d4f-4890-a0c7-ce051a705123"
+  },
+  {
+   "name": "original booking keeps every passenger not moved by the accepted split (PAX3 moved) and their tickets",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\"]; tickets {\"PAX2\":\"3812408222782(Booked)\"}",
+   "cid": "5da274a6-2c78-471c-ab7d-579ac9add8f3",
+   "regraded": "2026-12-15: harness fix - lower-case id was accepted (allowed outcome), so PAX3 legitimately left the parent; FAIL -> PASS"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "709a0516-85b9-4c33-aeb0-aaf5028f3ff9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:22:32.415Z",
+   "ms": 3968,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "0c36a894-9315-4ca7-8d75-c68d93671677",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:22:36.399Z",
+   "ms": 810,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "7ea01c16-869d-4bb4-8682-8cef828d398b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:22:37.213Z",
+   "ms": 182,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "00a1c783-e44b-4fd2-8d26-c24138a0d5c0",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:22:37.399Z",
+   "ms": 18649,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "036e86c7-a4f8-4d3b-a6d8-29b0665fd86c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:22:56.055Z",
+   "ms": 5557,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_LowerCaseId",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "33f5c950-6d4f-4890-a0c7-ce051a705123",
+   "file": "06_Split_LowerCaseId_req_res.json",
+   "at": "2026-12-15T14:23:01.617Z",
+   "ms": 17137,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "5da274a6-2c78-471c-ab7d-579ac9add8f3",
+   "file": "07_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:23:18.762Z",
+   "ms": 4549,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 30141.6 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FN2KE gdsPNR 9FMLFS; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222782(Booked)\",\"PAX3\":\"3812408222783(Booked)\"}",
+  "Split_LowerCaseId: NEW PNR 9FNRVZ created with [\"PAX3:ADT\"]",
+  "cleanup 9FN2KE: Void 200 cid ad93293a-105f-4ab5-9952-6648f7418334 ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FNRVZ: Void 200 cid 442877de-013f-4bbd-8875-e17f8cfde258 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ],
+ "regradedVerdict": "FAIL -> PASS (harness fix: NEG-07 allows a 200 that moves exactly that passenger)"
+}

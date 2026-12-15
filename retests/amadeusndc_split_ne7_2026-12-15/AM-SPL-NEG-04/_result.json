@@ -1,0 +1,181 @@
+{
+ "id": "AM-SPL-NEG-04",
+ "title": "count does not match the number of passengerIds",
+ "area": "Split validation",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:21:39.564Z",
+ "end": "2026-12-15T14:22:32.413Z",
+ "verdict": "PASS",
+ "summary": "Split_Count2_OneId 400, Split_Count1_TwoIds 400",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 45212.4,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FMA3U",
+   "gdsPNR": "9FN425",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 3
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-04",
+   "createdAt": "2026-12-15T14:22:00.849Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDJHI AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARGUV AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "KHALEDFRQ AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "5389c4fd-7806-4dd6-a128-44c24acc2b23",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "count 2 with one id rejected 400 (count must equal the number of ids)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Count must equal the number of PassengerIds for passenger type ADT: Count is 2 but 1 ids are listed.",
+   "cid": "19820892-c056-46eb-b1b2-ed6ba1348569"
+  },
+  {
+   "name": "count 1 with two ids rejected 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Count must equal the number of PassengerIds for passenger type ADT: Count is 1 but 2 ids are listed.",
+   "cid": "6e8d25b4-c49c-41be-a59d-c438c395b9a8"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\",\"PAX3\",\"PAX4\"]; tickets {\"PAX2\":\"3812408222779(Booked)\",\"PAX3\":\"3812408222781(Booked)\",\"PAX4\":\"3812408222780(Booked)\"}",
+   "cid": "8cca8cf8-04fc-4f9c-a24f-33c5b78fc6ca"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "238c2319-40a6-47cc-bb61-6e534a60db4f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:21:39.565Z",
+   "ms": 1726,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "834b4dc2-0ec2-43d4-b3b6-2c25d9ea2253",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:21:41.305Z",
+   "ms": 806,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "efe2103f-8474-4924-ae7a-788190c2f563",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:21:42.114Z",
+   "ms": 169,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "fe457bcd-8aa4-436d-a2a6-bbc47c7ce291",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:21:42.287Z",
+   "ms": 18556,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "0f61ef78-c1d0-40bb-ba58-d543a2f6b87f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:22:00.849Z",
+   "ms": 6748,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_Count2_OneId",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 400,
+   "cid": "19820892-c056-46eb-b1b2-ed6ba1348569",
+   "file": "06_Split_Count2_OneId_req_res.json",
+   "at": "2026-12-15T14:22:07.603Z",
+   "ms": 119,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Split_Count1_TwoIds",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 400,
+   "cid": "6e8d25b4-c49c-41be-a59d-c438c395b9a8",
+   "file": "07_Split_Count1_TwoIds_req_res.json",
+   "at": "2026-12-15T14:22:07.725Z",
+   "ms": 125,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "8cca8cf8-04fc-4f9c-a24f-33c5b78fc6ca",
+   "file": "08_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:22:07.853Z",
+   "ms": 4689,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 45212.4 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FMA3U gdsPNR 9FN425; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222779(Booked)\",\"PAX3\":\"3812408222781(Booked)\",\"PAX4\":\"3812408222780(Booked)\"}",
+  "cleanup 9FMA3U: Void 200 cid 5389c4fd-7806-4dd6-a128-44c24acc2b23 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

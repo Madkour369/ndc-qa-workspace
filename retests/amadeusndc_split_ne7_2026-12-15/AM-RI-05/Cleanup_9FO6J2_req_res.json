@@ -1,0 +1,561 @@
+{
+  "note": "Cleanup, not part of the test chain",
+  "retrieveBefore": {
+    "n": 231,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-15T14:38:40.469Z",
+    "ms": 4011,
+    "correlationId": "71f3be67-18d9-43a8-be5a-cee3a267acdf",
+    "respCorrelationId": "71f3be67-18d9-43a8-be5a-cee3a267acdf",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FO6J2",
+      "gdsPNR": "9FO8PU",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": "Published",
+      "bookedCredentialsSelector": "EGY",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "AmadeusNDC",
+      "pnr": "9FO6J2",
+      "gdsPNR": "9FO8PU",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "FullVoidOnlyAllowed",
+      "creationDate": "2026-12-15T14:38:22.500785Z",
+      "ticketingDate": "2026-12-15T00:00:00",
+      "tickets": {
+        "PAX2": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222840",
+          "carrierCode": "SM"
+        }
+      },
+      "passengersSelectedAncillaries": {},
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "FLT1": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG1"
+          ]
+        },
+        "FLT2": {
+          "origin": "JED",
+          "destination": "CAI",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG2"
+          ]
+        }
+      },
+      "flightSegments": {
+        "SEG1": {
+          "origin": "CAI",
+          "destination": "JED",
+          "departureDateTime": "2027-01-26T01:25:00",
+          "arrivalDateTime": "2027-01-26T04:30:00",
+          "departureTerminal": "S",
+          "arrivalTerminal": "N",
+          "flightTime": 125,
+          "operatingCarrierCode": "SM",
+          "operatingFlightNumber": "471",
+          "marketingCarrierCode": "SM",
+          "marketingFlightNumber": "471",
+          "equipment": "320"
+        },
+        "SEG2": {
+          "origin": "JED",
+          "destination": "CAI",
+          "departureDateTime": "2027-02-01T01:55:00",
+          "arrivalDateTime": "2027-02-01T03:10:00",
+          "departureTerminal": "N",
+          "arrivalTerminal": "S",
+          "flightTime": 135,
+          "operatingCarrierCode": "SM",
+          "operatingFlightNumber": "480",
+          "marketingCarrierCode": "SM",
+          "marketingFlightNumber": "480",
+          "equipment": "320"
+        }
+      },
+      "priceClasses": {
+        "SPECIALEU": {
+          "priceClassName": "SPECIAL",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": [
+            "Carry on baggage - 1 HANDBAG 7Kg",
+            "CHECKED BAGGAGE - 1 PC",
+            "CANCEL AFTER DEPARTURE - 40 USD",
+            "CANCEL BEFORE DEPARTURE - 40 USD",
+            "CHANGE - 30 USD",
+            "NO SHOW - 55 USD",
+            "SEAT SELECTION - FEES APPLY",
+            "CAI SM JED119.29SM CAI142.23NUC261.52END ROE54.486",
+            "FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL FLIGHTS WILL BE FROM"
+          ]
+        }
+      },
+      "baggageDetails": {
+        "BAGALLOW_1": {
+          "carryOnBaggage": "Check Fare Rule!",
+          "checkInBaggage": "30 - Kilogram"
+        }
+      },
+      "passengersList": {
+        "PAX2": {
+          "title": "MR",
+          "name": {
+            "first": "AHMEDCAG",
+            "middle": "",
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "1",
+          "travelDocument": {
+            "name": {
+              "first": "AHMEDCAG",
+              "middle": "",
+              "last": "AUTOMATION"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-14T00:00:00",
+            "issuanceDate": "2024-12-15T00:00:00Z",
+            "documentNumber": "A48586401",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EGY"
+          },
+          "parentPaxRefId": null,
+          "nationality": "EG",
+          "residentCountry": "EG",
+          "age": 30
+        }
+      },
+      "contacts": {
+        "1": {
+          "email": "automation@example.com",
+          "phone": {
+            "type": "Personal",
+            "countryDialingCode": "+20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": "Line 1",
+            "line2": "Line 2",
+            "city": "Cairo",
+            "countryCode": "EG"
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "843ab4a9-8db3-4352-b6ff-b0bbd65a09ce",
+        "offerJourneys": [
+          "FLT1",
+          "FLT2"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX2",
+            "paxTotalAmount": {
+              "amount": 27628.8,
+              "currency": "EGP"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerAncillaries": [],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 13378.8,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 14250,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 25,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 163,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YR",
+                "amount": {
+                  "amount": 7892,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EG",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EQ",
+                "amount": {
+                  "amount": 109,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "JK",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O2",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O9",
+                "amount": {
+                  "amount": 54,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "QH",
+                "amount": {
+                  "amount": 1622,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "S4",
+                "amount": {
+                  "amount": 216,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XK",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "E3",
+                "amount": {
+                  "amount": 232,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "IO",
+                "amount": {
+                  "amount": 2564,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "T2",
+                "amount": {
+                  "amount": 74,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG1",
+                "priceClassRefId": "SPECIALEU",
+                "baggageDetailsRefId": "BAGALLOW_1",
+                "cabinCode": "Economy",
+                "rbd": "V"
+              },
+              {
+                "segmentRefId": "SEG2",
+                "priceClassRefId": "SPECIALEU",
+                "baggageDetailsRefId": "BAGALLOW_1",
+                "cabinCode": "Economy",
+                "rbd": "K"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPassengersAncillaries": null,
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalAmount": {
+            "amount": 27628.8,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 13378.8,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 14250,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 188,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 7892,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 2,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1622,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 216,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 10.8,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "E3",
+              "amount": {
+                "amount": 232,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "IO",
+              "amount": {
+                "amount": 2564,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "T2",
+              "amount": {
+                "amount": 74,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "PartiallyRefundable",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "emdTickets": {},
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "71f3be67-18d9-43a8-be5a-cee3a267acdf",
+      "x-api-key": "<masked>"
+    }
+  },
+  "call": {
+    "n": 232,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Void",
+    "at": "2026-12-15T14:38:44.490Z",
+    "ms": 10858,
+    "correlationId": "f818147e-e7d2-4902-b717-15f51f70560c",
+    "respCorrelationId": "f818147e-e7d2-4902-b717-15f51f70560c",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FO6J2",
+      "gdsPNR": "9FO8PU",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222840",
+          "carrierCode": "SM"
+        }
+      ]
+    },
+    "res": {
+      "voided": true,
+      "voidedTickets": [
+        {
+          "ticketStatus": "Voided",
+          "ticketNumber": "3812408222840",
+          "carrierCode": "SM"
+        }
+      ],
+      "passengersVoidedAncillaries": {},
+      "emdTickets": {}
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "f818147e-e7d2-4902-b717-15f51f70560c",
+      "x-api-key": "<masked>"
+    }
+  },
+  "retrieveAfter": {
+    "n": 233,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-15T14:38:55.349Z",
+    "ms": 855,
+    "correlationId": "7c5e0145-828c-430e-8c66-386ae480fb4f",
+    "respCorrelationId": "7c5e0145-828c-430e-8c66-386ae480fb4f",
+    "status": 409,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FO6J2",
+      "gdsPNR": "9FO8PU",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "Status": 409,
+      "TransactionId": "7c5e0145-828c-430e-8c66-386ae480fb4f",
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Name": "41494",
+          "Value": "Amadeus PNR does not contain a valid Order"
+        }
+      ],
+      "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>48f9e0f172d74de293afb0809ece056e</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<masked>\" AgentDutyCode=\"SU\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username>***</oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\">***</oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><masked></oas:Password>\n        <oas1:Created>2026-12-15T14:38:55.412Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>10dd7e8d34924f2d9e4cdf3725975ed0</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/Travel_OrderRetrieve_1.7</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <AMA_TravelOrderRetrieveRQ xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderRetrieveRQ_v1\">\n      <Party>\n        <Sender>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <PseudoCityID><masked></PseudoCityID>\n          </TravelAgency>\n        </Sender>\n      </Party>\n      <Request>\n        <OrderFilterCriteria>\n          <Order>\n            <OrderID>9FO8PU</OrderID>\n            <OwnerCode>1A</OwnerCode>\n          </Order>\n        </OrderFilterCriteria>\n      </Request>\n    </AMA_TravelOrderRetrieveRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+      "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soap:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/Travel_OrderRetrieve_1.7</wsa:Action><wsa:MessageID>urn:uuid:ac5c51a9-f53b-c834-9556-24ce57476aed</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">10dd7e8d34924f2d9e4cdf3725975ed0</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>48f9e0f172d74de293afb0809ece056e</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:489428f1-7e42-587e-82b5-e4ce180608be</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>04192Y8NLY</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soap:Header><soap:Body><AMA_TravelOrderViewRS xmlns=\"http://xml.amadeus.com/2010/06/Travel_OrderViewRS_v1\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><Errors><Error><Code>41494</Code><DescText>Amadeus PNR does not contain a valid Order</DescText><OwnerName>1A</OwnerName></Error></Errors></AMA_TravelOrderViewRS></soap:Body></soap:Envelope>"
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "7c5e0145-828c-430e-8c66-386ae480fb4f",
+      "x-api-key": "<masked>"
+    }
+  }
+}

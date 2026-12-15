@@ -1,0 +1,174 @@
+{
+ "id": "AM-RI-12",
+ "title": "Reprice twice and Reshop twice give the same amounts",
+ "area": "Reissue consistency",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:41:54.104Z",
+ "end": "2026-12-15T14:42:54.675Z",
+ "verdict": "PASS",
+ "summary": "consistency",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 14370.8,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FQ87O",
+   "gdsPNR": "9FQ5MD",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-12",
+   "createdAt": "2026-12-15T14:42:17.726Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDZII AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "aad6cdeb-17bc-4bba-bd9c-89a7dae159c6",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "two Reshops return the same amounts for the same flight/family",
+   "verdict": "PASS",
+   "detail": "payable 2450.8 (base 700, tax 128.8, penalty 1622, withoutPenalty 828.8) | payable 2450.8 (base 700, tax 128.8, penalty 1622, withoutPenalty 828.8)",
+   "cid": "b3815ba8-d658-44a3-8ff5-b2cbc9779b12"
+  },
+  {
+   "name": "Reprice twice gives the same amounts",
+   "verdict": "PASS",
+   "detail": "HTTP 200 payable 2450.8 (base 700, tax 128.8, penalty 1622, withoutPenalty 828.8) | HTTP 200 payable 2450.8 (base 700, tax 128.8, penalty 1622, withoutPenalty 828.8)",
+   "cid": "1069cf32-00e6-4903-8465-60923c05426f"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "dfa88864-8648-4942-a1ab-a59ef50d6a3d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:41:54.104Z",
+   "ms": 1797,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "eb34279f-092b-4b34-bfc6-fe7fc099c5e4",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:41:55.936Z",
+   "ms": 777,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "73301e24-90b7-4fba-b8ba-cbdef717bd7e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:41:56.719Z",
+   "ms": 130,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "8b84e9b7-71fe-460d-9d35-123eecc229dd",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:41:56.856Z",
+   "ms": 20866,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "6b871445-9379-46fc-a8e4-17493b20e81c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:42:17.729Z",
+   "ms": 6301,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_1",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "4ef91905-5f1c-4e24-bd66-e101adccd071",
+   "file": "06_Reshop_1_req_res.json",
+   "at": "2026-12-15T14:42:24.037Z",
+   "ms": 5064,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_2",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "b3815ba8-d658-44a3-8ff5-b2cbc9779b12",
+   "file": "07_Reshop_2_req_res.json",
+   "at": "2026-12-15T14:42:29.120Z",
+   "ms": 5470,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_1",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "717a2ad5-7ae9-4c8b-bab3-75e1ab4ded15",
+   "file": "08_Reprice_1_req_res.json",
+   "at": "2026-12-15T14:42:34.609Z",
+   "ms": 2486,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice_2",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "1069cf32-00e6-4903-8465-60923c05426f",
+   "file": "09_Reprice_2_req_res.json",
+   "at": "2026-12-15T14:42:37.099Z",
+   "ms": 1977,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 14370.8 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FQ87O gdsPNR 9FQ5MD; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222850(Booked)\"}",
+  "cleanup 9FQ87O: Void 200 cid aad6cdeb-17bc-4bba-bd9c-89a7dae159c6 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

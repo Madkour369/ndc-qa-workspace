@@ -1,0 +1,166 @@
+{
+ "id": "AM-SPL-NEG-18",
+ "title": "Split of a voided booking is rejected",
+ "area": "Split state",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:25:52.378Z",
+ "end": "2026-12-15T14:26:37.286Z",
+ "verdict": "FAIL",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 41494: Amadeus PNR does not contain a valid Order",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 30141.6,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FMLT8",
+   "gdsPNR": "9FNCS7",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-18",
+   "createdAt": "2026-12-15T14:26:13.537Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDSVA AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARBVI AUTOMATION"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split of a voided booking rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 41494: Amadeus PNR does not contain a valid Order; raw supplier payload in body",
+   "cid": "1bcae485-e438-479c-b9f5-fb0456e6ae73"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "5df1495a-e6af-49f3-a3a5-76b33740f4c2",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:25:52.378Z",
+   "ms": 1897,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "22ca5c69-ee50-4337-ad2c-b6a7e334aa3f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:25:54.292Z",
+   "ms": 754,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "dee2f018-8b04-431d-a932-c3ae6fac0135",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:25:55.051Z",
+   "ms": 134,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "adf70a78-d9e6-488e-bf30-1b420d898c54",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:25:55.194Z",
+   "ms": 18332,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e9f06bf4-f6ce-42c1-865c-c8d079aad86f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:26:13.538Z",
+   "ms": 5894,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "98f26ff8-a635-4445-956b-0a1f9dcff3b2",
+   "file": "06_Retrieve_BeforeVoid_req_res.json",
+   "at": "2026-12-15T14:26:19.438Z",
+   "ms": 4789,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "status": 200,
+   "cid": "64b114b1-e33d-45d3-a4a0-73e30889eca0",
+   "file": "07_Void_req_res.json",
+   "at": "2026-12-15T14:26:24.231Z",
+   "ms": 11798,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 409,
+   "cid": "8a04ee55-cb36-4e0f-8240-643c211e96ac",
+   "file": "08_Retrieve_AfterVoid_req_res.json",
+   "at": "2026-12-15T14:26:36.033Z",
+   "ms": 565,
+   "raw": true
+  },
+  {
+   "n": 9,
+   "step": "Split_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "1bcae485-e438-479c-b9f5-fb0456e6ae73",
+   "file": "09_Split_AfterVoid_req_res.json",
+   "at": "2026-12-15T14:26:36.604Z",
+   "ms": 681,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 30141.6 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FMLT8 gdsPNR 9FNCS7; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222796(Booked)\",\"PAX3\":\"3812408222797(Booked)\"}"
+ ]
+}

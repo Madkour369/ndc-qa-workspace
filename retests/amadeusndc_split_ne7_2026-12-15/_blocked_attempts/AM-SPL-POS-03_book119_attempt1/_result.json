@@ -1,0 +1,62 @@
+{
+ "id": "AM-SPL-POS-03",
+ "title": "Split two of three adults together",
+ "area": "Split",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:13:05.984Z",
+ "end": "2026-12-15T14:13:18.035Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "12f04ca0-a1c3-4a01-8a7e-a9837823aa32",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:13:05.984Z",
+   "ms": 1889,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8384d78a-55ac-4f69-bdc7-276785f39115",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:13:07.893Z",
+   "ms": 793,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "55531543-d9cc-43a1-943d-fe4e093e2224",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:13:08.690Z",
+   "ms": 133,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "4e4282f5-b1fb-4364-a2cb-987fa264abf9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:13:08.829Z",
+   "ms": 9205,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 32612.4 EGP canBeHeld true: SM479 CAI-JED 2027-01-14T22:40:00"
+ ]
+}

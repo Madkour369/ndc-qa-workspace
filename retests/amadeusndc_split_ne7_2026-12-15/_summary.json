@@ -1,0 +1,1150 @@
+{
+ "at": "2026-12-15T14:48:08.085Z",
+ "root": "C:\\Users\\Sheen\\Desktop\\Availability\\retests\\amadeusndc_split_ne7_2026-12-15",
+ "tally": {
+  "FAIL": 34,
+  "PASS": 31,
+  "BLOCKED": 1
+ },
+ "cases": [
+  {
+   "id": "AM-SPL-CAP-01",
+   "verdict": "FAIL",
+   "title": "Search returns Air Cairo (SM) offers via AmadeusNDC for a mixed ADT/CHD/INF party",
+   "area": "Capability",
+   "priority": "High",
+   "summary": "32 offers",
+   "fails": [
+    "Search offer SEGOW-ADT SM475 CAI-JED 2027-01-14T06:05:00: priceDetails and passengerFareBreakdown add up",
+    "Search offer SEGOW-ADT SM477 CAI-JED 2027-01-14T14:00:00: priceDetails and passengerFareBreakdown add up",
+    "Search offer SEGOW-ADT SM479 CAI-JED 2027-01-14T22:40:00: priceDetails and passengerFareBreakdown add up"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:08:51.897Z"
+  },
+  {
+   "id": "AM-SPL-CAP-02",
+   "verdict": "FAIL",
+   "title": "Retrieve advertises split support (isSplitPnrSupported = true) on a ticketed multi-passenger booking, consistent with the Split endpoint",
+   "area": "Capability",
+   "priority": "High",
+   "summary": "isSplitPnrSupported false; Split 200",
+   "fails": [
+    "isSplitPnrSupported matches what the Split endpoint does (true when Split succeeds)"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:08:59.785Z"
+  },
+  {
+   "id": "AM-SPL-CAP-03",
+   "verdict": "PASS",
+   "title": "Eligibility returns isChangeable = true for a ticketed booking and for a split (new) PNR",
+   "area": "Capability",
+   "priority": "High",
+   "summary": "200/200/200",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:10:27.578Z"
+  },
+  {
+   "id": "AM-SPL-CAP-04",
+   "verdict": "FAIL",
+   "title": "Held (unticketed) booking: Eligibility and Split behave consistently; CancelAfterHold cleans up every PNR",
+   "area": "Capability",
+   "priority": "Medium",
+   "summary": "Eligibility HTTP 200; Split 200",
+   "fails": [
+    "CancelAfterHold 9FLALU 200",
+    "CancelAfterHold 9FLAZ4 200"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:12:10.381Z"
+  },
+  {
+   "id": "AM-SPL-POS-01",
+   "verdict": "FAIL",
+   "title": "Split one of two adults to a new PNR",
+   "area": "Split",
+   "priority": "High",
+   "summary": "Split HTTP 200 -> 9FKPRB",
+   "fails": [
+    "isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:06:58.788Z"
+  },
+  {
+   "id": "AM-SPL-POS-02",
+   "verdict": "FAIL",
+   "title": "Split one of three adults",
+   "area": "Split",
+   "priority": "High",
+   "summary": "Split HTTP 200 -> 9FMA9W",
+   "fails": [
+    "isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:15:18.984Z"
+  },
+  {
+   "id": "AM-SPL-POS-03",
+   "verdict": "FAIL",
+   "title": "Split two of three adults together",
+   "area": "Split",
+   "priority": "High",
+   "summary": "Split HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 43286: Unable to Split the Order - Multiple passenger split is not allowed. Please try again with single passenger.",
+   "fails": [
+    "Split 200 with a new PNR"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:15:19.002Z"
+  },
+  {
+   "id": "AM-SPL-POS-04",
+   "verdict": "FAIL",
+   "title": "An adult who travels with an infant is split: the infant moves with the adult (adult listed only)",
+   "area": "Split",
+   "priority": "High",
+   "summary": "Split HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passengers 'PAX2' and 'PAX3' are an adult and infant travelling together and must be moved together.",
+   "fails": [
+    "Split 200 with a new PNR"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:13:18.039Z"
+  },
+  {
+   "id": "AM-SPL-POS-05",
+   "verdict": "FAIL",
+   "title": "An adult and its infant listed explicitly are split together",
+   "area": "Split",
+   "priority": "High",
+   "summary": "Split HTTP 200 -> 9FM2HK",
+   "fails": [
+    "isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:17:08.383Z"
+  },
+  {
+   "id": "AM-SPL-POS-06",
+   "verdict": "FAIL",
+   "title": "An adult and a child are split together, leaving the other adult on the parent",
+   "area": "Split",
+   "priority": "Medium",
+   "summary": "Split HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 43286: Unable to Split the Order - Multiple passenger split is not allowed. Please try again with single passenger.",
+   "fails": [
+    "Split 200 with a new PNR"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:16:29.049Z"
+  },
+  {
+   "id": "AM-SPL-POS-07",
+   "verdict": "FAIL",
+   "title": "Split of a mixed 2 ADT + 1 CHD + 1 INF booking: prices, taxes and tax codes are partitioned exactly; the infant link stays on the parent",
+   "area": "Split pricing",
+   "priority": "High",
+   "summary": "Split HTTP 200 -> 9FLMGI",
+   "fails": [
+    "isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:18:50.257Z"
+  },
+  {
+   "id": "AM-SPL-POS-08",
+   "verdict": "FAIL",
+   "title": "Split one of two adults, then reissue the NEW PNR to a new date (Eligibility -> Reshop -> Reprice -> Exchange); the parent is unchanged",
+   "area": "Split + Reissue",
+   "priority": "High",
+   "summary": "child reissue 200",
+   "fails": [
+    "New_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "New_Reshop offer: modifyPrice adds up",
+    "New_Reshop taxDifference = new tax - original tax",
+    "New_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "New_post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:17:23.009Z"
+  },
+  {
+   "id": "AM-SPL-POS-09",
+   "verdict": "FAIL",
+   "title": "Split one of two adults, then reissue the PARENT PNR; the new PNR is unchanged",
+   "area": "Split + Reissue",
+   "priority": "High",
+   "summary": "parent reissue 200",
+   "fails": [
+    "Parent_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Parent_Reshop offer: modifyPrice adds up",
+    "Parent_Reshop taxDifference = new tax - original tax",
+    "Parent_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "Parent_post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:20:34.536Z"
+  },
+  {
+   "id": "AM-SPL-POS-10",
+   "verdict": "FAIL",
+   "title": "Split, then reissue the parent and the new PNR to two different dates",
+   "area": "Split + Reissue",
+   "priority": "Medium",
+   "summary": "200/200",
+   "fails": [
+    "New_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "New_Reshop offer: modifyPrice adds up",
+    "New_Reshop taxDifference = new tax - original tax",
+    "New_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "New_post-exchange booking price = new fare quoted by Reprice",
+    "Parent_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Parent_Reshop offer: modifyPrice adds up",
+    "Parent_Reshop taxDifference = new tax - original tax",
+    "Parent_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "Parent_post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:11:56.394Z"
+  },
+  {
+   "id": "AM-SPL-POS-11",
+   "verdict": "FAIL",
+   "title": "Reissue the whole booking first, then split the reissued booking",
+   "area": "Reissue + Split",
+   "priority": "High",
+   "summary": "Split after reissue HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 38658: Technical Error - Please contact your helpdesk",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice",
+    "Split 200 on a reissued booking"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:40:31.235Z"
+  },
+  {
+   "id": "AM-SPL-POS-12",
+   "verdict": "FAIL",
+   "title": "Split twice: two adults leave a three-adult booking one after the other",
+   "area": "Split",
+   "priority": "Medium",
+   "summary": "200/200",
+   "fails": [
+    "Second_isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:22:44.976Z"
+  },
+  {
+   "id": "AM-SPL-POS-13",
+   "verdict": "FAIL",
+   "title": "Split one adult out of a nine-adult booking",
+   "area": "Split",
+   "priority": "Medium",
+   "summary": "Split HTTP 200 -> 9FKVKJ",
+   "fails": [
+    "isSplitPnrSupported is true on PNRs the Split endpoint handles"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:09:08.360Z"
+  },
+  {
+   "id": "AM-SPL-POS-14",
+   "verdict": "PASS",
+   "title": "Optional identifiers: Split without gdsPNR and without surName",
+   "area": "Split",
+   "priority": "Low",
+   "summary": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: GdsPNR is required for AmadeusNDC: send the Amadeus (1A) record locator of the booking.",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:20:05.973Z"
+  },
+  {
+   "id": "AM-SPL-POS-15",
+   "verdict": "FAIL",
+   "title": "Whole-booking reissue without a split stays on the same PNR",
+   "area": "Reissue (control)",
+   "priority": "High",
+   "summary": "Exchange 200",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:24:54.728Z"
+  },
+  {
+   "id": "AM-SPL-NEG-01",
+   "verdict": "PASS",
+   "title": "Unknown passengerId is rejected and the error reveals no booking data",
+   "area": "Split validation",
+   "priority": "High",
+   "summary": "Split_UnknownId 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:11:36.223Z"
+  },
+  {
+   "id": "AM-SPL-NEG-02",
+   "verdict": "PASS",
+   "title": "Empty passengerIds array is rejected",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_EmptyIds 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:20:50.582Z"
+  },
+  {
+   "id": "AM-SPL-NEG-03",
+   "verdict": "PASS",
+   "title": "Duplicate passengerIds are rejected",
+   "area": "Split validation",
+   "priority": "High",
+   "summary": "Split_DuplicateIds 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:26:31.261Z"
+  },
+  {
+   "id": "AM-SPL-NEG-04",
+   "verdict": "PASS",
+   "title": "count does not match the number of passengerIds",
+   "area": "Split validation",
+   "priority": "High",
+   "summary": "Split_Count2_OneId 400, Split_Count1_TwoIds 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:21:39.564Z"
+  },
+  {
+   "id": "AM-SPL-NEG-05",
+   "verdict": "PASS",
+   "title": "passengerTypeCode does not match the type of the passengerId",
+   "area": "Split validation",
+   "priority": "High",
+   "summary": "Split_CHD_with_ADT_Id 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:13:06.964Z"
+  },
+  {
+   "id": "AM-SPL-NEG-06",
+   "verdict": "PASS",
+   "title": "Blank or empty-string passengerId is rejected",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_EmptyStringId 400, Split_BlankId 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:27:27.386Z"
+  },
+  {
+   "id": "AM-SPL-NEG-07",
+   "verdict": "PASS",
+   "title": "passengerId in a different letter case",
+   "area": "Split validation",
+   "priority": "Low",
+   "summary": "Split_LowerCaseId 200",
+   "fails": [],
+   "regraded": "FAIL -> PASS (harness fix: NEG-07 allows a 200 that moves exactly that passenger)",
+   "start": "2026-12-15T14:22:32.415Z"
+  },
+  {
+   "id": "AM-SPL-NEG-08",
+   "verdict": "PASS",
+   "title": "splitPassengers missing or empty",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_NoSplitPassengers 400, Split_EmptySplitPassengers 400",
+   "fails": [],
+   "regraded": "FAIL -> PASS (raw-payload detector fix, 2026-12-15)",
+   "start": "2026-12-15T14:08:51.901Z"
+  },
+  {
+   "id": "AM-SPL-NEG-09",
+   "verdict": "PASS",
+   "title": "An infant cannot be split away from its adult",
+   "area": "Split pairing",
+   "priority": "High",
+   "summary": "Split_InfantOnly 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:09:52.028Z"
+  },
+  {
+   "id": "AM-SPL-NEG-10",
+   "verdict": "PASS",
+   "title": "Every passenger listed: nobody would stay on the original booking",
+   "area": "Split rule",
+   "priority": "High",
+   "summary": "Split_AllPassengers 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:10:54.510Z"
+  },
+  {
+   "id": "AM-SPL-NEG-11",
+   "verdict": "FAIL",
+   "title": "A child cannot be split alone (unaccompanied minor)",
+   "area": "Split pairing",
+   "priority": "High",
+   "summary": "Split_ChildOnly 200",
+   "fails": [
+    "a child alone rejected (unaccompanied minor)",
+    "original booking still holds every passenger and ticket"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:28:15.904Z"
+  },
+  {
+   "id": "AM-SPL-NEG-12",
+   "verdict": "FAIL",
+   "title": "A child cannot be left alone on the parent PNR (both adults moved)",
+   "area": "Split pairing",
+   "priority": "High",
+   "summary": "Split_BothAdults_ChildLeftAlone 409",
+   "fails": [
+    "both adults moved, child left alone on the parent: rejected"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:12:05.712Z"
+  },
+  {
+   "id": "AM-SPL-NEG-13",
+   "verdict": "PASS",
+   "title": "A passengerId that exists only on another booking is rejected",
+   "area": "Split cross-booking",
+   "priority": "High",
+   "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passenger id(s) 'PAX4' are not on booking 9FKXO5. Use the passenger ids returned by Retrieve for this booking.",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:13:12.063Z"
+  },
+  {
+   "id": "AM-SPL-NEG-14",
+   "verdict": "PASS",
+   "title": "Split without bookingToken (booking with an infant)",
+   "area": "Split identifiers",
+   "priority": "High",
+   "summary": "Split_NoBookingToken 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:23:54.952Z"
+  },
+  {
+   "id": "AM-SPL-NEG-15",
+   "verdict": "BLOCKED",
+   "title": "Split of booking A with booking B's bookingToken is rejected",
+   "area": "Split identifiers",
+   "priority": "High",
+   "summary": "A_Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:47:47.289Z"
+  },
+  {
+   "id": "AM-SPL-NEG-16",
+   "verdict": "FAIL",
+   "title": "Very long or special-character passengerId: no 5xx and not echoed",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_SpecialCharId 409, Split_LongId 409",
+   "fails": [
+    "the sent id is not echoed back",
+    "the sent id is not echoed back"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:24:51.321Z"
+  },
+  {
+   "id": "AM-SPL-NEG-17",
+   "verdict": "PASS",
+   "title": "A valid and an unknown passengerId mixed are rejected and nothing moves",
+   "area": "Split validation",
+   "priority": "High",
+   "summary": "Split_ValidPlusUnknown 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:29:58.819Z"
+  },
+  {
+   "id": "AM-SPL-NEG-18",
+   "verdict": "FAIL",
+   "title": "Split of a voided booking is rejected",
+   "area": "Split state",
+   "priority": "Medium",
+   "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 41494: Amadeus PNR does not contain a valid Order",
+   "fails": [
+    "Split of a voided booking rejected"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:25:52.378Z"
+  },
+  {
+   "id": "AM-SPL-NEG-19",
+   "verdict": "FAIL",
+   "title": "Split under another credentialsSelector (UAE) is rejected",
+   "area": "Split selector",
+   "priority": "High",
+   "summary": "Split_SelectorUAE 500",
+   "fails": [
+    "Split under selector UAE rejected"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:30:58.194Z"
+  },
+  {
+   "id": "AM-SPL-NEG-20",
+   "verdict": "PASS",
+   "title": "Split without x-api-key",
+   "area": "Split headers",
+   "priority": "High",
+   "summary": "Split_NoApiKey 401",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:08:51.905Z"
+  },
+  {
+   "id": "AM-SPL-NEG-21",
+   "verdict": "PASS",
+   "title": "Split with an unknown or missing credentialsSelector",
+   "area": "Split selector",
+   "priority": "Medium",
+   "summary": "Split_SelectorXXX 400, Split_NoSelector 400",
+   "fails": [],
+   "regraded": "FAIL -> PASS (raw-payload detector fix, 2026-12-15)",
+   "start": "2026-12-15T14:09:52.867Z"
+  },
+  {
+   "id": "AM-SPL-NEG-22",
+   "verdict": "PASS",
+   "title": "Split without the Client-Id header (required in swagger)",
+   "area": "Split headers",
+   "priority": "Low",
+   "summary": "Split_NoClientId 401",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:26:37.288Z"
+  },
+  {
+   "id": "AM-SPL-NEG-23",
+   "verdict": "PASS",
+   "title": "Split of an AmadeusNDC PNR with supplier GulfAir",
+   "area": "Split supplier",
+   "priority": "Medium",
+   "summary": "Split_SupplierGulfAir 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:31:54.773Z"
+  },
+  {
+   "id": "AM-SPL-NEG-24",
+   "verdict": "FAIL",
+   "title": "Unknown PNR (ZZZZZZ) with a valid token, and a 10-character PNR",
+   "area": "Split identifiers",
+   "priority": "High",
+   "summary": "Split_UnknownPnr 409, Split_TenCharPnr 400",
+   "fails": [
+    "unknown PNR rejected"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:27:35.081Z"
+  },
+  {
+   "id": "AM-SPL-NEG-25",
+   "verdict": "PASS",
+   "title": "passengerIds as a string, not an array",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_IdsAsString 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:32:45.772Z"
+  },
+  {
+   "id": "AM-SPL-NEG-26",
+   "verdict": "PASS",
+   "title": "The same passengerId under two passenger types",
+   "area": "Split validation",
+   "priority": "Medium",
+   "summary": "Split_SameIdTwoTypes 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:11:20.293Z"
+  },
+  {
+   "id": "AM-SPL-NEG-27",
+   "verdict": "PASS",
+   "title": "Repeating the same Split after the passenger already moved",
+   "area": "Split idempotency",
+   "priority": "High",
+   "summary": "200/409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:28:26.697Z"
+  },
+  {
+   "id": "AM-SPL-NEG-28",
+   "verdict": "PASS",
+   "title": "Split of a one-passenger booking",
+   "area": "Split rule",
+   "priority": "High",
+   "summary": "Split_OnlyPassenger 409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:33:37.465Z"
+  },
+  {
+   "id": "AM-SPL-NEG-29",
+   "verdict": "PASS",
+   "title": "Reshop for part of a booking without a split is still rejected (split must go through FlightBooking/Split)",
+   "area": "Reissue partial",
+   "priority": "High",
+   "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: All passengers on the booking must change together. The booking has 2 ADT, but the request lists 1 ADT.",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:12:38.344Z"
+  },
+  {
+   "id": "AM-SPL-NEG-30",
+   "verdict": "PASS",
+   "title": "After a split, the parent cannot split a passenger that already moved, and the new PNR cannot split the parent's passenger",
+   "area": "Split cross-booking",
+   "priority": "High",
+   "summary": "409/409",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:29:59.543Z"
+  },
+  {
+   "id": "AM-SPL-NEG-31",
+   "verdict": "FAIL",
+   "title": "A child cannot be left alone on the parent by two single-adult splits in a row",
+   "area": "Split pairing",
+   "priority": "High",
+   "summary": "Split_FirstAdult 200, Split_SecondAdult_ChildLeftAlone 200",
+   "fails": [
+    "second adult split rejected: the child would be left alone on the parent",
+    "original booking keeps every passenger not moved by the accepted split (PAX2 moved) and their tickets"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:37:45.321Z"
+  },
+  {
+   "id": "AM-SPL-BND-01",
+   "verdict": "PASS",
+   "title": "100 passengerIds and count out of range",
+   "area": "Split boundary",
+   "priority": "Low",
+   "summary": "Split_100Ids 400, Split_Count0 400, Split_Count10 400",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:34:28.404Z"
+  },
+  {
+   "id": "AM-SPL-E2E-01",
+   "verdict": "PASS",
+   "title": "After a split, voiding the new PNR leaves the parent ticket open, and the parent can be voided afterwards",
+   "area": "Void after split",
+   "priority": "High",
+   "summary": "200/200",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:31:35.886Z"
+  },
+  {
+   "id": "AM-SPL-E2E-02",
+   "verdict": "FAIL",
+   "title": "Void after a reissue of a split PNR follows voidCapability",
+   "area": "Void after split reissue",
+   "priority": "Medium",
+   "summary": "voidCapability None; Void 409",
+   "fails": [
+    "New_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "New_Reshop offer: modifyPrice adds up",
+    "New_Reshop taxDifference = new tax - original tax",
+    "New_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "New_post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:35:23.980Z"
+  },
+  {
+   "id": "AM-RI-01",
+   "verdict": "FAIL",
+   "title": "Date change, 1 ADT: penalty, base and tax differences match the original and the new fare; Exchange = Reprice; post-exchange Retrieve shows the new fare",
+   "area": "Reissue date",
+   "priority": "High",
+   "summary": "Exchange 200; payable 5790.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:08:51.928Z"
+  },
+  {
+   "id": "AM-RI-02",
+   "verdict": "FAIL",
+   "title": "Destination change CAI-JED -> CAI-RUH, 1 ADT",
+   "area": "Reissue destination",
+   "priority": "High",
+   "summary": "Exchange 200; payable 2225.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:33:00.008Z"
+  },
+  {
+   "id": "AM-RI-03",
+   "verdict": "FAIL",
+   "title": "Same flight and date, another booking class / fare family",
+   "area": "Reissue booking class",
+   "priority": "High",
+   "summary": "Exchange 200; payable 4250.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:43:49.682Z"
+  },
+  {
+   "id": "AM-RI-04",
+   "verdict": "FAIL",
+   "title": "One-way booking reissued to a round trip (add JED-CAI)",
+   "area": "Reissue trip type",
+   "priority": "High",
+   "summary": "Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has 1 journey(s); send exactly one SearchCriteria for each. Changing only some journeys is not supported.",
+   "fails": [
+    "Reshop returns offers"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:34:36.221Z"
+  },
+  {
+   "id": "AM-RI-05",
+   "verdict": "PASS",
+   "title": "Round-trip booking reissued to one way (drop the return)",
+   "area": "Reissue trip type",
+   "priority": "High",
+   "summary": "Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has 2 journey(s); send exactly one SearchCriteria for each. Changing only some journeys is not supported.",
+   "fails": [],
+   "regraded": "FAIL -> PASS (case expected result allows a clear rejection)",
+   "start": "2026-12-15T14:38:03.006Z"
+  },
+  {
+   "id": "AM-RI-06",
+   "verdict": "FAIL",
+   "title": "Round-trip booking: change only the return date",
+   "area": "Reissue partial journey",
+   "priority": "Medium",
+   "summary": "Exchange 200; payable 4783.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:43:15.708Z"
+  },
+  {
+   "id": "AM-RI-07",
+   "verdict": "FAIL",
+   "title": "Second reissue of an already reissued booking",
+   "area": "Reissue repeated",
+   "priority": "High",
+   "summary": "Exchange 200; payable 2450.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice",
+    "Second_Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Second_Reshop offer: modifyPrice adds up",
+    "Second_Reshop taxDifference = new tax - original tax",
+    "Second_Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "Second_post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:38:56.213Z"
+  },
+  {
+   "id": "AM-RI-08",
+   "verdict": "FAIL",
+   "title": "Date change for 2 ADT + 1 CHD + 1 INF: per-passenger penalty, base and tax differences",
+   "area": "Reissue mixed party",
+   "priority": "High",
+   "summary": "Exchange 200; payable 5381.2",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:44:45.491Z"
+  },
+  {
+   "id": "AM-RI-09",
+   "verdict": "FAIL",
+   "title": "Reissue to a cheaper fare: negative difference is not charged",
+   "area": "Reissue lower fare",
+   "priority": "High",
+   "summary": "Exchange 200; payable 1750.8",
+   "fails": [
+    "Reshop offer: priceDetails and passengerFareBreakdown add up",
+    "Reshop offer: modifyPrice adds up",
+    "Reshop taxDifference = new tax - original tax",
+    "Reprice selectedOffer: priceDetails and passengerFareBreakdown add up",
+    "post-exchange booking price = new fare quoted by Reprice"
+   ],
+   "regraded": null,
+   "start": "2026-12-15T14:11:30.859Z"
+  },
+  {
+   "id": "AM-RI-10",
+   "verdict": "FAIL",
+   "title": "Reshop of the booked date: the same flight and fare has a 0 difference",
+   "area": "Reissue same fare",
+   "priority": "Medium",
+   "summary": "same fare re-priced with taxDifference 128.8 (expected 0)",
+   "fails": [
+    "same fare (same family, same base and tax, same date: SM475 SPECIALEU 15070.8 = 8500 + 6570.8, the booked SM471 no longer sells SPECIAL): baseDifference 0, taxDifference 0, totalPayable = penalty"
+   ],
+   "regraded": "BLOCKED -> FAIL (graded post-run on the same-family, same-price offer SM475)",
+   "start": "2026-12-15T14:43:01.477Z"
+  },
+  {
+   "id": "AM-RI-11",
+   "verdict": "PASS",
+   "title": "Penalty matches the fare rules of the booked fare",
+   "area": "Reissue penalty rules",
+   "priority": "High",
+   "summary": "penalty [1622]; rule [\"CHANGE - 30 USD\"]",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:46:41.914Z"
+  },
+  {
+   "id": "AM-RI-12",
+   "verdict": "PASS",
+   "title": "Reprice twice and Reshop twice give the same amounts",
+   "area": "Reissue consistency",
+   "priority": "Medium",
+   "summary": "consistency",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:41:54.104Z"
+  },
+  {
+   "id": "AM-RI-13",
+   "verdict": "PASS",
+   "title": "Reshop to a past date and to the same day",
+   "area": "Reissue validation",
+   "priority": "Medium",
+   "summary": "400/200",
+   "fails": [],
+   "regraded": null,
+   "start": "2026-12-15T14:39:44.968Z"
+  }
+ ],
+ "active": [
+  {
+   "case": "AM-SPL-POS-08",
+   "pnr": "9FLYO9",
+   "gdsPNR": "9FMEAD",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222767(Booked)"
+  },
+  {
+   "case": "AM-SPL-POS-09",
+   "pnr": "9FMARA",
+   "gdsPNR": "9FMRCT",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222778(Booked)"
+  },
+  {
+   "case": "AM-SPL-POS-10",
+   "pnr": "9FLOUK",
+   "gdsPNR": "9FLTPY",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222752(Booked)"
+  },
+  {
+   "case": "AM-SPL-POS-10",
+   "pnr": "9FLG9X",
+   "gdsPNR": "9FLJZ7",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222740(Booked)"
+  },
+  {
+   "case": "AM-SPL-POS-11",
+   "pnr": "9FP4AQ",
+   "gdsPNR": "9FPZ72",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222848(Booked)"
+  },
+  {
+   "case": "AM-SPL-POS-15",
+   "pnr": "9FMISQ",
+   "gdsPNR": "9FN372",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222794(Booked), SM-3812408222795(Booked)"
+  },
+  {
+   "case": "AM-SPL-E2E-02",
+   "pnr": "9FPGXA",
+   "gdsPNR": "9FPE7Y",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222836(Booked)"
+  },
+  {
+   "case": "AM-RI-01",
+   "pnr": "9FJTLB",
+   "gdsPNR": "9FJWYE",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222715(Booked)"
+  },
+  {
+   "case": "AM-RI-02",
+   "pnr": "9FOJ2A",
+   "gdsPNR": "9FO2M8",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222829(Booked)"
+  },
+  {
+   "case": "AM-RI-03",
+   "pnr": "9FQE7N",
+   "gdsPNR": "9FPOV8",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222857(Booked)"
+  },
+  {
+   "case": "AM-RI-06",
+   "pnr": "9FOZGW",
+   "gdsPNR": "9FPZ56",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222856(Booked)"
+  },
+  {
+   "case": "AM-RI-07",
+   "pnr": "9FPEN4",
+   "gdsPNR": "9FOSH9",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222844(Booked)"
+  },
+  {
+   "case": "AM-RI-08",
+   "pnr": "9FQ48T",
+   "gdsPNR": "9FQ24A",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222862(Booked), SM-3812408222865(Booked), SM-3812408222863(Booked), SM-3812408222864(Booked)"
+  },
+  {
+   "case": "AM-RI-09",
+   "pnr": "9FLQSX",
+   "gdsPNR": "9FL7U9",
+   "mode": "Book",
+   "exchanged": true,
+   "cleanup": "Void 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 48009: UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDE; after Booked SM-3812408222737(Booked)"
+  }
+ ],
+ "held": [
+  {
+   "case": "AM-SPL-CAP-04",
+   "pnr": "9FLAZ4",
+   "gdsPNR": "9FKXLC",
+   "mode": "Hold",
+   "exchanged": false,
+   "cleanup": "CancelAfterHold 409 OperationNotSupported | This action is not currently supported by the selected supplier. |; after OnHold "
+  },
+  {
+   "case": "AM-SPL-CAP-04",
+   "pnr": "9FLALU",
+   "gdsPNR": "9FLU67",
+   "mode": "Hold",
+   "exchanged": true,
+   "cleanup": "CancelAfterHold 409 OperationNotSupported | This action is not currently supported by the selected supplier. |; after OnHold "
+  }
+ ],
+ "voidedCount": 70,
+ "orphans": [
+  {
+   "orderId": "SM3819FIJTP00",
+   "at": "2026-12-15T13:54:34.104Z",
+   "cid": "d5edf57f-226b-4c54-b133-4165eda4893d",
+   "ms": 10832,
+   "file": "_blocked_attempts/EXP-03_book409_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FJ8FG00",
+   "at": "2026-12-15T13:54:56.477Z",
+   "cid": "2f4e2b65-69d0-40d2-91a8-f982e9945035",
+   "ms": 10029,
+   "file": "_blocked_attempts/EXP-03_book409_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FL8T800",
+   "at": "2026-12-15T14:10:47.131Z",
+   "cid": "8af6c247-c167-49a4-bb89-45a2205598d8",
+   "ms": 9572,
+   "file": "_blocked_attempts/AM-SPL-NEG-22_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FLSI300",
+   "at": "2026-12-15T14:11:11.740Z",
+   "cid": "bebee494-af24-407a-9c00-5c6f916664d5",
+   "ms": 8547,
+   "file": "_blocked_attempts/AM-SPL-NEG-25_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FLE3W00",
+   "at": "2026-12-15T14:11:27.340Z",
+   "cid": "b8e85bc9-9366-47f9-b664-409d288d832e",
+   "ms": 8880,
+   "file": "_blocked_attempts/AM-SPL-POS-14_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FM2B200",
+   "at": "2026-12-15T14:11:46.420Z",
+   "cid": "55b60c2e-8308-4e3d-b0e1-759e46da47cc",
+   "ms": 9642,
+   "file": "_blocked_attempts/AM-RI-03_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FLXXK00",
+   "at": "2026-12-15T14:11:46.439Z",
+   "cid": "1060dee5-d871-4d26-b484-f31f2fab2bf8",
+   "ms": 9948,
+   "file": "_blocked_attempts/AM-SPL-POS-09_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FMGDB00",
+   "at": "2026-12-15T14:11:49.720Z",
+   "cid": "70cd60bf-595c-4756-88d0-211f63958bb1",
+   "ms": 15985,
+   "file": "_blocked_attempts/AM-SPL-NEG-11_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FL62K00",
+   "at": "2026-12-15T14:12:27.540Z",
+   "cid": "4ee920f0-d8fe-49d8-b439-6ddca18cd82b",
+   "ms": 10799,
+   "file": "_blocked_attempts/AM-SPL-NEG-28_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FLVPQ00",
+   "at": "2026-12-15T14:12:38.564Z",
+   "cid": "809fcce8-1ff6-4cd4-863c-7f233567c66d",
+   "ms": 9529,
+   "file": "_blocked_attempts/AM-SPL-NEG-02_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FMEWT00",
+   "at": "2026-12-15T14:12:51.182Z",
+   "cid": "641232fe-f68d-400d-9538-51ec5bb24b04",
+   "ms": 9344,
+   "file": "_blocked_attempts/AM-SPL-NEG-03_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FMAJF00",
+   "at": "2026-12-15T14:13:08.829Z",
+   "cid": "4e4282f5-b1fb-4364-a2cb-987fa264abf9",
+   "ms": 9205,
+   "file": "_blocked_attempts/AM-SPL-POS-03_book119_attempt1/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FM4UO00",
+   "at": "2026-12-15T14:19:55.377Z",
+   "cid": "d6386195-74e2-47a6-9dd5-0ced97ad84b3",
+   "ms": 10592,
+   "file": "_blocked_attempts/AM-SPL-POS-11_book119_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FO6GX00",
+   "at": "2026-12-15T14:29:49.836Z",
+   "cid": "5e09dd40-ef82-491a-8b0b-494d917060d0",
+   "ms": 8981,
+   "file": "_blocked_attempts/AM-SPL-NEG-15_book119_attempt2/04_A_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FP39A00",
+   "at": "2026-12-15T14:35:37.360Z",
+   "cid": "c0ce25c8-a211-40ff-91d2-584206f7e612",
+   "ms": 15960,
+   "file": "_blocked_attempts/AM-RI-06_book119_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FOOE800",
+   "at": "2026-12-15T14:35:55.957Z",
+   "cid": "e7abc709-65ee-404c-b239-1386f9590c16",
+   "ms": 9881,
+   "file": "_blocked_attempts/AM-RI-08_book119_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FOBL200",
+   "at": "2026-12-15T14:36:09.143Z",
+   "cid": "3dd8eb2b-1256-4180-8951-7263dcf9ba7d",
+   "ms": 8981,
+   "file": "_blocked_attempts/AM-RI-11_book119_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FOBTA00",
+   "at": "2026-12-15T14:37:54.496Z",
+   "cid": "cc33e6c1-ab82-44c0-9418-7c624584ffdd",
+   "ms": 8505,
+   "file": "_blocked_attempts/AM-RI-03_book119_attempt2/04_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FQ7FH00",
+   "at": "2026-12-15T14:42:50.097Z",
+   "cid": "78e01f3d-3c09-4cec-aae1-1a46d8d6a195",
+   "ms": 8759,
+   "file": "_blocked_attempts/AM-SPL-NEG-15_book119_attempt3/09_B_Book_req_res.json"
+  },
+  {
+   "orderId": "SM3819FPVGN00",
+   "at": "2026-12-15T14:47:51.841Z",
+   "cid": "b598c62a-03bc-4693-9011-18ee25c6ad25",
+   "ms": 8272,
+   "file": "AM-SPL-NEG-15/04_A_Book_req_res.json"
+  }
+ ],
+ "possibleOrphan": "AM-RI-04 attempt 1: worker stopped by QC while Book was in flight (14:12 UTC); see _blocked_attempts/AM-RI-04_worker_stopped/README.md"
+}

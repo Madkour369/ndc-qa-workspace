@@ -1,0 +1,187 @@
+{
+ "id": "AM-SPL-NEG-16",
+ "title": "Very long or special-character passengerId: no 5xx and not echoed",
+ "area": "Split validation",
+ "type": "Boundary",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:24:51.321Z",
+ "end": "2026-12-15T14:25:52.377Z",
+ "verdict": "FAIL",
+ "summary": "Split_SpecialCharId 409, Split_LongId 409",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 30141.6,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FNPI7",
+   "gdsPNR": "9FMQMP",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-16",
+   "createdAt": "2026-12-15T14:25:15.926Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDZAM AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARNZD AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "1aab9cbf-fb8c-4bb0-9d32-9cc97f133426",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "special/long id rejected, no 5xx",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passenger id(s) 'PAX<script>alert(1)</script>' are not on booking 9FMQMP. Use the passenger ids returned by Retrieve for this booking.",
+   "cid": "fdbc2223-9df0-4681-ba4e-702cd05018ab"
+  },
+  {
+   "name": "the sent id is not echoed back",
+   "verdict": "FAIL",
+   "detail": "reflected: true",
+   "cid": "fdbc2223-9df0-4681-ba4e-702cd05018ab"
+  },
+  {
+   "name": "special/long id rejected, no 5xx",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passenger id(s) 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' are not on booking 9FM",
+   "cid": "85d7db1f-6934-4483-ab03-2c7090106161"
+  },
+  {
+   "name": "the sent id is not echoed back",
+   "verdict": "FAIL",
+   "detail": "reflected: true",
+   "cid": "85d7db1f-6934-4483-ab03-2c7090106161"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\",\"PAX3\"]; tickets {\"PAX2\":\"3812408222790(Booked)\",\"PAX3\":\"3812408222791(Booked)\"}",
+   "cid": "e2092805-3540-4d98-b9d9-8318c5b226bc"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "1060d2ef-15a8-464d-8aec-365f457a2925",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:24:51.321Z",
+   "ms": 1858,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8cf16af6-4e58-4d4c-8fd3-752b823cae20",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:24:53.205Z",
+   "ms": 901,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "8d601c58-7077-4f94-a13d-9203f1bf3acd",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:24:54.109Z",
+   "ms": 159,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "238a5973-d4b2-4682-97d2-9c2408010294",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:24:54.276Z",
+   "ms": 21645,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "aea4b00d-66c4-4377-bde3-c1732b8d4713",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:25:15.927Z",
+   "ms": 6045,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_SpecialCharId",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "fdbc2223-9df0-4681-ba4e-702cd05018ab",
+   "file": "06_Split_SpecialCharId_req_res.json",
+   "at": "2026-12-15T14:25:21.978Z",
+   "ms": 2577,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Split_LongId",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "85d7db1f-6934-4483-ab03-2c7090106161",
+   "file": "07_Split_LongId_req_res.json",
+   "at": "2026-12-15T14:25:24.556Z",
+   "ms": 2894,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e2092805-3540-4d98-b9d9-8318c5b226bc",
+   "file": "08_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:25:27.454Z",
+   "ms": 4559,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 30141.6 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FNPI7 gdsPNR 9FMQMP; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222790(Booked)\",\"PAX3\":\"3812408222791(Booked)\"}",
+  "cleanup 9FNPI7: Void 200 cid 1aab9cbf-fb8c-4bb0-9d32-9cc97f133426 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

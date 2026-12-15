@@ -1,0 +1,62 @@
+{
+ "id": "AM-RI-03",
+ "title": "Same flight and date, another booking class / fare family",
+ "area": "Reissue booking class",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:11:30.861Z",
+ "end": "2026-12-15T14:11:56.066Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "cfea684c-92eb-4b52-ace2-c2df58aae729",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:11:30.861Z",
+   "ms": 13851,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "3451d4a4-f6a6-4f71-9146-478972624d00",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:11:44.725Z",
+   "ms": 1505,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "777316f3-722f-4ecc-bc87-2b163bb53e63",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:11:46.233Z",
+   "ms": 184,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "55b60c2e-8308-4e3d-b0e1-759e46da47cc",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:11:46.420Z",
+   "ms": 9642,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 9870.8 EGP canBeHeld true: SM475 CAI-JED 2027-01-19T06:05:00"
+ ]
+}

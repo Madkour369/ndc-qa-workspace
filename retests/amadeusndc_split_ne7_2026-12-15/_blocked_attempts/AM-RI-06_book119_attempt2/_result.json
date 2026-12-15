@@ -1,0 +1,62 @@
+{
+ "id": "AM-RI-06",
+ "title": "Round-trip booking: change only the return date",
+ "area": "Reissue partial journey",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:35:33.986Z",
+ "end": "2026-12-15T14:35:53.322Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "25f5303c-cd89-49b2-9687-25db39ffc455",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:35:33.986Z",
+   "ms": 2127,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "558a3579-28f5-4373-ab52-7738bf92c255",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:35:36.187Z",
+   "ms": 1014,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "0e3bfa94-c0f2-4c4e-adab-3b3aab220b46",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:35:37.206Z",
+   "ms": 149,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "c0ce25c8-a211-40ff-91d2-584206f7e612",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:35:37.360Z",
+   "ms": 15960,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 27545.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00 | SM480 JED-CAI 2027-02-09T02:45:00"
+ ]
+}

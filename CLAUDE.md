@@ -116,6 +116,55 @@ Resolved until the developer/lead closes them. New tags cannot be created with t
 Notion "Azure Bug" is set on all 12 rows; `build_html_ne5.mjs` maps them in `ADO_20261206`. `~/.ndc` now holds only
 `ado_pat.txt` (the ne9 key and state files are gone): offline report builds need `NDC_API_KEY=<any placeholder>`.
 
+## AmadeusNDC Split + Reissue run (ne7 Container App, 2026-12-15)
+
+**Setup**
+- Host: `https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/`. The ne7 azurewebsites host is stopped (403).
+- Supplier: `AmadeusNDC`, Air Cairo `SM`, selector `EGY` (EGP), route CAI-JED.
+- Scope: US #83682 / Task #83707.
+- Endpoint under test: `POST api/v2/FlightBooking/Split`. Reshop has no paxIds; a partial Reshop returns 409, so split first.
+- Retrieve for AmadeusNDC requires `bookingToken`.
+
+**Runner and scripts** (`reissue/harness/am/`)
+- `split_am.mjs [ids|all|list]`:
+  - env `NDC_BASE NDC_SUPPLIER=AmadeusNDC NDC_SELECTOR=EGY AM_WORKER=<n> AM_DOFF=<days>`;
+  - `AM_DOFF` shifts only future dates;
+  - state `~/.ndc/am_split_ne7_state_w<n>.json`.
+- `split_cases_am.mjs`: catalogue.
+- `split_csv_am.mjs spec|results`: CSVs.
+- `summarize_am.mjs`: writes `_summary.json`.
+- `split_notion_am.mjs [dry]`: Notion cards.
+- `regrade_raw.mjs`: re-grade of the raw-payload false positives.
+- Evidence: `retests/amadeusndc_split_ne7_2026-12-15/`. Full report in `FINDINGS.md`.
+
+**Result: 66 cases, 31 PASS, 34 FAIL, 1 BLOCKED** (NEG-15: Book 409 "119" on 3 attempts).
+- Notion target: **Issue Tracking** DB `42f64d547cab801e8ff7c4b3aa8de0fd` (not QC Bugs).
+- 10 cards, `AMS-BUG-01..10`, all Status Open, assigned to Abdelrahman Said, Notion user `42fd872b-594c-81d0-b41d-0002f20770df`.
+- 01: a CHD can be split alone, or left alone by two single-adult splits.
+- 02: a split of 2+ seated passengers fails with Amadeus 43286. Adult + infant works.
+- 03: a split after a reissue fails with 38658.
+- 04: Split and Book 409 bodies carry the raw SOAP, including PseudoCityCode and Password.
+- 05: `isSplitPnrSupported` is false on every response.
+- 06: Book returns 409 "119 UNABLE TO RETRIEVE PNR" after the order was created, leaving 20 orphan orders.
+- 07: every reissue charges E3/Q7/XL again (+128.8 per passenger, even for the same fare). Reshop and Reprice leave it out; the reissued ticket lists the codes twice; the penalty appears as a `PENF` ancillary.
+- 08: OW → RT is rejected; needs a PO decision.
+- 09: a held booking cannot be released (CancelAfterHold / Void 409).
+- 10: unvalidated passengerIds are echoed back.
+
+**Comments on existing cards** (statuses unchanged): BLOCKED-8, Eligibility-500-other-selector, BLOCKED-11 and the raw-XML card.
+
+**Note without a card:** AM-SPL-POS-04. The swagger says "An infant moves with its adult", but the API requires listing both, returning a 409 otherwise.
+
+**Left on staging:**
+- 14 reissued PNRs that refuse Void.
+- `9FLAZ4` and `9FLALU` on hold until 2026-12-17 14:00 UTC.
+- 20 orphan orders that need manual Amadeus cancellation.
+- A possible extra booking from the interrupted AM-RI-04 worker (`_blocked_attempts/AM-RI-04_worker_stopped/README.md`).
+
+**Lessons:**
+- Never kill a worker mid-case; stop it only after a `VERDICT` line.
+- Keep AmadeusNDC concurrency low. Parallel workers sold out the flight, and the "119" orphans happened even with one worker.
+
 ## TC-LIFE suite (supplier-agnostic lifecycle / seat / ancillary reissue cases)
 - Cases: `reissue/TestCases/Integration/Lifecycle_Seat_Ancillary_Reissue.md` (TC-LIFE-01..07; picked up by `report.mjs`
   and `notion_items.mjs`).

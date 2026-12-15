@@ -1,0 +1,141 @@
+{
+ "id": "AM-SPL-POS-14",
+ "title": "Optional identifiers: Split without gdsPNR and without surName",
+ "area": "Split",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:20:05.973Z",
+ "end": "2026-12-15T14:20:50.580Z",
+ "verdict": "PASS",
+ "summary": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: GdsPNR is required for AmadeusNDC: send the Amadeus (1A) record locator of the booking.",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 30141.6,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FLEOO",
+   "gdsPNR": "9FLSW6",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-14",
+   "createdAt": "2026-12-15T14:20:27.324Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDNMT AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARWPH AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "955239e7-73f8-43e4-9c7d-dd1dbb6fcf92",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split without gdsPNR/surName: 200, or a clear 400 naming the field",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: GdsPNR is required for AmadeusNDC: send the Amadeus (1A) record locator of the booking.",
+   "cid": "5a1a37bc-b9f7-491f-a0dd-163de4de534c"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "4a161f24-7fc1-43c7-a515-425c43d5f522",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:20:05.973Z",
+   "ms": 1907,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "7bb4c991-22a5-44dc-abcf-89f70dcb9eac",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:20:07.893Z",
+   "ms": 1297,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "a53642e7-54e4-4a77-b37a-909309904894",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:20:09.192Z",
+   "ms": 199,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "a12723ca-e0cf-4da0-b026-2ef03d8e2e7a",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:20:09.396Z",
+   "ms": 17924,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "ceeaf4bc-5719-4318-9270-0758a69813b3",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:20:27.325Z",
+   "ms": 5860,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_NoGdsPnr_NoSurname",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 400,
+   "cid": "5a1a37bc-b9f7-491f-a0dd-163de4de534c",
+   "file": "06_Split_NoGdsPnr_NoSurname_req_res.json",
+   "at": "2026-12-15T14:20:33.190Z",
+   "ms": 126,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 30141.6 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FLEOO gdsPNR 9FLSW6; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222772(Booked)\",\"PAX3\":\"3812408222773(Booked)\"}",
+  "cleanup 9FLEOO: Void 200 cid 955239e7-73f8-43e4-9c7d-dd1dbb6fcf92 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

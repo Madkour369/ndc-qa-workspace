@@ -1,0 +1,52 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/FlightBooking/Split",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Split",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:09:30.028Z",
+  "durationMs": 133,
+  "correlationId": "949aef84-1f43-4e5e-8b7f-e2e422854a67",
+  "responseCorrelationId": "949aef84-1f43-4e5e-8b7f-e2e422854a67",
+  "httpStatus": 401,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "949aef84-1f43-4e5e-8b7f-e2e422854a67",
+      "x-api-key": "<absent>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FL8I9",
+      "gdsPNR": "9FKC8J",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "splitPassengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1,
+          "passengerIds": [
+            "PAX3"
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 401,
+    "TransactionId": "949aef84-1f43-4e5e-8b7f-e2e422854a67",
+    "ErrorCode": "AuthenticationError",
+    "ErrorMessage": "Authentication error. Please check your credentials.",
+    "Context": [
+      {
+        "Name": "Authentication error. Please check your credentials.",
+        "Value": "Invalid authorization header"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

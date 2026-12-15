@@ -1,0 +1,218 @@
+{
+ "id": "AM-SPL-CAP-03",
+ "title": "Eligibility returns isChangeable = true for a ticketed booking and for a split (new) PNR",
+ "area": "Capability",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:10:27.578Z",
+ "end": "2026-12-15T14:12:10.379Z",
+ "verdict": "PASS",
+ "summary": "200/200/200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 21741.6,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FLDYR",
+   "gdsPNR": "9FLTZN",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-CAP-03",
+   "createdAt": "2026-12-15T14:10:57.346Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDFWR AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARYKQ AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "ca45eaed-1582-4b46-b176-b42478d37835",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARYKQ AUTOMATION"
+    }
+   ],
+   "pnr": "9FLMJJ",
+   "gdsPNR": "9FL8HH",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-CAP-03",
+   "createdAt": "2026-12-15T14:11:29.514Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FLDYR",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "7a84d0b7-887d-4c94-ab59-d9afc84f8416",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "original booking: Eligibility isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "f3f9de57-547f-4711-95ad-f77ca97f9f69"
+  },
+  {
+   "name": "new (split) PNR: Eligibility isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "7138721e-2b06-4732-86ff-02bcee51ad9d"
+  },
+  {
+   "name": "parent PNR after the split: Eligibility isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "ba736a7e-790e-481b-8c12-b67f5b42a63c"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "15b33e18-7c7b-4202-95d8-0e3d3dc00885",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:10:27.578Z",
+   "ms": 1553,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "d4202e88-12e5-46a5-a710-269d3edffa00",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:10:29.144Z",
+   "ms": 955,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "57a75015-b60c-4e8f-b51d-67ea9015050a",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:10:30.107Z",
+   "ms": 140,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "70631a57-14f6-4c03-8ed7-d56da4d9ab86",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:10:30.253Z",
+   "ms": 27082,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "89c4457f-50b6-4e5a-9c11-87d42b50d195",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:10:57.349Z",
+   "ms": 8509,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_Original",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "f3f9de57-547f-4711-95ad-f77ca97f9f69",
+   "file": "06_Eligibility_Original_req_res.json",
+   "at": "2026-12-15T14:11:05.861Z",
+   "ms": 2805,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Split",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "216f085f-0b93-4f6e-b31b-85bc85b0fc96",
+   "file": "07_Split_req_res.json",
+   "at": "2026-12-15T14:11:08.668Z",
+   "ms": 20843,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_NewPNR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "7138721e-2b06-4732-86ff-02bcee51ad9d",
+   "file": "08_Eligibility_NewPNR_req_res.json",
+   "at": "2026-12-15T14:11:29.515Z",
+   "ms": 2550,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Eligibility_Parent",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "ba736a7e-790e-481b-8c12-b67f5b42a63c",
+   "file": "09_Eligibility_Parent_req_res.json",
+   "at": "2026-12-15T14:11:32.066Z",
+   "ms": 2751,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00",
+  "PNR 9FLDYR gdsPNR 9FLTZN; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222721(Booked)\",\"PAX3\":\"3812408222722(Booked)\"}",
+  "Split: new PNR 9FLMJJ gdsPNR 9FL8HH; passengers [\"PAX3:ADT\"]; tickets {\"PAX3\":\"3812408222722(Booked)\"}; price 10870.8 = base 4300 + tax 6570.8; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed",
+  "cleanup 9FLDYR: Void 200 cid ca45eaed-1582-4b46-b176-b42478d37835 ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FLMJJ: Void 200 cid 7a84d0b7-887d-4c94-ab59-d9afc84f8416 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "step": "Void",
+  "endpoint": "POST api/v2/FlightBooking/Void",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "executedAtUtc": "2026-12-15T14:43:38.454Z",
+  "durationMs": 3389,
+  "correlationId": "a0cb3f63-0ef9-4495-8644-7da34bd76dc0",
+  "httpStatus": 409,
+  "request": {
+    "headers": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "a0cb3f63-0ef9-4495-8644-7da34bd76dc0",
+      "x-api-key": "<masked>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FLALU",
+      "gdsPNR": "9FLU67",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": []
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "a0cb3f63-0ef9-4495-8644-7da34bd76dc0",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "368",
+        "Value": "ATC REFUND NOT AUTHORIZED"
+      },
+      {
+        "Name": "368",
+        "Value": "ATC REFUND NOT AUTHORIZED"
+      }
+    ]
+  },
+  "note": "Post-run Void attempt on a held split PNR (CancelAfterHold unsupported). Only credentials are redacted."
+}

@@ -1,0 +1,268 @@
+{
+ "id": "AM-SPL-POS-01",
+ "title": "Split one of two adults to a new PNR",
+ "area": "Split",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:06:58.788Z",
+ "end": "2026-12-15T14:08:33.950Z",
+ "verdict": "FAIL",
+ "summary": "Split HTTP 200 -> 9FKPRB",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 21741.6,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FJTRR",
+   "gdsPNR": "9FKLUD",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-01",
+   "createdAt": "2026-12-15T14:07:25.618Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDUGU AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARCGU AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "28d16b05-cc7f-4c27-937b-14381785415a",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARCGU AUTOMATION"
+    }
+   ],
+   "pnr": "9FKPRB",
+   "gdsPNR": "9FJQ66",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-01",
+   "createdAt": "2026-12-15T14:07:51.071Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FJTRR",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "dbe7b29f-872b-4aa3-a21c-2b8e926b776e",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split 200 with a new PNR",
+   "verdict": "PASS",
+   "detail": "HTTP 200",
+   "cid": "c971518a-6e67-4066-a65c-d05b7753d2bb"
+  },
+  {
+   "name": "new PNR is a different booking (pnr and gdsPNR)",
+   "verdict": "PASS",
+   "detail": "parent 9FJTRR/9FKLUD; new 9FKPRB/9FJQ66",
+   "cid": "c971518a-6e67-4066-a65c-d05b7753d2bb"
+  },
+  {
+   "name": "new PNR holds exactly the moved passengers",
+   "verdict": "PASS",
+   "detail": "new [\"PAX3\"] vs moved [\"PAX3\"]",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "parent keeps exactly the other passengers",
+   "verdict": "PASS",
+   "detail": "parent [\"PAX2\"] vs expected [\"PAX2\"]",
+   "cid": "47fcc404-9000-411c-ab9b-916dfa82bf19"
+  },
+  {
+   "name": "every passenger keeps its original ticket number",
+   "verdict": "PASS",
+   "detail": "original {\"PAX2\":\"3812408222697(Booked)\",\"PAX3\":\"3812408222698(Booked)\"}; new {\"PAX3\":\"3812408222698(Booked)\"}; parent {\"PAX2\":\"3812408222697(Booked)\"}",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "same flights on the new PNR and the parent",
+   "verdict": "PASS",
+   "detail": "original [\"SM475 CAI-JED 2027-01-14T06:05\"]; new [\"SM475 CAI-JED 2027-01-14T06:05\"]; parent [\"SM475 CAI-JED 2027-01-14T06:05\"]",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "prices partitioned: new + parent = original (total, base, tax, each tax code)",
+   "verdict": "PASS",
+   "detail": "original 21741.6 = base 8600 + tax 13141.6; new 10870.8 = base 4300 + tax 6570.8; parent 10870.8 = base 4300 + tax 6570.8",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "each passenger keeps its fare breakdown (total/base/tax)",
+   "verdict": "PASS",
+   "detail": "original {\"PAX2\":\"10870.8/4300/6570.8\",\"PAX3\":\"10870.8/4300/6570.8\"}; after {\"PAX3\":\"10870.8/4300/6570.8\",\"PAX2\":\"10870.8/4300/6570.8\"}",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "new PNR Retrieve: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "10870.8 = base 4300 + tax 6570.8; 1 passenger entries add up; tax codes 13",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "parent Retrieve: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "10870.8 = base 4300 + tax 6570.8; 1 passenger entries add up; tax codes 13",
+   "cid": "47fcc404-9000-411c-ab9b-916dfa82bf19"
+  },
+  {
+   "name": "Split response = Retrieve of the new PNR (passengers, tickets, price)",
+   "verdict": "PASS",
+   "detail": "split 10870.8 = base 4300 + tax 6570.8 tickets {\"PAX3\":\"3812408222698(Booked)\"}; retrieve 10870.8 = base 4300 + tax 6570.8 tickets {\"PAX3\":\"3812408222698(Booked)\"}",
+   "cid": "c971518a-6e67-4066-a65c-d05b7753d2bb"
+  },
+  {
+   "name": "contacts copied to the new PNR",
+   "verdict": "PASS",
+   "detail": "{\"2\":{\"email\":\"automation@example.com\",\"phone\":{\"type\":\"Personal\",\"countryDialingCode\":\"+20\",\"phoneNumber\":\"1001234567\"},\"address\":{\"line1\":\"Line 1\",\"line2\":\"Line 2\",\"city\":\"Cairo\",\"countryCode\":\"EG\"}",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  },
+  {
+   "name": "isSplitPnrSupported is true on PNRs the Split endpoint handles",
+   "verdict": "FAIL",
+   "detail": "original false; new false; parent false",
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "eec4dc45-3b75-4a9d-bc9a-3baf49f943c3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:06:58.789Z",
+   "ms": 7083,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "89156abc-eec7-4e3d-a2cb-51c884aa19dc",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:07:05.890Z",
+   "ms": 1193,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "f9648d41-883f-45ff-9ed3-6f81e1f73c13",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:07:07.086Z",
+   "ms": 324,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "ffde16f4-44ae-4b1a-8888-d629730894c0",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:07:07.412Z",
+   "ms": 18202,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "1bc0c860-0e62-4de8-a689-490915d51a79",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:07:25.618Z",
+   "ms": 5579,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_1of2",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "c971518a-6e67-4066-a65c-d05b7753d2bb",
+   "file": "06_Split_1of2_req_res.json",
+   "at": "2026-12-15T14:07:31.201Z",
+   "ms": 19867,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_Parent",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "47fcc404-9000-411c-ab9b-916dfa82bf19",
+   "file": "07_Retrieve_Parent_req_res.json",
+   "at": "2026-12-15T14:07:51.073Z",
+   "ms": 4453,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_NewPNR",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "d99d3c5a-b019-4206-9241-7193b7d4b15e",
+   "file": "08_Retrieve_NewPNR_req_res.json",
+   "at": "2026-12-15T14:07:55.529Z",
+   "ms": 4760,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00",
+  "PNR 9FJTRR gdsPNR 9FKLUD; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222697(Booked)\",\"PAX3\":\"3812408222698(Booked)\"}",
+  "Split_1of2: new PNR 9FKPRB gdsPNR 9FJQ66; passengers [\"PAX3:ADT\"]; tickets {\"PAX3\":\"3812408222698(Booked)\"}; price 10870.8 = base 4300 + tax 6570.8; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed",
+  "bookingStatus original Booked; new Booked; parent Booked; voidCapability new FullVoidOnlyAllowed parent FullVoidOnlyAllowed",
+  "cleanup 9FJTRR: Void 200 cid 28d16b05-cc7f-4c27-937b-14381785415a ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FKPRB: Void 200 cid dbe7b29f-872b-4aa3-a21c-2b8e926b776e ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "AM-RI-13",
+ "title": "Reshop to a past date and to the same day",
+ "area": "Reissue validation",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:36:18.127Z",
+ "end": "2026-12-15T14:37:15.365Z",
+ "verdict": "FAIL",
+ "summary": "200/200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 15070.8,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FOWXA",
+   "gdsPNR": "9FPP6T",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-03T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-13",
+   "createdAt": "2026-12-15T14:36:42.107Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDDAO AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "12ffaee7-78d8-44e5-bc5c-50150a05dd1c",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "past date rejected 400",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 36 offers",
+   "cid": "36393f8f-81f4-4a6a-82d5-37be25bba468"
+  },
+  {
+   "name": "same day: 4xx, or only flights departing later than now",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 23 offers; departed/too-close 0",
+   "cid": "8c292976-32ba-4a4f-b426-fe14b1db31f2"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "fb45890e-e943-44fd-9f63-a81a4ddd0fcf",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:36:18.127Z",
+   "ms": 2138,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "45ddd985-fccd-4ba0-a8d3-a1a791e0dbcd",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:36:20.292Z",
+   "ms": 1072,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "30f59000-cc5f-4c79-a8c1-8ae819e2830a",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:36:21.368Z",
+   "ms": 131,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "47ff16f2-b193-43d4-988a-f97dc69452b9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:36:21.512Z",
+   "ms": 20589,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e2465da6-7ef8-4702-9873-060717b0653a",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:36:42.109Z",
+   "ms": 6775,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_PastDate",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "36393f8f-81f4-4a6a-82d5-37be25bba468",
+   "file": "06_Reshop_PastDate_req_res.json",
+   "at": "2026-12-15T14:36:48.891Z",
+   "ms": 5300,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_SameDay",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "8c292976-32ba-4a4f-b426-fe14b1db31f2",
+   "file": "07_Reshop_SameDay_req_res.json",
+   "at": "2026-12-15T14:36:54.213Z",
+   "ms": 5166,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 15070.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00",
+  "PNR 9FOWXA gdsPNR 9FPP6T; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222835(Booked)\"}",
+  "cleanup 9FOWXA: Void 200 cid 12ffaee7-78d8-44e5-bc5c-50150a05dd1c ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

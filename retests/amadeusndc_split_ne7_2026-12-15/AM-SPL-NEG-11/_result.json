@@ -1,0 +1,195 @@
+{
+ "id": "AM-SPL-NEG-11",
+ "title": "A child cannot be split alone (unaccompanied minor)",
+ "area": "Split pairing",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:28:15.904Z",
+ "end": "2026-12-15T14:29:47.080Z",
+ "verdict": "FAIL",
+ "summary": "Split_ChildOnly 200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 41162.4,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FNPN2",
+   "gdsPNR": "9FMW79",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-11",
+   "createdAt": "2026-12-15T14:28:37.977Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDRMK AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARHLE AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAMCIE AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "ef442864-d4b6-4cd4-b4ad-30f4bb215d9b",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX4",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAMCIE AUTOMATION"
+    }
+   ],
+   "pnr": "9FOVWW",
+   "gdsPNR": "9FOG7U",
+   "surName": "Automation",
+   "pax": null,
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-11",
+   "createdAt": "2026-12-15T14:29:05.418Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FNPN2",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "157e1957-46fa-4695-89c2-fb1181fa2521",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "a child alone rejected (unaccompanied minor)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; NEW PNR CREATED 9FOVWW",
+   "cid": "d63c63be-0c96-4829-bdf7-76734599671a"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "FAIL",
+   "detail": "passengers [\"PAX2\",\"PAX3\"]; tickets {\"PAX2\":\"3812408222807(Booked)\",\"PAX3\":\"3812408222808(Booked)\"}",
+   "cid": "c8df8bcf-1c5c-495e-8c56-6dfde2cc517f"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "67f145d7-b351-4624-948c-3a3edb2e43d8",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:28:15.904Z",
+   "ms": 2499,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "b84af856-d51a-42f7-9272-d736dfb2609c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:28:18.432Z",
+   "ms": 1052,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "7807225d-830b-4f61-92b6-93455be685b4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:28:19.487Z",
+   "ms": 178,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "11e54ec8-4386-42d4-8963-5787979cb0c9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:28:19.673Z",
+   "ms": 18297,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "821205a6-ff98-4d50-b572-e176129a0b94",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:28:37.979Z",
+   "ms": 6418,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_ChildOnly",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "d63c63be-0c96-4829-bdf7-76734599671a",
+   "file": "06_Split_ChildOnly_req_res.json",
+   "at": "2026-12-15T14:28:44.416Z",
+   "ms": 20998,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "c8df8bcf-1c5c-495e-8c56-6dfde2cc517f",
+   "file": "07_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:29:05.419Z",
+   "ms": 5067,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 41162.4 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FNPN2 gdsPNR 9FMW79; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:CHD\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222807(Booked)\",\"PAX3\":\"3812408222808(Booked)\",\"PAX4\":\"3812408222809(Booked)\"}",
+  "Split_ChildOnly: NEW PNR 9FOVWW created with [\"PAX4:CHD\"]",
+  "cleanup 9FNPN2: Void 200 cid ef442864-d4b6-4cd4-b4ad-30f4bb215d9b ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FOVWW: Void 200 cid 157e1957-46fa-4695-89c2-fb1181fa2521 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

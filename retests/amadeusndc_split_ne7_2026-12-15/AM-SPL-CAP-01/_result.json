@@ -1,0 +1,52 @@
+{
+ "id": "AM-SPL-CAP-01",
+ "title": "Search returns Air Cairo (SM) offers via AmadeusNDC for a mixed ADT/CHD/INF party",
+ "area": "Capability",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:08:51.897Z",
+ "end": "2026-12-15T14:08:59.782Z",
+ "verdict": "FAIL",
+ "summary": "32 offers",
+ "pnrs": [],
+ "checks": [
+  {
+   "name": "Search 200 with at least one SM offer",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 32 offers, 12 SM",
+   "cid": "277cf04c-0f55-40d6-aa16-8e1d9213a42b"
+  },
+  {
+   "name": "Search offer SEGOW-ADT SM475 CAI-JED 2027-01-14T06:05:00: priceDetails and passengerFareBreakdown add up",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees [] while totalTaxAmount 24649.2; ADT: taxesAndFees [] while paxTotalTaxAmount 6570.8; CHD: taxesAndFees [] while paxTotalTaxAmount 6570.8; INF: taxesAndFees [] while paxTotalTaxAmount 4936.8",
+   "cid": "277cf04c-0f55-40d6-aa16-8e1d9213a42b"
+  },
+  {
+   "name": "Search offer SEGOW-ADT SM477 CAI-JED 2027-01-14T14:00:00: priceDetails and passengerFareBreakdown add up",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees [] while totalTaxAmount 24649.2; ADT: taxesAndFees [] while paxTotalTaxAmount 6570.8; CHD: taxesAndFees [] while paxTotalTaxAmount 6570.8; INF: taxesAndFees [] while paxTotalTaxAmount 4936.8",
+   "cid": "277cf04c-0f55-40d6-aa16-8e1d9213a42b"
+  },
+  {
+   "name": "Search offer SEGOW-ADT SM479 CAI-JED 2027-01-14T22:40:00: priceDetails and passengerFareBreakdown add up",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees [] while totalTaxAmount 24649.2; ADT: taxesAndFees [] while paxTotalTaxAmount 6570.8; CHD: taxesAndFees [] while paxTotalTaxAmount 6570.8; INF: taxesAndFees [] while paxTotalTaxAmount 4936.8",
+   "cid": "277cf04c-0f55-40d6-aa16-8e1d9213a42b"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search_2ADT_1CHD_1INF",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "277cf04c-0f55-40d6-aa16-8e1d9213a42b",
+   "file": "01_Search_2ADT_1CHD_1INF_req_res.json",
+   "at": "2026-12-15T14:08:51.898Z",
+   "ms": 7859,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

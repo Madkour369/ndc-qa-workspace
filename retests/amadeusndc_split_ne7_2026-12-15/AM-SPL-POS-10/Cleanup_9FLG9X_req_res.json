@@ -1,0 +1,1003 @@
+{
+  "note": "Cleanup, not part of the test chain",
+  "retrieveBefore": {
+    "n": 27,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-15T14:14:29.972Z",
+    "ms": 4841,
+    "correlationId": "4474242a-18d2-4888-a5eb-31f8cb6c9e59",
+    "respCorrelationId": "4474242a-18d2-4888-a5eb-31f8cb6c9e59",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FLG9X",
+      "gdsPNR": "9FLJZ7",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": "Published",
+      "bookedCredentialsSelector": "EGY",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "AmadeusNDC",
+      "pnr": "9FLG9X",
+      "gdsPNR": "9FLJZ7",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "None",
+      "creationDate": "2026-12-15T14:12:40.3958826Z",
+      "ticketingDate": "2026-12-15T00:00:00",
+      "tickets": {
+        "PAX3": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222740",
+          "carrierCode": "SM"
+        }
+      },
+      "passengersSelectedAncillaries": {
+        "PAX3": {
+          "segmentsSelectedAncillaries": {},
+          "journyesSelectedAncillaries": {}
+        }
+      },
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "FLT2": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG2"
+          ]
+        }
+      },
+      "flightSegments": {
+        "SEG2": {
+          "origin": "CAI",
+          "destination": "JED",
+          "departureDateTime": "2027-01-24T02:25:00",
+          "arrivalDateTime": "2027-01-24T05:30:00",
+          "departureTerminal": "S",
+          "arrivalTerminal": "N",
+          "flightTime": 125,
+          "operatingCarrierCode": "SM",
+          "operatingFlightNumber": "471",
+          "marketingCarrierCode": "SM",
+          "marketingFlightNumber": "471",
+          "equipment": "320"
+        }
+      },
+      "priceClasses": {
+        "SPECIALEU": {
+          "priceClassName": "SPECIAL",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": [
+            "Carry on baggage - 1 HANDBAG 7Kg",
+            "CHECKED BAGGAGE - 1 PC",
+            "CANCEL AFTER DEPARTURE - 40 USD",
+            "CANCEL BEFORE DEPARTURE - 40 USD",
+            "CHANGE - 30 USD",
+            "NO SHOW - 55 USD",
+            "SEAT SELECTION - FEES APPLY",
+            "CAI SM JED143.15NUC143.15END ROE54.486",
+            "FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL FLIGHTS WILL BE FROM",
+            "EGP2703.00 NONREF - FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL"
+          ]
+        }
+      },
+      "baggageDetails": {
+        "BAGALLOW_1": {
+          "carryOnBaggage": "Check Fare Rule!",
+          "checkInBaggage": "30 - Kilogram"
+        }
+      },
+      "passengersList": {
+        "PAX3": {
+          "title": "MR",
+          "name": {
+            "first": "OMARIHR",
+            "middle": "",
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "2",
+          "travelDocument": {
+            "name": {
+              "first": "OMARIHR",
+              "middle": "",
+              "last": "AUTOMATION"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-14T00:00:00",
+            "issuanceDate": "2024-12-15T00:00:00Z",
+            "documentNumber": "A91885502",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EGY"
+          },
+          "parentPaxRefId": null,
+          "nationality": "EG",
+          "residentCountry": "EG",
+          "age": 30
+        }
+      },
+      "contacts": {
+        "2": {
+          "email": "automation@example.com",
+          "phone": {
+            "type": "Personal",
+            "countryDialingCode": "+20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": "Line 1",
+            "line2": "Line 2",
+            "city": "Cairo",
+            "countryCode": "EG"
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "28842eab-c777-49d4-a8e1-a0943bd4d28e",
+        "offerJourneys": [
+          "FLT2"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX3",
+            "paxTotalAmount": {
+              "amount": 16661.6,
+              "currency": "EGP"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 2162,
+              "currency": "EGP"
+            },
+            "passengerAncillaries": [
+              {
+                "ancillaryCode": "PENF_1",
+                "serviceCode": "PENF",
+                "amount": {
+                  "amount": 2162,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 6699.6,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 7800,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "E3",
+                "amount": {
+                  "amount": 116,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EG",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EQ",
+                "amount": {
+                  "amount": 109,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "JK",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O2",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O9",
+                "amount": {
+                  "amount": 54,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "QH",
+                "amount": {
+                  "amount": 1622,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "S4",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XK",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 25,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 163,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YR",
+                "amount": {
+                  "amount": 3946,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "E3",
+                "amount": {
+                  "amount": 116,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG2",
+                "priceClassRefId": "SPECIALEU",
+                "baggageDetailsRefId": "BAGALLOW_1",
+                "cabinCode": "Economy",
+                "rbd": "V"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 2162,
+            "currency": "EGP"
+          },
+          "totalPassengersAncillaries": [
+            {
+              "ancillaryCode": "PENF_1",
+              "serviceCode": "PENF",
+              "amount": {
+                "amount": 2162,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalAmount": {
+            "amount": 16661.6,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 6699.6,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 7800,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "E3",
+              "amount": {
+                "amount": 232,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 4,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 21.6,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1622,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 188,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 3946,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "PartiallyRefundable",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "emdTickets": {
+        "PAX3": [
+          {
+            "emdTicketNumber": "3814550594165",
+            "connectedTicketNumber": "3812408222740",
+            "issueDate": "2026-12-15T00:00:00",
+            "ticketStatus": "Booked",
+            "emdCancelationRules": [],
+            "emdChangeRules": [],
+            "ancillaryCode": "PENF_1",
+            "serviceCode": "PENF",
+            "segmentRefIds": []
+          }
+        ]
+      },
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "4474242a-18d2-4888-a5eb-31f8cb6c9e59",
+      "x-api-key": "<masked>"
+    }
+  },
+  "call": {
+    "n": 28,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Void",
+    "at": "2026-12-15T14:14:34.814Z",
+    "ms": 4607,
+    "correlationId": "ca1463f9-2d0f-4dae-8401-b3520759e697",
+    "respCorrelationId": "ca1463f9-2d0f-4dae-8401-b3520759e697",
+    "status": 409,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FLG9X",
+      "gdsPNR": "9FLJZ7",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222740",
+          "carrierCode": "SM"
+        }
+      ]
+    },
+    "res": {
+      "Status": 409,
+      "TransactionId": "ca1463f9-2d0f-4dae-8401-b3520759e697",
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Name": "48009",
+          "Value": "UNABLE TO PROCESS RESHOP - EXTERNAL PROVIDER ERROR"
+        },
+        {
+          "Name": "911",
+          "Value": "REFUND REJECTED - DOCUMENT NOT CONFIRMED SALE USE TRDC TO CANCEL"
+        }
+      ]
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "ca1463f9-2d0f-4dae-8401-b3520759e697",
+      "x-api-key": "<masked>"
+    }
+  },
+  "retrieveAfter": {
+    "n": 29,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-15T14:14:39.422Z",
+    "ms": 4868,
+    "correlationId": "6a538865-3ba3-4405-9859-18d05bdc80af",
+    "respCorrelationId": "6a538865-3ba3-4405-9859-18d05bdc80af",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FLG9X",
+      "gdsPNR": "9FLJZ7",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": "Published",
+      "bookedCredentialsSelector": "EGY",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "AmadeusNDC",
+      "pnr": "9FLG9X",
+      "gdsPNR": "9FLJZ7",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "None",
+      "creationDate": "2026-12-15T14:12:40.3958826Z",
+      "ticketingDate": "2026-12-15T00:00:00",
+      "tickets": {
+        "PAX3": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222740",
+          "carrierCode": "SM"
+        }
+      },
+      "passengersSelectedAncillaries": {
+        "PAX3": {
+          "segmentsSelectedAncillaries": {},
+          "journyesSelectedAncillaries": {}
+        }
+      },
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "FLT2": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG2"
+          ]
+        }
+      },
+      "flightSegments": {
+        "SEG2": {
+          "origin": "CAI",
+          "destination": "JED",
+          "departureDateTime": "2027-01-24T02:25:00",
+          "arrivalDateTime": "2027-01-24T05:30:00",
+          "departureTerminal": "S",
+          "arrivalTerminal": "N",
+          "flightTime": 125,
+          "operatingCarrierCode": "SM",
+          "operatingFlightNumber": "471",
+          "marketingCarrierCode": "SM",
+          "marketingFlightNumber": "471",
+          "equipment": "320"
+        }
+      },
+      "priceClasses": {
+        "SPECIALEU": {
+          "priceClassName": "SPECIAL",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": [
+            "Carry on baggage - 1 HANDBAG 7Kg",
+            "CHECKED BAGGAGE - 1 PC",
+            "CANCEL AFTER DEPARTURE - 40 USD",
+            "CANCEL BEFORE DEPARTURE - 40 USD",
+            "CHANGE - 30 USD",
+            "NO SHOW - 55 USD",
+            "SEAT SELECTION - FEES APPLY",
+            "CAI SM JED143.15NUC143.15END ROE54.486",
+            "FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL FLIGHTS WILL BE FROM",
+            "EGP2703.00 NONREF - FEES FOR CHNG//NO SHOW BAGGAGE ALLOWNCE 30KG ON ONE BAG ANY EXTRA KILO WILL BE CHARGABLE INTERNATIONAL"
+          ]
+        }
+      },
+      "baggageDetails": {
+        "BAGALLOW_1": {
+          "carryOnBaggage": "Check Fare Rule!",
+          "checkInBaggage": "30 - Kilogram"
+        }
+      },
+      "passengersList": {
+        "PAX3": {
+          "title": "MR",
+          "name": {
+            "first": "OMARIHR",
+            "middle": "",
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "2",
+          "travelDocument": {
+            "name": {
+              "first": "OMARIHR",
+              "middle": "",
+              "last": "AUTOMATION"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-14T00:00:00",
+            "issuanceDate": "2024-12-15T00:00:00Z",
+            "documentNumber": "A91885502",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EGY"
+          },
+          "parentPaxRefId": null,
+          "nationality": "EG",
+          "residentCountry": "EG",
+          "age": 30
+        }
+      },
+      "contacts": {
+        "2": {
+          "email": "automation@example.com",
+          "phone": {
+            "type": "Personal",
+            "countryDialingCode": "+20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": "Line 1",
+            "line2": "Line 2",
+            "city": "Cairo",
+            "countryCode": "EG"
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "8a69b4e9-784f-4cb6-a87a-91af77f58a47",
+        "offerJourneys": [
+          "FLT2"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX3",
+            "paxTotalAmount": {
+              "amount": 16661.6,
+              "currency": "EGP"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 2162,
+              "currency": "EGP"
+            },
+            "passengerAncillaries": [
+              {
+                "ancillaryCode": "PENF_1",
+                "serviceCode": "PENF",
+                "amount": {
+                  "amount": 2162,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 6699.6,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 7800,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "E3",
+                "amount": {
+                  "amount": 116,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EG",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EQ",
+                "amount": {
+                  "amount": 109,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "JK",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O2",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O9",
+                "amount": {
+                  "amount": 54,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "QH",
+                "amount": {
+                  "amount": 1622,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "S4",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XK",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 25,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 163,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YR",
+                "amount": {
+                  "amount": 3946,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "E3",
+                "amount": {
+                  "amount": 116,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG2",
+                "priceClassRefId": "SPECIALEU",
+                "baggageDetailsRefId": "BAGALLOW_1",
+                "cabinCode": "Economy",
+                "rbd": "V"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 2162,
+            "currency": "EGP"
+          },
+          "totalPassengersAncillaries": [
+            {
+              "ancillaryCode": "PENF_1",
+              "serviceCode": "PENF",
+              "amount": {
+                "amount": 2162,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalAmount": {
+            "amount": 16661.6,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 6699.6,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 7800,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "E3",
+              "amount": {
+                "amount": 232,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 4,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 21.6,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1622,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 188,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 3946,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "PartiallyRefundable",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "emdTickets": {
+        "PAX3": [
+          {
+            "emdTicketNumber": "3814550594165",
+            "connectedTicketNumber": "3812408222740",
+            "issueDate": "2026-12-15T00:00:00",
+            "ticketStatus": "Booked",
+            "emdCancelationRules": [],
+            "emdChangeRules": [],
+            "ancillaryCode": "PENF_1",
+            "serviceCode": "PENF",
+            "segmentRefIds": []
+          }
+        ]
+      },
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "6a538865-3ba3-4405-9859-18d05bdc80af",
+      "x-api-key": "<masked>"
+    }
+  }
+}

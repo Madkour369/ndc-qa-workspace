@@ -1,0 +1,56 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/FlightBooking/Split",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Split",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:33:13.253Z",
+  "durationMs": 122,
+  "correlationId": "45ee0925-ce09-4f30-976b-16be0b076329",
+  "responseCorrelationId": "45ee0925-ce09-4f30-976b-16be0b076329",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "45ee0925-ce09-4f30-976b-16be0b076329",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FOJFE",
+      "gdsPNR": "9FOCVJ",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "splitPassengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1,
+          "passengerIds": "PAX3"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "45ee0925-ce09-4f30-976b-16be0b076329",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "splitBookingRequestDto",
+        "value": "The splitBookingRequestDto field is required."
+      },
+      {
+        "name": "$.splitPassengers[0].passengerIds",
+        "value": "The JSON value could not be converted to System.Collections.Generic.List`1[System.String]. Path: $.splitPassengers[0].passengerIds | LineNumber: 0 | BytePositionInLine: 489."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

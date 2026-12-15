@@ -1,0 +1,60 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/FlightBooking/Void",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Void",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:26:24.231Z",
+  "durationMs": 11798,
+  "correlationId": "64b114b1-e33d-45d3-a4a0-73e30889eca0",
+  "responseCorrelationId": "64b114b1-e33d-45d3-a4a0-73e30889eca0",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "64b114b1-e33d-45d3-a4a0-73e30889eca0",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FMLT8",
+      "gdsPNR": "9FNCS7",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222796",
+          "carrierCode": "SM"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "3812408222797",
+          "carrierCode": "SM"
+        }
+      ]
+    }
+  },
+  "response": {
+    "voided": true,
+    "voidedTickets": [
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "3812408222796",
+        "carrierCode": "SM"
+      },
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "3812408222797",
+        "carrierCode": "SM"
+      }
+    ],
+    "passengersVoidedAncillaries": {},
+    "emdTickets": {}
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

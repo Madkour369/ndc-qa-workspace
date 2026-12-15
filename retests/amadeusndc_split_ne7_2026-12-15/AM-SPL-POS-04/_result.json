@@ -1,0 +1,148 @@
+{
+ "id": "AM-SPL-POS-04",
+ "title": "An adult who travels with an infant is split: the infant moves with the adult (adult listed only)",
+ "area": "Split",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:13:18.039Z",
+ "end": "2026-12-15T14:14:10.392Z",
+ "verdict": "FAIL",
+ "summary": "Split HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passengers 'PAX2' and 'PAX3' are an adult and infant travelling together and must be moved together.",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 27108.4,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FLO3V",
+   "gdsPNR": "9FL2QH",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-04",
+   "createdAt": "2026-12-15T14:13:42.174Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "INF",
+     "parent": "PAX2",
+     "name": "JOYPC QA"
+    },
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDYYG QA"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARJFS QA"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "6324e470-4ce8-4733-8311-2716bc14f26a",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split 200 with a new PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Passengers 'PAX2' and 'PAX3' are an adult and infant travelling together and must be moved together.",
+   "cid": "d03c501f-e916-475e-bb56-db6f3ba45e55"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "06a2512f-20ff-49f3-8a05-7ad2afcce074",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:13:18.040Z",
+   "ms": 2039,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "73ea6a08-8ee9-4ac5-8596-1c8279426b91",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:13:20.098Z",
+   "ms": 1327,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "0ed21e66-285d-46cd-b100-23373c416757",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:13:21.428Z",
+   "ms": 171,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "35c42c81-3875-44cf-9b56-039ba29f1a0e",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:13:21.604Z",
+   "ms": 20566,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "be2c9d20-70cb-44bf-8989-1be9d4450093",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:13:42.175Z",
+   "ms": 5724,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_AdultOnly_InfantFollows",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "d03c501f-e916-475e-bb56-db6f3ba45e55",
+   "file": "06_Split_AdultOnly_InfantFollows_req_res.json",
+   "at": "2026-12-15T14:13:47.904Z",
+   "ms": 2852,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 27108.4 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00",
+  "PNR 9FLO3V gdsPNR 9FL2QH; passengers [\"PAX3:INF>PAX2\",\"PAX2:ADT\",\"PAX4:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222747(Booked)\",\"PAX3\":\"3812408222746(Booked)\",\"PAX4\":\"3812408222748(Booked)\"}",
+  "cleanup 9FLO3V: Void 200 cid 6324e470-4ce8-4733-8311-2716bc14f26a ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

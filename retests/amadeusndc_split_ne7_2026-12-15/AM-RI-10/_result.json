@@ -1,0 +1,139 @@
+{
+ "id": "AM-RI-10",
+ "title": "Reshop of the booked date: the same flight and fare has a 0 difference",
+ "area": "Reissue same fare",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:43:01.477Z",
+ "end": "2026-12-15T14:43:49.681Z",
+ "verdict": "FAIL",
+ "summary": "same fare re-priced with taxDifference 128.8 (expected 0)",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 15070.8,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FPBO5",
+   "gdsPNR": "9FQHKH",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-16T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-10",
+   "createdAt": "2026-12-15T14:43:21.791Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDEAO AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "702c7aab-6ce7-4836-b07e-8a97fa4cfe80",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "same fare (same family, same base and tax, same date: SM475 SPECIALEU 15070.8 = 8500 + 6570.8, the booked SM471 no longer sells SPECIAL): baseDifference 0, taxDifference 0, totalPayable = penalty",
+   "verdict": "FAIL",
+   "detail": "modifyPrice baseDifference 0, taxDifference 128.8, penalty 1622, totalPayable 1750.8, totalPayableWithoutPenalty 128.8 (booked fare 15070.8 = base 8500 + tax 6570.8; offer fare 15070.8 = base 8500 + tax 6570.8)",
+   "cid": "f0494c8d-a2f1-4adb-ae2f-a61ec444a85d",
+   "note": "graded post-run from the saved Reshop_SameDate response (no extra call)"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "3547bfb8-6b0e-4772-8c35-4410fae2fe1f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:43:01.478Z",
+   "ms": 2149,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "41114881-7921-4dd1-9796-cc014250a74a",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:43:03.641Z",
+   "ms": 725,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "d5c6cd5e-cd46-4289-a9a1-afa957f3982e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:43:04.369Z",
+   "ms": 175,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "1f28082a-a541-4ae7-a02b-ee688064a070",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:43:04.553Z",
+   "ms": 17234,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "712a667a-15b4-4c45-b29d-5fcc2f91a46e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:43:21.792Z",
+   "ms": 6086,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_SameDate",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "f0494c8d-a2f1-4adb-ae2f-a61ec444a85d",
+   "file": "06_Reshop_SameDate_req_res.json",
+   "at": "2026-12-15T14:43:27.891Z",
+   "ms": 5114,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 15070.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-16T01:25:00",
+  "PNR 9FPBO5 gdsPNR 9FQHKH; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222853(Booked)\"}",
+  "booked [\"SM471 CAI-JED 2027-02-16T01:25\"] family SPECIALEU; same-flight offer not found",
+  "cleanup 9FPBO5: Void 200 cid 702c7aab-6ce7-4836-b07e-8a97fa4cfe80 ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "post-run: the booked flight SM471 offers only ECONOMYEU on the same date; same family and price is offered on SM475 (SPECIALEU/K 15070.8); its modifyPrice still charges taxDifference 128.8"
+ ],
+ "regradedVerdict": "BLOCKED -> FAIL (graded post-run on the same-family, same-price offer SM475)"
+}

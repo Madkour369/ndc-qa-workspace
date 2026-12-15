@@ -1,0 +1,288 @@
+{
+ "id": "AM-SPL-POS-07",
+ "title": "Split of a mixed 2 ADT + 1 CHD + 1 INF booking: prices, taxes and tax codes are partitioned exactly; the infant link stays on the parent",
+ "area": "Split pricing",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:18:50.257Z",
+ "end": "2026-12-15T14:20:34.534Z",
+ "verdict": "FAIL",
+ "summary": "Split HTTP 200 -> 9FLMGI",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 46879.2,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FKY8G",
+   "gdsPNR": "9FKZWR",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-07",
+   "createdAt": "2026-12-15T14:19:16.233Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "INF",
+     "parent": "PAX2",
+     "name": "JOPEP QA"
+    },
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDRBS QA"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARLMD QA"
+    },
+    {
+     "id": "PAX5",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAMZNB QA"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "78c8d564-047c-4a43-bab0-745bf3128b24",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  },
+  {
+   "paxList": [
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARLMD QA"
+    }
+   ],
+   "pnr": "9FLMGI",
+   "gdsPNR": "9FM5RI",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1
+   },
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-POS-07",
+   "createdAt": "2026-12-15T14:19:43.431Z",
+   "voided": true,
+   "exchanged": true,
+   "splitFrom": "9FKY8G",
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "efecf40e-9a27-416c-8f61-03021644fee2",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split 200 with a new PNR",
+   "verdict": "PASS",
+   "detail": "HTTP 200",
+   "cid": "dc88f194-8a19-4a72-8c2c-17389e853351"
+  },
+  {
+   "name": "new PNR is a different booking (pnr and gdsPNR)",
+   "verdict": "PASS",
+   "detail": "parent 9FKY8G/9FKZWR; new 9FLMGI/9FM5RI",
+   "cid": "dc88f194-8a19-4a72-8c2c-17389e853351"
+  },
+  {
+   "name": "new PNR holds exactly the moved passengers",
+   "verdict": "PASS",
+   "detail": "new [\"PAX4\"] vs moved [\"PAX4\"]",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "parent keeps exactly the other passengers",
+   "verdict": "PASS",
+   "detail": "parent [\"PAX2\",\"PAX3\",\"PAX5\"] vs expected [\"PAX2\",\"PAX3\",\"PAX5\"]",
+   "cid": "24df5777-a903-4ba0-9575-e3d5092e44c4"
+  },
+  {
+   "name": "every passenger keeps its original ticket number",
+   "verdict": "PASS",
+   "detail": "original {\"PAX2\":\"3812408222769(Booked)\",\"PAX3\":\"3812408222768(Booked)\",\"PAX4\":\"3812408222770(Booked)\",\"PAX5\":\"3812408222771(Booked)\"}; new {\"PAX4\":\"3812408222770(Booked)\"}; parent {\"PAX2\":\"3812408222769(Booked)\",\"PAX3\":\"3812408222768(Booked)\",\"PAX5\":\"3812408222771(Booked)\"}",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "same flights on the new PNR and the parent",
+   "verdict": "PASS",
+   "detail": "original [\"SM471 CAI-JED 2027-01-26T01:25\"]; new [\"SM471 CAI-JED 2027-01-26T01:25\"]; parent [\"SM471 CAI-JED 2027-01-26T01:25\"]",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "prices partitioned: new + parent = original (total, base, tax, each tax code)",
+   "verdict": "PASS",
+   "detail": "original 46879.2 = base 22230 + tax 24649.2; new 14370.8 = base 7800 + tax 6570.8; parent 32508.4 = base 14430 + tax 18078.4",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "each passenger keeps its fare breakdown (total/base/tax)",
+   "verdict": "PASS",
+   "detail": "original {\"PAX3\":\"5716.8/780/4936.8\",\"PAX2\":\"14370.8/7800/6570.8\",\"PAX4\":\"14370.8/7800/6570.8\",\"PAX5\":\"12420.8/5850/6570.8\"}; after {\"PAX4\":\"14370.8/7800/6570.8\",\"PAX3\":\"5716.8/780/4936.8\",\"PAX2\":\"14370.8/7800/6570.8\",\"PAX5\":\"12420.8/5850/6570.8\"}",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "new PNR Retrieve: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "14370.8 = base 7800 + tax 6570.8; 1 passenger entries add up; tax codes 13",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "parent Retrieve: priceDetails and passengerFareBreakdown add up",
+   "verdict": "PASS",
+   "detail": "32508.4 = base 14430 + tax 18078.4; 3 passenger entries add up; tax codes 13",
+   "cid": "24df5777-a903-4ba0-9575-e3d5092e44c4"
+  },
+  {
+   "name": "every infant stays linked (parentPaxRefId) to an adult on its PNR",
+   "verdict": "PASS",
+   "detail": "infants [{\"id\":\"PAX3\",\"parent\":\"PAX2\",\"ok\":true}]",
+   "cid": "24df5777-a903-4ba0-9575-e3d5092e44c4"
+  },
+  {
+   "name": "Split response = Retrieve of the new PNR (passengers, tickets, price)",
+   "verdict": "PASS",
+   "detail": "split 14370.8 = base 7800 + tax 6570.8 tickets {\"PAX4\":\"3812408222770(Booked)\"}; retrieve 14370.8 = base 7800 + tax 6570.8 tickets {\"PAX4\":\"3812408222770(Booked)\"}",
+   "cid": "dc88f194-8a19-4a72-8c2c-17389e853351"
+  },
+  {
+   "name": "contacts copied to the new PNR",
+   "verdict": "PASS",
+   "detail": "{\"2\":{\"email\":\"automation@example.com\",\"phone\":{\"type\":\"Personal\",\"countryDialingCode\":\"+20\",\"phoneNumber\":\"1001234567\"},\"address\":{\"line1\":\"Line 1\",\"line2\":\"Line 2\",\"city\":\"Cairo\",\"countryCode\":\"EG\"}",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  },
+  {
+   "name": "isSplitPnrSupported is true on PNRs the Split endpoint handles",
+   "verdict": "FAIL",
+   "detail": "original false; new false; parent false",
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "d535f108-c5e4-437b-ae9f-d7e8d918ec2e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:18:50.257Z",
+   "ms": 3828,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "c0e524ff-fb26-46c2-976b-d2408220c43b",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:18:54.104Z",
+   "ms": 904,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "4ae6208d-e321-4073-b3b2-f0ba7ac9a03d",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:18:55.012Z",
+   "ms": 142,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "2b58cc3e-8fef-42ff-bfef-6e2132e84b2d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:18:55.160Z",
+   "ms": 21068,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "6b14ae1b-d3b3-4d16-8ba0-2d83d25990e6",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:19:16.234Z",
+   "ms": 7393,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_FreeAdult_Mixed",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 200,
+   "cid": "dc88f194-8a19-4a72-8c2c-17389e853351",
+   "file": "06_Split_FreeAdult_Mixed_req_res.json",
+   "at": "2026-12-15T14:19:23.638Z",
+   "ms": 19790,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_Parent",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "24df5777-a903-4ba0-9575-e3d5092e44c4",
+   "file": "07_Retrieve_Parent_req_res.json",
+   "at": "2026-12-15T14:19:43.432Z",
+   "ms": 5404,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_NewPNR",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "9b9908ba-06a5-43d4-9e1c-3771e56e1da6",
+   "file": "08_Retrieve_NewPNR_req_res.json",
+   "at": "2026-12-15T14:19:48.840Z",
+   "ms": 4181,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 46879.2 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FKY8G gdsPNR 9FKZWR; passengers [\"PAX3:INF>PAX2\",\"PAX2:ADT\",\"PAX4:ADT\",\"PAX5:CHD\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222769(Booked)\",\"PAX3\":\"3812408222768(Booked)\",\"PAX4\":\"3812408222770(Booked)\",\"PAX5\":\"3812408222771(Booked)\"}",
+  "Split_FreeAdult_Mixed: new PNR 9FLMGI gdsPNR 9FM5RI; passengers [\"PAX4:ADT\"]; tickets {\"PAX4\":\"3812408222770(Booked)\"}; price 14370.8 = base 7800 + tax 6570.8; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed",
+  "bookingStatus original Booked; new Booked; parent Booked; voidCapability new FullVoidOnlyAllowed parent FullVoidOnlyAllowed",
+  "cleanup 9FKY8G: Void 200 cid 78c8d564-047c-4a43-bab0-745bf3128b24 ; after: Retrieve 409 => VOIDED/CANCELLED",
+  "cleanup 9FLMGI: Void 200 cid efecf40e-9a27-416c-8f61-03021644fee2 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

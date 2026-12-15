@@ -1,0 +1,62 @@
+{
+ "id": "EXP-03",
+ "title": "Split endpoint shape: move one adult (no infant) out of a 2 ADT + 1 CHD + 1 INF booking; Retrieve parent and new PNR (no reissue)",
+ "area": "Exploration",
+ "type": "Exploration",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T13:54:29.503Z",
+ "end": "2026-12-15T13:54:44.938Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c1c51b6a-24a2-47d3-b9e8-71f0122e86b8",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T13:54:29.505Z",
+   "ms": 2788,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "d3be3a3d-9291-436a-9757-dea2278d6dda",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T13:54:32.318Z",
+   "ms": 1629,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "68fb64a0-30ba-40c4-b987-746f6644a6a0",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T13:54:33.949Z",
+   "ms": 153,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "d5edf57f-226b-4c54-b133-4165eda4893d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T13:54:34.104Z",
+   "ms": 10832,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 36904.2 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00"
+ ]
+}

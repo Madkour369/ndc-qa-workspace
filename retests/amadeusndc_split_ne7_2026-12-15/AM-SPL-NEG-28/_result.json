@@ -1,0 +1,152 @@
+{
+ "id": "AM-SPL-NEG-28",
+ "title": "Split of a one-passenger booking",
+ "area": "Split rule",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:33:37.465Z",
+ "end": "2026-12-15T14:34:28.402Z",
+ "verdict": "PASS",
+ "summary": "Split_OnlyPassenger 409",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 14370.8,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FOBJM",
+   "gdsPNR": "9FOHTE",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-28",
+   "createdAt": "2026-12-15T14:33:58.422Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDAUF AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "73f4e61e-3e9c-4850-8c96-69d499884fe5",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Split of the only passenger rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: At least one passenger must stay on booking 9FOHTE; to change every passenger, use the booking as it is.",
+   "cid": "d1e64f28-a7d6-47f0-9bf5-fbffc8f58e30"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\"]; tickets {\"PAX2\":\"3812408222828(Booked)\"}",
+   "cid": "6ae90a7b-4187-4e0e-b52c-a8f00e2f5ceb"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f965ee7c-d33e-4340-8527-e933e162b953",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:33:37.465Z",
+   "ms": 2024,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "d2969bb3-7020-46b7-b366-5c1cb1603007",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:33:39.516Z",
+   "ms": 691,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "14c4ae89-1067-404f-9ffe-960d296c6827",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:33:40.210Z",
+   "ms": 145,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "4f2865df-051d-4bc5-a2be-b4848e4c5f29",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:33:40.361Z",
+   "ms": 18055,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "3c144a20-48bd-418b-b6d5-c2bb4484cf58",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:33:58.424Z",
+   "ms": 5872,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_OnlyPassenger",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "d1e64f28-a7d6-47f0-9bf5-fbffc8f58e30",
+   "file": "06_Split_OnlyPassenger_req_res.json",
+   "at": "2026-12-15T14:34:04.303Z",
+   "ms": 3226,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "6ae90a7b-4187-4e0e-b52c-a8f00e2f5ceb",
+   "file": "07_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:34:07.533Z",
+   "ms": 4000,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 14370.8 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FOBJM gdsPNR 9FOHTE; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222828(Booked)\"}",
+  "cleanup 9FOBJM: Void 200 cid 73f4e61e-3e9c-4850-8c96-69d499884fe5 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "AM-SPL-NEG-24",
+ "title": "Unknown PNR (ZZZZZZ) with a valid token, and a 10-character PNR",
+ "area": "Split identifiers",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:11:03.041Z",
+ "end": "2026-12-15T14:11:09.350Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-BYP-A0001 | The requested flight or class is no longer available. | 40517: GDS ERROR: UNABLE TO CREATE THE ORDER - NOT AVAILABLE AND WAITLIST IS CLOSED, NOT AVAILABLE AND WAITLIST CLOSED (AIRLINE SM)",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "7ba4d13d-42b8-40cf-b5c2-8a037a4eae3f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:11:03.041Z",
+   "ms": 1625,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "c63ec331-5dbf-4f1e-a4fb-38b004d96622",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:11:04.679Z",
+   "ms": 831,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "5ec85080-6423-4de4-9b0b-e8d42c9baa9b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:11:05.514Z",
+   "ms": 191,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "c77dea77-617e-4e35-acc5-37c19102cee7",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:11:05.734Z",
+   "ms": 3611,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00"
+ ]
+}

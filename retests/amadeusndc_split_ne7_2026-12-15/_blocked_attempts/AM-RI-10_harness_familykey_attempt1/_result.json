@@ -1,0 +1,129 @@
+{
+ "id": "AM-RI-10",
+ "title": "Reshop of the booked date: the same flight and fare has a 0 difference",
+ "area": "Reissue same fare",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:41:07.500Z",
+ "end": "2026-12-15T14:41:54.103Z",
+ "verdict": "BLOCKED",
+ "summary": "booked flight/family not offered",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 14370.8,
+    "family": "VEGOW-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FP2Y2",
+   "gdsPNR": "9FQ8TQ",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-10",
+   "createdAt": "2026-12-15T14:41:27.922Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDGTW AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "25eea20c-547b-4bd1-a1a2-dbfddb78fdcd",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "b4bab42c-7d72-4a02-8f4a-899319da5073",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:41:07.500Z",
+   "ms": 2179,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "2a7b4491-c7ba-466b-a145-43bad0040ff5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:41:09.707Z",
+   "ms": 742,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "77b7bb71-16ac-484d-93e9-32fef8f933ac",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:41:10.455Z",
+   "ms": 130,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "e7242c73-cf0e-41e3-8aca-9a89ffde0e71",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:41:10.593Z",
+   "ms": 17323,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "792e281a-cbf9-4793-a1dd-30f69d3ba893",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:41:27.924Z",
+   "ms": 4932,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_SameDate",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "b481de52-5cfd-4e58-9cbb-793f64ed9854",
+   "file": "06_Reshop_SameDate_req_res.json",
+   "at": "2026-12-15T14:41:32.862Z",
+   "ms": 5804,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 14370.8 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00",
+  "PNR 9FP2Y2 gdsPNR 9FQ8TQ; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222847(Booked)\"}",
+  "booked [\"SM471 CAI-JED 2027-01-26T01:25\"] family VEGOW-ADT; same-flight offer not found",
+  "cleanup 9FP2Y2: Void 200 cid 25eea20c-547b-4bd1-a1a2-dbfddb78fdcd ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

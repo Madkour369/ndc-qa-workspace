@@ -1,0 +1,62 @@
+{
+ "id": "AM-RI-11",
+ "title": "Penalty matches the fare rules of the booked fare",
+ "area": "Reissue penalty rules",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:36:05.844Z",
+ "end": "2026-12-15T14:36:18.125Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "ee08e80e-833c-4a7e-943d-cbcef4f93e0d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:36:05.844Z",
+   "ms": 1949,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "dfae5b44-009f-43ba-bf75-fe285b0adb30",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:36:07.820Z",
+   "ms": 1170,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "b71dcac0-fd0b-4ef0-ae5d-a3c072d062b9",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:36:08.993Z",
+   "ms": 137,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "3dd8eb2b-1256-4180-8951-7263dcf9ba7d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:36:09.143Z",
+   "ms": 8981,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 15070.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-03T01:25:00"
+ ]
+}

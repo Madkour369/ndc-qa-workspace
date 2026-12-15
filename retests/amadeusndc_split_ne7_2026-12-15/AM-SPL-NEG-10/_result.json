@@ -1,0 +1,158 @@
+{
+ "id": "AM-SPL-NEG-10",
+ "title": "Every passenger listed: nobody would stay on the original booking",
+ "area": "Split rule",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:10:54.510Z",
+ "end": "2026-12-15T14:11:46.714Z",
+ "verdict": "PASS",
+ "summary": "Split_AllPassengers 409",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 21741.6,
+    "family": "SEGOW-ADT",
+    "rbd": "S"
+   },
+   "pnr": "9FKU34",
+   "gdsPNR": "9FLW4V",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-SPL-NEG-10",
+   "createdAt": "2026-12-15T14:11:15.794Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDVBO AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMARBBI AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "e1b51760-173a-49a1-9eee-9853ce377cc0",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "every passenger listed rejected (one must stay)",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: At least one passenger must stay on booking 9FLW4V; to change every passenger, use the booking as it is.",
+   "cid": "b161f2d6-31c1-4fac-9da4-e2a45a74315b"
+  },
+  {
+   "name": "original booking still holds every passenger and ticket",
+   "verdict": "PASS",
+   "detail": "passengers [\"PAX2\",\"PAX3\"]; tickets {\"PAX2\":\"3812408222723(Booked)\",\"PAX3\":\"3812408222724(Booked)\"}",
+   "cid": "532a5bdc-6767-4641-9d3b-341ab00e03a3"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f363dd53-d54e-47a4-a0e6-962f3627f181",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:10:54.510Z",
+   "ms": 1778,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "761c6f45-4d30-4529-87ef-90ea713db420",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:10:56.301Z",
+   "ms": 809,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "bf881831-8ba6-43fe-afe7-2b9218d17727",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:10:57.114Z",
+   "ms": 145,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "1e8102f4-2244-4604-9135-f149dff17ca6",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:10:57.267Z",
+   "ms": 18522,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "3d608505-240b-47ec-af7e-f3b735ffd466",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:11:15.795Z",
+   "ms": 5424,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Split_AllPassengers",
+   "endpoint": "POST api/v2/FlightBooking/Split",
+   "status": 409,
+   "cid": "b161f2d6-31c1-4fac-9da4-e2a45a74315b",
+   "file": "06_Split_AllPassengers_req_res.json",
+   "at": "2026-12-15T14:11:21.223Z",
+   "ms": 2829,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "532a5bdc-6767-4641-9d3b-341ab00e03a3",
+   "file": "07_Retrieve_After_req_res.json",
+   "at": "2026-12-15T14:11:24.054Z",
+   "ms": 4486,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00",
+  "PNR 9FKU34 gdsPNR 9FLW4V; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222723(Booked)\",\"PAX3\":\"3812408222724(Booked)\"}",
+  "cleanup 9FKU34: Void 200 cid e1b51760-173a-49a1-9eee-9853ce377cc0 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

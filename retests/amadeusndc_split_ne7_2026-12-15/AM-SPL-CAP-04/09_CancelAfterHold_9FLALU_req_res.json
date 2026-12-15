@@ -1,0 +1,43 @@
+{
+  "step": 9,
+  "endpoint": "POST api/v2/FlightBooking/CancelAfterHold",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/CancelAfterHold",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:12:48.138Z",
+  "durationMs": 178,
+  "correlationId": "ab4de0c6-7de0-4e07-aa0b-4ee098c7a908",
+  "responseCorrelationId": "ab4de0c6-7de0-4e07-aa0b-4ee098c7a908",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "ab4de0c6-7de0-4e07-aa0b-4ee098c7a908",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FLALU",
+      "gdsPNR": "9FLU67",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "ab4de0c6-7de0-4e07-aa0b-4ee098c7a908",
+    "ErrorCode": "OperationNotSupported",
+    "ErrorMessage": "This action is not currently supported by the selected supplier.",
+    "Context": [
+      {
+        "Name": "OperationNotSupported",
+        "Value": "AmadeusNDC does not exists"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

@@ -1,0 +1,170 @@
+{
+ "id": "AM-RI-05",
+ "title": "Round-trip booking reissued to one way (drop the return)",
+ "area": "Reissue trip type",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:38:03.006Z",
+ "end": "2026-12-15T14:38:56.212Z",
+ "verdict": "PASS",
+ "summary": "Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has 2 journey(s); send exactly one SearchCriteria for each. Changing only some journeys is not supported.",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 27628.8,
+    "family": "VEGRT-ADT",
+    "rbd": "V"
+   },
+   "pnr": "9FO6J2",
+   "gdsPNR": "9FO8PU",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-26T00:00:00"
+    ],
+    [
+     "JED",
+     "CAI",
+     "2027-02-01T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-05",
+   "createdAt": "2026-12-15T14:38:24.771Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDCAG AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "f818147e-e7d2-4902-b717-15f51f70560c",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Eligibility isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "3965a2af-fb9a-45fd-97cb-6b1528bbbf48"
+  },
+  {
+   "name": "round trip -> one way: a clear rejection (trip type change not allowed) or a one-way reissue; never a silent loss",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has 2 journey(s); send exactly one SearchCriteria for each. Changing only some journeys is not supported.; 0 offers",
+   "cid": "d06cdebf-c644-405d-964a-08119c0d9446",
+   "regraded": "2026-12-15: graded against the case expected result (a clear rejection is acceptable); generic check \"Reshop returns offers\" FAIL -> PASS"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "64404168-38bf-4aef-b515-2f2a8b07b65e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:38:03.006Z",
+   "ms": 2001,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "c438c777-fc52-4602-a7aa-f96725f2d571",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:38:05.104Z",
+   "ms": 756,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "427be138-caa5-402c-9ec2-60075fb4f632",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:38:05.864Z",
+   "ms": 137,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "de05fbe1-f72c-4d23-b620-fc2364c6d99f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:38:06.022Z",
+   "ms": 18743,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "0c1866cc-06b3-4293-ab22-1d9821ce27bd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:38:24.774Z",
+   "ms": 5135,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "b85487f5-d93e-4594-b68e-2c6b4a1e5d60",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-15T14:38:29.918Z",
+   "ms": 4699,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "3965a2af-fb9a-45fd-97cb-6b1528bbbf48",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-15T14:38:34.623Z",
+   "ms": 3304,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "d06cdebf-c644-405d-964a-08119c0d9446",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-15T14:38:37.932Z",
+   "ms": 2534,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 27628.8 EGP canBeHeld true: SM471 CAI-JED 2027-01-26T01:25:00 | SM480 JED-CAI 2027-02-01T01:55:00",
+  "PNR 9FO6J2 gdsPNR 9FO8PU; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222840(Booked)\"}",
+  "cleanup 9FO6J2: Void 200 cid f818147e-e7d2-4902-b717-15f51f70560c ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ],
+ "regradedVerdict": "FAIL -> PASS (case expected result allows a clear rejection)"
+}

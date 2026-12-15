@@ -1,0 +1,152 @@
+{
+ "id": "AM-RI-13",
+ "title": "Reshop to a past date and to the same day",
+ "area": "Reissue validation",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:39:44.968Z",
+ "end": "2026-12-15T14:40:31.231Z",
+ "verdict": "PASS",
+ "summary": "400/200",
+ "pnrs": [
+  {
+   "searchOffer": {
+    "total": 15070.8,
+    "family": "KEGOW-ADT",
+    "rbd": "K"
+   },
+   "pnr": "9FPV6A",
+   "gdsPNR": "9FPXBJ",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-02-09T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "AM-RI-13",
+   "createdAt": "2026-12-15T14:40:04.461Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMEDATA AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "fac43a38-57e3-434f-ad72-af719c1b6997",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "past date rejected 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | SearchCriteriaDateInPast: Each SearchCriteria date must be today or later. Set a future departure date for every journey.; 0 offers",
+   "cid": "6c86e1a4-93a5-43b8-86c9-82bbd022916a"
+  },
+  {
+   "name": "same day: 4xx, or only flights departing later than now",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 23 offers; departed/too-close 0",
+   "cid": "94a867e4-7457-443c-a950-8013def9d880"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "8639d627-44a8-4038-9360-67ef91c7bf0d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:39:44.968Z",
+   "ms": 1322,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "7ecf6223-3c0f-4d30-8a73-551b688ca108",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:39:46.303Z",
+   "ms": 941,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "41506aff-7f72-41ec-a2eb-1a02981e4734",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:39:47.255Z",
+   "ms": 384,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "653d9e73-66a5-49bc-a50d-5e72bc96a094",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:39:47.645Z",
+   "ms": 16809,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "5e452022-fda5-481a-a4a0-39dff48e1c18",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T14:40:04.462Z",
+   "ms": 5428,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_PastDate",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 400,
+   "cid": "6c86e1a4-93a5-43b8-86c9-82bbd022916a",
+   "file": "06_Reshop_PastDate_req_res.json",
+   "at": "2026-12-15T14:40:09.894Z",
+   "ms": 134,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_SameDay",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "94a867e4-7457-443c-a950-8013def9d880",
+   "file": "07_Reshop_SameDay_req_res.json",
+   "at": "2026-12-15T14:40:10.033Z",
+   "ms": 4862,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 15070.8 EGP canBeHeld true: SM471 CAI-JED 2027-02-09T01:25:00",
+  "PNR 9FPV6A gdsPNR 9FPXBJ; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"3812408222843(Booked)\"}",
+  "cleanup 9FPV6A: Void 200 cid fac43a38-57e3-434f-ad72-af719c1b6997 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

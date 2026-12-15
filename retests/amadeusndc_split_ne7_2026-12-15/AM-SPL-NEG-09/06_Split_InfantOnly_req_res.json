@@ -1,0 +1,52 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/FlightBooking/Split",
+  "url": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Split",
+  "environment": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AmadeusNDC",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T14:10:22.735Z",
+  "durationMs": 3106,
+  "correlationId": "1caee336-3cc5-4cbf-9a1b-5ffa4547e4b3",
+  "responseCorrelationId": "1caee336-3cc5-4cbf-9a1b-5ffa4547e4b3",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "1caee336-3cc5-4cbf-9a1b-5ffa4547e4b3",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AmadeusNDC",
+      "credentialsSelector": "EGY",
+      "pnr": "9FKA64",
+      "gdsPNR": "9FKRCP",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "QA",
+      "splitPassengers": [
+        {
+          "passengerTypeCode": "INF",
+          "count": 1,
+          "passengerIds": [
+            "PAX3"
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "1caee336-3cc5-4cbf-9a1b-5ffa4547e4b3",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "BUSINESS_CONFLICT",
+        "Value": "Passengers 'PAX2' and 'PAX3' are an adult and infant travelling together and must be moved together."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

@@ -1,0 +1,62 @@
+{
+ "id": "AM-SPL-NEG-22",
+ "title": "Split without the Client-Id header (required in swagger)",
+ "area": "Split headers",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-7.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T14:10:44.011Z",
+ "end": "2026-12-15T14:10:56.707Z",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 119: UNABLE TO RETRIEVE PNR",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "434829a1-4d71-45ce-ad7f-0342f9a479d3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T14:10:44.011Z",
+   "ms": 2250,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "de3730f1-0760-44ab-96f6-bc5055a3d826",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T14:10:46.273Z",
+   "ms": 714,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "b702ea56-2d2f-4367-93c2-891692a36520",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T14:10:46.989Z",
+   "ms": 137,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 409,
+   "cid": "8af6c247-c167-49a4-bb89-45a2205598d8",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T14:10:47.131Z",
+   "ms": 9572,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 21741.6 EGP canBeHeld true: SM475 CAI-JED 2027-01-14T06:05:00"
+ ]
+}
