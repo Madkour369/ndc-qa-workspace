@@ -1,0 +1,130 @@
+{
+ "id": "79427_TC-RESHOP-NEG-01",
+ "title": "TC-RESHOP-NEG-01 - Reshop rejects a held booking that has no tickets",
+ "phase": "9_individual_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-RESHOP-NEG-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead.",
+ "pnrs": [
+  {
+   "pnr": "OYHFER",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Hold",
+   "createdAt": "2026-12-14T11:21:56.590Z",
+   "voided": true,
+   "case": "79427_TC-RESHOP-NEG-01",
+   "bookCid": "ef99e2d0-8f9e-4005-b4d3-004457f048bb",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYHFER&k7dUUEM2MDUxNTE2MDUxNUQxNDEyMjAyNsDZJDRlNDVhMzM1LWYwNjAtNGNhOC05YTk5LWQ3YmIwZTFhOGM5NA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "held booking rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0e41e3ce-4fe4-401c-a872-2595d9a906b5",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:21:36.134Z",
+   "ms": 1702,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "bf58835b-0301-4fe5-8392-39b5f0acf381",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:21:37.851Z",
+   "ms": 4930,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "adec23f1-9b95-4671-ad66-c5e0da3224bc",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:21:42.790Z",
+   "ms": 233,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "ep": "Hold",
+   "status": 200,
+   "cid": "ef99e2d0-8f9e-4005-b4d3-004457f048bb",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-14T11:21:43.029Z",
+   "ms": 13556,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "5e383618-2814-4a87-ae5a-6d5762619817",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:21:56.592Z",
+   "ms": 4222,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "bc05245c-3f0a-4e51-8832-a55e5b1e28d6",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:22:00.821Z",
+   "ms": 4308,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYHFER / gdsPNR \"\" (Hold, UAE); tickets none",
+  "cleanup OYHFER: CancelAfterHold 200 cid 19827d18-d9e9-4cb2-bcac-07103207bbbf; CANCELLED"
+ ]
+}

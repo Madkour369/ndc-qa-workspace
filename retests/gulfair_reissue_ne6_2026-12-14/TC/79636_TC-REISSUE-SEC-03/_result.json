@@ -1,0 +1,192 @@
+{
+ "id": "79636_TC-REISSUE-SEC-03",
+ "title": "TC-REISSUE-SEC-03 - Error bodies of every Reissue endpoint carry no raw supplier request or response",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REISSUE-SEC-03"
+ ],
+ "bugs": [
+  "GF-BUG-04"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "409+raw/409+raw/409/409",
+ "pnrs": [
+  {
+   "pnr": "OXIAKO",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:06:27.013Z",
+   "voided": true,
+   "case": "79636_TC-REISSUE-SEC-03",
+   "bookCid": "22c5e23d-5f35-426f-9182-65ed30ffc55b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXIAKO&k7dUUEM2MDUxNTE2MDcyM0QxNDEyMjAyNsDZJDVlNTI3MDM2LWEzYTQtNDk4My1iNjZiLTgxOTA1MWFmYWUwOQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "error body has no OriginalSupplierRequest/Response",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.; raw true",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "error body has no OriginalSupplierRequest/Response",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; raw true",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "error body has no OriginalSupplierRequest/Response",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue resh; raw false",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "error body has no OriginalSupplierRequest/Response",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue resh; raw false",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c21ac1d4-6d35-49eb-a635-1480ff8b8e8f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:05:37.604Z",
+   "ms": 1315,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5cbbe4f1-0ebe-4594-9c22-5828e2c05949",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:05:38.983Z",
+   "ms": 4891,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "0705e47f-a1e0-48a2-9be2-0ede5da078b3",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:05:43.879Z",
+   "ms": 160,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "22c5e23d-5f35-426f-9182-65ed30ffc55b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:05:44.045Z",
+   "ms": 42961,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "9a2a7ba7-f68f-4099-a0f3-4a09af82b65e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:06:27.015Z",
+   "ms": 9639,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_UnknownPnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "4726d231-32d6-490e-a40d-a5d16e935c25",
+   "file": "06_Eligibility_UnknownPnr_req_res.json",
+   "at": "2026-12-14T12:06:36.665Z",
+   "ms": 2858,
+   "raw": true
+  },
+  {
+   "n": 7,
+   "step": "Reshop_ZZZ",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "84459060-9e74-4a7e-9a82-9f021d7d3f0d",
+   "file": "07_Reshop_ZZZ_req_res.json",
+   "at": "2026-12-14T12:06:39.525Z",
+   "ms": 9998,
+   "raw": true
+  },
+  {
+   "n": 8,
+   "step": "Reprice_UnknownIds",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 409,
+   "cid": "7a71e7e1-fe11-4aea-9941-6b937d32101f",
+   "file": "08_Reprice_UnknownIds_req_res.json",
+   "at": "2026-12-14T12:06:49.526Z",
+   "ms": 140,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_UnknownIds",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "5df33562-63cc-4ed4-affc-fb577a35f234",
+   "file": "09_Exchange_UnknownIds_req_res.json",
+   "at": "2026-12-14T12:06:49.671Z",
+   "ms": 136,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXIAKO / gdsPNR \"\" (Book, UAE); tickets GF-722137052607(Booked)",
+  "cleanup OXIAKO: Void 200 cid 49dcbd8d-ca8f-4fdc-a256-05a2babba1cf [\"722137052607:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

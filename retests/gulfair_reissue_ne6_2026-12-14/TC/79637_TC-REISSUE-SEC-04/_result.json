@@ -1,0 +1,270 @@
+{
+ "id": "79637_TC-REISSUE-SEC-04",
+ "title": "TC-REISSUE-SEC-04 - Malformed bodies and wrong field types return a clean 400 with no stack trace or server detail",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REISSUE-SEC-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "Eligibility 400/400, Reshop 400/400, Reprice 400/400, Exchange 400/400",
+ "pnrs": [
+  {
+   "pnr": "SFSBCX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:08:12.417Z",
+   "voided": true,
+   "case": "79637_TC-REISSUE-SEC-04",
+   "bookCid": "63c19917-9d72-4439-9b29-67247d6709bd",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SFSBCX&k7dUUEM2MDUxNTE2MDczMEQxNDEyMjAyNsDZJGE4YTYxNDc5LWUzNmYtNGI2Yy1hNWU0LWRiZmNmM2FlZGU0Mg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "malformed: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | $: Expected start of a property name or value, but instead reached end of data. Path: $",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "wrong types: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "malformed: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | $: Expected start of a property name or value, but instead reached end of data. Path: $",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "wrong types: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "malformed: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | $: Expected start of a property name or value, but instead reached end of data. Path: $",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "wrong types: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "malformed: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | $: Expected start of a property name or value, but instead reached end of data. Path: $",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "wrong types: clean 400, no stack trace or server detail",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "25e9a13a-a049-4ce4-b83b-db777a404488",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:07:23.955Z",
+   "ms": 1509,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "0b20f08e-6631-4b7f-845e-f169d7121d51",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:07:25.529Z",
+   "ms": 4960,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "ca4c0a67-fc11-451d-9cf3-d17777784f37",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:07:30.493Z",
+   "ms": 204,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "63c19917-9d72-4439-9b29-67247d6709bd",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:07:30.708Z",
+   "ms": 41702,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "3af0ff28-cd43-40f1-af58-1b2e06b06078",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:08:12.418Z",
+   "ms": 9236,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_Malformed",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "9ceeec13-fc19-4107-a6ee-8df1f0c249f8",
+   "file": "06_Eligibility_Malformed_req_res.json",
+   "at": "2026-12-14T12:08:21.666Z",
+   "ms": 123,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_WrongTypes",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+   "file": "07_Eligibility_WrongTypes_req_res.json",
+   "at": "2026-12-14T12:08:21.800Z",
+   "ms": 125,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Malformed",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "e2642a3d-4d52-4d00-816c-ee111239551f",
+   "file": "08_Reshop_Malformed_req_res.json",
+   "at": "2026-12-14T12:08:21.928Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reshop_WrongTypes",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "5131d038-1b53-48bf-a5c8-a2ec9622edea",
+   "file": "09_Reshop_WrongTypes_req_res.json",
+   "at": "2026-12-14T12:08:22.058Z",
+   "ms": 120,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Reprice_Malformed",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 400,
+   "cid": "d625462e-8f53-4231-8739-681caa08566f",
+   "file": "10_Reprice_Malformed_req_res.json",
+   "at": "2026-12-14T12:08:22.183Z",
+   "ms": 120,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Reprice_WrongTypes",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 400,
+   "cid": "e9b2de46-955e-462e-9422-7a3dcaba5c88",
+   "file": "11_Reprice_WrongTypes_req_res.json",
+   "at": "2026-12-14T12:08:22.308Z",
+   "ms": 118,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Exchange_Malformed",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 400,
+   "cid": "516e0252-c62d-44b9-992b-3c907d734bc6",
+   "file": "12_Exchange_Malformed_req_res.json",
+   "at": "2026-12-14T12:08:22.428Z",
+   "ms": 120,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "Exchange_WrongTypes",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 400,
+   "cid": "e3f2ee6d-4dfa-495b-80c0-68ca1e0ea50c",
+   "file": "13_Exchange_WrongTypes_req_res.json",
+   "at": "2026-12-14T12:08:22.553Z",
+   "ms": 119,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SFSBCX / gdsPNR \"\" (Book, UAE); tickets GF-722137052615(Booked)",
+  "cleanup SFSBCX: Void 200 cid 7169918b-3aa6-4031-92b3-f927d28fa468 [\"722137052615:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

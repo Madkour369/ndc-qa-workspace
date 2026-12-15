@@ -1,0 +1,176 @@
+{
+ "id": "GF-VAL-02",
+ "title": "RT Reshop: invalid date order, RT -> OW, open jaw",
+ "phase": "4_negative_validation_security",
+ "category": "Validation",
+ "csv": [
+  "TC-RI-SEARCH-NEG-02",
+  "TC-RI-SEARCH-NEG-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "RT validation",
+ "pnrs": [
+  {
+   "pnr": "QQVGFI",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-19T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T09:53:54.244Z",
+   "voided": true,
+   "case": "GF-VAL-02",
+   "bookCid": "77a8ebe1-f4e9-43cc-9d82-a99d2e4f076f",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "inbound date before outbound date rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journey must depart on or after the previous one. 0 offers [QC regrade FAIL -> PASS: rejected with a descriptive 409 BUSINESS_CONFLICT (\"Each journey must depart on or after the previous one\"), consistent with the other business-rule rejections; no supplier call]",
+   "ref": "invalid date order"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "outbound alone moved after the booked inbound rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journey must depart on or after the previous one. 0 offers (inbound booked D+36, outbound requested D+40)",
+   "ref": "invalid date order"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "round trip changed to an open jaw",
+   "verdict": "INFO",
+   "detail": "HTTP 200 90 offers (accepted = supplier supports open jaw)",
+   "ref": "TC-RI-SEARCH-NEG-03"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "aaed49ba-e383-41d5-afd9-e049feca9dc4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T09:53:06.553Z",
+   "ms": 3397,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "1cc950f0-e147-46c3-aaf1-ae555f5ddded",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T09:53:10.150Z",
+   "ms": 5569,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "5c1505d3-1965-442a-b8f9-fc2b4de1c063",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T09:53:15.723Z",
+   "ms": 203,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "77a8ebe1-f4e9-43cc-9d82-a99d2e4f076f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T09:53:15.938Z",
+   "ms": 38298,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "aeaf4423-0d90-42e4-8a6f-886233a5ffa1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T09:53:54.246Z",
+   "ms": 8908,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_InboundBeforeOutbound",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "09977262-9064-4050-84b6-eec4fcefe778",
+   "file": "06_Reshop_InboundBeforeOutbound_req_res.json",
+   "at": "2026-12-14T09:54:03.160Z",
+   "ms": 3768,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_OutboundMovedAfterInbound",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "18695688-232b-412c-a650-66db001c7460",
+   "file": "07_Reshop_OutboundMovedAfterInbound_req_res.json",
+   "at": "2026-12-14T09:54:06.934Z",
+   "ms": 3439,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop_OpenJaw_BAH-AUH",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "40385007-1905-459f-9379-d9021589882e",
+   "file": "08_Reshop_OpenJaw_BAH-AUH_req_res.json",
+   "at": "2026-12-14T09:54:10.377Z",
+   "ms": 12055,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF504 BAH-DXB 2027-01-19T09:40:00",
+  "PNR QQVGFI / gdsPNR \"\" (Book, UAE); tickets GF-722137052056(Booked)",
+  "cleanup QQVGFI: Void 200 cid dc2dc970-08ed-486b-b5d7-126666fdaef6 [\"722137052056:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "QC regrade: 1 check(s) -> PASS (rejected with a descriptive 409 BUSINESS_CONFLICT (\"Each journey must depart on or after the previous one\"), consistent with the other business-rule rejections; no supplier call)."
+ ]
+}

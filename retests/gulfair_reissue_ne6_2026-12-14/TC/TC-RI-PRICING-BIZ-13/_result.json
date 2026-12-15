@@ -1,0 +1,142 @@
+{
+ "id": "TC-RI-PRICING-BIZ-13",
+ "title": "TC-RI-PRICING-BIZ-13 - Reissue pricing for a booking made in a different currency (KSA selector, SAR)",
+ "phase": "9_individual_csv",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RI-PRICING-BIZ-13"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SLDHQV",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "RUH",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:06:33.470Z",
+   "voided": true,
+   "case": "TC-RI-PRICING-BIZ-13",
+   "bookCid": "ec39c957-5190-4dbe-9e19-2ca9c03c1db3",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "SLDHQV&k7dUUEM2MDUxNzE2MDcyNEQxNDEyMjAyNsDZJGE0N2VlNTQ1LTM0NTAtNDQyNy05YzY2LTM1ZGFjZDA3N2IxOA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reissue",
+   "category": "Business Rule",
+   "name": "Reshop and Reprice priced in the booking currency SAR",
+   "verdict": "PASS",
+   "detail": "booking SAR; reshop SAR; reprice SAR",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "91b3c1f5-6198-4d27-b8ef-818499a2e8a3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:05:44.856Z",
+   "ms": 1230,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ddf6fdeb-e45b-4654-b7d7-1c378b3fb954",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:05:46.171Z",
+   "ms": 5261,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "0a919956-f161-442a-85e6-5a15448bb381",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:05:51.436Z",
+   "ms": 195,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ec39c957-5190-4dbe-9e19-2ca9c03c1db3",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:05:51.638Z",
+   "ms": 41816,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "47d7ee87-7932-46de-9b7f-e99018b25ace",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:06:33.472Z",
+   "ms": 10757,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "90bc3044-25b5-42b7-a196-4154b3b4d4b8",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T12:06:44.245Z",
+   "ms": 11195,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "9babf8eb-38cb-4736-b06d-ac6c8c452b81",
+   "file": "07_Reprice_req_res.json",
+   "at": "2026-12-14T12:06:55.472Z",
+   "ms": 8541,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 730 SAR ECONOMY W ECONOMY SMART canBeHeld true: GF162 RUH-BAH 2027-01-13T06:50:00",
+  "PNR SLDHQV / gdsPNR \"\" (Book, KSA); tickets GF-722137052608(Booked)",
+  "cleanup SLDHQV: Void 200 cid e152ae45-79b6-4980-80e6-aed95e9da534 [\"722137052608:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

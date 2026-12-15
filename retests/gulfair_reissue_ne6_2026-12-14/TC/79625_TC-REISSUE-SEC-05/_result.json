@@ -1,0 +1,60 @@
+{
+ "id": "79625_TC-REISSUE-SEC-05",
+ "title": "TC-REISSUE-SEC-05 - A cross-origin request gets no permissive CORS answer",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REISSUE-SEC-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "405 ACAO=-, 405 ACAO=-",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "no Access-Control-Allow-Origin * or reflected evil origin",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ; ACAO -; ACAC -",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "no Access-Control-Allow-Origin * or reflected evil origin",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ; ACAO -; ACAC -",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "CORS_preflight_Eligibility",
+   "endpoint": "OPTIONS api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 405,
+   "cid": "399c9096-3a3b-49aa-8201-f940742260bf",
+   "file": "01_CORS_preflight_Eligibility_req_res.json",
+   "at": "2026-12-14T12:10:04.049Z",
+   "ms": 119,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "CORS_preflight_Exchange",
+   "endpoint": "OPTIONS api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 405,
+   "cid": "e6577d4e-730c-4dd4-be4a-2b7cfe80e12f",
+   "file": "02_CORS_preflight_Exchange_req_res.json",
+   "at": "2026-12-14T12:10:04.170Z",
+   "ms": 632,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

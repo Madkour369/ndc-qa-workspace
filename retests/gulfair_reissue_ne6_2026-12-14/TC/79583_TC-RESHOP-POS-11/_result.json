@@ -1,0 +1,385 @@
+{
+ "id": "79583_TC-RESHOP-POS-11",
+ "title": "TC-RESHOP-POS-11 - A connecting booking can be reissued to a direct flight and a direct booking to a connection",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-RESHOP-POS-11"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "connecting->direct HTTP 200; direct->connecting HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SJBXSH",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "CAI",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:59:22.249Z",
+   "voided": false,
+   "case": "79583_TC-RESHOP-POS-11",
+   "bookCid": "2e7bd53f-8708-4a8f-bb6d-f47436a1a3d8",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SJBXSH&k7dUUEM2MDUxNTE2MDY4N0QxNDEyMjAyNsDZJGM1M2ZmNmMwLWMxOTQtNGFmZC05M2UwLTUwNGMzZGUwY2EzMg==",
+   "exchanged": true
+  },
+  {
+   "pnr": "SIYRAE",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:01:35.749Z",
+   "voided": false,
+   "case": "79583_TC-RESHOP-POS-11",
+   "bookCid": "075ad98c-9a8c-4e06-b8b2-91a91fa185db",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SIYRAE&k7dUUEM2MDUxNTE2MDY5OUQxNDEyMjAyNsDZJDc2ZTIwYjA4LTU2MzctNDQzNC1hODY2LTEzMTkwZmUwMmJkYg==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Positive",
+   "name": "Exchange HTTP 200",
+   "verdict": "PASS",
+   "detail": "HTTP 200 null-722137052475(Booked)",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "new ticket numbers issued (different from the original)",
+   "verdict": "PASS",
+   "detail": "before 722137052592 / exchange 722137052475",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve shows the new itinerary",
+   "verdict": "PASS",
+   "detail": "HTTP 200; want DXB-BAH 2027-01-20; have DXB-BAH 2027-01-20",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve lists the tickets returned by Exchange",
+   "verdict": "PASS",
+   "detail": "retrieve 722137052475 / exchange 722137052475",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Positive",
+   "name": "Exchange HTTP 200",
+   "verdict": "PASS",
+   "detail": "HTTP 200 null-722137052484(Booked)",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "new ticket numbers issued (different from the original)",
+   "verdict": "PASS",
+   "detail": "before 722137052477 / exchange 722137052484",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve shows the new itinerary",
+   "verdict": "PASS",
+   "detail": "HTTP 200; want DXB-CAI 2027-01-20; have DXB-CAI 2027-01-20",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve lists the tickets returned by Exchange",
+   "verdict": "PASS",
+   "detail": "retrieve 722137052484 / exchange 722137052484",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "A_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "20ef44a9-ed15-4089-b42f-1fba6403621f",
+   "file": "01_A_Search_req_res.json",
+   "at": "2026-12-14T11:58:30.854Z",
+   "ms": 2233,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "A_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "9006c5f3-b339-4f2c-abfd-03cc8f510eb0",
+   "file": "02_A_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:58:33.193Z",
+   "ms": 5200,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "A_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "409faf79-dcde-42aa-9681-ae8999728737",
+   "file": "03_A_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:58:38.398Z",
+   "ms": 157,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "A_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "2e7bd53f-8708-4a8f-bb6d-f47436a1a3d8",
+   "file": "04_A_Book_req_res.json",
+   "at": "2026-12-14T11:58:38.569Z",
+   "ms": 43673,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "A_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "3f44a328-aeea-4c9f-acec-ef0190878ebc",
+   "file": "05_A_Retrieve_req_res.json",
+   "at": "2026-12-14T11:59:22.250Z",
+   "ms": 8916,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "12c9fe05-20a7-45a7-ba8b-932e74242ff0",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T11:59:31.173Z",
+   "ms": 9825,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "A_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a6711a2f-bd2c-480b-9e87-8b72226bcce8",
+   "file": "07_A_Reshop_req_res.json",
+   "at": "2026-12-14T11:59:41.006Z",
+   "ms": 9762,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "A_Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "19790cea-00e6-467c-90a7-f8b82722f4b1",
+   "file": "08_A_Reprice_req_res.json",
+   "at": "2026-12-14T11:59:50.780Z",
+   "ms": 8374,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "A_Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "d322910f-fbd7-4f2b-b1c6-f7dd5341c9ce",
+   "file": "09_A_Exchange_req_res.json",
+   "at": "2026-12-14T11:59:59.162Z",
+   "ms": 36399,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "f055161d-3281-41a1-ace2-4b757e0846d2",
+   "file": "10_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-14T12:00:35.568Z",
+   "ms": 10928,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "B_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "066a9f2d-dda0-4125-8a2e-406e1c8fb1dd",
+   "file": "11_B_Search_req_res.json",
+   "at": "2026-12-14T12:00:46.502Z",
+   "ms": 1486,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "B_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "979b71a5-b9e2-406a-a44e-3874b48c4ebc",
+   "file": "12_B_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:00:48.035Z",
+   "ms": 5068,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "B_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "96957dd0-1365-43bc-aeec-215c1b91a93f",
+   "file": "13_B_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:00:53.107Z",
+   "ms": 164,
+   "raw": false
+  },
+  {
+   "n": 14,
+   "step": "B_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "075ad98c-9a8c-4e06-b8b2-91a91fa185db",
+   "file": "14_B_Book_req_res.json",
+   "at": "2026-12-14T12:00:53.279Z",
+   "ms": 42464,
+   "raw": false
+  },
+  {
+   "n": 15,
+   "step": "B_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "90275232-a258-4d93-b6cf-4d5a8ae8c2b3",
+   "file": "15_B_Retrieve_req_res.json",
+   "at": "2026-12-14T12:01:35.751Z",
+   "ms": 10487,
+   "raw": false
+  },
+  {
+   "n": 16,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "324a3ed8-51c0-41bb-8ce1-c93b2b05a30c",
+   "file": "16_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T12:01:46.243Z",
+   "ms": 9725,
+   "raw": false
+  },
+  {
+   "n": 17,
+   "step": "B_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "9772090f-f35f-4c11-b84b-ac7008d85672",
+   "file": "17_B_Reshop_req_res.json",
+   "at": "2026-12-14T12:01:55.976Z",
+   "ms": 13726,
+   "raw": false
+  },
+  {
+   "n": 18,
+   "step": "B_Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "8c525942-d379-4502-8ab9-30e6492245dd",
+   "file": "18_B_Reprice_req_res.json",
+   "at": "2026-12-14T12:02:09.747Z",
+   "ms": 9063,
+   "raw": false
+  },
+  {
+   "n": 19,
+   "step": "B_Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "2d1f5cc1-e3bb-43a1-a0d1-ce34eadf1aba",
+   "file": "19_B_Exchange_req_res.json",
+   "at": "2026-12-14T12:02:18.815Z",
+   "ms": 34267,
+   "raw": false
+  },
+  {
+   "n": 20,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d4e7efda-353f-47aa-b08b-2119faffcbce",
+   "file": "20_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-14T12:02:53.099Z",
+   "ms": 9938,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "A_offer 1290 AED ECONOMY S ECONOMY SMART canBeHeld true: GF513 DXB-BAH 2027-01-13T23:35:00 | GF79 BAH-CAI 2027-01-14T01:05:00",
+  "A_PNR SJBXSH / gdsPNR \"\" (Book, UAE); tickets GF-722137052592(Booked)",
+  "B_offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "B_PNR SIYRAE / gdsPNR \"\" (Book, UAE); tickets GF-722137052477(Booked)",
+  "cleanup SJBXSH: Void n/a cid - ; Retrieve after: HTTP 200; STILL ACTIVE",
+  "cleanup SIYRAE: first Void 409 (cid e7a0a01c-2cf9-46fd-bb60-e7f8820debd4), retry after 20 s 409 (cid 8c43a01a-d3e7-4c1e-9e0b-5e3945450b4c)",
+  "cleanup SIYRAE: Void 409 cid 8c43a01a-d3e7-4c1e-9e0b-5e3945450b4c ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

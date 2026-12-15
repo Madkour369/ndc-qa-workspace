@@ -1,0 +1,204 @@
+{
+ "id": "79597_TC-EXCHANGE-NEG-07",
+ "title": "TC-EXCHANGE-NEG-07 - Two different repriced offers exchanged at the same time on one PNR give one reissue only",
+ "phase": "9_individual_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-EXCHANGE-NEG-07"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "INCONCLUSIVE",
+ "summary": "INCONCLUSIVE (graded FAIL by the runner): neither parallel Exchange succeeded (offer 1: 409 540 \"fare has changed\"; offer 2: 409 \"Another exchange of this booking is in progress\"). Offer 1 was repriced before offer 2, so the supplier may have superseded it; the in-progress lock behaved as expected. Not logged as a defect. Same outcome on the first attempt (OYHYAR, _tc_superseded/). Parallel Exchange of the same repriced offer is covered by 79630 / 79446.",
+ "pnrs": [
+  {
+   "pnr": "OYMNYR",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:21:28.688Z",
+   "voided": true,
+   "case": "79597_TC-EXCHANGE-NEG-07",
+   "bookCid": "cd0d4aa9-3549-4e22-8714-0bdd99d44f4b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYMNYR&k7dUUEM2MDUxNTE2MDc1M0QxNDEyMjAyNsDZJDRkMWIzNTQ0LTFkODUtNGFjOC1iOWYwLWE1NzM0MjIyNTM0Zg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Negative",
+   "name": "exactly one Exchange succeeded and the booking has one ticket set",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 540: The fare for your selected flight has changed. Please reshop again to view the latest prices. / HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: Another exchange of this booking is in progress. Retrieve the booking before trying again.; retrieve GF-722137052737(Booked)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b61a8725-35a0-44ef-8ebc-5851452d22f4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:20:37.935Z",
+   "ms": 3954,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "8900a241-0c13-4733-a497-fa25bfde5cab",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:20:41.906Z",
+   "ms": 5108,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "2628822a-4210-4999-af6b-d7c5a87c7a6e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:20:47.019Z",
+   "ms": 200,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "cd0d4aa9-3549-4e22-8714-0bdd99d44f4b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:20:47.224Z",
+   "ms": 41461,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "91fe3506-6a6d-47ef-a57f-8f05cf814dcd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:21:28.689Z",
+   "ms": 9382,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_Before",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "058fcb95-a0d9-4a16-ad34-bf354ba918e3",
+   "file": "06_Retrieve_Before_req_res.json",
+   "at": "2026-12-14T12:21:38.078Z",
+   "ms": 10099,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "bb0940ff-70c2-4cd2-89a9-48f7f08e03aa",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T12:21:48.180Z",
+   "ms": 11285,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Offer1",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "49c8c510-5851-4f27-bd4a-086065541f44",
+   "file": "08_Reprice_Offer1_req_res.json",
+   "at": "2026-12-14T12:21:59.483Z",
+   "ms": 9010,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice_Offer2",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "1617d597-5d28-4dcc-8417-91a96a8ec707",
+   "file": "09_Reprice_Offer2_req_res.json",
+   "at": "2026-12-14T12:22:08.497Z",
+   "ms": 8686,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Exchange_Offer1_parallel",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "e5a84924-d267-437c-bfd3-bf314a135faa",
+   "file": "10_Exchange_Offer1_parallel_req_res.json",
+   "at": "2026-12-14T12:22:17.186Z",
+   "ms": 11481,
+   "raw": true
+  },
+  {
+   "n": 11,
+   "step": "Exchange_Offer2_parallel",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "19e8986e-2083-499a-8c6d-fd82d59f96cd",
+   "file": "11_Exchange_Offer2_parallel_req_res.json",
+   "at": "2026-12-14T12:22:17.186Z",
+   "ms": 592,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "dbf82b63-9b69-4904-8f80-bdf9b1efe67f",
+   "file": "12_Retrieve_After_req_res.json",
+   "at": "2026-12-14T12:22:28.671Z",
+   "ms": 8612,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYMNYR / gdsPNR \"\" (Book, UAE); tickets GF-722137052737(Booked)",
+  "cleanup OYMNYR: Void 200 cid 505b8732-b76a-4cd0-af2a-bf034ef97a4b [\"722137052737:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "Regraded 2026-12-14 after review: INCONCLUSIVE (graded FAIL by the runner): neither parallel Exchange succeeded (offer 1: 409 540 \"fare has changed\"; offer 2: 409 \"Another exchange of this booking is in progress\"). Offer 1 was repriced before offer 2, so the supplier may have superseded it; the in-progress lock behaved as expected. Not logged as a defect. Same outcome on the first attempt (OYHYAR, _tc_superseded/). Parallel Exchange of the same repriced offer is covered by 79630 / 79446."
+ ],
+ "verdictOriginal": "FAIL"
+}

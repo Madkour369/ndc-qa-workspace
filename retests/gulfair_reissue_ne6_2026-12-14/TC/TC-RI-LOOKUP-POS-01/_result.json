@@ -1,0 +1,52 @@
+{
+ "id": "TC-RI-LOOKUP-POS-01",
+ "title": "TC-RI-LOOKUP-POS-01 - Reissue Lookup by Reissue PNR (V2 has no Lookup route: verified)",
+ "phase": "9_individual_csv",
+ "category": "Positive",
+ "csv": [
+  "TC-RI-LOOKUP-POS-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "N/A (verified)",
+ "summary": "POST 404 / GET 404: no Reissue Lookup route in V2, the reissued booking is read with V2 Retrieve",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Lookup",
+   "category": "Positive",
+   "name": "Lookup route exists",
+   "verdict": "INFO",
+   "detail": "POST HTTP 404  / GET HTTP 404 ",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "V2_Reissue_Lookup",
+   "endpoint": "POST api/v2/Reissue/Lookup",
+   "ep": "Lookup",
+   "status": 404,
+   "cid": "44a535d7-fc30-4fa0-b4d6-883233bd45dc",
+   "file": "01_V2_Reissue_Lookup_req_res.json",
+   "at": "2026-12-14T12:07:08.929Z",
+   "ms": 126,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "V2_Reissue_Lookup_GET",
+   "endpoint": "GET api/v2/Reissue/Lookup?pnr=ZQX9KP",
+   "ep": "Lookup?pnr=ZQX9KP",
+   "status": 404,
+   "cid": "b0065e4e-1d44-431d-8bb4-0eee1ffdd00c",
+   "file": "02_V2_Reissue_Lookup_GET_req_res.json",
+   "at": "2026-12-14T12:07:09.059Z",
+   "ms": 520,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

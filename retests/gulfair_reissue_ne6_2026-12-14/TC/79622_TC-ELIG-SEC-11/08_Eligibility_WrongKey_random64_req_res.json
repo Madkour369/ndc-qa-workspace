@@ -1,0 +1,42 @@
+{
+  "step": 8,
+  "endpoint": "POST api/v2/Reissue/Eligibility",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Eligibility",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T12:04:42.872Z",
+  "durationMs": 133,
+  "correlationId": "75a70ba9-5c0a-40d8-903c-e42439485c70",
+  "responseCorrelationId": "75a70ba9-5c0a-40d8-903c-e42439485c70",
+  "httpStatus": 401,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "75a70ba9-5c0a-40d8-903c-e42439485c70",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OYUMCF",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>"
+    }
+  },
+  "response": {
+    "Status": 401,
+    "TransactionId": "75a70ba9-5c0a-40d8-903c-e42439485c70",
+    "ErrorCode": "AuthenticationError",
+    "ErrorMessage": "Authentication error. Please check your credentials.",
+    "Context": [
+      {
+        "Name": "Authentication error. Please check your credentials.",
+        "Value": "Invalid authorization header"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

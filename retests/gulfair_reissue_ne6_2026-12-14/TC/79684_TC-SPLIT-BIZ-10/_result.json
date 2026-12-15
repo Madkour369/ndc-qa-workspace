@@ -1,0 +1,163 @@
+{
+ "id": "79684_TC-SPLIT-BIZ-10",
+ "title": "TC-SPLIT-BIZ-10 - The split quote on a three-passenger booking is the selected passenger's item only",
+ "phase": "9_pending_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-SPLIT-BIZ-10"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx3",
+ "pnrs": [
+  {
+   "pnr": "SBOIHE",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 3
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:42:11.221Z",
+   "voided": true,
+   "case": "79684_TC-SPLIT-BIZ-10",
+   "bookCid": "fba50c23-ec7b-49e5-87a9-1566260488fd",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SBOIHE&k7dUUEM2MDUxNTE2MDg2N0QxNDEyMjAyNsDZJDdmMmQ4NzZhLTg4NTUtNGRhZS04ZGVjLTA3Yzc0M2Q3NGMzYQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx3",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx3",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b7e6ff66-07d4-4eca-bb21-39dbf1fc2cca",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:41:01.903Z",
+   "ms": 2746,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "964512be-af83-4d1e-9a3d-efd694ad5847",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:41:04.664Z",
+   "ms": 5766,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "41495b08-5472-4e12-bda4-f3a514d64a38",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:41:10.435Z",
+   "ms": 227,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "fba50c23-ec7b-49e5-87a9-1566260488fd",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:41:10.664Z",
+   "ms": 60553,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "f7d4fb76-3958-4a81-8370-abe75180a0f4",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:42:11.221Z",
+   "ms": 15030,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "340bfa4f-8e7e-46a4-87e9-a6ba3bbd75e0",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:42:26.255Z",
+   "ms": 14705,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "cc0135ad-bfd8-4a3f-8a3d-b1b43b4c48ff",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:42:40.972Z",
+   "ms": 14564,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "5ec236d3-f38d-4dc9-96ef-1e13aba7d2f3",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T13:42:55.548Z",
+   "ms": 9928,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2760 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SBOIHE / gdsPNR \"\" (Book, UAE); tickets GF-722137053112(Booked), GF-722137053113(Booked), GF-722137053114(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"},{\"id\":\"PAX3\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX3\"]}]",
+  "cleanup SBOIHE: Void 200 cid 441fdc99-1e88-4d46-80d6-0becf8ff83ec [\"722137053112:Voided\",\"722137053113:Voided\",\"722137053114:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

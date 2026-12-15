@@ -1,0 +1,57 @@
+{
+  "step": 11,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T11:24:19.286Z",
+  "durationMs": 3200,
+  "correlationId": "5b279f9d-fe12-486c-a5c6-ad53d856ee8b",
+  "responseCorrelationId": "5b279f9d-fe12-486c-a5c6-ad53d856ee8b",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "5b279f9d-fe12-486c-a5c6-ad53d856ee8b",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OYMARD",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "5b279f9d-fe12-486c-a5c6-ad53d856ee8b",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "403",
+        "Value": "Requested PNR/OrderID does not match with the BookingID"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderRetrieveRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderRetrieveRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <EchoTokenText>649ff6f9-95a2-40ae-9663-11e8d706de97</EchoTokenText>\n        <Timestamp>2026-12-14T11:24:18.3350041Z</Timestamp>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <OrderFilterCriteria>\n          <BookingRefFilterCriteria>\n            <BookingID><masked-bookingToken></BookingID>\n            <TypeCode>TPC</TypeCode>\n          </BookingRefFilterCriteria>\n          <Order>\n            <OrderID>OYMARD</OrderID>\n            <OwnerCode>GF</OwnerCode>\n          </Order>\n        </OrderFilterCriteria>\n      </Request>\n    </IATA_OrderRetrieveRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns3:IATA_OrderViewRS xmlns:ns2=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCreateRQ\" xmlns:ns3=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderViewRS\" xmlns:ns4=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderRetrieveRQ\" xmlns:ns5=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_AirDocIssueRQ\" xmlns:ns6=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRQ\" xmlns:ns7=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRS\" xmlns:ns8=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderChangeRQ\" xmlns:ns9=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderChangeNotifRQ\" xmlns:ns10=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_Acknowledgement\" xmlns:ns11=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\" xmlns:ns12=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRS\" xmlns:ns13=\"http://tpconnects.com/security/header\"><ns3:Error><ns3:Error><ns3:Code>403</ns3:Code><ns3:DescText>Requested PNR/OrderID does not match with the BookingID</ns3:DescText><ns3:ErrorID>Requested PNR/OrderID does not match with the BookingID</ns3:ErrorID></ns3:Error></ns3:Error><ns3:PayloadAttributes><ns3:EchoTokenText>649ff6f9-95a2-40ae-9663-11e8d706de97</ns3:EchoTokenText><ns3:Timestamp>2026-12-14T11:24:21.259Z</ns3:Timestamp><ns3:VersionNumber>18.2</ns3:VersionNumber></ns3:PayloadAttributes></ns3:IATA_OrderViewRS></soap:Body></soap:Envelope>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

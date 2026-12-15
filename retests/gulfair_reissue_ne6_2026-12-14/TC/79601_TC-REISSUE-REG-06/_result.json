@@ -1,0 +1,121 @@
+{
+ "id": "79601_TC-REISSUE-REG-06",
+ "title": "TC-REISSUE-REG-06 - V1 Retrieve of a booking reissued in V2 shows the new itinerary and tickets",
+ "phase": "9_individual_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-REISSUE-REG-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "V1 Retrieve not usable on this host for a V2 Gulf Air booking (HTTP 404 ); no reissue made",
+ "pnrs": [
+  {
+   "pnr": "OOGLAI",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:06:17.558Z",
+   "voided": true,
+   "case": "79601_TC-REISSUE-REG-06",
+   "bookCid": "867f8155-0900-4069-a2f1-b180c16928fd",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OOGLAI&k7dUUEM2MDUxNTE2MDcyMkQxNDEyMjAyNsDZJDVhZTQ0M2ZjLWRiMmEtNGJhNy04MDIxLWQ1NWYwYTg2MTljZg=="
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a1e34121-96dc-40e8-95eb-d5f972af27f9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:05:30.737Z",
+   "ms": 1242,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "3af82e68-352b-4426-8dc3-3d970d7348e6",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:05:32.058Z",
+   "ms": 5048,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "d7c60fe7-43c2-49e0-b645-85b31675c1b2",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:05:37.111Z",
+   "ms": 192,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "867f8155-0900-4069-a2f1-b180c16928fd",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:05:37.316Z",
+   "ms": 40237,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "902ac5a4-1698-476b-8c14-0610a9f71b14",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:06:17.559Z",
+   "ms": 11018,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "V1_Retrieve_BeforeReissue",
+   "endpoint": "POST api/v1/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 404,
+   "cid": "b0c912b2-ea6e-4dbb-95b7-508b3cee4dd2",
+   "file": "06_V1_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T12:06:28.587Z",
+   "ms": 121,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OOGLAI / gdsPNR \"\" (Book, UAE); tickets GF-722137052606(Booked)",
+  "cleanup OOGLAI: Void 200 cid c6ee297d-4161-4a76-8f22-e284e93b2cf5 [\"722137052606:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

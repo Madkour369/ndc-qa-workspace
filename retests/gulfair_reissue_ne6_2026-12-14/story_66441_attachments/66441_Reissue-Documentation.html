@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmanAirV17 Re-issue</title>
+<meta name="description" content="How Oman Air (WY, NDC 17.2 via Accelya) handles re-issue / ticket exchange, and how to run it from OmanAirV17-V2.postman_collection.json folders 14–18.">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f6f7f9; --surface-2: #eef0f4; --text: #1c2330; --muted: #5b6475; --border: #dde1e8;
+  --accent: #0b5cad; --accent-soft: #e6f0fb; --code-bg: #f3f5f8;
+  --ok: #17734a; --ok-soft: #e5f4ec; --warn: #9a5b00; --warn-soft: #fdf3e2; --bad: #b42318; --bad-soft: #fdecea;
+  --info: #0b5cad; --info-soft: #e6f0fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a2029; --surface-2: #222a35; --text: #e4e8ef; --muted: #9aa4b5; --border: #2e3744;
+    --accent: #6eaef5; --accent-soft: #1b2a3d; --code-bg: #161b23;
+    --ok: #5fcf96; --ok-soft: #16291f; --warn: #f0b45a; --warn-soft: #2d2415; --bad: #f2867c; --bad-soft: #301b19;
+    --info: #6eaef5; --info-soft: #1b2a3d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a2029; --surface-2: #222a35; --text: #e4e8ef; --muted: #9aa4b5; --border: #2e3744;
+  --accent: #6eaef5; --accent-soft: #1b2a3d; --code-bg: #161b23;
+  --ok: #5fcf96; --ok-soft: #16291f; --warn: #f0b45a; --warn-soft: #2d2415; --bad: #f2867c; --bad-soft: #301b19;
+  --info: #6eaef5; --info-soft: #1b2a3d;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+nav.toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 28px 18px 28px 22px; border-right: 1px solid var(--border); font-size: 13.5px; }
+nav.toc .brand { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+nav.toc .sub { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+nav.toc li { margin: 2px 0; }
+nav.toc a { display: block; padding: 4px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav.toc a:hover { background: var(--surface-2); }
+nav.toc ol ol { padding-left: 12px; }
+nav.toc ol ol a { color: var(--muted); font-size: 12.5px; }
+main { padding: 32px 40px 80px; min-width: 0; }
+header.hero { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 8px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 21px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 17px; margin: 28px 0 8px; }
+h4 { font-size: 15px; margin: 20px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.meta { color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.88em; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 12.5px/1.5 Consolas, "SFMono-Regular", Menlo, monospace; }
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.tbl { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+.note { border-left: 4px solid var(--info); background: var(--info-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.note.warn { border-color: var(--warn); background: var(--warn-soft); }
+.note.bad { border-color: var(--bad); background: var(--bad-soft); }
+.note.ok { border-color: var(--ok); background: var(--ok-soft); }
+.note strong:first-child { display: block; margin-bottom: 2px; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.b-ok { color: var(--ok); background: var(--ok-soft); }
+.b-warn { color: var(--warn); background: var(--warn-soft); }
+.b-bad { color: var(--bad); background: var(--bad-soft); }
+.b-info { color: var(--info); background: var(--info-soft); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.card .k { font-size: 12px; color: var(--muted); }
+.card .v { font-weight: 600; margin-top: 2px; }
+.flow { display: flex; flex-direction: column; gap: 0; margin: 18px 0; }
+.step { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: start; }
+.step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.step .body { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.step .body .t { font-weight: 600; }
+.step .body .d { color: var(--muted); font-size: 13px; }
+.arrow { margin-left: 19px; width: 2px; height: 18px; background: var(--border); }
+.step.opt .n { background: var(--surface-2); color: var(--text); border: 2px dashed var(--muted); }
+.step.gate .n { background: var(--warn); }
+details { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; background: var(--surface); }
+details > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 13.5px; }
+details > pre { margin: 0 10px 10px; }
+.svgwrap { overflow-x: auto; margin: 14px 0; }
+.svgwrap svg { min-width: 680px; width: 100%; height: auto; }
+.svgwrap text { font: 12px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: var(--text); }
+.svgwrap .box { fill: var(--surface); stroke: var(--border); }
+.svgwrap .box.acc { fill: var(--accent-soft); stroke: var(--accent); }
+.svgwrap .box.gate { fill: var(--warn-soft); stroke: var(--warn); }
+.svgwrap .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.svgwrap .lbl { fill: var(--muted); font-size: 11px; }
+.themebtn { float: right; font-size: 12px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 16px; }
+  main { padding: 20px 16px 60px; }
+  h1 { font-size: 23px; }
+}
+@media print { nav.toc, .themebtn { display: none; } .layout { display: block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents">
+  <div class="brand">OmanAirV17 Re-issue</div>
+  <div class="sub">Ticket exchange · folders 14–18</div>
+  <ol>
+    <li><a href="#overview">1. Overview</a></li>
+    <li><a href="#workflow">2. Workflow</a>
+      <ol>
+        <li><a href="#wf-diagram">Diagram</a></li>
+        <li><a href="#wf-steps">Step by step</a></li>
+      </ol>
+    </li>
+    <li><a href="#endpoints">3. Endpoints and headers</a></li>
+    <li><a href="#requests">4. Requests in detail</a>
+      <ol>
+        <li><a href="#r-retrieve">OrderRetrieveRQ</a></li>
+        <li><a href="#r-shop">AirShoppingRQ</a></li>
+        <li><a href="#r-reshop">OrderReshopRQ</a></li>
+        <li><a href="#r-reshop-od">OrderReshopRQ by OD</a></li>
+        <li><a href="#r-change">OrderChangeRQ (commit)</a></li>
+        <li><a href="#r-pay">OrderChangeRQ (pay balance)</a></li>
+        <li><a href="#r-rt">Round-trip setup</a></li>
+      </ol>
+    </li>
+    <li><a href="#deps">5. Dependencies between requests</a></li>
+    <li><a href="#auth">6. Authentication and variables</a></li>
+    <li><a href="#postman">7. Running it in Postman</a></li>
+    <li><a href="#responses">8. Responses and key fields</a></li>
+    <li><a href="#rules">9. Business rules</a></li>
+    <li><a href="#errors">10. Errors and limitations</a></li>
+    <li><a href="#support">11. Supported scenarios</a></li>
+    <li><a href="#diff">12. Differences from the reference collection</a></li>
+    <li><a href="#sources">13. Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <button class="themebtn" type="button" id="themebtn" aria-label="Toggle colour theme">Theme</button>
+  <h1>OmanAirV17 re-issue (ticket exchange)</h1>
+  <div class="meta">How Oman Air (WY) handles voluntary re-issue through Accelya NDC 17.2, and how to run it from <code>OmanAirV17-V2.postman_collection.json</code>. Behaviour proven live on Accelya WY UAT on 2026-11-18.</div>
+  <div class="chips">
+    <span class="chip">Airline-direct: WY only</span>
+    <span class="chip">NDC 17.2 over SOAP</span>
+    <span class="chip">Staging: <code>https://api.accelya.io/wy/uat/oc</code></span>
+    <span class="chip">Point of sale tested: EGY</span>
+    <span class="chip">Cash payment only</span>
+  </div>
+</header>
+
+<div class="note warn"><strong>Not in the C# code</strong>Folders 14–18 are not reproduced from <code>NDC.Integrations.Infrastructure</code>, which has no Oman re-issue implementation. Everything here comes from the merged Postman collection and from live staging calls. The supplier's own documentation (Farelogix partner Zendesk) returned HTTP 403, so no rule below is taken from supplier docs.</div>
+
+<!-- ============================================================ -->
+<h2 id="overview">1. Overview</h2>
+<p>Oman Air supports <strong>voluntary exchange of a ticketed order</strong>: the passenger keeps the same order (<code>OrderID</code>) and moves to a different flight, date, route or cabin. The airline prices the change, the agency pays the amount due in cash, and Oman issues a new ticket that replaces the old one.</p>
+
+<div class="cards">
+  <div class="card"><div class="k">Verdict</div><div class="v"><span class="badge b-ok">Supported</span> with conditions</div></div>
+  <div class="card"><div class="k">Calls used</div><div class="v">OrderRetrieve · AirShopping · OrderReshop · OrderChange</div></div>
+  <div class="card"><div class="k">Separate reprice call</div><div class="v">None: the reshop quote is binding</div></div>
+  <div class="card"><div class="k">Quote validity</div><div class="v">About 15 min (supplier clock)</div></div>
+</div>
+
+<h3>What works</h3>
+<ul>
+  <li>One-way date change, later or earlier date, other month.</li>
+  <li>Change of flight, route (e.g. CAI→MCT to CAI→DXB) and cabin (economy to business).</li>
+  <li>Round trip, changing one leg only (the other leg is kept).</li>
+  <li>Multi-passenger orders (adults, child, infant) when <strong>all passengers</strong> change together.</li>
+  <li>Repeated exchanges on an already re-issued ticket.</li>
+  <li>Exchange of a ticket issued the same day.</li>
+  <li>A 0-due exchange committed with a payment of 0.</li>
+</ul>
+
+<h3>Conditions you must respect</h3>
+<ul>
+  <li>Pay <strong>Σ <code>ReshopDue/ByPassenger</code> × passengers</strong>, in minor units.</li>
+  <li>Send <strong>no <code>Payment/OrderItemID</code></strong> with the commit.</li>
+  <li>Seats, bags and lounge bought before the exchange are <strong>voided</strong> by it.</li>
+  <li>Commit before <code>OfferExpiration</code>, and not within 2–3 minutes of a ticket or EMD issuance.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="workflow">2. Workflow</h2>
+<p>Oman has no dedicated eligibility or reprice call. The four generic re-issue operations map onto its NDC messages like this:</p>
+<div class="tbl"><table>
+  <tr><th>Generic operation</th><th>Oman call</th><th>Collection request</th></tr>
+  <tr><td>Eligibility</td><td>OrderRetrieveRQ</td><td><code>14/01</code>, <code>15/01</code></td></tr>
+  <tr><td>Find the new flight</td><td>AirShoppingRQ</td><td><code>14/02</code> (skipped by the OD path)</td></tr>
+  <tr><td>Reshop + reprice</td><td>OrderReshopRQ (one binding quote)</td><td><code>14/03</code> or <code>15/02</code></td></tr>
+  <tr><td>Exchange (accept + pay)</td><td>OrderChangeRQ</td><td><code>16/01</code></td></tr>
+  <tr><td>Check the result</td><td>OrderRetrieveRQ</td><td><code>16/02</code></td></tr>
+</table></div>
+
+<h3 id="wf-diagram">Diagram</h3>
+<div class="svgwrap" role="img" aria-label="Re-issue flow: booking, then quote path A (retrieve, air shopping, reshop) or path B (retrieve, reshop by origin destination), then the gated commit and retrieve">
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+  <rect class="box" x="20" y="160" width="150" height="60" rx="8"/>
+  <text x="95" y="185" text-anchor="middle" font-weight="600">05 - Book</text>
+  <text x="95" y="203" text-anchor="middle" class="lbl">ticketed order: pnr, gdsPnr</text>
+
+  <text x="230" y="40" class="lbl">Path A: 14 - ReissueQuote (one chosen flight)</text>
+  <rect class="box" x="220" y="52" width="140" height="56" rx="8"/><text x="290" y="76" text-anchor="middle" font-weight="600">14/01 Retrieve</text><text x="290" y="94" text-anchor="middle" class="lbl">OrderRetrieveRQ</text>
+  <rect class="box" x="400" y="52" width="150" height="56" rx="8"/><text x="475" y="76" text-anchor="middle" font-weight="600">14/02 Shop</text><text x="475" y="94" text-anchor="middle" class="lbl">AirShoppingRQ (new flight)</text>
+  <rect class="box acc" x="590" y="52" width="150" height="56" rx="8"/><text x="665" y="76" text-anchor="middle" font-weight="600">14/03 Reshop</text><text x="665" y="94" text-anchor="middle" class="lbl">OrderReshopRQ FlightSpecific</text>
+
+  <text x="230" y="282" class="lbl">Path B: 15 - ReissueQuoteByOD (all options)</text>
+  <rect class="box" x="220" y="294" width="140" height="56" rx="8"/><text x="290" y="318" text-anchor="middle" font-weight="600">15/01 Retrieve</text><text x="290" y="336" text-anchor="middle" class="lbl">OrderRetrieveRQ</text>
+  <rect class="box acc" x="590" y="294" width="150" height="56" rx="8"/><text x="665" y="318" text-anchor="middle" font-weight="600">15/02 Reshop</text><text x="665" y="336" text-anchor="middle" class="lbl">OrderReshopRQ by OD</text>
+
+  <rect class="box gate" x="760" y="150" width="125" height="50" rx="8"/><text x="822" y="172" text-anchor="middle" font-weight="600">16/01 Commit</text><text x="822" y="189" text-anchor="middle" class="lbl">confirmReissue=true</text>
+  <rect class="box" x="760" y="214" width="125" height="44" rx="8"/><text x="822" y="241" text-anchor="middle" font-weight="600">16/02 Retrieve</text>
+
+  <path class="ln" d="M170 180 C195 180 195 80 220 80" marker-end="url(#ah)"/>
+  <path class="ln" d="M170 200 C195 200 195 322 220 322" marker-end="url(#ah)"/>
+  <path class="ln" d="M360 80 L400 80" marker-end="url(#ah)"/>
+  <path class="ln" d="M550 80 L590 80" marker-end="url(#ah)"/>
+  <path class="ln" d="M360 322 L590 322" marker-end="url(#ah)"/>
+  <text x="475" y="315" text-anchor="middle" class="lbl">no AirShopping, no DataLists</text>
+  <path class="ln" d="M740 80 C760 80 790 110 815 148" marker-end="url(#ah)"/>
+  <path class="ln" d="M740 322 C770 322 800 250 812 202" marker-end="url(#ah)"/>
+  <path class="ln" d="M822 200 L822 212" marker-end="url(#ah)"/>
+  <text x="665" y="132" text-anchor="middle" class="lbl">reissueReshopOfferId, ResponseId,</text>
+  <text x="665" y="146" text-anchor="middle" class="lbl">AddItems, AmountDue (≈15 min)</text>
+</svg>
+</div>
+<p class="meta">Optional: <code>17 - ReissuePayBalance</code> pays an amount left unpaid. <code>18 - RoundTripSetup (optional)</code> replaces 01 → 02 before <code>05 - Book</code> when the original booking must be a real round trip.</p>
+
+<h3 id="wf-steps">Step by step</h3>
+<div class="flow">
+  <div class="step"><div class="n">0</div><div class="body"><div class="t">Have a ticketed order</div><div class="d"><code>01 - Search</code> → <code>02 - FareConfirm</code> → <code>05 - Book</code> (or <code>08 - BookAfterHold</code>). This sets <code>pnr</code> and <code>gdsPnr</code>. For a round trip, use <code>18 - RoundTripSetup (optional)</code> instead of 01 → 02.</div></div></div>
+  <div class="arrow"></div>
+  <div class="step"><div class="n">1</div><div class="body"><div class="t">Point the search variables at the NEW flight</div><div class="d">Set <code>origin</code>, <code>destination</code>, <code>departureDate</code> (and optionally <code>reissueRbd</code>, <code>reissueFareBasis</code>, <code>reissueFlightNo</code>). Round trip: set <code>reissueChangeFrom</code> / <code>reissueChangeTo</code> to the leg being changed.</div></div></div>
+  <div class="arrow"></div>
+  <div class="step"><div class="n">2</div><div class="body"><div class="t">Retrieve the order: 14/01 or 15/01</div><div class="d">Stores <code>orderId</code>, <code>orderItemIdsJson</code>, <code>ticketNumbers</code> and <code>reissueOrderServicesJson</code> (every order item with its services and leg).</div></div></div>
+  <div class="arrow"></div>
+  <div class="step"><div class="n">3</div><div class="body"><div class="t">Shop the replacement flight: 14/02 (path A only)</div><div class="d">AirShoppingRQ for the new route/date with the same passenger mix. Builds <code>reissueFlightSpecificXml</code> and <code>reissueDataListsXml</code> (segments with <code>ClassOfService/Code</code> = the offer's RBD).</div></div></div>
+  <div class="arrow"></div>
+  <div class="step"><div class="n">4</div><div class="body"><div class="t">Get the binding quote: 14/03 or 15/02</div><div class="d">OrderReshopRQ with <code>AutoExchRequestInd="true"</code>, the new flight in <code>Add</code> and the old item(s) in <code>Delete</code>. Stores the offer to accept and <code>reissueAmountDue</code>. Check the amount before continuing.</div></div></div>
+  <div class="arrow"></div>
+  <div class="step gate"><div class="n">5</div><div class="body"><div class="t">Commit: 16/01 (gated)</div><div class="d">Set <code>confirmReissue=true</code>. One OrderChangeRQ with AcceptOffer + a cash payment of the amount due, without <code>Payment/OrderItemID</code>. Must run before <code>OfferExpiration</code>.</div></div></div>
+  <div class="arrow"></div>
+  <div class="step"><div class="n">6</div><div class="body"><div class="t">Verify: 16/02</div><div class="d">Old ticket coupons are <code>E</code> (exchanged), the new ticket's coupons are <code>OPE</code>, and <code>Payments</code> has a new entry.</div></div></div>
+  <div class="arrow"></div>
+  <div class="step opt"><div class="n">7</div><div class="body"><div class="t">Optional: 17 - ReissuePayBalance</div><div class="d">Payment-only OrderChangeRQ for an exchange accepted without payment, or for seat/bag EMDs that were left unpaid at booking.</div></div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="endpoints">3. Endpoints and headers</h2>
+<p>All calls go to the same URL. The operation is selected by the <code>SOAPAction</code> header and the root element in the SOAP body.</p>
+<div class="tbl"><table>
+  <tr><th>Operation</th><th>Method</th><th>URL</th><th>SOAPAction</th><th>Used by</th></tr>
+  <tr><td>Retrieve order</td><td>POST</td><td><code>{{baseUrl}}</code></td><td><code>OrderRetrieveRQ</code></td><td>14/01, 15/01, 16/02</td></tr>
+  <tr><td>Shop replacement flight</td><td>POST</td><td><code>{{baseUrl}}</code></td><td><code>AirShoppingRQ</code></td><td>14/02, 18/01</td></tr>
+  <tr><td>Exchange quote</td><td>POST</td><td><code>{{baseUrl}}</code></td><td><code>OrderReshopRQ</code></td><td>14/03, 15/02</td></tr>
+  <tr><td>Accept + pay / pay only</td><td>POST</td><td><code>{{baseUrl}}</code></td><td><code>OrderChangeRQ</code></td><td>16/01, 17/01</td></tr>
+  <tr><td>Price round trip (setup)</td><td>POST</td><td><code>{{baseUrl}}</code></td><td><code>OfferPriceRQ</code></td><td>18/02</td></tr>
+</table></div>
+<p>Staging <code>baseUrl</code> (market EGY) is <code>https://api.accelya.io/wy/uat/oc</code>.</p>
+
+<h3>Headers (identical on every request)</h3>
+<div class="tbl"><table>
+  <tr><th>Header</th><th>Value</th><th>Notes</th></tr>
+  <tr><td><code>Content-Type</code></td><td><code>application/xml</code></td><td>Same as the booking requests.</td></tr>
+  <tr><td><code>Ocp-Apim-Subscription-Key</code></td><td><code>{{subscriptionKey}}</code></td><td>Secret. Gateway key for the market.</td></tr>
+  <tr><td><code>IATA</code></td><td><code>{{iata}}</code></td><td>Agency IATA number.</td></tr>
+  <tr><td><code>PCC</code></td><td><code>{{pcc}}</code></td><td>Pseudo city code; also sent in <code>Party/Sender</code>.</td></tr>
+  <tr><td><code>Agency</code></td><td><code>{{agency}}</code></td><td>Agency name.</td></tr>
+  <tr><td><code>SOAPAction</code></td><td>e.g. <code>OrderReshopRQ</code></td><td>Fixed per request.</td></tr>
+</table></div>
+
+<h3>Common SOAP envelope</h3>
+<p>Every body uses the same envelope as the existing booking requests. The <code>iden</code> element carries the login credentials; the NDC message sits inside <code>ns1:XXTransaction/REQ</code>.</p>
+<pre><code>&lt;SOAP-ENV:Envelope xmlns:ns1="xxs" xmlns:t="xxs1" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;SOAP-ENV:Header&gt;
+    &lt;t:TransactionControl&gt;
+      &lt;tc&gt;
+        &lt;app version="{{appVersion}}" language="{{appLanguage}}"&gt;{{appValue}}&lt;/app&gt;
+        &lt;iden u="{{idenU}}" p="{{idenP}}" pseudocity="{{idenPseudocity}}" agt="{{idenAgt}}" agtpwd="{{idenAgtPwd}}" agy="{{idenAgy}}" /&gt;
+        &lt;agent user="{{agentUser}}" /&gt;
+        &lt;trace&gt;{{trace}}&lt;/trace&gt;
+        &lt;script engine="{{scriptEngine}}" name="{{scriptName}}" /&gt;
+      &lt;/tc&gt;
+    &lt;/t:TransactionControl&gt;
+  &lt;/SOAP-ENV:Header&gt;
+  &lt;SOAP-ENV:Body&gt;
+    &lt;ns1:XXTransaction&gt;
+      &lt;REQ&gt;
+        &lt;OrderReshopRQ Target="{{acknowledgementTarget}}" Version="{{ndcVersion}}" TransactionIdentifier="{{txnId}}"&gt;
+          &lt;Party&gt;&lt;Sender&gt;&lt;TravelAgencySender&gt;
+            &lt;PseudoCity Owner="{{pcc}}"&gt;{{pcc}}&lt;/PseudoCity&gt;
+            &lt;AgencyID Owner="{{pcc}}"&gt;{{pcc}}&lt;/AgencyID&gt;
+          &lt;/TravelAgencySender&gt;&lt;/Sender&gt;&lt;/Party&gt;
+          … message-specific part …
+        &lt;/OrderReshopRQ&gt;
+      &lt;/REQ&gt;
+    &lt;/ns1:XXTransaction&gt;
+  &lt;/SOAP-ENV:Body&gt;
+&lt;/SOAP-ENV:Envelope&gt;</code></pre>
+<div class="note"><strong>HTTP status is not the result</strong>Oman answers HTTP 200 for business errors. Always read <code>Errors/Error</code> (rejected) and <code>Warnings/Warning</code> (partly applied) in the response body.</div>
+
+<!-- ============================================================ -->
+<h2 id="requests">4. Requests in detail</h2>
+<p>Only the message-specific part is shown; the envelope above wraps each one. Example values come from the staging run on booking bk08 (order <code>WY910ZZ2NWZA6</code>), with credentials removed.</p>
+
+<h3 id="r-retrieve">4.1 OrderRetrieveRQ: eligibility and result (14/01, 15/01, 16/02)</h3>
+<p>The same request as <code>11 - RetrieveBooking</code>. The pre-request builds <code>bookingReferencesXml</code> from <code>pnr</code> / <code>gdsPnr</code>.</p>
+<pre><code>&lt;Query&gt;&lt;Filters&gt;&lt;BookingReferences&gt;
+  {{bookingReferencesXml}}
+&lt;/BookingReferences&gt;&lt;/Filters&gt;&lt;/Query&gt;</code></pre>
+<p><strong>Writes:</strong> <code>orderId</code>, <code>orderItemIdsJson</code>, <code>ticketNumbers</code>, <code>orderPaid</code>, and <code>reissueOrderServicesJson</code> (each order item with its service ids and the leg <code>DEP-ARR</code> of each service).</p>
+<div class="note"><strong>No eligibility flag</strong>Oman returns no "exchangeable" indicator. Treat an order as exchangeable when its ticket coupons are open (<code>I</code> / <code>OPE</code>) and the reshop returns an offer.</div>
+
+<h3 id="r-shop">4.2 AirShoppingRQ: replacement flight (14/02)</h3>
+<p>The same request as <code>01 - Search</code>, built from <code>origin</code>, <code>destination</code>, <code>departureDate</code> and the order's passenger mix.</p>
+<ul>
+  <li>Picks the offer by <code>reissueRbd</code>, <code>reissueFareBasis</code> or <code>reissueFlightNo</code> if set; otherwise by <code>reissueOfferIndex</code> (default 0).</li>
+  <li><strong>Writes:</strong> <code>reissueFlightSpecificXml</code>, <code>reissueDataListsXml</code>, <code>reissueRbdPicked</code>, <code>reissueFareBasisPicked</code>.</li>
+  <li>It also rewrites the search variables like <code>01 - Search</code>, so don't run it between <code>02 - FareConfirm</code> and <code>05 - Book</code>.</li>
+  <li>Only the flight details are used. The shopping OfferID is <strong>not</strong> sent to OrderReshop.</li>
+</ul>
+
+<h3 id="r-reshop">4.3 OrderReshopRQ: exchange quote (14/03)</h3>
+<pre><code>&lt;ReshopParameters&gt;&lt;Notices&gt;
+  &lt;PricingParameters AutoExchRequestInd="true" /&gt;
+&lt;/Notices&gt;&lt;/ReshopParameters&gt;
+&lt;Query&gt;
+  &lt;OrderID&gt;WY910ZZ2NWZA6&lt;/OrderID&gt;
+  &lt;Reshop&gt;&lt;OrderServicing&gt;
+    &lt;Add&gt;&lt;FlightQuery&gt;&lt;FlightSpecific&gt;
+      &lt;OriginDestination OriginDestinationKey="SCO1"&gt;
+        &lt;DepartureCode&gt;CAI&lt;/DepartureCode&gt;&lt;ArrivalCode&gt;MCT&lt;/ArrivalCode&gt;
+        &lt;FlightReferences&gt;F1&lt;/FlightReferences&gt;
+      &lt;/OriginDestination&gt;
+    &lt;/FlightSpecific&gt;&lt;/FlightQuery&gt;&lt;/Add&gt;
+    &lt;Delete&gt;&lt;OrderItem OrderItemID="PFB21DD94-7ED8-4DF5-8E14-1-1" /&gt;&lt;/Delete&gt;
+  &lt;/OrderServicing&gt;&lt;/Reshop&gt;
+&lt;/Query&gt;
+&lt;DataLists&gt;
+  &lt;FlightSegmentList&gt;&lt;FlightSegment SegmentKey="S1"&gt;
+    &lt;Departure&gt;&lt;AirportCode&gt;CAI&lt;/AirportCode&gt;&lt;Date&gt;2027-01-29&lt;/Date&gt;&lt;Time&gt;01:15&lt;/Time&gt;&lt;/Departure&gt;
+    &lt;Arrival&gt;&lt;AirportCode&gt;MCT&lt;/AirportCode&gt;&lt;Date&gt;2027-01-29&lt;/Date&gt;&lt;Time&gt;06:55&lt;/Time&gt;&lt;/Arrival&gt;
+    &lt;MarketingCarrier&gt;&lt;AirlineID&gt;WY&lt;/AirlineID&gt;&lt;FlightNumber&gt;408&lt;/FlightNumber&gt;&lt;/MarketingCarrier&gt;
+    &lt;Equipment&gt;&lt;AircraftCode&gt;73J&lt;/AircraftCode&gt;&lt;/Equipment&gt;
+    &lt;ClassOfService&gt;&lt;Code&gt;O&lt;/Code&gt;&lt;/ClassOfService&gt;
+  &lt;/FlightSegment&gt;&lt;/FlightSegmentList&gt;
+  &lt;FlightList&gt;&lt;Flight FlightKey="F1"&gt;&lt;SegmentReferences&gt;S1&lt;/SegmentReferences&gt;&lt;/Flight&gt;&lt;/FlightList&gt;
+&lt;/DataLists&gt;</code></pre>
+<div class="tbl"><table>
+  <tr><th>Field</th><th>Required</th><th>Meaning</th></tr>
+  <tr><td><code>PricingParameters@AutoExchRequestInd="true"</code></td><td>Yes (observed)</td><td>Asks Oman to price an automated exchange.</td></tr>
+  <tr><td><code>Query/OrderID</code></td><td>Yes</td><td>The order being exchanged (from the retrieve).</td></tr>
+  <tr><td><code>Add/FlightQuery/FlightSpecific</code></td><td>Yes (path A)</td><td>The new flight, referencing <code>DataLists</code> by key.</td></tr>
+  <tr><td><code>Delete/OrderItem@OrderItemID</code></td><td>Yes (observed)</td><td>The order item(s) being replaced. Must be an existing item id.</td></tr>
+  <tr><td><code>Delete/OrderItem/ServiceRetainRequestIDs</code></td><td>Round trip, one leg</td><td>Space-separated service ids on the <strong>unchanged</strong> legs, so they are kept.</td></tr>
+  <tr><td><code>DataLists/FlightSegmentList</code> with <code>ClassOfService/Code</code></td><td>Yes (observed)</td><td>Segment schedule and the booking class (RBD) from the shopping offer.</td></tr>
+</table></div>
+<p><strong>How Delete is built</strong> (pre-request, in this order):</p>
+<ol>
+  <li><code>reissueDeleteXmlOverride</code>, if set, is used as is.</li>
+  <li>If <code>reissueChangeFrom</code> and <code>reissueChangeTo</code> are set: only the items with a service on that leg, with the item's other-leg services in <code>ServiceRetainRequestIDs</code>. This needs <code>reissueOrderServicesJson</code> from the retrieve.</li>
+  <li>Otherwise every order item (one-way, all passengers).</li>
+</ol>
+<p><strong>Writes:</strong> <code>reissueDeleteXml</code>, <code>reissueReshopOfferId</code>, <code>reissueReshopResponseId</code>, <code>reissueReshopOwner</code>, <code>reissueAddItemsJson</code>, <code>reissueDifferentialsJson</code>, <code>reissueAmountDue</code>, <code>reissueAmountCurrency</code>, <code>reissueReshopAt</code>. If several offers are returned, <code>reissueReshopFareBasis</code> or <code>reissueReshopOfferIndex</code> chooses one, and every offer is logged to the console.</p>
+
+<h3 id="r-reshop-od">4.4 OrderReshopRQ by OriginDestination (15/02)</h3>
+<p>The alternative quote path. It needs no AirShopping and no <code>DataLists</code>, and returns <strong>every</strong> exchange option (all flights and brands on that date, each with its amount due).</p>
+<pre><code>&lt;Add&gt;&lt;FlightQuery&gt;
+  &lt;OriginDestinations&gt;{{reissueOdXml}}&lt;/OriginDestinations&gt;   &lt;!-- built from origin, destination, departureDate --&gt;
+&lt;/FlightQuery&gt;&lt;/Add&gt;
+&lt;Delete&gt;{{reissueDeleteXml}}&lt;/Delete&gt;</code></pre>
+<div class="note warn"><strong>Offer 0 can be the current flight</strong>The OD reshop can list the flight the passenger already holds, with 0 due. Exclude it when presenting options to a customer, and choose the target with <code>reissueReshopFareBasis</code> or <code>reissueReshopOfferIndex</code>.</div>
+
+<h3 id="r-change">4.5 OrderChangeRQ: accept and pay (16/01)</h3>
+<pre><code>&lt;Query&gt;
+  &lt;OrderID Owner="WY"&gt;WY910ZZ2NWZA6&lt;/OrderID&gt;
+  &lt;OrderServicing&gt;&lt;AcceptOffer&gt;
+    &lt;Offer OfferID="R1EC2DC2D-D71A-4A13-999C-1" Owner="WY" ResponseID="R1EC2DC2D-D71A-4A13-999C"&gt;
+      &lt;OfferItem OfferItemID="R1EC2DC2D-D71A-4A13-999C-1-1"&gt;&lt;PassengerRefs&gt;T1&lt;/PassengerRefs&gt;&lt;/OfferItem&gt;
+    &lt;/Offer&gt;
+  &lt;/AcceptOffer&gt;&lt;/OrderServicing&gt;
+  &lt;Payments&gt;&lt;Payment&gt;
+    &lt;Type&gt;CA&lt;/Type&gt;
+    &lt;Method&gt;&lt;Cash CashInd="true" /&gt;&lt;/Method&gt;
+    &lt;Amount Code="EGP"&gt;564200&lt;/Amount&gt;          &lt;!-- minor units: 5,642.00 EGP --&gt;
+    &lt;!-- NO OrderItemID here --&gt;
+  &lt;/Payment&gt;&lt;/Payments&gt;
+&lt;/Query&gt;</code></pre>
+<div class="tbl"><table>
+  <tr><th>Field</th><th>Source variable</th><th>Meaning</th></tr>
+  <tr><td><code>Offer@OfferID</code>, <code>@Owner</code>, <code>@ResponseID</code></td><td><code>reissueReshopOfferId</code>, <code>reissueReshopOwner</code>, <code>reissueReshopResponseId</code></td><td>The ReshopOffer being accepted, and the reshop response it came from.</td></tr>
+  <tr><td><code>OfferItem@OfferItemID</code> + <code>PassengerRefs</code></td><td><code>reissueAddItemsJson</code></td><td>Every <code>AddOfferItem</code> of the offer, each with <strong>all</strong> its passengers (e.g. <code>T1 T2</code>).</td></tr>
+  <tr><td><code>Payment/Type</code></td><td><code>paymentTypeCode</code> (<code>CA</code>)</td><td>Cash.</td></tr>
+  <tr><td><code>Payment/Amount</code> + <code>@Code</code></td><td><code>reissuePayAmount</code>, else <code>reissueAmountDue</code>; <code>currencyCode</code></td><td>Amount due in minor units. Sent even when it is 0.</td></tr>
+</table></div>
+<div class="note bad"><strong>Gate: confirmReissue</strong>This request charges money and changes the ticket. The pre-request skips it unless <code>confirmReissue=true</code>, the same pattern as <code>confirmRefund</code> on <code>13 - Refund</code>.</div>
+
+<h3 id="r-pay">4.6 OrderChangeRQ: pay balance (17/01)</h3>
+<p>Payment only (no <code>OrderServicing</code>). Also gated by <code>confirmReissue</code>.</p>
+<pre><code>&lt;Query&gt;
+  &lt;OrderID Owner="WY"&gt;{{orderId}}&lt;/OrderID&gt;
+  &lt;Payments&gt;&lt;Payment&gt;&lt;Type&gt;CA&lt;/Type&gt;&lt;Method&gt;&lt;Cash CashInd="true" /&gt;&lt;/Method&gt;
+    &lt;Amount Code="EGP"&gt;{{reissuePayAmount}}&lt;/Amount&gt;
+    &lt;OrderItemID&gt;{{reissuePayOrderItemId}}&lt;/OrderItemID&gt;   &lt;!-- default: first order item; "none" omits it --&gt;
+  &lt;/Payment&gt;&lt;/Payments&gt;
+&lt;/Query&gt;</code></pre>
+<p>Two proven uses: paying an exchange that was accepted without payment (reference the <strong>new</strong> order item), and paying seat/bag EMDs that <code>05 - Book/02 (pay extras)</code> skipped (<code>reissuePayOrderItemId=none</code>).</p>
+
+<h3 id="r-rt">4.7 Round-trip setup (18/01, 18/02)</h3>
+<p>Oman returns one-way offers per origin-destination, and <code>02 - FareConfirm</code> prices one offer, so <code>01 → 02 → 05</code> books a round-trip search as a one-way. Folder 18 fixes this for re-issue tests: 18/01 AirShoppingRQ stores <code>roundTripOffersXml</code> (one OD1 + one OD2 offer, chosen by <code>offerIndex</code> / <code>roundTripReturnOfferIndex</code> or <code>roundTripOutFareBasis</code> / <code>roundTripReturnFareBasis</code>), and 18/02 OfferPriceRQ prices both. Then run <code>05 - Book</code> as usual.</p>
+
+<!-- ============================================================ -->
+<h2 id="deps">5. Dependencies between requests</h2>
+<div class="tbl"><table>
+  <tr><th>Variable</th><th>Written by</th><th>Read by</th></tr>
+  <tr><td><code>pnr</code>, <code>gdsPnr</code></td><td>05 - Book, 08 - BookAfterHold</td><td>14/01, 15/01, 16/02 (via <code>bookingReferencesXml</code>)</td></tr>
+  <tr><td><code>orderId</code>, <code>orderItemIdsJson</code></td><td>14/01, 15/01</td><td>14/03, 15/02, 16/01, 17/01</td></tr>
+  <tr><td><code>reissueOrderServicesJson</code></td><td>14/01, 15/01, 16/02</td><td>14/03, 15/02 (round-trip Delete)</td></tr>
+  <tr><td><code>reissueFlightSpecificXml</code>, <code>reissueDataListsXml</code></td><td>14/02</td><td>14/03</td></tr>
+  <tr><td><code>reissueOdXml</code></td><td>15/02 pre-request</td><td>15/02</td></tr>
+  <tr><td><code>reissueDeleteXml</code></td><td>14/03, 15/02 pre-request</td><td>14/03, 15/02</td></tr>
+  <tr><td><code>reissueReshopOfferId</code>, <code>reissueReshopResponseId</code>, <code>reissueReshopOwner</code>, <code>reissueAddItemsJson</code></td><td>14/03, 15/02</td><td>16/01</td></tr>
+  <tr><td><code>reissueAmountDue</code>, <code>reissueAmountCurrency</code></td><td>14/03, 15/02</td><td>16/01, 17/01 (when <code>reissuePayAmount</code> is empty)</td></tr>
+  <tr><td><code>reissueAcceptItemsXml</code>, <code>reissuePaymentsXml</code></td><td>16/01, 17/01 pre-request</td><td>16/01, 17/01</td></tr>
+  <tr><td><code>roundTripOffersXml</code></td><td>18/01</td><td>18/02</td></tr>
+</table></div>
+<p>Every request checks its inputs with <code>OMAN.need([...])</code> and stops with a message naming the request to run first, e.g. 16/01 needs 14/03 or 15/02.</p>
+
+<!-- ============================================================ -->
+<h2 id="auth">6. Authentication and variables</h2>
+<h3>Authentication</h3>
+<p>The re-issue requests reuse the collection's existing authentication. There is no token call: each request carries the API gateway key in <code>Ocp-Apim-Subscription-Key</code> and the agent login in the SOAP header <code>iden</code> element. No new credential variables were added.</p>
+<p>The collection-level pre-request script (unchanged) runs before every request:</p>
+<ol>
+  <li>Reads <code>market</code> (e.g. <code>EGY</code>) and copies every per-market variable (<code>baseUrl&lt;MARKET&gt;</code>, <code>subscriptionKey&lt;MARKET&gt;</code>, <code>idenU&lt;MARKET&gt;</code>, …) into its unsuffixed name.</li>
+  <li>Skips the request if the market or a required credential is empty.</li>
+  <li>Generates <code>txnId</code> and <code>timeStamp</code> for each call.</li>
+  <li>Clears the booking RUNTIME values when the market changes.</li>
+</ol>
+<div class="note warn"><strong>Market switch does not clear re-issue values</strong>The existing clear list doesn't include the <code>reissue*</code> / <code>roundTrip*</code> variables, because that would mean editing the existing collection script. Re-run 14 or 15 after switching market.</div>
+
+<h3>Input variables (set by you)</h3>
+<div class="tbl"><table>
+  <tr><th>Variable</th><th>Default</th><th>Purpose</th></tr>
+  <tr><td><code>market</code></td><td><code>EGY</code></td><td>Credential set. Only EGY is filled in on staging.</td></tr>
+  <tr><td><code>origin</code>, <code>destination</code>, <code>departureDate</code></td><td>(booking values)</td><td>Set to the <strong>new</strong> flight before 14 or 15.</td></tr>
+  <tr><td><code>confirmReissue</code></td><td><code>false</code></td><td>Must be <code>true</code> before 16 or 17 sends a paid OrderChange.</td></tr>
+  <tr><td><code>reissueRbd</code>, <code>reissueFareBasis</code>, <code>reissueFlightNo</code>, <code>reissueOfferIndex</code></td><td>empty, empty, empty, 0</td><td>Which replacement offer 14/02 picks.</td></tr>
+  <tr><td><code>reissueReshopFareBasis</code>, <code>reissueReshopOfferIndex</code></td><td>empty, 0</td><td>Which ReshopOffer 14/03 or 15/02 keeps.</td></tr>
+  <tr><td><code>reissueChangeFrom</code>, <code>reissueChangeTo</code></td><td>empty</td><td>Round trip: the leg to change (e.g. <code>CAI</code> / <code>MCT</code>). Empty = whole order.</td></tr>
+  <tr><td><code>reissuePayAmount</code></td><td>empty</td><td>Amount for 16/17 in minor units; empty = <code>reissueAmountDue</code>.</td></tr>
+  <tr><td><code>reissuePayOrderItemId</code></td><td>empty</td><td>17/01 only: order item for the payment; <code>none</code> omits it.</td></tr>
+  <tr><td><code>roundTripReturnOfferIndex</code>, <code>roundTripOutFareBasis</code>, <code>roundTripReturnFareBasis</code></td><td>0, empty, empty</td><td>Offer choice for 18 - RoundTripSetup.</td></tr>
+  <tr><td><code>reissueDeleteXmlOverride</code>, <code>reissuePaymentsXmlOverride</code>, <code>reissuePayOrderItemRef</code></td><td>empty</td><td>Expert / test overrides. <code>reissuePayOrderItemRef=offer</code> reproduces the known payment bug; don't use it in normal runs.</td></tr>
+</table></div>
+<p>All re-issue variables exist in both <code>OmanAirV17-Staging</code> and <code>OmanAirV17-Production</code> with the same keys (37 added to each). Descriptions start with <code>INPUT -</code> or <code>RUNTIME - written by scripts.</code> as for the existing variables. Production values are blank.</p>
+
+<!-- ============================================================ -->
+<h2 id="postman">7. Running it in Postman</h2>
+<h3>Postman app</h3>
+<ol>
+  <li>Import <code>OmanAirV17-V2.postman_collection.json</code> and <code>OmanAirV17-Staging.postman_environment.json</code>. Select the Staging environment. Check <code>market=EGY</code>.</li>
+  <li>Book a ticketed order: <code>01 - Search</code> → <code>02 - FareConfirm</code> → <code>05 - Book</code>. Wait 2–3 minutes after ticketing before committing an exchange.</li>
+  <li>Set <code>origin</code>, <code>destination</code>, <code>departureDate</code> to the new flight.</li>
+  <li>Run folder <code>14 - ReissueQuote</code> (or <code>15 - ReissueQuoteByOD</code>). Read <code>reissueAmountDue</code> and the console log of the offers.</li>
+  <li>If the amount is acceptable, set <code>confirmReissue=true</code> and run <code>16 - Reissue</code> within the offer validity (about 15 minutes).</li>
+  <li>Set <code>confirmReissue</code> back to <code>false</code>.</li>
+</ol>
+
+<h3>Command line (repository runner)</h3>
+<pre><code># 1. Book a ticketed order
+node scripts/run.js OmanAirV17/OmanAirV17-V2.postman_collection.json \
+  OmanAirV17/OmanAirV17-Staging.postman_environment.json \
+  "01 - Search" "02 - FareConfirm" "05 - Book"
+
+# 2. Quote and commit. Set origin/destination/departureDate to the NEW flight
+#    and confirmReissue=true in the .runs copy between the two runs.
+node scripts/run.js OmanAirV17/OmanAirV17-V2.postman_collection.json \
+  OmanAirV17/OmanAirV17-Staging.postman_environment.json \
+  "14 - ReissueQuote" "16 - Reissue" --keep</code></pre>
+<div class="note"><strong>Quote only is safe</strong>Running 14 or 15 has no side effect on the order (UC-12: a quote that is never committed changes nothing). With <code>confirmReissue=false</code>, 16/01 is skipped and 16/02 just retrieves.</div>
+
+<!-- ============================================================ -->
+<h2 id="responses">8. Responses and key fields</h2>
+<h3>OrderReshopRS (quote)</h3>
+<p>Trimmed from the bk08 quote (one adult, CAI→MCT, new date 2027-01-29):</p>
+<pre><code>&lt;ReShoppingResponseID&gt;&lt;ResponseID&gt;R1EC2DC2D-D71A-4A13-999C&lt;/ResponseID&gt;&lt;/ReShoppingResponseID&gt;
+&lt;ReshopOffer OfferID="R1EC2DC2D-D71A-4A13-999C-1" Owner="WY"&gt;
+  &lt;TimeLimits&gt;&lt;OfferExpiration DateTime="2026-11-18T13:52:38Z" /&gt;&lt;/TimeLimits&gt;
+  &lt;TotalPrice&gt;&lt;DetailCurrencyPrice&gt;&lt;Total Code="EGP"&gt;1766680&lt;/Total&gt;&lt;/DetailCurrencyPrice&gt;&lt;/TotalPrice&gt;
+  &lt;FlightsOverview&gt;&lt;FlightRef PriceClassRef="WYEconomyComfort-1" ODRef="O1"&gt;F1&lt;/FlightRef&gt;&lt;/FlightsOverview&gt;
+  &lt;AddOfferItem OrderItemIDs="PFB21DD94-7ED8-4DF5-8E14-1-1" OfferItemID="R1EC2DC2D-D71A-4A13-999C-1-1" MandatoryInd="true"&gt;
+    … Service / FareDetail (PassengerRefs T1, FareBasisCode OCMOEG) …
+    &lt;ReshopDifferential&gt;
+      &lt;OriginalOrderItem&gt;&lt;Total&gt;&lt;Amount Code="EGP"&gt;1010200&lt;/Amount&gt;&lt;Purpose&gt;Base&lt;/Purpose&gt;&lt;/Total&gt; …&lt;/OriginalOrderItem&gt;
+      &lt;NewOfferItem&gt;&lt;Total&gt;&lt;Amount Code="EGP"&gt;1294900&lt;/Amount&gt;&lt;Purpose&gt;Base&lt;/Purpose&gt;&lt;/Total&gt; …&lt;/NewOfferItem&gt;
+      &lt;PenaltyAmount&gt;&lt;Total&gt;&lt;Amount Code="EGP"&gt;279400&lt;/Amount&gt;&lt;AmountType&gt;NOADC&lt;/AmountType&gt;&lt;/Total&gt;&lt;/PenaltyAmount&gt;
+      &lt;ReshopDue&gt;&lt;ByPassenger&gt;&lt;Total&gt;
+        &lt;Amount Code="EGP"&gt;564200&lt;/Amount&gt;&lt;AmountType&gt;ADC&lt;/AmountType&gt;&lt;Purpose&gt;Net&lt;/Purpose&gt;
+      &lt;/Total&gt;&lt;/ByPassenger&gt;&lt;/ReshopDue&gt;
+      &lt;DifferentialTypeCode&gt;AddCol&lt;/DifferentialTypeCode&gt;
+    &lt;/ReshopDifferential&gt;
+  &lt;/AddOfferItem&gt;
+&lt;/ReshopOffer&gt;</code></pre>
+<p>Here the due is (1294900 − 1010200) + 279400 = 564200 EGP minor units, i.e. 5,642.00 EGP for one passenger.</p>
+<div class="tbl"><table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>ReShoppingResponseID/ResponseID</code></td><td>Sent back as <code>Offer@ResponseID</code> in the commit.</td></tr>
+  <tr><td><code>ReshopOffer@OfferID</code>, <code>@Owner</code></td><td>The quote to accept.</td></tr>
+  <tr><td><code>TimeLimits/OfferExpiration@DateTime</code></td><td>Quote deadline: supplier time + 15 minutes. Compare with the response's own <code>tc/dt</code>, not your local clock.</td></tr>
+  <tr><td><code>TotalPrice</code></td><td>Price of the <strong>new</strong> fare. Not the amount to pay.</td></tr>
+  <tr><td><code>AddOfferItem@OfferItemID</code> + <code>PassengerRefs</code></td><td>Items to accept; one item can cover several passengers (adults share one).</td></tr>
+  <tr><td><code>AddOfferItem@OrderItemIDs</code></td><td>The order item(s) this new item replaces.</td></tr>
+  <tr><td><code>ReshopDifferential/PenaltyAmount</code></td><td>Change fee per passenger (279400 EGP on CAI fares).</td></tr>
+  <tr><td><code>ReshopDifferential/ReshopDue/ByPassenger/Total/Amount</code></td><td>Amount due <strong>per passenger</strong> for the item.</td></tr>
+  <tr><td><code>DifferentialTypeCode</code></td><td><code>AddCol</code> (more to pay) or <code>EvenExchange</code>. <code>EvenExchange</code> can still carry a penalty in <code>ReshopDue</code>.</td></tr>
+  <tr><td><code>FlightsOverview/FlightRef@PriceClassRef</code></td><td>Brand of the new fare, e.g. <code>WYEconomyComfort-1</code>.</td></tr>
+</table></div>
+
+<h3>OrderViewRS after the commit (16/01, 16/02)</h3>
+<pre><code>&lt;Order OrderID="WY910ZZ2NWZA6" Owner="WY"&gt;
+  &lt;OrderItem OrderItemID="R1EC2DC2D-D71A-4A13-999C-1-1" …&gt;     &lt;!-- the new item replaces the old one --&gt;
+&lt;/Order&gt;
+&lt;TicketDocInfos&gt;
+  &lt;TicketDocInfo&gt;                                     &lt;!-- old ticket --&gt;
+    &lt;TicketDocument ExchTicketNbrInd="true"&gt;&lt;TicketDocNbr&gt;91022013769724&lt;/TicketDocNbr&gt;&lt;Type&gt;702&lt;/Type&gt;
+      &lt;CouponInfo&gt;… &lt;FareBasisCode&gt;&lt;Code&gt;TCMOEG&lt;/Code&gt;&lt;/FareBasisCode&gt; … &lt;Status&gt;E&lt;/Status&gt; …&lt;/CouponInfo&gt;
+  &lt;/TicketDocInfo&gt;
+  &lt;TicketDocInfo&gt;                                     &lt;!-- new ticket --&gt;
+    &lt;TicketDocument&gt;&lt;TicketDocNbr&gt;91022013769735&lt;/TicketDocNbr&gt;
+      &lt;CouponInfo&gt;… &lt;FareBasisCode&gt;&lt;Code&gt;OCMOEG&lt;/Code&gt;&lt;/FareBasisCode&gt; … &lt;Status&gt;OPE&lt;/Status&gt; …&lt;/CouponInfo&gt;
+    &lt;OriginalIssueInfo&gt;&lt;TicketDocumentNbr&gt;91022013769724&lt;/TicketDocumentNbr&gt;…&lt;/OriginalIssueInfo&gt;
+  &lt;/TicketDocInfo&gt;
+&lt;/TicketDocInfos&gt;
+&lt;Payments&gt;
+  &lt;Payment&gt;&lt;Type&gt;CA&lt;/Type&gt;&lt;Status&gt;&lt;StatusCode&gt;707&lt;/StatusCode&gt;&lt;/Status&gt;
+    &lt;Amount&gt;&lt;SimpleCurrencyPrice Code="EGP"&gt;1481980&lt;/SimpleCurrencyPrice&gt;&lt;/Amount&gt;&lt;OrderItemID&gt;PFB21DD94-…-1-1&lt;/OrderItemID&gt;&lt;/Payment&gt;
+  &lt;Payment&gt;&lt;Type&gt;CA&lt;/Type&gt;&lt;Status&gt;&lt;StatusCode&gt;707&lt;/StatusCode&gt;&lt;/Status&gt;
+    &lt;Amount&gt;&lt;SimpleCurrencyPrice Code="EGP"&gt;564200&lt;/SimpleCurrencyPrice&gt;&lt;/Amount&gt;&lt;OrderItemID&gt;R1EC2DC2D-…-1-1&lt;/OrderItemID&gt;&lt;/Payment&gt;
+&lt;/Payments&gt;</code></pre>
+<div class="tbl"><table>
+  <tr><th>Field</th><th>What to check</th></tr>
+  <tr><td><code>OrderItem@OrderItemID</code></td><td>New item id (it was the AddOfferItem id). Use it for later servicing.</td></tr>
+  <tr><td>Old <code>TicketDocument</code> coupons <code>Status=E</code></td><td>The old ticket was exchanged.</td></tr>
+  <tr><td>New <code>TicketDocNbr</code> with coupons <code>OPE</code></td><td>The re-issued ticket is open for use.</td></tr>
+  <tr><td><code>OriginalIssueInfo/TicketDocumentNbr</code></td><td>Points to the first ticket in the exchange chain.</td></tr>
+  <tr><td><code>Payments/Payment</code> (new entry)</td><td>The exchange payment was recorded against the new item, even though the request sent no <code>OrderItemID</code>.</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="rules">9. Business rules</h2>
+<div class="note"><strong>Amount due</strong>Amount due = Σ over the offer's <code>AddOfferItem</code>s of <code>ReshopDue/ByPassenger/Total/Amount</code> × the number of passengers in that item. All amounts are minor units (EGP <code>279400</code> = 2,794.00). With 2 adults + child + infant, using the per-passenger value once under-paid (1112300 instead of 1676500).</div>
+<div class="note bad"><strong>Never send Payment/OrderItemID with the commit</strong>With the AddOfferItem id as <code>Payment/OrderItemID</code>, Oman returns warning <code>325 OrderItem … referenced not found in Order</code>, <strong>drops the payment but still applies the exchange</strong>. The order is changed and unpaid, and no ticket is issued. Recover with <code>17 - ReissuePayBalance</code> on the new order item.</div>
+<div class="note warn"><strong>Seats, bags and lounge are lost</strong>An exchange voids every EMD (seat, baggage, lounge) on the exchanged segment and removes those items. Re-sell them afterwards. No refund entry for the voided EMDs was visible in the order (open question).</div>
+<ul>
+  <li><strong>Change penalty</strong> per passenger: 279400 (CAI fares), 280200 (MCT), 292700 (DXB) EGP. Waived on cabin upgrade, on the same flight and fare, and for infants. Charged again on each exchange.</li>
+  <li><strong>EvenExchange is not free:</strong> a date change with no fare difference returns <code>EvenExchange</code> with the penalty in <code>ReshopDue</code>.</li>
+  <li><strong>All passengers together.</strong> Exchanging a subset of passengers is rejected.</li>
+  <li><strong>Round trip, one leg:</strong> Delete the item with <code>ServiceRetainRequestIDs</code> = the services on the unchanged legs. The whole journey is re-issued on one new ticket.</li>
+  <li><strong>Quote is binding</strong> until <code>OfferExpiration</code> (supplier clock + 15 min; the clock ran about 4 minutes behind UTC on 2026-11-18).</li>
+  <li><strong>PNR lock:</strong> wait 2–3 minutes after ticketing or EMD issuance before 16/01. Reshop and retrieve are not affected.</li>
+  <li><strong>0 due:</strong> a payment of 0 is accepted. On the same flight and fare Oman replaces the item but issues no new ticket.</li>
+  <li><strong>After an exchange,</strong> void/refund reshop returns <code>DisclosureRef</code> <code>ACTION_ON_MULTIPLE_TICKETS</code>, which <code>voidCapability</code> maps to <code>None</code>.</li>
+  <li><strong>Same-cabin brand upgrade</strong> (Economy Comfort → Economy Flex) is never offered by the reshop. Cabin upgrades (to business) are.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="errors">10. Errors and limitations</h2>
+<h3>Errors seen on staging</h3>
+<p>Business errors arrive with HTTP 200; only schema/XML problems return HTTP 500 with a SOAP Fault.</p>
+<div class="tbl"><table>
+  <tr><th>Response</th><th>When</th><th>Effect</th><th>What to do</th></tr>
+  <tr><td><code>Error 325</code> "Invalid or Expired Offer &lt;OfferID&gt;"</td><td>16/01 after <code>OfferExpiration</code></td><td>Nothing applied, nothing charged.</td><td>Re-run 14 or 15, then commit again.</td></tr>
+  <tr><td><code>Error 325</code> "PNR … currently being Updated - please Retry again"</td><td>16/01 within 2–3 min of ticketing or EMD issuance</td><td>Nothing applied.</td><td>Wait and retry (re-quote if the offer expired).</td></tr>
+  <tr><td><code>Error 325</code> "Reduce number in party not supported together with other changes in the same message"</td><td>Reshop deleting only some passengers' items</td><td>No quote.</td><td>Exchange all passengers. Splitting the order was not tested.</td></tr>
+  <tr><td><code>Warning 325</code> "OrderItem … referenced not found in Order"</td><td>16/01 with <code>Payment/OrderItemID</code> = offer item</td><td><strong>Exchange applied, payment dropped.</strong></td><td>Don't send it. Recover with 17/01.</td></tr>
+  <tr><td><code>Error 325</code> "Requested OrderItem … not found in Order"</td><td>Reshop with an unknown <code>Delete/OrderItem@OrderItemID</code></td><td>No quote.</td><td>Use an item id from the retrieve.</td></tr>
+  <tr><td><code>Error 325</code> "No fares found for booking class"</td><td>Reshop without <code>Delete</code>, or without <code>ClassOfService/Code</code></td><td>No quote.</td><td>Send both (section 4.3).</td></tr>
+  <tr><td>HTTP 500 SOAP Fault "Schema Compliance Error … The ID 'F1' is referenced but not defined"</td><td>FlightSpecific reshop without <code>DataLists</code></td><td>No quote.</td><td>Send <code>DataLists</code> (14/02 builds it).</td></tr>
+  <tr><td>A <code>ReshopOffer</code> with no <code>ReshopDifferential</code></td><td>Reshop without <code>AutoExchRequestInd="true"</code></td><td>Plain new-fare price, not an exchange quote.</td><td>Always send the indicator.</td></tr>
+  <tr><td><code>DisclosureRef</code> <code>ACTION_ON_MULTIPLE_TICKETS</code></td><td>10 - VoidBooking / 12 - RefundQuote after an exchange</td><td>Void capability <code>None</code>.</td><td>Void/refund of an exchanged order not supported by this collection.</td></tr>
+</table></div>
+
+<h3>Limitations and untested areas</h3>
+<div class="tbl"><table>
+  <tr><th>Area</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>Exchanging one passenger of a multi-passenger order</td><td><span class="badge b-bad">Not supported</span></td><td>Rejected by Oman. Splitting the order first was not tested.</td></tr>
+  <tr><td>Seat map / ancillaries inside the exchange</td><td><span class="badge b-info">Not run</span></td><td><code>AcceptOffer</code> takes only the reshop offer. Re-buying after the exchange was not tested.</td></tr>
+  <tr><td>Refund of voided EMDs</td><td><span class="badge b-warn">Open</span></td><td>No refund entry visible; behaviour outside the void window unknown.</td></tr>
+  <tr><td>Same-cabin brand upgrade</td><td><span class="badge b-bad">Not offered</span></td><td>No known request hint to ask for it.</td></tr>
+  <tr><td>Void or refund after an exchange</td><td><span class="badge b-warn">Quote only</span></td><td><code>ACTION_ON_MULTIPLE_TICKETS</code>; commit not run.</td></tr>
+  <tr><td>Card payment</td><td><span class="badge b-info">Out of scope</span></td><td>Cash (<code>CA</code>) only.</td></tr>
+  <tr><td>Involuntary (schedule change) exchange</td><td><span class="badge b-info">Not testable</span></td><td>Can't be triggered on UAT.</td></tr>
+  <tr><td>Tickets older than the void window</td><td><span class="badge b-info">Not testable</span></td><td>All tested tickets were issued the same day.</td></tr>
+  <tr><td>Markets other than EGY</td><td><span class="badge b-info">Not testable</span></td><td>Only EGY has staging credentials. Origins EG, OM and AE were tested.</td></tr>
+  <tr><td>Paid commit from this merged collection</td><td><span class="badge b-warn">Quote only</span></td><td>The merged 14/15/16 ran live with the commit skipped by the gate. The same requests committed exchanges successfully in the standalone re-issue collection.</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="support">11. Supported scenarios</h2>
+<div class="tbl"><table>
+  <tr><th>Scenario</th><th>Result</th><th>Folders</th></tr>
+  <tr><td>One-way, later or earlier date</td><td><span class="badge b-ok">Supported</span></td><td>14 → 16</td></tr>
+  <tr><td>Other flight, route or cabin (quote)</td><td><span class="badge b-ok">Supported</span></td><td>14 or 15</td></tr>
+  <tr><td>Other month, UAE origin, OD reshop</td><td><span class="badge b-ok">Supported</span></td><td>15 → 16</td></tr>
+  <tr><td>Round trip, one leg</td><td><span class="badge b-ok">Supported</span></td><td>18 → 05 → 14 (with <code>reissueChangeFrom/To</code>) → 16</td></tr>
+  <tr><td>2 ADT + CHD + INF, all passengers</td><td><span class="badge b-ok">Supported</span></td><td>14 → 16</td></tr>
+  <tr><td>Second exchange on a re-issued ticket</td><td><span class="badge b-ok">Supported</span></td><td>14 → 16 again</td></tr>
+  <tr><td>Same-day ticket</td><td><span class="badge b-ok">Supported</span></td><td>14 → 16</td></tr>
+  <tr><td>Quote then abandon</td><td><span class="badge b-ok">No side effect</span></td><td>14 or 15</td></tr>
+  <tr><td>Paid seat + bag + lounge, then exchange</td><td><span class="badge b-warn">With conditions</span></td><td>EMDs voided</td></tr>
+  <tr><td>0 due, pay 0</td><td><span class="badge b-warn">With conditions</span></td><td>Same flight: item replaced, no new ticket</td></tr>
+  <tr><td>Commit after expiry</td><td><span class="badge b-ok">Rejected cleanly</span></td><td>Error 325, nothing applied</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="diff">12. Differences from the reference collection</h2>
+<p>The Accelya reference collection ("OmanAir Exchange Flow (Automated)") was the starting hypothesis. Staging disagreed with it in several places; the merged collection follows staging.</p>
+<div class="tbl"><table>
+  <tr><th>Topic</th><th>Reference collection</th><th>Merged supplier collection (proven)</th></tr>
+  <tr><td>Amount due</td><td>Sum of <code>ByPassenger</code> only where <code>DifferentialTypeCode=AddCol</code>; once per item</td><td>Sum over every AddOfferItem × passengers in the item, whatever the type. The reference would pay 0 on a penalty-only <code>EvenExchange</code>.</td></tr>
+  <tr><td>Payment reference</td><td><code>Payment/OrderItemID</code> = AddOfferItem id</td><td>No <code>OrderItemID</code>. The reference form drops the payment.</td></tr>
+  <tr><td>0 due</td><td>Omits <code>Payments</code></td><td>Always sends <code>Payments</code>, even 0 (accepted).</td></tr>
+  <tr><td>Amount format</td><td><code>toFixed(2)</code> decimal</td><td>Raw minor units, as the rest of the Oman collection.</td></tr>
+  <tr><td>RBD in <code>DataLists</code></td><td>Fixed env value <code>Y</code></td><td>RBD of the chosen shopping offer. <code>Y</code> was not tested.</td></tr>
+  <tr><td>Reshop preferences</td><td>Sends <code>Add/Preference</code> (FarePreferences, BestPricingOption)</td><td>Not sent; quotes work without it. Not tried as a way to request a brand.</td></tr>
+  <tr><td>OrderChange <code>DataLists/PassengerList</code></td><td>Sent</td><td>Not sent; not needed on staging.</td></tr>
+  <tr><td>Original booking</td><td>Hold (OrderCreate) then pay (OrderChange)</td><td>Existing <code>05 - Book</code> (instant ticketing); round trip via 18.</td></tr>
+  <tr><td>Quote by OriginDestination</td><td>Not present</td><td>Folder 15 (returns all options).</td></tr>
+  <tr><td>Payment-only recovery</td><td>Not present</td><td>Folder 17.</td></tr>
+  <tr><td>Safety gate</td><td>None</td><td><code>confirmReissue=true</code> required for 16 and 17.</td></tr>
+  <tr><td>XML parsing</td><td><code>require('xml2js')</code></td><td>The collection's <code>omanHelpers</code> regex helpers, like every other Oman request.</td></tr>
+</table></div>
+<div class="note"><strong>Not taken over from the reference</strong>Order split ("Dividing an Order") and seat/ancillary flows inside the exchange are in the reference collection but were not proven for re-issue, so they are not part of folders 14–18.</div>
+
+<h3>Supplier-side issues found while testing</h3>
+<ul>
+  <li><code>05 - Book/02 (pay extras)</code> is skipped when OrderCreate with paid seat/bag records no <code>Payments</code>, leaving the EMDs unissued. <code>17 - ReissuePayBalance</code> with <code>reissuePayOrderItemId=none</code> pays them.</li>
+  <li><code>01 → 02</code> books a round-trip search as a one-way (one OD offer priced). Use <code>18 - RoundTripSetup (optional)</code>.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="sources">13. Sources</h2>
+<ul>
+  <li><code>OmanAirV17-V2.postman_collection.json</code>, folders 14–18 (this folder): requests, scripts and variable names in this document.</li>
+  <li><code>OmanAirV17-Staging.postman_environment.json</code>: variable names and descriptions (no values are reproduced here).</li>
+  <li>Live staging runs on Accelya WY UAT, 2026-11-18: 9 bookings, 10 paid exchanges. Full evidence (use cases, redacted request/response files, field dictionary, OpenAPI spec) is in the exploration repository under <code>OmanAirV17/re-issue findings/</code>.</li>
+  <li>Accelya reference collection <code>Accelya-OmanAir-V17-Complete-Flows.postman_collection.json</code>, folder "OmanAir Exchange Flow (Automated)": compared, not trusted as proof.</li>
+  <li>Oman / Farelogix partner documentation: not readable (HTTP 403).</li>
+</ul>
+
+<footer>Generated 2026-11-18 from the merged collection. Keep in sync with folders 14–18 of <code>OmanAirV17-V2.postman_collection.json</code> and the <em>Re-issue</em> section of <code>README.md</code>.</footer>
+</main>
+</div>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById("themebtn");
+  try { var t = localStorage.getItem("reissue-doc-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("reissue-doc-theme", next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

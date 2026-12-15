@@ -1,0 +1,181 @@
+{
+ "id": "79587_TC-RETRIEVE-BIZ-06",
+ "title": "TC-RETRIEVE-BIZ-06 - The infant stays linked to the same adult after Exchange",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RETRIEVE-BIZ-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYNLEO",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:54:57.305Z",
+   "voided": false,
+   "case": "79587_TC-RETRIEVE-BIZ-06",
+   "bookCid": "ccd0ea6b-3f06-4c57-85af-7c047ac242b4",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYNLEO&k7dUUEM2MDUxNTE2MDY3MUQxNDEyMjAyNsDZJDJiNTZlNGU0LTY3NGUtNGE0YS04ODUyLTY0YjEyMmJlYzY5YQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Retrieve",
+   "category": "Business Rule",
+   "name": "infant parent link unchanged",
+   "verdict": "FAIL",
+   "detail": "before JO->AHMED / after JO->null",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "3b6e5e33-e22a-4035-b085-28bd95e1fde9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:54:07.732Z",
+   "ms": 1575,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "c4b64dd6-9c7c-454a-a38c-fcc58b3c92d5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:54:09.370Z",
+   "ms": 5110,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "c651fa6c-82dd-4432-a6cc-39faa2a7ffa2",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:54:14.484Z",
+   "ms": 204,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ccd0ea6b-3f06-4c57-85af-7c047ac242b4",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:54:14.700Z",
+   "ms": 42596,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d735ec0d-7815-40ce-be13-3c93165a9ff9",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:54:57.307Z",
+   "ms": 13478,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "01680df0-4eb2-4acd-ae44-b56beeb701f9",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T11:55:10.802Z",
+   "ms": 13893,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "51d7a377-efd6-4f80-902b-2951924ebdaa",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T11:55:24.704Z",
+   "ms": 11984,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "74de2af3-b352-46e9-8079-9d4245b43ed4",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-14T11:55:36.716Z",
+   "ms": 9205,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "b1313685-d922-49d0-aaaf-e640ae519a42",
+   "file": "09_Exchange_req_res.json",
+   "at": "2026-12-14T11:55:45.926Z",
+   "ms": 38074,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7ccef1fc-345e-41c9-8c6a-8334d361df35",
+   "file": "10_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-14T11:56:24.025Z",
+   "ms": 9116,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYNLEO / gdsPNR \"\" (Book, UAE); tickets GF-722137052578(Booked), GF-722137052579(Booked)",
+  "cleanup OYNLEO: first Void 409 (cid 95f9cb6d-fade-4347-8583-25472f4c6159), retry after 20 s 409 (cid b0fe64b7-60a2-4cba-a6a7-04dfeba7ac82)",
+  "cleanup OYNLEO: Void 409 cid b0fe64b7-60a2-4cba-a6a7-04dfeba7ac82 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

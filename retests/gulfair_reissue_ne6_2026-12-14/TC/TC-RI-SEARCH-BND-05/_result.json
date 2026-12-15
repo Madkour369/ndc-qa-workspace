@@ -1,0 +1,133 @@
+{
+ "id": "TC-RI-SEARCH-BND-05",
+ "title": "TC-RI-SEARCH-BND-05 - Passenger ages one day inside the INF and CHD limits on the new date keep their types",
+ "phase": "9_individual_csv",
+ "category": "Boundary",
+ "csv": [
+  "TC-RI-SEARCH-BND-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SEFGAD",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1,
+    "CHD": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:05:51.196Z",
+   "voided": true,
+   "case": "TC-RI-SEARCH-BND-05",
+   "bookCid": "7da61f66-7dac-4ac3-98ea-257aff2c3dbf",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SEFGAD&k7dUUEM2MDUxNTE2MDcxOEQxNDEyMjAyNsDZJDE4OTdkN2IyLTc1NmQtNDQ5NC04NzdmLTY4MWRiNWQyNDJmMA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "HTTP 200 with offers priced for ADT, CHD and INF",
+   "verdict": "PASS",
+   "detail": "HTTP 200; types ADT,CHD,INF",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "087c4feb-69b3-411c-b3d8-aa9182f59da8",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:04:57.546Z",
+   "ms": 1657,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "39e1f916-f5a0-4bde-9ba2-4d5623416be2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:04:59.402Z",
+   "ms": 5647,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "619b6b80-b8d4-4dc7-930f-b1a32e61a01f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:05:05.066Z",
+   "ms": 325,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "7da61f66-7dac-4ac3-98ea-257aff2c3dbf",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:05:05.396Z",
+   "ms": 45790,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "9db10a2a-4f87-4f88-8164-83f41c40be9e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:05:51.198Z",
+   "ms": 12417,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "4addef75-1887-45de-b591-460106157c91",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T12:06:03.641Z",
+   "ms": 13719,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2440 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SEFGAD / gdsPNR \"\" (Book, UAE); tickets GF-722137052494(Booked), GF-722137052495(Booked), GF-722137052496(Booked)",
+  "DOBs {\"INF\":\"2025-01-21T00:00:00\",\"CHD\":\"2015-01-21T00:00:00\"} (turn 2 / 12 the day after D+37)",
+  "cleanup SEFGAD: Void 200 cid 7a0913ea-9aee-45d2-b514-1ddc2d9a2643 [\"722137052494:Voided\",\"722137052495:Voided\",\"722137052496:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

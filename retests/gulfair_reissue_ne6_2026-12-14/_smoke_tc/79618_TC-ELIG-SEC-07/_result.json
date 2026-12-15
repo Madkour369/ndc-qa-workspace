@@ -1,0 +1,170 @@
+{
+ "id": "79618_TC-ELIG-SEC-07",
+ "title": "TC-ELIG-SEC-07 - XML body, external-entity payload and other content types are rejected and nothing is expanded",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-07"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "xml_xxe 400, text_plain 400, form 400",
+ "pnrs": [
+  {
+   "pnr": "OXVMXF",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:14:44.596Z",
+   "voided": true,
+   "case": "79618_TC-ELIG-SEC-07",
+   "bookCid": "ced720c0-2868-4f49-bb06-e373d576217d",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXVMXF&k7dUUEM2MDUxNTE2MDQ4MUQxNDEyMjAyNsDZJDljNGEzODU2LTY3MWItNDVjOC04YzZjLWM3MDkzYTZlMTJlNg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "xml_xxe: rejected (4xx), nothing expanded",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | :  | request: The request field is required.",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "text_plain: rejected (4xx), nothing expanded",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | :  | request: The request field is required.",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "form: rejected (4xx), nothing expanded",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | :  | request: The request field is required.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "e471228c-9002-4817-b5f7-441f38f6d7a4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:14:00.940Z",
+   "ms": 1356,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5248fe9f-5fce-4e90-88b8-be7f67bb82c1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:14:02.311Z",
+   "ms": 5123,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "f7b8e3dc-9d7c-49e4-89d5-1d9cb2d682f5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:14:07.436Z",
+   "ms": 254,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ced720c0-2868-4f49-bb06-e373d576217d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:14:07.694Z",
+   "ms": 36896,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "fb6b9eff-b07a-4fcf-9f86-e39a62e3c3be",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:14:44.597Z",
+   "ms": 8885,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_xml_xxe",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "3c6dcf2e-5136-4367-940e-ca5f6eccb127",
+   "file": "06_Eligibility_xml_xxe_req_res.json",
+   "at": "2026-12-14T11:14:53.486Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_text_plain",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "30d30df3-770e-4cf9-b428-3edb40f8330a",
+   "file": "07_Eligibility_text_plain_req_res.json",
+   "at": "2026-12-14T11:14:53.614Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_form",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "c90506be-2462-470c-83b9-e58087b66830",
+   "file": "08_Eligibility_form_req_res.json",
+   "at": "2026-12-14T11:14:53.738Z",
+   "ms": 124,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXVMXF / gdsPNR \"\" (Book, UAE); tickets GF-722137052231(Booked)",
+  "cleanup OXVMXF: Void 200 cid 64211785-b05b-4872-af68-3e7d97631674 [\"722137052231:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

@@ -1,0 +1,703 @@
+{
+ "id": "GF-VAL-01",
+ "title": "Reshop request validation: airports, dates, criteria, field types, JSON/Content-Type, injection",
+ "phase": "4_negative_validation_security",
+ "category": "Validation",
+ "csv": [
+  "TC-RI-SEARCH-NEG-04",
+  "TC-RI-SEARCH-NEG-05",
+  "TC-RI-SEARCH-NEG-01",
+  "TC-RI-SEARCH-NEG-07",
+  "TC-RI-SEARCH-NEG-08",
+  "TC-RI-SEARCH-NEG-09",
+  "TC-RI-SEARCH-BND-01",
+  "TC-RI-SEARCH-VAL-01",
+  "TC-RI-NFR-04",
+  "TC-RI-SEC-07"
+ ],
+ "bugs": [
+  "#68613",
+  "#68621",
+  "#79451"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "Reshop/Eligibility/Reprice/Exchange validation",
+ "pnrs": [
+  {
+   "pnr": "TFFPSJ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T09:50:49.759Z",
+   "voided": true,
+   "case": "GF-VAL-01",
+   "bookCid": "540d8e05-0a6c-4ee9-a7c9-0a2b9ad39750",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "lowercase airports dxb bah",
+   "verdict": "PASS",
+   "detail": "HTTP 200 (20 offers)",
+   "ref": "lowercase handling (accepted or a clean 400)"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "unknown origin ZZZ",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+   "ref": "#68621 / TC-RI-SEARCH-NEG-09"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "unknown origin XXX",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+   "ref": "#68621"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "malformed airport D1",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Origin: Origin must be a 3-letter IATA airport/city code.",
+   "ref": "TC-RI-SEARCH-NEG-09"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "four letter airport DXBB",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Origin: Origin must be a 3-letter IATA airport/city code.",
+   "ref": "TC-RI-SEARCH-NEG-09"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "origin equals destination",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Origin and Destination must be different.",
+   "ref": "TC-RI-SEARCH-NEG-08"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "unserved route DXB-JFK",
+   "verdict": "INFO",
+   "detail": "HTTP 200 (84 offers) [QC regrade FAIL -> INFO: test assumption wrong: Gulf Air serves DXB-JFK via BAH (GF91 BAH-JFK), so offers are expected]",
+   "ref": "#68613"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "past date D-3",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | SearchCriteriaDateInPast: Each SearchCriteria date must be today or later.",
+   "ref": "TC-RI-SEARCH-NEG-07"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "today D+0",
+   "verdict": "PASS",
+   "detail": "HTTP 200 (12 offers)",
+   "ref": "TC-RI-SEARCH-BND-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "tomorrow D+1",
+   "verdict": "PASS",
+   "detail": "HTTP 200 (20 offers)",
+   "ref": "TC-RI-SEARCH-BND-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "far date D+355",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-BND-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "beyond schedule D+400",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-BND-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "invalid date 2027-13-45",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.searchCriteria[0].date: The JSON value could not be converted to System.DateTime. Path: $.searchCriteria[0].date | LineNumber: 0 | BytePositionInLine: 272.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "same itinerary as original",
+   "verdict": "PASS",
+   "detail": "HTTP 200 (20 offers)",
+   "ref": "TC-RI-SEARCH-NEG-04 (rejected or same-day options)"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "OW to RT trip type change",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The request lists 2 journeys but the booking has only 1.",
+   "ref": "TC-RI-SEARCH-NEG-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "empty searchCriteria",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria: SearchCriteria must contain at least one journey.",
+   "ref": "TC 79451 / TC-RI-SEARCH-NEG-05"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "missing searchCriteria",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria: SearchCriteria must contain at least one journey.",
+   "ref": "TC-RI-SEARCH-NEG-05"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "missing passengers",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers: Enter at least one passenger type along with its count",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "missing pnr",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "pnr wrong type number",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.pnr: The JSON value could not be converted to System.String. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 62.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "count zero",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers[0].Count: Passenger count must be between 1 and 9",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "unknown extra fields",
+   "verdict": "PASS",
+   "detail": "HTTP 200 (20 offers)",
+   "ref": "TC-RI-NFR-04 (ignored or rejected)"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "injection in pnr",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters",
+   "ref": "TC-RI-SEC-07"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "malformed JSON",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.searchCriteria[0]: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.searchCriteria[0] | LineNumber: 0 | BytePositi",
+   "ref": "TC-RI-NFR-04"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "wrong content type text plain",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | :  | request: The request field is required.",
+   "ref": "TC-RI-NFR-04"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Validation",
+   "name": "gdsPNR omitted (Gulf Air gdsPNR is empty on Book)",
+   "verdict": "INFO",
+   "detail": "HTTP 200 {\"isChangeable\":true}; booking gdsPNR \"\"",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Validation",
+   "name": "empty body rejected with 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required. | bookingToken: Booking Token is required for TPConnects.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Validation",
+   "name": "empty body rejected with 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | ResponseId: The ResponseId field is required. | SelectedOfferId: The SelectedOfferId field is required.",
+   "ref": "TC-RI-REVIEW-VAL-02"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Validation",
+   "name": "empty body rejected with 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | ResponseId: The ResponseId field is required. | SelectedOfferId: The SelectedOfferId field is required.",
+   "ref": "TC-RI-COMMIT-VAL-03"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "261171f1-db1e-4618-867b-3ddf1898714a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T09:50:05.300Z",
+   "ms": 1254,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "b65843a7-d672-4086-abe5-f13e15c1143a",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T09:50:06.592Z",
+   "ms": 4915,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "727d66de-b361-44c1-9e0b-c3c756a74c2f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T09:50:11.519Z",
+   "ms": 213,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "540d8e05-0a6c-4ee9-a7c9-0a2b9ad39750",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T09:50:11.742Z",
+   "ms": 38011,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "fa5dd98d-de9d-4c5b-a822-b1f75226cfc2",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T09:50:49.760Z",
+   "ms": 9107,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_lowercase_airports_dxb_bah",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a2192033-18ce-4dcc-93ab-3edb6ca045d2",
+   "file": "06_Reshop_lowercase_airports_dxb_bah_req_res.json",
+   "at": "2026-12-14T09:50:58.884Z",
+   "ms": 9446,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_unknown_origin_ZZZ",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "0bffa5be-327a-4bca-93b4-8550245cdb47",
+   "file": "07_Reshop_unknown_origin_ZZZ_req_res.json",
+   "at": "2026-12-14T09:51:08.349Z",
+   "ms": 8101,
+   "raw": true
+  },
+  {
+   "n": 8,
+   "step": "Reshop_unknown_origin_XXX",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "063a9018-ad43-4168-9e54-f5e671fd9294",
+   "file": "08_Reshop_unknown_origin_XXX_req_res.json",
+   "at": "2026-12-14T09:51:16.452Z",
+   "ms": 8977,
+   "raw": true
+  },
+  {
+   "n": 9,
+   "step": "Reshop_malformed_airport_D1",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "b711859d-1108-43b9-a75d-347e68ede16b",
+   "file": "09_Reshop_malformed_airport_D1_req_res.json",
+   "at": "2026-12-14T09:51:25.434Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Reshop_four_letter_airport_DXBB",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "b6e5806a-3766-40f1-80b3-c57e2201d70a",
+   "file": "10_Reshop_four_letter_airport_DXBB_req_res.json",
+   "at": "2026-12-14T09:51:25.564Z",
+   "ms": 126,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Reshop_origin_equals_destination",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "413a9c4b-b390-461f-b59f-5bd8f063bf77",
+   "file": "11_Reshop_origin_equals_destination_req_res.json",
+   "at": "2026-12-14T09:51:25.694Z",
+   "ms": 136,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Reshop_unserved_route_DXB-JFK",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a2c7501a-5af1-492a-b032-7b8b1d5c44a0",
+   "file": "12_Reshop_unserved_route_DXB-JFK_req_res.json",
+   "at": "2026-12-14T09:51:25.834Z",
+   "ms": 15526,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "Reshop_past_date_D-3",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "34ed2766-c394-4e23-ab6b-0ed65f333e01",
+   "file": "13_Reshop_past_date_D-3_req_res.json",
+   "at": "2026-12-14T09:51:41.442Z",
+   "ms": 132,
+   "raw": false
+  },
+  {
+   "n": 14,
+   "step": "Reshop_today_D+0",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "43d811e8-75fc-4f89-b483-d1616b7f7cb8",
+   "file": "14_Reshop_today_D+0_req_res.json",
+   "at": "2026-12-14T09:51:41.576Z",
+   "ms": 10809,
+   "raw": false
+  },
+  {
+   "n": 15,
+   "step": "Reshop_tomorrow_D+1",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "c8540e57-7f11-47ba-bd04-0b8c3b1ce620",
+   "file": "15_Reshop_tomorrow_D+1_req_res.json",
+   "at": "2026-12-14T09:51:52.397Z",
+   "ms": 10592,
+   "raw": false
+  },
+  {
+   "n": 16,
+   "step": "Reshop_far_date_D+355",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "68e554f2-c650-4ddb-b3dd-7818ac082dcc",
+   "file": "16_Reshop_far_date_D+355_req_res.json",
+   "at": "2026-12-14T09:52:03.010Z",
+   "ms": 8415,
+   "raw": true
+  },
+  {
+   "n": 17,
+   "step": "Reshop_beyond_schedule_D+400",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "9fade2c4-d023-4179-a42a-40fc1f9d5d4e",
+   "file": "17_Reshop_beyond_schedule_D+400_req_res.json",
+   "at": "2026-12-14T09:52:11.433Z",
+   "ms": 8297,
+   "raw": true
+  },
+  {
+   "n": 18,
+   "step": "Reshop_invalid_date_2027-13-45",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "45e38169-69ff-47d1-9b68-76982a76857d",
+   "file": "18_Reshop_invalid_date_2027-13-45_req_res.json",
+   "at": "2026-12-14T09:52:19.734Z",
+   "ms": 130,
+   "raw": false
+  },
+  {
+   "n": 19,
+   "step": "Reshop_same_itinerary_as_original",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "e9db69aa-ae46-41ba-8d0c-1d24091d1fd3",
+   "file": "19_Reshop_same_itinerary_as_original_req_res.json",
+   "at": "2026-12-14T09:52:19.870Z",
+   "ms": 10111,
+   "raw": false
+  },
+  {
+   "n": 20,
+   "step": "Reshop_OW_to_RT_trip_type_change",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "298e08d5-0ad8-4ea6-9391-88b0b8d4855a",
+   "file": "20_Reshop_OW_to_RT_trip_type_change_req_res.json",
+   "at": "2026-12-14T09:52:29.999Z",
+   "ms": 3437,
+   "raw": false
+  },
+  {
+   "n": 21,
+   "step": "Reshop_empty_searchCriteria",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "38bbc5ee-7dec-4c38-802e-982a3df6c649",
+   "file": "21_Reshop_empty_searchCriteria_req_res.json",
+   "at": "2026-12-14T09:52:33.438Z",
+   "ms": 128,
+   "raw": false
+  },
+  {
+   "n": 22,
+   "step": "Reshop_missing_searchCriteria",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "8c75343d-8b44-42a2-b7f6-2d1a909ed72f",
+   "file": "22_Reshop_missing_searchCriteria_req_res.json",
+   "at": "2026-12-14T09:52:33.570Z",
+   "ms": 124,
+   "raw": false
+  },
+  {
+   "n": 23,
+   "step": "Reshop_missing_passengers",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "f030aaa9-690e-4a60-9560-1a3c8d74fa50",
+   "file": "23_Reshop_missing_passengers_req_res.json",
+   "at": "2026-12-14T09:52:33.698Z",
+   "ms": 123,
+   "raw": false
+  },
+  {
+   "n": 24,
+   "step": "Reshop_missing_pnr",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "fdc0ba2e-b59d-4ad1-a0f4-2ee874723816",
+   "file": "24_Reshop_missing_pnr_req_res.json",
+   "at": "2026-12-14T09:52:33.826Z",
+   "ms": 138,
+   "raw": false
+  },
+  {
+   "n": 25,
+   "step": "Reshop_pnr_wrong_type_number",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "5e190b40-5da6-40d3-8200-2c6cee2ccd99",
+   "file": "25_Reshop_pnr_wrong_type_number_req_res.json",
+   "at": "2026-12-14T09:52:33.967Z",
+   "ms": 126,
+   "raw": false
+  },
+  {
+   "n": 26,
+   "step": "Reshop_count_zero",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "72edae33-1d83-4147-9cf9-2d68820fa0c0",
+   "file": "26_Reshop_count_zero_req_res.json",
+   "at": "2026-12-14T09:52:34.096Z",
+   "ms": 125,
+   "raw": false
+  },
+  {
+   "n": 27,
+   "step": "Reshop_unknown_extra_fields",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "10f1d5a5-8d95-4b1c-a10e-1b7650cfd69e",
+   "file": "27_Reshop_unknown_extra_fields_req_res.json",
+   "at": "2026-12-14T09:52:34.227Z",
+   "ms": 9337,
+   "raw": false
+  },
+  {
+   "n": 28,
+   "step": "Reshop_injection_in_pnr",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "9ed5156b-4992-4657-8f1c-0889e229e494",
+   "file": "28_Reshop_injection_in_pnr_req_res.json",
+   "at": "2026-12-14T09:52:43.581Z",
+   "ms": 126,
+   "raw": false
+  },
+  {
+   "n": 29,
+   "step": "Reshop_malformed_JSON",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "2c96f51b-5ae5-4f00-8b39-04f6239cf934",
+   "file": "29_Reshop_malformed_JSON_req_res.json",
+   "at": "2026-12-14T09:52:43.711Z",
+   "ms": 126,
+   "raw": false
+  },
+  {
+   "n": 30,
+   "step": "Reshop_wrong_content_type_text_plain",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "cc7ff38b-3c4a-4d65-82fb-6dda99b8d6e3",
+   "file": "30_Reshop_wrong_content_type_text_plain_req_res.json",
+   "at": "2026-12-14T09:52:43.842Z",
+   "ms": 129,
+   "raw": false
+  },
+  {
+   "n": 31,
+   "step": "Eligibility_missing_gdsPNR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "a4235491-ab04-49b0-8192-f9cfbe221555",
+   "file": "31_Eligibility_missing_gdsPNR_req_res.json",
+   "at": "2026-12-14T09:52:43.979Z",
+   "ms": 3566,
+   "raw": false
+  },
+  {
+   "n": 32,
+   "step": "Eligibility_empty_body",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "75058aab-686e-46ff-a143-96a48ce0fd18",
+   "file": "32_Eligibility_empty_body_req_res.json",
+   "at": "2026-12-14T09:52:47.546Z",
+   "ms": 139,
+   "raw": false
+  },
+  {
+   "n": 33,
+   "step": "Reprice_empty_body",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 400,
+   "cid": "f4414107-4d5a-4f31-b502-abf70b4ecf47",
+   "file": "33_Reprice_empty_body_req_res.json",
+   "at": "2026-12-14T09:52:47.687Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 34,
+   "step": "Exchange_empty_body",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 400,
+   "cid": "ae1b7e33-18b2-4964-97ac-bd0cf87e75a1",
+   "file": "34_Exchange_empty_body_req_res.json",
+   "at": "2026-12-14T09:52:47.818Z",
+   "ms": 126,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR TFFPSJ / gdsPNR \"\" (Book, UAE); tickets GF-722137052045(Booked)",
+  "cleanup TFFPSJ: Void 200 cid b87b0c27-5d95-4cb1-8839-4e5db83a4cd9 [\"722137052045:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "QC regrade: 1 check(s) -> INFO (test assumption wrong: Gulf Air serves DXB-JFK via BAH (GF91 BAH-JFK), so offers are expected)."
+ ]
+}

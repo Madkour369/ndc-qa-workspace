@@ -1,0 +1,51 @@
+{
+  "step": 21,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-15T09:32:23.349Z",
+  "durationMs": 117,
+  "correlationId": "d5efd863-9849-4ba7-93fa-f278d2410ff3",
+  "responseCorrelationId": "d5efd863-9849-4ba7-93fa-f278d2410ff3",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "d5efd863-9849-4ba7-93fa-f278d2410ff3",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "RZGZCD",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "d5efd863-9849-4ba7-93fa-f278d2410ff3",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "SearchCriteria",
+        "value": "SearchCriteria must contain at least one journey."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

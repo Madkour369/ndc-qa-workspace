@@ -1,0 +1,60 @@
+{
+ "id": "79404_TC-CAPCHECK-OMANAIRV17-POS-01",
+ "title": "TC-CAPCHECK-OMANAIRV17-POS-01 - Gulf Air (UAE and KSA selectors) returns offers on the run host before any Reissue case (CAPCHECK row of #66441 applied to Gulf Air)",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-CAPCHECK-OMANAIRV17-POS-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "UAE 25, KSA 30",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Search",
+   "category": "Positive",
+   "name": "UAE DXB-BAH: HTTP 200 with GF offers",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 25 offers",
+   "ref": ""
+  },
+  {
+   "endpoint": "Search",
+   "category": "Positive",
+   "name": "KSA RUH-BAH: HTTP 200 with GF offers",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 30 offers",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search_UAE_DXB-BAH",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c635c2d4-a48c-49e4-8a40-4e75f3f2dc62",
+   "file": "01_Search_UAE_DXB-BAH_req_res.json",
+   "at": "2026-12-14T11:16:28.399Z",
+   "ms": 2509,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "Search_KSA_RUH-BAH",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0b0689ed-4e51-46ba-aa83-eb440c2108fa",
+   "file": "02_Search_KSA_RUH-BAH_req_res.json",
+   "at": "2026-12-14T11:16:30.922Z",
+   "ms": 1804,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

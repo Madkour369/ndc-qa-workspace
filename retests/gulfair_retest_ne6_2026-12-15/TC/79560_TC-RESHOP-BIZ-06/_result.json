@@ -1,0 +1,130 @@
+{
+ "id": "79560_TC-RESHOP-BIZ-06",
+ "title": "TC-RESHOP-BIZ-06 - modifyPrice.taxesAndFees lists the original ticket taxes credited as negative amounts",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "RYKEGH",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:24:48.663Z",
+   "voided": true,
+   "case": "79560_TC-RESHOP-BIZ-06",
+   "bookCid": "6f0e83ad-61bd-4680-9245-1e3362eb1a27",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "RYKEGH&k7dUUEM2MDUxNTE2MTEwOUQxNTEyMjAyNsDZJDNhZTk4ZjNkLTUzZDYtNGRhYy1hMzI1LTljZGJkYjMyMzdiOA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "credited (negative) original taxes listed",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees []",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "1c64b40d-ad10-4242-80c7-ca452a75063c",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:24:05.613Z",
+   "ms": 1252,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "065609c5-4e6b-4951-8bae-8ec7e74cfed2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:24:06.887Z",
+   "ms": 4835,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "a7f3f076-79b4-459d-bb64-1498bd935fe5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:24:11.724Z",
+   "ms": 195,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "6f0e83ad-61bd-4680-9245-1e3362eb1a27",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:24:11.924Z",
+   "ms": 36736,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "b4c65747-42b6-4116-9f19-974d0680ee9b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T09:24:48.664Z",
+   "ms": 9220,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a1531cc3-6250-4142-8e40-18e779e461a1",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T09:24:57.887Z",
+   "ms": 10081,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RYKEGH / gdsPNR \"\" (Book, UAE); tickets GF-722137053612(Booked)",
+  "cleanup RYKEGH: Void 200 cid 86f59c2d-afb6-405a-b0f6-c16d374ba932 [\"722137053612:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

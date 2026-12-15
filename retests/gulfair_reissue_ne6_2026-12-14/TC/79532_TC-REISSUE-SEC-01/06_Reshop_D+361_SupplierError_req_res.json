@@ -1,0 +1,57 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T11:41:34.517Z",
+  "durationMs": 9443,
+  "correlationId": "874687c0-44ef-44e9-938e-94c16c8d3d79",
+  "responseCorrelationId": "874687c0-44ef-44e9-938e-94c16c8d3d79",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "874687c0-44ef-44e9-938e-94c16c8d3d79",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OZRFTQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-12-10T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "874687c0-44ef-44e9-938e-94c16c8d3d79",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "201",
+        "Value": "Offers are not available"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderReshopRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <EchoTokenText>22a165c4-571b-48f9-b946-ccd56b4694cc</EchoTokenText>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <BookingRef>\n          <BookingID><masked-bookingToken></BookingID>\n          <BookingRefTypeCode>TPC</BookingRefTypeCode>\n        </BookingRef>\n        <BookingRef>\n          <BookingID>GF160127D261214S</BookingID>\n          <BookingRefTypeCode>GF</BookingRefTypeCode>\n        </BookingRef>\n        <OrderActionContextText>Reshop</OrderActionContextText>\n        <OrderRefID>OZRFTQ</OrderRefID>\n        <ReshopParameters>\n          <PricingParameter>\n            <AutoExchInd>true</AutoExchInd>\n            <SimplePricingInd>true</SimplePricingInd>\n          </PricingParameter>\n        </ReshopParameters>\n        <UpdateOrder>\n          <ReshopOrder>\n            <ServiceOrder>\n              <AddOfferItems>\n                <FlightCriteria>\n                  <OriginDestCriteria>\n                    <DestArrivalCriteria>\n                      <IATALocationCode>BAH</IATALocationCode>\n                    </DestArrivalCriteria>\n                    <OriginDepCriteria>\n                      <Date>2027-12-10</Date>\n                      <IATALocationCode>DXB</IATALocationCode>\n                    </OriginDepCriteria>\n                    <OriginDestID>DXBBAH</OriginDestID>\n                    <PreferredCabinType>\n                      <CabinTypeCode>Y</CabinTypeCode>\n                    </PreferredCabinType>\n                  </OriginDestCriteria>\n                </FlightCriteria>\n                <Paxs>\n                  <Pax>\n                    <PaxID>PAX1</PaxID>\n                    <PTC>ADT</PTC>\n                  </Pax>\n                </Paxs>\n                <ShoppingCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>Y</CabinTypeCode>\n                    <CabinTypeName>Economy</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>W</CabinTypeCode>\n                    <CabinTypeName>Premium Economy</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>C</CabinTypeCode>\n                    <CabinTypeName>Business Class</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>F</CabinTypeCode>\n                    <CabinTypeName>First Class</CabinTypeName>\n                  </CabinTypeCriteria>\n                </ShoppingCriteria>\n              </AddOfferItems>\n              <DeleteOrderItem>\n                <OrderItemRefID>GF-GF501-GF501-2027011307-2027011308-O</OrderItemRefID>\n              </DeleteOrderItem>\n            </ServiceOrder>\n          </ReshopOrder>\n        </UpdateOrder>\n      </Request>\n    </IATA_OrderReshopRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns3:IATA_OrderReshopRS xmlns:ns2=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\" xmlns:ns3=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRS\" xmlns:ns4=\"http://tpconnects.com/security/header\"><ns3:Error><ns3:Code>201</ns3:Code><ns3:DescText>Offers are not available</ns3:DescText></ns3:Error><ns3:Response><ns3:DataLists><ns3:BaggageAllowanceList/><ns3:OriginDestList/><ns3:PaxJourneyList/><ns3:PaxList><ns3:Pax><ns3:CitizenshipCountryCode>EG</ns3:CitizenshipCountryCode><ns3:PaxID>PAX1</ns3:PaxID><ns3:PTC>ADT</ns3:PTC></ns3:Pax></ns3:PaxList><ns3:PaxSegmentList/><ns3:PriceClassList/></ns3:DataLists><ns3:ReshopResults><ns3:ReshopOffers/></ns3:ReshopResults></ns3:Response><ns3:PayloadAttributes><ns3:EchoTokenText>22a165c4-571b-48f9-b946-ccd56b4694cc</ns3:EchoTokenText><ns3:VersionNumber>18.2</ns3:VersionNumber></ns3:PayloadAttributes></ns3:IATA_OrderReshopRS></soap:Body></soap:Envelope>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

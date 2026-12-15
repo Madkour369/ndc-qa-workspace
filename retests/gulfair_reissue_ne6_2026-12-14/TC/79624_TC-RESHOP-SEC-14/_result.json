@@ -1,0 +1,170 @@
+{
+ "id": "79624_TC-RESHOP-SEC-14",
+ "title": "TC-RESHOP-SEC-14 - Hostile Client-Id values are rejected and not echoed",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-RESHOP-SEC-14"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "script 401, long 401, sqli 401",
+ "pnrs": [
+  {
+   "pnr": "SMVIWF",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:02:12.602Z",
+   "voided": true,
+   "case": "79624_TC-RESHOP-SEC-14",
+   "bookCid": "ce1b3317-d0b7-4a9f-b437-01d2fb2a8267",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SMVIWF&k7dUUEM2MDUxNTE2MDcwM0QxNDEyMjAyNsDZJGU3NDk0MDQwLTA3YWQtNDE5NS1iZGMzLTM5NGM3YzI5MDIyZQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "Client-Id script: rejected (401/400), not echoed",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header; echoed false",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "Client-Id long: rejected (401/400), not echoed",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header; echoed false",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "Client-Id sqli: rejected (401/400), not echoed",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header; echoed false",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "4a131c1e-34c8-4d4f-b6d1-7fb8f3662a5e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:01:23.581Z",
+   "ms": 1341,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ab2330e8-bfc9-4ea6-b5c3-98cf9485181c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:01:24.980Z",
+   "ms": 5037,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "ea4f153e-775e-4306-998f-b9f915365f19",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:01:30.021Z",
+   "ms": 166,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ce1b3317-d0b7-4a9f-b437-01d2fb2a8267",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:01:30.193Z",
+   "ms": 42401,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "5b2aa704-5c29-415f-b367-11ce6aec5b31",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:02:12.604Z",
+   "ms": 9154,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_ClientId_script",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 401,
+   "cid": "749864d9-afd8-4fb0-b8f9-b1d03353aade",
+   "file": "06_Reshop_ClientId_script_req_res.json",
+   "at": "2026-12-14T12:02:21.766Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_ClientId_long",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 401,
+   "cid": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+   "file": "07_Reshop_ClientId_long_req_res.json",
+   "at": "2026-12-14T12:02:21.899Z",
+   "ms": 159,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop_ClientId_sqli",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 401,
+   "cid": "52e0b6d0-53ed-4920-80f8-e37bc3494cb3",
+   "file": "08_Reshop_ClientId_sqli_req_res.json",
+   "at": "2026-12-14T12:02:22.064Z",
+   "ms": 124,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SMVIWF / gdsPNR \"\" (Book, UAE); tickets GF-722137052482(Booked)",
+  "cleanup SMVIWF: Void 200 cid 8b16b81c-7eee-4707-bb2c-6f5aa875628d [\"722137052482:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

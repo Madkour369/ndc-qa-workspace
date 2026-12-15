@@ -1,0 +1,250 @@
+{
+ "id": "79712_TC-SPLIT-INT-09",
+ "title": "TC-SPLIT-INT-09 - Voiding the reissued ticket on the new PNR leaves the parent PNR untouched",
+ "phase": "9_pending_tc",
+ "category": "Integration",
+ "csv": [
+  "TC-SPLIT-INT-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053166\",\"PAX2\":\"722137053167\"} after {\"PAX1\":\"722137053065\",\"PAX2\":\"722137053066\"}; r",
+ "pnrs": [
+  {
+   "pnr": "SLTKPZ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:50:50.796Z",
+   "voided": false,
+   "case": "79712_TC-SPLIT-INT-09",
+   "bookCid": "d848727b-9f4e-4457-98e7-61a1d880b4ec",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SLTKPZ&k7dUUEM2MDUxNTE2MDg4OUQxNDEyMjAyNsDZJDIxOTljMGM0LTY4MGUtNDRkZi1iM2M1LWNmYWZkYTljYjQzZQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx2",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx2",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053166\",\"PAX2\":\"722137053167\"} after {\"PAX1\":\"722137053065\",\"PAX2\":\"722137053066\"}; reissued PAX1,PAX2; Exchange pnr SLTKPZ (parent SLTKPZ); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr SLTKPZ; parent SLTKPZ; originalPnr absent",
+   "ref": ""
+  },
+  {
+   "endpoint": "Void",
+   "category": "Integration",
+   "name": "Void after the Exchange (there is no split-off PNR; the parent itself was reissued)",
+   "verdict": "INFO",
+   "detail": "not voided",
+   "ref": "GF-BUG-07"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "ffd6cd1a-8184-4fa7-97da-ddc6a7c945df",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:49:53.685Z",
+   "ms": 1584,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "59df2798-5281-4134-b886-09871537d419",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:49:55.288Z",
+   "ms": 5141,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7df34090-b2ab-44d7-8566-56ebda89dc92",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:50:00.436Z",
+   "ms": 202,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "d848727b-9f4e-4457-98e7-61a1d880b4ec",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:50:00.641Z",
+   "ms": 50143,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "673377d2-7f63-4522-b4eb-ea843676275d",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:50:50.799Z",
+   "ms": 13604,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "959cc9f4-c70b-41ec-8aff-afbc81765c57",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:51:04.407Z",
+   "ms": 11781,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "c38b39ff-5a38-4539-ad0c-6b0eb7ba1a39",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:51:16.192Z",
+   "ms": 12892,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "542456ab-a658-4329-ab6c-0abf7a6f62fc",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T13:51:29.096Z",
+   "ms": 9156,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "4dce9d1d-e690-4331-98e2-f2f19b71796f",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-14T13:51:38.261Z",
+   "ms": 39295,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "edc00c8a-d3da-4951-a9f1-c758952698e2",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-14T13:52:17.561Z",
+   "ms": 9760,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "59c9e644-b322-4ebc-af05-07acc7ffe38c",
+   "file": "11_Retrieve_BeforeVoid_req_res.json",
+   "at": "2026-12-14T13:52:27.325Z",
+   "ms": 12418,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "ep": "Void",
+   "status": 409,
+   "cid": "041e7681-5958-414c-b1fd-a66027ea8e1f",
+   "file": "12_Void_req_res.json",
+   "at": "2026-12-14T13:52:39.749Z",
+   "ms": 376,
+   "raw": true
+  },
+  {
+   "n": 13,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "aa687dcf-1a76-4d70-b19f-4868b6e7942a",
+   "file": "13_Retrieve_AfterVoid_req_res.json",
+   "at": "2026-12-14T13:52:40.126Z",
+   "ms": 9791,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SLTKPZ / gdsPNR \"\" (Book, UAE); tickets GF-722137053166(Booked), GF-722137053167(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]}]",
+  "cleanup SLTKPZ: Void 409 cid 041e7681-5958-414c-b1fd-a66027ea8e1f ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available",
+  "cleanup SLTKPZ: first Void 409 (cid f52d4737-d476-4588-a5b2-14af65809938), retry after 20 s 409 (cid 3d096b5c-91e1-4c6c-aa95-e6c67235912f)",
+  "cleanup SLTKPZ: Void 409 cid 3d096b5c-91e1-4c6c-aa95-e6c67235912f ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

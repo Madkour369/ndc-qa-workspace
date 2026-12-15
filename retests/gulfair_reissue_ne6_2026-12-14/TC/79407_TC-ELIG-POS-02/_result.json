@@ -1,0 +1,155 @@
+{
+ "id": "79407_TC-ELIG-POS-02",
+ "title": "TC-ELIG-POS-02 - Booking ticketed through Hold and BookAfterHold: isChangeable = true",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-ELIG-POS-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYHWMV",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Hold",
+   "createdAt": "2026-12-14T11:17:30.243Z",
+   "voided": true,
+   "case": "79407_TC-ELIG-POS-02",
+   "bookCid": "c7b02b67-8479-4990-ac8b-4f439fce57f0",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYHWMV&k7dUUEM2MDUxNTE2MDQ4OUQxNDEyMjAyNsDZJDkwNGM2YWU2LWRmYjMtNGUyOC05YWU2LWEyZTQ2M2ExNzc3MQ==",
+   "ticketed": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Positive",
+   "name": "HTTP 200 and isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "8a8d5e90-d2de-4a23-8b8d-3e6fc661f264",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:17:08.508Z",
+   "ms": 2492,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "cf9c7509-a0b3-4ce2-b3b3-c583ac5eeb69",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:17:11.013Z",
+   "ms": 5153,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "79f3137b-708b-4a11-aa67-419fa6048b54",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:17:16.169Z",
+   "ms": 156,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "ep": "Hold",
+   "status": 200,
+   "cid": "c7b02b67-8479-4990-ac8b-4f439fce57f0",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-14T11:17:16.330Z",
+   "ms": 13910,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "e761a206-00c3-4b6b-a310-aac525f8fd89",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:17:30.246Z",
+   "ms": 3331,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "BookAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/BookAfterHold",
+   "ep": "BookAfterHold",
+   "status": 200,
+   "cid": "cad4a911-bdf7-431a-98c6-6d7e1f95b9e7",
+   "file": "06_BookAfterHold_req_res.json",
+   "at": "2026-12-14T11:17:33.580Z",
+   "ms": 19137,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_AfterBookAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "e020f044-2840-4b85-b1a0-cc655933f79a",
+   "file": "07_Retrieve_AfterBookAfterHold_req_res.json",
+   "at": "2026-12-14T11:17:52.720Z",
+   "ms": 9980,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "246b4686-d6a0-443f-a841-f00130fbec56",
+   "file": "08_Eligibility_req_res.json",
+   "at": "2026-12-14T11:18:02.704Z",
+   "ms": 3898,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYHWMV / gdsPNR \"\" (Hold, UAE); tickets none",
+  "cleanup OYHWMV: Void 200 cid 3f94c3ca-d2ba-4fcd-b979-677619815fde [\"722137052318:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "id": "GF-BIZ-01",
+ "title": "Eligibility and change penalty by fare family: Economy Light vs Economy Flex",
+ "phase": "5_business_rules",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RI-DT-BIZ-01",
+  "TC-RI-DT-BIZ-03",
+  "TC-RI-DT-BIZ-05",
+  "TC-RI-DT-BIZ-06",
+  "TC-RI-PRICING-BIZ-02",
+  "TC-RI-PRICING-BIZ-03"
+ ],
+ "bugs": [
+  "#78793",
+  "#69240"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "PASS",
+ "summary": "LIGHT (ECONOMY LIGHT): Eligibility HTTP 200 {\"isChangeable\":true}; Reshop HTTP 200 25 offers; same-family penalty 170 || FLEX (ECONOMY FLEX): Eligibility HTTP 200 {\"isChangeable\":true}; Reshop HTTP 200 10 offers; same-family penalty 0",
+ "pnrs": [
+  {
+   "pnr": "RZUANK",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:19:49.528Z",
+   "voided": true,
+   "case": "GF-BIZ-01",
+   "bookCid": "d6135848-20cd-4f6f-b13a-1912135dd3e0",
+   "offerFamily": "ECONOMY LIGHT",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  },
+  {
+   "pnr": "ROFYVS",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:21:03.110Z",
+   "voided": true,
+   "case": "GF-BIZ-01",
+   "bookCid": "14e6b54a-b765-47e0-95bc-54e11b6be614",
+   "offerFamily": "ECONOMY FLEX",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Business Rule",
+   "name": "LIGHT fare eligibility answered",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": "TC-RI-DT-BIZ-06"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "Light fare: change penalty or not-changeable",
+   "verdict": "PASS",
+   "detail": "isChangeable true; same-family penalties 170 (Light fares normally carry a change fee)",
+   "ref": "TC-RI-DT-BIZ-05 / TC-RI-PRICING-BIZ-02"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Business Rule",
+   "name": "FLEX fare eligibility answered",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": "TC-RI-DT-BIZ-06"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "Flex fare: change penalty 0 on same-family offers",
+   "verdict": "PASS",
+   "detail": "penalties 0",
+   "ref": "TC-RI-DT-BIZ-03"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "LIGHT_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "cbeaa36b-5a60-4af8-8270-bd38286d19ee",
+   "file": "01_LIGHT_Search_req_res.json",
+   "at": "2026-12-15T09:19:01.559Z",
+   "ms": 1498,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "LIGHT_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "1321f9aa-77cb-4ef4-a777-99c1d1371de8",
+   "file": "02_LIGHT_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:19:03.079Z",
+   "ms": 5001,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "LIGHT_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "534df3c4-b4ae-4e1a-b798-2042eb227558",
+   "file": "03_LIGHT_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:19:08.082Z",
+   "ms": 192,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "LIGHT_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "d6135848-20cd-4f6f-b13a-1912135dd3e0",
+   "file": "04_LIGHT_Book_req_res.json",
+   "at": "2026-12-15T09:19:08.279Z",
+   "ms": 41245,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "LIGHT_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "5c15f6a5-cbc6-4f0a-ac88-9df08c0e6045",
+   "file": "05_LIGHT_Retrieve_req_res.json",
+   "at": "2026-12-15T09:19:49.530Z",
+   "ms": 9844,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "LIGHT_Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "20e14c40-148d-43db-aed1-4b83674d678b",
+   "file": "06_LIGHT_Eligibility_req_res.json",
+   "at": "2026-12-15T09:19:59.385Z",
+   "ms": 4914,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "LIGHT_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "c765af97-0046-4809-9d23-94eeb92d198e",
+   "file": "07_LIGHT_Reshop_req_res.json",
+   "at": "2026-12-15T09:20:04.303Z",
+   "ms": 13848,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "FLEX_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "1722b767-5512-4f00-a039-f4848195541e",
+   "file": "08_FLEX_Search_req_res.json",
+   "at": "2026-12-15T09:20:18.163Z",
+   "ms": 1458,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "FLEX_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "557b8b4d-0dda-4f28-9253-d3720cab8ee4",
+   "file": "09_FLEX_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:20:19.649Z",
+   "ms": 4910,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "FLEX_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "0b9afcd3-718b-44fc-a1e5-0cd0334cea15",
+   "file": "10_FLEX_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:20:24.565Z",
+   "ms": 191,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "FLEX_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "14e6b54a-b765-47e0-95bc-54e11b6be614",
+   "file": "11_FLEX_Book_req_res.json",
+   "at": "2026-12-15T09:20:24.764Z",
+   "ms": 38343,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "FLEX_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "4fbf1cde-4f64-44a5-854d-b18cfa0f18be",
+   "file": "12_FLEX_Retrieve_req_res.json",
+   "at": "2026-12-15T09:21:03.111Z",
+   "ms": 9374,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "FLEX_Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "2ba74d89-53c7-4a91-8c1b-0ad71c78f670",
+   "file": "13_FLEX_Eligibility_req_res.json",
+   "at": "2026-12-15T09:21:12.490Z",
+   "ms": 4016,
+   "raw": false
+  },
+  {
+   "n": 14,
+   "step": "FLEX_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "dadd4003-e15e-46e1-a22d-c9f2fb02eb9f",
+   "file": "14_FLEX_Reshop_req_res.json",
+   "at": "2026-12-15T09:21:16.508Z",
+   "ms": 9817,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "LIGHT_offer 870 AED ECONOMY S ECONOMY LIGHT canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "LIGHT_PNR RZUANK / gdsPNR \"\" (Book, UAE); tickets GF-722137053496(Booked)",
+  "FLEX_offer 1060 AED ECONOMY S ECONOMY FLEX canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "FLEX_PNR ROFYVS / gdsPNR \"\" (Book, UAE); tickets GF-722137053604(Booked)",
+  "cleanup RZUANK: Void 200 cid 389138e4-64e1-4464-b5c6-3935f2cb8e55 [\"722137053496:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "cleanup ROFYVS: Void 200 cid 87d10a6a-0681-4470-80ac-5ed606f8681e [\"722137053604:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

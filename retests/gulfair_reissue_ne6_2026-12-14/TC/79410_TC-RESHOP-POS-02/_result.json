@@ -1,0 +1,150 @@
+{
+ "id": "79410_TC-RESHOP-POS-02",
+ "title": "TC-RESHOP-POS-02 - Destination change returns offers for the new destination",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-RESHOP-POS-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SMPORX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "BAH",
+     "DXB",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:18:56.184Z",
+   "voided": true,
+   "case": "79410_TC-RESHOP-POS-02",
+   "bookCid": "1bebcf09-b1e0-4524-8713-fec96b7f54f8",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SMPORX&k7dUUEM2MDUxNTE2MDQ5NEQxNDEyMjAyNsDZJGY5Nzc3NzhlLTNhYmYtNDY4ZS1iNDhlLTY2ZTk2MGU4NzQ5Yw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Positive",
+   "name": "HTTP 200 with a responseId and at least one offer",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 15 offers",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Positive",
+   "name": "offers go to the new destination AUH",
+   "verdict": "PASS",
+   "detail": "15/15 offers on BAH-AUH",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "dcd55ff3-e00e-4881-a78b-2d6d3869de15",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:18:08.664Z",
+   "ms": 2143,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "74c4a898-7428-4428-a9af-d9fa50fa778d",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:18:10.822Z",
+   "ms": 5055,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "bb1ab8b7-ba5e-49ed-820c-91a036e68ea5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:18:15.879Z",
+   "ms": 197,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "1bebcf09-b1e0-4524-8713-fec96b7f54f8",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:18:16.081Z",
+   "ms": 40096,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "1e801b95-8322-4996-b5fb-2058e66debef",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:18:56.188Z",
+   "ms": 11533,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Search_Check_BAH-AUH",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "aea29a2f-22bd-425a-9be3-bb9067bbf4e6",
+   "file": "06_Search_Check_BAH-AUH_req_res.json",
+   "at": "2026-12-14T11:19:07.724Z",
+   "ms": 2275,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a1748498-0dbe-4316-a742-a4476d7c9289",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T11:19:10.014Z",
+   "ms": 11669,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1015 AED ECONOMY W ECONOMY SMART canBeHeld true: GF500 BAH-DXB 2027-01-13T01:10:00",
+  "PNR SMPORX / gdsPNR \"\" (Book, UAE); tickets GF-722137052236(Booked)",
+  "cleanup SMPORX: Void 200 cid 35ea1435-3a11-417e-8dfd-2e660edcc162 [\"722137052236:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

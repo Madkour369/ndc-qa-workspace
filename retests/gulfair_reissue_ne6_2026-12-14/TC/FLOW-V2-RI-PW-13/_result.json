@@ -1,0 +1,151 @@
+{
+ "id": "FLOW-V2-RI-PW-13",
+ "title": "FLOW-V2-RI-PW-13 - Pairwise 13: class downgrade (Bus->Eco), 1 ADT, round trip, whole PNR",
+ "phase": "9_individual_csv",
+ "category": "Positive",
+ "csv": [
+  "FLOW-V2-RI-PW-13"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "no Reshop offer matches the wanted Economy offer for the Business booking",
+ "pnrs": [
+  {
+   "pnr": "SHKDZW",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-20T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:09:23.175Z",
+   "voided": true,
+   "case": "FLOW-V2-RI-PW-13",
+   "bookCid": "e95b9dc2-c7dc-4982-a2a9-29ebaa04c4cc",
+   "offerFamily": "FALCON GOLD SMART",
+   "cabin": "BUSINESS",
+   "cur": "AED",
+   "token0": "SHKDZW&k7dUUEM2MDUxNTE2MDczM0QxNDEyMjAyNsDZJGEwNTQ1OWUxLWY0NmEtNDUwYy05ZmU5LWQzYjFlMTczN2Q5ZQ=="
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "952de721-6f63-41e0-bff4-e4434ea90b8e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:08:34.776Z",
+   "ms": 3105,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "bfc370f4-bba3-40f3-aee1-83c6897096e8",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:08:38.187Z",
+   "ms": 5572,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "bb89451b-3a32-4933-aaad-151583cc7335",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:08:43.766Z",
+   "ms": 184,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "e95b9dc2-c7dc-4982-a2a9-29ebaa04c4cc",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:08:43.958Z",
+   "ms": 39210,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "3e1220f8-5169-4fbb-9f3a-b8b694cd148b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:09:23.177Z",
+   "ms": 9456,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "181b54a8-e424-4378-846c-52c89d8b4742",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T12:09:32.641Z",
+   "ms": 9714,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "5614519b-8168-4716-b922-1764888f75e8",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-14T12:09:42.363Z",
+   "ms": 4001,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "0fd8e7be-11c8-48c3-b3cd-d44b934658bf",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-14T12:09:46.367Z",
+   "ms": 12035,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 5590 AED BUSINESS I FALCON GOLD SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF504 BAH-DXB 2027-01-20T09:40:00",
+  "PNR SHKDZW / gdsPNR \"\" (Book, UAE); tickets GF-722137052709(Booked)",
+  "BLOCKED: no Reshop offer matches the wanted Economy offer for the Business booking",
+  "cleanup SHKDZW: Void 200 cid 270720b5-4ba8-4cc0-9028-27dce4148b6b [\"722137052709:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

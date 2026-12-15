@@ -1,0 +1,61 @@
+{
+  "step": 25,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T09:52:33.967Z",
+  "durationMs": 126,
+  "correlationId": "5e190b40-5da6-40d3-8200-2c6cee2ccd99",
+  "responseCorrelationId": "5e190b40-5da6-40d3-8200-2c6cee2ccd99",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "5e190b40-5da6-40d3-8200-2c6cee2ccd99",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": 123456,
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "5e190b40-5da6-40d3-8200-2c6cee2ccd99",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "request",
+        "value": "The request field is required."
+      },
+      {
+        "name": "$.pnr",
+        "value": "The JSON value could not be converted to System.String. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 62."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

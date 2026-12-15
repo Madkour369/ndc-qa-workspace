@@ -1,0 +1,55 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T14:03:08.945Z",
+  "durationMs": 136,
+  "correlationId": "dcda8578-6d2c-4562-9222-a826392abd1a",
+  "responseCorrelationId": "dcda8578-6d2c-4562-9222-a826392abd1a",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "dcda8578-6d2c-4562-9222-a826392abd1a",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OPGTRR",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "INF",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 400,
+    "TransactionId": "dcda8578-6d2c-4562-9222-a826392abd1a",
+    "ErrorCode": "NDC-INT-TEC-A0001",
+    "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+    "Context": [
+      {
+        "Name": "PredicateValidator",
+        "Value": "INF count must be less than or equal to ADT count."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

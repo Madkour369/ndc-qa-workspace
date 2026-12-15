@@ -1,0 +1,57 @@
+{
+  "endpoint": "POST api/v2/FlightBooking/Void",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T13:27:59.698Z",
+  "durationMs": 486,
+  "correlationId": "ffbc6190-47e2-41fb-9186-85938e468687",
+  "httpStatus": 409,
+  "request": {
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "KSA",
+      "pnr": "ROVJSQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "QA",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054400",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054521",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054522",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054601",
+          "carrierCode": "GF"
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "ffbc6190-47e2-41fb-9186-85938e468687",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "Unknown",
+        "Value": "Error description not available"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderCancelRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <BookingRef>\n          <BookingID><masked-bookingToken></BookingID>\n          <BookingRefTypeCode>TPC</BookingRefTypeCode>\n        </BookingRef>\n        <Order>\n          <OrderID>ROVJSQ</OrderID>\n          <OwnerCode>GF</OwnerCode>\n          <OwnerTypeCode>ORA</OwnerTypeCode>\n        </Order>\n        <OrderCancelProcessing>\n          <ReasonCode>Void</ReasonCode>\n        </OrderCancelProcessing>\n      </Request>\n    </IATA_OrderCancelRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<Map><timestamp>1797341278525</timestamp><status>500</status><error>Internal Server Error</error><path>/soap</path></Map>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted."
+}

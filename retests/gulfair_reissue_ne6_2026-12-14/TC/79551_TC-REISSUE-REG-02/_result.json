@@ -1,0 +1,143 @@
+{
+ "id": "79551_TC-REISSUE-REG-02",
+ "title": "TC-REISSUE-REG-02 - Hold and BookAfterHold for Gulf Air still work",
+ "phase": "9_individual_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-REISSUE-REG-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "OYUPYK",
+ "pnrs": [
+  {
+   "pnr": "OYUPYK",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Hold",
+   "createdAt": "2026-12-14T11:51:47.728Z",
+   "voided": true,
+   "case": "79551_TC-REISSUE-REG-02",
+   "bookCid": "37b4df3e-c6e8-47d1-9d12-56544794f33c",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYUPYK&k7dUUEM2MDUxNTE2MDY2MEQxNDEyMjAyNsDZJDJkOGQyMmE3LTlhYWEtNDBkNy1iOTcwLTUzMjg1NmM0ZDQyZQ==",
+   "ticketed": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Hold/BookAfterHold",
+   "category": "Regression",
+   "name": "Hold 200 then BookAfterHold 200 with tickets",
+   "verdict": "PASS",
+   "detail": "PNR OYUPYK; BookAfterHold 200",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b6d7cda9-771d-438e-a996-44e30af2bca0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:51:28.019Z",
+   "ms": 1528,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "3d35d6a4-ff4e-4cd9-9382-306f243e8c36",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:51:29.582Z",
+   "ms": 4924,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7b615be8-3d1f-44b5-9828-f96ab532131f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:51:34.520Z",
+   "ms": 200,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "ep": "Hold",
+   "status": 200,
+   "cid": "37b4df3e-c6e8-47d1-9d12-56544794f33c",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-14T11:51:34.727Z",
+   "ms": 12996,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "6f715de5-eea7-4aab-aa90-fec36d0613fd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:51:47.729Z",
+   "ms": 4064,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "BookAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/BookAfterHold",
+   "ep": "BookAfterHold",
+   "status": 200,
+   "cid": "460be997-330b-462e-bc42-017843e2c50e",
+   "file": "06_BookAfterHold_req_res.json",
+   "at": "2026-12-14T11:51:51.798Z",
+   "ms": 22406,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_AfterBookAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "add98b89-f74b-45b7-8bf6-e43f02a6250f",
+   "file": "07_Retrieve_AfterBookAfterHold_req_res.json",
+   "at": "2026-12-14T11:52:14.210Z",
+   "ms": 9696,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYUPYK / gdsPNR \"\" (Hold, UAE); tickets none",
+  "cleanup OYUPYK: Void 200 cid c7e9f46b-7560-49db-b29d-598a4f1e7f8b [\"722137052570:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

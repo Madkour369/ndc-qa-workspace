@@ -1,0 +1,182 @@
+{
+ "id": "GF-BIZ-02",
+ "title": "Held booking cancelled with CancelAfterHold: Eligibility and Reshop rejected",
+ "phase": "5_business_rules",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RI-DT-BIZ-11",
+  "TC-RI-DT-BIZ-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "held+cancelled: Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead., Eligibility HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+ "pnrs": [
+  {
+   "pnr": "QQHLHB",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Hold",
+   "createdAt": "2026-12-14T10:04:32.299Z",
+   "voided": true,
+   "case": "GF-BIZ-02",
+   "bookCid": "1f185e5b-b79c-494c-a3ff-0377ab9225f7",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "Reshop on a held (unticketed) booking is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead. 0 offers",
+   "ref": "TC-RI-DT-BIZ-09"
+  },
+  {
+   "endpoint": "CancelAfterHold",
+   "category": "Positive",
+   "name": "CancelAfterHold cancels the hold",
+   "verdict": "PASS",
+   "detail": "see CancelAfterHold step",
+   "ref": "TC-RI-REG-02"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Business Rule",
+   "name": "cancelled hold is not changeable",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1 ",
+   "ref": "TC-RI-DT-BIZ-11"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c9c9c8a9-80e4-4576-b02a-35870d7126b1",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T10:04:12.556Z",
+   "ms": 1392,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "6627de61-74dc-4dea-9fe8-cf88830e43a6",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T10:04:13.998Z",
+   "ms": 4962,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "2bbfc567-ad54-4a49-8d91-da28d63636db",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T10:04:18.965Z",
+   "ms": 206,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "ep": "Hold",
+   "status": 200,
+   "cid": "1f185e5b-b79c-494c-a3ff-0377ab9225f7",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-14T10:04:19.175Z",
+   "ms": 13117,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7540e018-6151-40f7-bf4b-322da051b56a",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T10:04:32.301Z",
+   "ms": 3055,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_HeldNotTicketed",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "62933159-6981-4ae5-b9b0-0bbfd03e5a25",
+   "file": "06_Reshop_HeldNotTicketed_req_res.json",
+   "at": "2026-12-14T10:04:35.361Z",
+   "ms": 3009,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "CancelAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/CancelAfterHold",
+   "ep": "CancelAfterHold",
+   "status": 200,
+   "cid": "8020001e-2c0e-4bdc-810c-4852c6de3a93",
+   "file": "07_CancelAfterHold_req_res.json",
+   "at": "2026-12-14T10:04:38.374Z",
+   "ms": 2703,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_AfterCancel",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 409,
+   "cid": "c9002fb5-ba39-4349-9116-ec6fc2dccd6e",
+   "file": "08_Retrieve_AfterCancel_req_res.json",
+   "at": "2026-12-14T10:04:41.078Z",
+   "ms": 1198,
+   "raw": true
+  },
+  {
+   "n": 9,
+   "step": "Eligibility_AfterCancelAfterHold",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "eda42c38-d6e1-4e10-a5fd-07b218b4e4fc",
+   "file": "09_Eligibility_AfterCancelAfterHold_req_res.json",
+   "at": "2026-12-14T10:04:42.281Z",
+   "ms": 1246,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR QQHLHB / gdsPNR \"\" (Hold, UAE); tickets none",
+  "cleanup QQHLHB: CancelAfterHold 200 cid 8020001e-2c0e-4bdc-810c-4852c6de3a93; CANCELLED"
+ ]
+}

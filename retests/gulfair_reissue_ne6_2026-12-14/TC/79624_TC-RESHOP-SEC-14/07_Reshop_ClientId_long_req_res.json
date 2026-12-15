@@ -1,0 +1,64 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T12:02:21.899Z",
+  "durationMs": 159,
+  "correlationId": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+  "responseCorrelationId": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+  "httpStatus": 401,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "CorrelationId": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "SMVIWF",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 401,
+    "TransactionId": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+    "ErrorCode": "AuthenticationError",
+    "ErrorMessage": "Authentication error. Please check your credentials.",
+    "Context": [
+      {
+        "Name": "Authentication error. Please check your credentials.",
+        "Value": "Invalid authorization header"
+      }
+    ]
+  },
+  "responseHeaders": {
+    "content-encoding": "br",
+    "content-type": "application/json",
+    "correlationid": "4dc86fcb-7f36-4abd-b648-590bbd42ff0a",
+    "date": "Mon, 14 Dec 2026 12:02:20 GMT",
+    "server": "Kestrel",
+    "transfer-encoding": "chunked",
+    "vary": "Accept-Encoding"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

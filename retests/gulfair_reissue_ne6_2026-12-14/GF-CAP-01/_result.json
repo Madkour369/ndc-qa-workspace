@@ -1,0 +1,211 @@
+{
+ "id": "GF-CAP-01",
+ "title": "Capability: supplier value variants, V1 has no Reissue, Search carries no reissue data",
+ "phase": "2_capability",
+ "category": "Positive",
+ "csv": [
+  "TC-RI-CAP-02",
+  "TC-RI-CAP-04",
+  "TC-RI-REG-04",
+  "TC-RI-REG-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "capability",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Search+Eligibility",
+   "category": "Validation",
+   "name": "supplier \"GulfAir\" accepted consistently by Search and Reissue",
+   "verdict": "PASS",
+   "detail": "Search HTTP 200; Eligibility HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provi",
+   "ref": "TC-RI-CAP-02"
+  },
+  {
+   "endpoint": "Search",
+   "category": "Regression",
+   "name": "new-booking Search has no reissue-only data (modifyPrice)",
+   "verdict": "PASS",
+   "detail": "0/25 offers with modifyPrice",
+   "ref": "TC-RI-REG-04"
+  },
+  {
+   "endpoint": "Search+Eligibility",
+   "category": "Validation",
+   "name": "supplier \"gulfair\" accepted consistently by Search and Reissue",
+   "verdict": "PASS",
+   "detail": "Search HTTP 200; Eligibility HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provi",
+   "ref": "TC-RI-CAP-02"
+  },
+  {
+   "endpoint": "Search+Eligibility",
+   "category": "Validation",
+   "name": "supplier \"GULFAIR\" accepted consistently by Search and Reissue",
+   "verdict": "PASS",
+   "detail": "Search HTTP 200; Eligibility HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provi",
+   "ref": "TC-RI-CAP-02"
+  },
+  {
+   "endpoint": "Search+Eligibility",
+   "category": "Validation",
+   "name": "supplier \"Gulf Air\" accepted consistently by Search and Reissue",
+   "verdict": "PASS",
+   "detail": "Search HTTP 400 1001 | Validation errors occurred. Please check your request. | airSearchRequestDto: The airSearchRequestDto fi; Eligibility HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": "TC-RI-CAP-02"
+  },
+  {
+   "endpoint": "Search+Eligibility",
+   "category": "Validation",
+   "name": "supplier \"GulfAirV17\" accepted consistently by Search and Reissue",
+   "verdict": "PASS",
+   "detail": "Search HTTP 400 1001 | Validation errors occurred. Please check your request. | airSearchRequestDto: The airSearchRequestDto fi; Eligibility HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be conve",
+   "ref": "TC-RI-CAP-02"
+  },
+  {
+   "endpoint": "V1 Reissue",
+   "category": "Regression",
+   "name": "V1 has no Reissue endpoint (404)",
+   "verdict": "PASS",
+   "detail": "HTTP 404 ",
+   "ref": "TC-RI-REG-05"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search_supplier_GulfAir",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "ae0d40fd-4a75-4e10-b107-bd2a064d8ca6",
+   "file": "01_Search_supplier_GulfAir_req_res.json",
+   "at": "2026-12-14T08:58:05.325Z",
+   "ms": 2467,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "Eligibility_supplier_GulfAir",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "40898752-b7ab-4a50-8166-b55d512d3dcd",
+   "file": "02_Eligibility_supplier_GulfAir_req_res.json",
+   "at": "2026-12-14T08:58:07.819Z",
+   "ms": 134,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "Search_supplier_gulfair",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "fe67c0c8-25b5-4c1c-aeda-05da2c4e6e54",
+   "file": "03_Search_supplier_gulfair_req_res.json",
+   "at": "2026-12-14T08:58:07.954Z",
+   "ms": 1370,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Eligibility_supplier_gulfair",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "65d2058b-f505-45b2-a3d8-664c4fd1c0e8",
+   "file": "04_Eligibility_supplier_gulfair_req_res.json",
+   "at": "2026-12-14T08:58:09.340Z",
+   "ms": 157,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Search_supplier_GULFAIR",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "dd161b87-752e-40d2-b08f-8ebc77bd2cd4",
+   "file": "05_Search_supplier_GULFAIR_req_res.json",
+   "at": "2026-12-14T08:58:09.499Z",
+   "ms": 1484,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_supplier_GULFAIR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "88059ae8-700c-4673-9759-26537c66bff6",
+   "file": "06_Eligibility_supplier_GULFAIR_req_res.json",
+   "at": "2026-12-14T08:58:10.992Z",
+   "ms": 141,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Search_supplier_Gulf_Air",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 400,
+   "cid": "8755f58f-b7d0-4271-90c8-2c4b11f14bf8",
+   "file": "07_Search_supplier_Gulf_Air_req_res.json",
+   "at": "2026-12-14T08:58:11.135Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_supplier_Gulf_Air",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "2b4e9855-489e-43f3-8c2c-31174fd6da38",
+   "file": "08_Eligibility_supplier_Gulf_Air_req_res.json",
+   "at": "2026-12-14T08:58:11.260Z",
+   "ms": 124,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Search_supplier_GulfAirV17",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 400,
+   "cid": "b799bd0e-652a-4c24-8a19-1045c2e9819a",
+   "file": "09_Search_supplier_GulfAirV17_req_res.json",
+   "at": "2026-12-14T08:58:11.389Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Eligibility_supplier_GulfAirV17",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "088e31b8-f455-4968-a2fa-7c9ee4568177",
+   "file": "10_Eligibility_supplier_GulfAirV17_req_res.json",
+   "at": "2026-12-14T08:58:11.520Z",
+   "ms": 209,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "V1_Reissue_Eligibility",
+   "endpoint": "POST api/v1/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 404,
+   "cid": "3747f5cb-99d1-4bd3-af21-2065a843dd9f",
+   "file": "11_V1_Reissue_Eligibility_req_res.json",
+   "at": "2026-12-14T08:58:11.732Z",
+   "ms": 120,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

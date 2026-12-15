@@ -1,0 +1,130 @@
+{
+ "id": "79656_TC-SPLIT-REG-01",
+ "title": "TC-SPLIT-REG-01 - A supplier without split support returns isSplitSupported = false",
+ "phase": "9_pending_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-SPLIT-REG-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "{\"isChangeable\":true}",
+ "pnrs": [
+  {
+   "pnr": "RQYNFS",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:33:20.397Z",
+   "voided": true,
+   "case": "79656_TC-SPLIT-REG-01",
+   "bookCid": "ad731fbf-0720-41cb-8a71-20f7dacf9985",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RQYNFS&k7dUUEM2MDUxNzE2MTE2OEQxNTEyMjAyNsDZJGEzNmJiZGU5LTdiYzktNDA1ZS05MGU4LTY2MmFmYmUyZjlhYQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Regression",
+   "name": "isChangeable = true and isSplitSupported = false",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 {\"isChangeable\":true} (isSplitSupported absent)",
+   "ref": "DTO rev 3"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "52a1d09f-bb84-4788-8f42-7203f61f2ea3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:32:28.452Z",
+   "ms": 1278,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "3bdf28cd-c872-4841-8049-ebc0285df7ee",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:32:29.745Z",
+   "ms": 5428,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "6dad15d5-6c60-4b13-9665-f46d67dc45ac",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:32:35.176Z",
+   "ms": 163,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ad731fbf-0720-41cb-8a71-20f7dacf9985",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:32:35.346Z",
+   "ms": 45047,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "b7768988-49ae-4e78-aed5-194b7a5bbcf7",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:33:20.397Z",
+   "ms": 10617,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "adb097d8-95b8-45d7-83b4-3e34e3953651",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T11:33:31.021Z",
+   "ms": 4133,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1932 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RQYNFS / gdsPNR \"\" (Book, KSA); tickets GF-722137053888(Booked), GF-722137053889(Booked)",
+  "cleanup RQYNFS: Void 200 cid 93f61167-4ef1-43c8-983d-644d0f3cc1d9 [\"722137053888:Voided\",\"722137053889:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

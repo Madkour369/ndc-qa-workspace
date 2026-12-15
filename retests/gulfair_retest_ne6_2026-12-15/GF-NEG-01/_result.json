@@ -1,0 +1,813 @@
+{
+ "id": "GF-NEG-01",
+ "title": "Invalid / mismatched / cross-booking identifiers on Eligibility, Reshop, Reprice and Exchange",
+ "phase": "4_negative_validation_security",
+ "category": "Negative",
+ "csv": [
+  "TC-RI-SEARCH-NEG-10",
+  "TC-RI-SEARCH-NEG-11",
+  "TC-RI-SEARCH-NEG-12",
+  "TC-RI-SEARCH-NEG-13",
+  "TC-RI-REVIEW-NEG-01",
+  "TC-RI-REVIEW-NEG-02",
+  "TC-RI-REVIEW-NEG-03",
+  "TC-RI-COMMIT-NEG-01",
+  "TC-RI-COMMIT-NEG-02",
+  "TC-RI-SEC-05",
+  "FLOW-V2-RI-01-NEGHOP1",
+  "FLOW-V2-RI-01-NEGHOP2",
+  "FLOW-V2-RI-01-NEGHOP3"
+ ],
+ "bugs": [
+  "#68363",
+  "#68613",
+  "#81032-pattern"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "identifier negatives",
+ "pnrs": [
+  {
+   "pnr": "PBUFVY",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:14:07.999Z",
+   "voided": true,
+   "case": "GF-NEG-01",
+   "bookCid": "630b99ed-045c-45a6-839c-b61b089129d0",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  },
+  {
+   "pnr": "RODGYH",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-15T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:15:09.071Z",
+   "voided": false,
+   "case": "GF-NEG-01",
+   "bookCid": "862ca904-7605-40e4-b466-1ba9035c61ba",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "unknown PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-NEG-10 / #68363"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "invalid bookingToken",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "ref": "TC-RI-SEARCH-NEG-11"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "PNR A with bookingToken of B",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-NEG-11"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "missing bookingToken",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is required for TPConnects.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "wrong gdsPNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": "TC-RI-SEARCH-NEG-10"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "supplier EgyptAir on GulfAir PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: EgyptAir does not exists",
+   "ref": "TC-RI-SEARCH-NEG-13"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "invalid credentialsSelector XXX",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.credentialsSelector: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credentialsSelector | LineNumber: 0 | BytePositionI",
+   "ref": "TC-RI-SEC-10"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "other valid selector KSA on UAE booking",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEC-05"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "unknown PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-NEG-10 / #68363"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "invalid bookingToken",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "ref": "TC-RI-SEARCH-NEG-11"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "PNR A with bookingToken of B",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEARCH-NEG-11"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "missing bookingToken",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is required for TPConnects.",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "wrong gdsPNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 {\"responseId\":\"3a2c890b-ff97-4cd6-8c96-2ca7c25dfda4\",\"supplier\":\"GulfAir\",\"journeys\":{\"GF-GF501-1\":{\"origin\":\"DXB\",\"dest",
+   "ref": "TC-RI-SEARCH-NEG-10"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "supplier EgyptAir on GulfAir PNR",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: EgyptAir does not exists",
+   "ref": "TC-RI-SEARCH-NEG-13"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "invalid credentialsSelector XXX",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.credentialsSelector: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credentialsSelector | LineNumber: 0 | BytePositionI",
+   "ref": "TC-RI-SEC-10"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "other valid selector KSA on UAE booking",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+   "ref": "TC-RI-SEC-05"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "passengers not matching the booking rejected: 2_ADT_on_1_ADT_booking",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 20 offers",
+   "ref": "TC-RI-SEARCH-NEG-12"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "passengers not matching the booking rejected: CHD_on_ADT_booking",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 20 offers",
+   "ref": "TC-RI-SEARCH-NEG-12"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "passengers not matching the booking rejected: INF_without_adult",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: INF count must be less than or equal to ADT count. ",
+   "ref": "TC 79675"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "invalid passengerTypeCode XYZ rejected with 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.passengers[0].passengerTypeCode: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.PassengerTypeCodes. Path: $.passengers[0].passengerTypeCode | LineNumber: 0 | By",
+   "ref": "TC-RI-SEARCH-VAL-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Negative",
+   "name": "responseId of A with offerId of B rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": "TC-RI-REVIEW-NEG-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Negative",
+   "name": "new-booking Search ids rejected by Reprice",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "ref": "TC-RI-REVIEW-NEG-03"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Negative",
+   "name": "unknown offerId rejected with 4xx",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "ref": "FLOW-V2-RI-01-NEGHOP2"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Negative",
+   "name": "offer from an earlier Reshop after a re-run",
+   "verdict": "INFO",
+   "detail": "HTTP 200 (accepted = earlier search still valid)",
+   "ref": "TC-RI-REVIEW-NEG-02"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Negative",
+   "name": "Exchange without a prior Reprice rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "ref": "TC-RI-COMMIT-NEG-01"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Negative",
+   "name": "Exchange with responseId of A and offer of B rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": "TC-RI-COMMIT-NEG-02 / FLOW-V2-RI-01-NEGHOP3"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Negative",
+   "name": "Exchange with unknown ids rejected with 4xx",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "ref": "FLOW-V2-RI-01-NEGHOP3"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "A_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "36774d4c-0e35-4d74-a005-3f1cfa3e1f1d",
+   "file": "01_A_Search_req_res.json",
+   "at": "2026-12-15T09:13:07.517Z",
+   "ms": 7005,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "A_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "e84e9c89-f663-43b4-9ab3-97fb0ffc942a",
+   "file": "02_A_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:13:14.536Z",
+   "ms": 5679,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "A_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "8d8c0c6e-cd5f-467c-bf3e-24536fcd6a1c",
+   "file": "03_A_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:13:20.217Z",
+   "ms": 402,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "A_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "630b99ed-045c-45a6-839c-b61b089129d0",
+   "file": "04_A_Book_req_res.json",
+   "at": "2026-12-15T09:13:20.621Z",
+   "ms": 47376,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "A_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "f526166b-4dbd-4b7c-87cf-9510d3523001",
+   "file": "05_A_Retrieve_req_res.json",
+   "at": "2026-12-15T09:14:08.000Z",
+   "ms": 11513,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "B_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "27b68b16-1651-4ec3-8858-1ed41e03d850",
+   "file": "06_B_Search_req_res.json",
+   "at": "2026-12-15T09:14:19.517Z",
+   "ms": 1370,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "B_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "709ed301-f4b6-4953-a930-79a891913bf8",
+   "file": "07_B_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:14:20.903Z",
+   "ms": 5192,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "B_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "ccfb87aa-717e-45d1-80cb-c603121f264a",
+   "file": "08_B_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:14:26.096Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "B_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "862ca904-7605-40e4-b466-1ba9035c61ba",
+   "file": "09_B_Book_req_res.json",
+   "at": "2026-12-15T09:14:26.262Z",
+   "ms": 42806,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "B_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "738ff3ce-6871-4a2f-892f-43ecb1b6739d",
+   "file": "10_B_Retrieve_req_res.json",
+   "at": "2026-12-15T09:15:09.071Z",
+   "ms": 10835,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Eligibility_unknown_PNR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "d4930533-f8b0-4158-bb93-4c72d1413b83",
+   "file": "11_Eligibility_unknown_PNR_req_res.json",
+   "at": "2026-12-15T09:15:19.908Z",
+   "ms": 2852,
+   "raw": true
+  },
+  {
+   "n": 12,
+   "step": "Eligibility_invalid_bookingToken",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "3360cec8-f5b2-4435-adae-021e650e4cfb",
+   "file": "12_Eligibility_invalid_bookingToken_req_res.json",
+   "at": "2026-12-15T09:15:22.762Z",
+   "ms": 160,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "Eligibility_PNR_A_with_bookingToken_of_B",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "b1715bcb-db37-487d-a720-c8b79fe6d7fe",
+   "file": "13_Eligibility_PNR_A_with_bookingToken_of_B_req_res.json",
+   "at": "2026-12-15T09:15:22.923Z",
+   "ms": 3749,
+   "raw": true
+  },
+  {
+   "n": 14,
+   "step": "Eligibility_missing_bookingToken",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "94e800b6-80fb-4e6e-a5d6-4c6190110e2c",
+   "file": "14_Eligibility_missing_bookingToken_req_res.json",
+   "at": "2026-12-15T09:15:26.674Z",
+   "ms": 118,
+   "raw": false
+  },
+  {
+   "n": 15,
+   "step": "Eligibility_wrong_gdsPNR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "c92aba54-e442-4d2e-b11a-482aec92c359",
+   "file": "15_Eligibility_wrong_gdsPNR_req_res.json",
+   "at": "2026-12-15T09:15:26.794Z",
+   "ms": 5875,
+   "raw": false
+  },
+  {
+   "n": 16,
+   "step": "Eligibility_supplier_EgyptAir_on_GulfAir_PNR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "d5e6ab9d-9c9e-4430-8825-26290bbb1242",
+   "file": "16_Eligibility_supplier_EgyptAir_on_GulfAir_PNR_req_res.json",
+   "at": "2026-12-15T09:15:32.670Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 17,
+   "step": "Eligibility_invalid_credentialsSelector_XXX",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "5d3205ff-e3dc-447e-9c1c-7e0fced564f0",
+   "file": "17_Eligibility_invalid_credentialsSelector_XXX_req_res.json",
+   "at": "2026-12-15T09:15:32.794Z",
+   "ms": 124,
+   "raw": false
+  },
+  {
+   "n": 18,
+   "step": "Eligibility_other_valid_selector_KSA_on_UAE_booking",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "137625df-c1cc-47a8-b72b-5cce5af235da",
+   "file": "18_Eligibility_other_valid_selector_KSA_on_UAE_booking_req_res.json",
+   "at": "2026-12-15T09:15:32.920Z",
+   "ms": 2712,
+   "raw": true
+  },
+  {
+   "n": 19,
+   "step": "Reshop_unknown_PNR",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "21861da1-1ab0-48a4-bdba-e0c844628fae",
+   "file": "19_Reshop_unknown_PNR_req_res.json",
+   "at": "2026-12-15T09:15:35.634Z",
+   "ms": 4081,
+   "raw": true
+  },
+  {
+   "n": 20,
+   "step": "Reshop_invalid_bookingToken",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "2076b227-e0a8-4008-b867-b2792310fb3b",
+   "file": "20_Reshop_invalid_bookingToken_req_res.json",
+   "at": "2026-12-15T09:15:39.717Z",
+   "ms": 139,
+   "raw": false
+  },
+  {
+   "n": 21,
+   "step": "Reshop_PNR_A_with_bookingToken_of_B",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "fc554b9f-7bed-4ae8-95b9-20a27349897f",
+   "file": "21_Reshop_PNR_A_with_bookingToken_of_B_req_res.json",
+   "at": "2026-12-15T09:15:39.860Z",
+   "ms": 2558,
+   "raw": true
+  },
+  {
+   "n": 22,
+   "step": "Reshop_missing_bookingToken",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "0243d055-65d5-4017-afe9-e0136f5ecb4b",
+   "file": "22_Reshop_missing_bookingToken_req_res.json",
+   "at": "2026-12-15T09:15:42.420Z",
+   "ms": 119,
+   "raw": false
+  },
+  {
+   "n": 23,
+   "step": "Reshop_wrong_gdsPNR",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "743c69f1-7c73-4266-a3cc-40fc636efd8b",
+   "file": "23_Reshop_wrong_gdsPNR_req_res.json",
+   "at": "2026-12-15T09:15:42.542Z",
+   "ms": 11281,
+   "raw": false
+  },
+  {
+   "n": 24,
+   "step": "Reshop_supplier_EgyptAir_on_GulfAir_PNR",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "8dd8a39c-90cc-4c4e-a9b2-79dfb28c53b6",
+   "file": "24_Reshop_supplier_EgyptAir_on_GulfAir_PNR_req_res.json",
+   "at": "2026-12-15T09:15:53.832Z",
+   "ms": 121,
+   "raw": false
+  },
+  {
+   "n": 25,
+   "step": "Reshop_invalid_credentialsSelector_XXX",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "f27d6fc3-67f6-4e92-94c3-5e1eb12459a4",
+   "file": "25_Reshop_invalid_credentialsSelector_XXX_req_res.json",
+   "at": "2026-12-15T09:15:53.954Z",
+   "ms": 115,
+   "raw": false
+  },
+  {
+   "n": 26,
+   "step": "Reshop_other_valid_selector_KSA_on_UAE_booking",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "ae029b6e-f2a3-42d7-b1e7-9cbe3930f1f9",
+   "file": "26_Reshop_other_valid_selector_KSA_on_UAE_booking_req_res.json",
+   "at": "2026-12-15T09:15:54.072Z",
+   "ms": 2644,
+   "raw": true
+  },
+  {
+   "n": 27,
+   "step": "Reshop_pax_2_ADT_on_1_ADT_booking",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "38d21b32-9c0e-4e8a-9e0d-079a202ad5ae",
+   "file": "27_Reshop_pax_2_ADT_on_1_ADT_booking_req_res.json",
+   "at": "2026-12-15T09:15:56.721Z",
+   "ms": 11019,
+   "raw": false
+  },
+  {
+   "n": 28,
+   "step": "Reshop_pax_CHD_on_ADT_booking",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "de3ebed6-cd09-4bbf-8eef-a0cfea6aedf8",
+   "file": "28_Reshop_pax_CHD_on_ADT_booking_req_res.json",
+   "at": "2026-12-15T09:16:07.752Z",
+   "ms": 9275,
+   "raw": false
+  },
+  {
+   "n": 29,
+   "step": "Reshop_pax_INF_without_adult",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "75f2ca91-5421-4908-92ba-3de80c3c0dd8",
+   "file": "29_Reshop_pax_INF_without_adult_req_res.json",
+   "at": "2026-12-15T09:16:17.034Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 30,
+   "step": "Reshop_pax_invalid_type_XYZ",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "38187214-ea42-47e9-a031-878e6bd63f90",
+   "file": "30_Reshop_pax_invalid_type_XYZ_req_res.json",
+   "at": "2026-12-15T09:16:17.157Z",
+   "ms": 117,
+   "raw": false
+  },
+  {
+   "n": 31,
+   "step": "A_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f9303677-bb86-46a8-98a7-9809346f190d",
+   "file": "31_A_Reshop_req_res.json",
+   "at": "2026-12-15T09:16:17.280Z",
+   "ms": 9942,
+   "raw": false
+  },
+  {
+   "n": 32,
+   "step": "B_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "7115f7d2-461f-4e34-b367-2f5bd810eabc",
+   "file": "32_B_Reshop_req_res.json",
+   "at": "2026-12-15T09:16:27.232Z",
+   "ms": 10685,
+   "raw": false
+  },
+  {
+   "n": 33,
+   "step": "Reprice_ResponseIdA_OfferIdB",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "1a5d2936-91bf-4ea9-84d8-1dae93dbbd97",
+   "file": "33_Reprice_ResponseIdA_OfferIdB_req_res.json",
+   "at": "2026-12-15T09:16:37.924Z",
+   "ms": 7972,
+   "raw": false
+  },
+  {
+   "n": 34,
+   "step": "Reprice_WithV2SearchIds",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 409,
+   "cid": "d281148f-d34f-4dbb-ab51-5eb5e3e0faf7",
+   "file": "34_Reprice_WithV2SearchIds_req_res.json",
+   "at": "2026-12-15T09:16:45.898Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 35,
+   "step": "Reprice_InvalidOfferId",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 409,
+   "cid": "592fc7fd-ff7c-48c1-96b3-3753fa178e7e",
+   "file": "35_Reprice_InvalidOfferId_req_res.json",
+   "at": "2026-12-15T09:16:46.021Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 36,
+   "step": "A_Reshop_Rerun",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "fed19a63-1593-43c9-82cd-c01a3ed1cb8e",
+   "file": "36_A_Reshop_Rerun_req_res.json",
+   "at": "2026-12-15T09:16:46.145Z",
+   "ms": 10770,
+   "raw": false
+  },
+  {
+   "n": 37,
+   "step": "Reprice_StaleResponseId_AfterRerun",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "02cab866-c42e-45f2-856f-07dfb4960d7d",
+   "file": "37_Reprice_StaleResponseId_AfterRerun_req_res.json",
+   "at": "2026-12-15T09:16:56.926Z",
+   "ms": 7796,
+   "raw": false
+  },
+  {
+   "n": 38,
+   "step": "Exchange_WithoutReprice_ReshopIds",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "e36b507c-051d-40ef-a11d-c3eebb50973c",
+   "file": "38_Exchange_WithoutReprice_ReshopIds_req_res.json",
+   "at": "2026-12-15T09:17:04.734Z",
+   "ms": 168,
+   "raw": false
+  },
+  {
+   "n": 39,
+   "step": "B_Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "9117b30f-8233-467e-af60-382bc59288d1",
+   "file": "39_B_Reprice_req_res.json",
+   "at": "2026-12-15T09:17:04.908Z",
+   "ms": 7973,
+   "raw": false
+  },
+  {
+   "n": 40,
+   "step": "A_Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "f0c4cf74-7773-45ba-b1b4-f06ca5720e09",
+   "file": "40_A_Reprice_req_res.json",
+   "at": "2026-12-15T09:17:12.883Z",
+   "ms": 8934,
+   "raw": false
+  },
+  {
+   "n": 41,
+   "step": "Exchange_RepriceA_OfferB",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "3b81276a-64ec-45aa-9a5d-15838b3efbca",
+   "file": "41_Exchange_RepriceA_OfferB_req_res.json",
+   "at": "2026-12-15T09:17:21.822Z",
+   "ms": 33088,
+   "raw": false
+  },
+  {
+   "n": 42,
+   "step": "Exchange_InvalidIds",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "849ce75e-1d69-44ab-9304-297ef75d651c",
+   "file": "42_Exchange_InvalidIds_req_res.json",
+   "at": "2026-12-15T09:17:54.913Z",
+   "ms": 123,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "A_offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "A_PNR PBUFVY / gdsPNR \"\" (Book, UAE); tickets GF-722137053477(Booked)",
+  "B_offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-15T07:45:00",
+  "B_PNR RODGYH / gdsPNR \"\" (Book, UAE); tickets GF-722137053584(Booked)",
+  "!!! cross-booking Exchange was accepted: GF-722137053487(Booked)",
+  "cleanup PBUFVY: Void 200 cid c0093835-2a9f-4e7d-b87f-1cec24aa1ddf [\"722137053477:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "cleanup RODGYH: Void 409 cid 7fad1d69-a96c-47bb-823b-223a8cc8bbc2 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Void not allowed on exchanged ticket. Please contact airline"
+ ]
+}

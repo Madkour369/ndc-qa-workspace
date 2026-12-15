@@ -1,0 +1,135 @@
+{
+ "id": "TC-RI-SEARCH-NEG-02",
+ "title": "TC-RI-SEARCH-NEG-02 - A trip-type change from round trip to one-way is rejected (a one-leg Reshop of a round trip must keep the other leg)",
+ "phase": "9_individual_csv",
+ "category": "Negative",
+ "csv": [
+  "TC-RI-SEARCH-NEG-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SLWKFJ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-20T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:07:50.316Z",
+   "voided": true,
+   "case": "TC-RI-SEARCH-NEG-02",
+   "bookCid": "ff90671d-17f2-497c-ab73-04312d8d8445",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SLWKFJ&k7dUUEM2MDUxNTE2MDcyOEQxNDEyMjAyNsDZJDMyZjRlZmYzLWMzOWMtNGE3NC04OTcxLTI5ZThiZGM4N2Y5ZQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "no offer turns the round trip into a one-way (rejected, or every offer keeps both journeys)",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 0/18 offers with a single journey",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "460bac55-48d1-47db-93d2-574affd0ae61",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:07:00.510Z",
+   "ms": 3635,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ee1723c5-0e7d-42ea-9f24-2f77d195cc18",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:07:04.446Z",
+   "ms": 5589,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "40e8c142-4088-4452-8e77-6e02f4aa44f2",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:07:10.040Z",
+   "ms": 205,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ff90671d-17f2-497c-ab73-04312d8d8445",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:07:10.261Z",
+   "ms": 40048,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "25ce8480-49bd-4643-9753-b810312c998e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:07:50.318Z",
+   "ms": 9726,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_OutboundOnly",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a986de99-ab7d-44f6-9d4b-3ab4436c239d",
+   "file": "06_Reshop_OutboundOnly_req_res.json",
+   "at": "2026-12-14T12:08:00.051Z",
+   "ms": 13658,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF512 BAH-DXB 2027-01-20T20:20:00",
+  "PNR SLWKFJ / gdsPNR \"\" (Book, UAE); tickets GF-722137052610(Booked)",
+  "cleanup SLWKFJ: Void 200 cid fce72a32-8634-423d-8482-cfcf9686ebdd [\"722137052610:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

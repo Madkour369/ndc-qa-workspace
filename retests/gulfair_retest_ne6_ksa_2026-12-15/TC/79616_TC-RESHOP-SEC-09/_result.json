@@ -1,0 +1,150 @@
+{
+ "id": "79616_TC-RESHOP-SEC-09",
+ "title": "TC-RESHOP-SEC-09 - An oversized request body and oversized arrays are rejected without a server error or a hang",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-RESHOP-SEC-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "200/409",
+ "pnrs": [
+  {
+   "pnr": "RNNXOM",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:36:05.894Z",
+   "voided": true,
+   "case": "79616_TC-RESHOP-SEC-09",
+   "bookCid": "57327680-2c26-4658-b95c-479ea70cfa40",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RNNXOM&k7dUUEM2MDUxNzE2MTE3NkQxNTEyMjAyNsDZJGE2YmU3ODI2LTYzMjEtNGZiZC04ZTM3LWE0ZDNlN2UyNGI3Mg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "5 MB body: rejected (4xx) within 60 s, no 5xx",
+   "verdict": "FAIL",
+   "detail": "HTTP 200 16214 ms ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "5000-entry searchCriteria: rejected (4xx) within 60 s, no 5xx",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The request lists 5000 journeys but the booking has only 1. 4462 ms ",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "e0773946-9b10-42ae-b929-3952a8774809",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:35:20.048Z",
+   "ms": 1495,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "d9982286-4f54-4004-88fd-325f0c3d4cc6",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:35:21.560Z",
+   "ms": 5472,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "f2c61e01-3e66-44f5-bf25-c16a3e96ecf1",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:35:27.036Z",
+   "ms": 164,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "57327680-2c26-4658-b95c-479ea70cfa40",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:35:27.205Z",
+   "ms": 38684,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "ab2d3578-6d57-4b4c-bd53-236fe528118b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:36:05.894Z",
+   "ms": 9356,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_5MB_body",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "568ecf67-f0ac-4d0f-8084-e33795ef7328",
+   "file": "06_Reshop_5MB_body_req_res.json",
+   "at": "2026-12-15T11:36:15.268Z",
+   "ms": 16214,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_5000_searchCriteria",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "aa4a9ad8-9c16-420f-af8b-6f7108e577a2",
+   "file": "07_Reshop_5000_searchCriteria_req_res.json",
+   "at": "2026-12-15T11:36:31.493Z",
+   "ms": 4462,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RNNXOM / gdsPNR \"\" (Book, KSA); tickets GF-722137054049(Booked)",
+  "cleanup RNNXOM: Void 200 cid b628953d-f481-4b79-89d9-0728703c1e2b [\"722137054049:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

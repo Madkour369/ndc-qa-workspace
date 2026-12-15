@@ -1,0 +1,205 @@
+{
+ "id": "79686_TC-SPLIT-POS-04",
+ "title": "TC-SPLIT-POS-04 - A split Exchange returns the new PNR in pnr and the parent PNR in originalPnr",
+ "phase": "9_pending_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-SPLIT-POS-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137052646\",\"PAX2\":\"722137052647\"} after {\"PAX1\":\"722137052648\",\"PAX2\":\"722137052649\"}; r | pnr OXXUUP; parent OXXUUP; originalPnr absent",
+ "pnrs": [
+  {
+   "pnr": "OXXUUP",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:26:40.373Z",
+   "voided": false,
+   "case": "79686_TC-SPLIT-POS-04",
+   "bookCid": "5a7e5bb4-0062-4828-90f3-70c2e4e1e3fe",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXXUUP&k7dUUEM2MDUxNTE2MDc2MkQxNDEyMjAyNsDZJGIyZmE3YmQ2LTE0NDUtNGNiNy1iOTQ1LTdkY2Y1NmRhYzMzNQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx2",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx2",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137052646\",\"PAX2\":\"722137052647\"} after {\"PAX1\":\"722137052648\",\"PAX2\":\"722137052649\"}; reissued PAX1,PAX2; Exchange pnr OXXUUP (parent OXXUUP); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr OXXUUP; parent OXXUUP; originalPnr absent",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "378f18d2-cd6e-47bc-934e-bc3a84ab8e93",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:25:47.328Z",
+   "ms": 1990,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ab081eea-01a4-4258-888e-919d91b38612",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:25:49.334Z",
+   "ms": 5536,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "cf587ce2-80a9-450f-911e-933e78e01600",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:25:54.872Z",
+   "ms": 394,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "5a7e5bb4-0062-4828-90f3-70c2e4e1e3fe",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:25:55.326Z",
+   "ms": 45044,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "37f21ebc-22fe-491d-a1a1-aa4503f041c3",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:26:40.374Z",
+   "ms": 11628,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "70749071-8feb-4ace-aa34-972acaf6f33c",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:26:52.005Z",
+   "ms": 10272,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "e4052e39-d709-429d-8a85-2b89780c3116",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:27:02.280Z",
+   "ms": 11127,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "b9c96b8e-4e00-4256-ab1d-fd2fc3528197",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T13:27:13.435Z",
+   "ms": 9607,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "fbe83a15-a5ef-4344-b1f1-63b835d83d51",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-14T13:27:23.043Z",
+   "ms": 33248,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c5b9f688-903e-45cf-af47-87a3943db7dc",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-14T13:27:56.294Z",
+   "ms": 9469,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXXUUP / gdsPNR \"\" (Book, UAE); tickets GF-722137052646(Booked), GF-722137052647(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]}]",
+  "cleanup OXXUUP: first Void 409 (cid be902e2e-935a-4473-a635-13bb5365a597), retry after 20 s 409 (cid 22315dc7-2e96-48d1-9379-03ccea6625ce)",
+  "cleanup OXXUUP: Void 409 cid 22315dc7-2e96-48d1-9379-03ccea6625ce ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

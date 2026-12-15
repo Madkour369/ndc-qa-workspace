@@ -1,0 +1,130 @@
+{
+ "id": "79453_TC-RESHOP-BND-03",
+ "title": "TC-RESHOP-BND-03 - An empty passengers array is rejected",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-RESHOP-BND-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers: Enter at least one passenger type along with its count",
+ "pnrs": [
+  {
+   "pnr": "OYWDHI",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:27:36.459Z",
+   "voided": true,
+   "case": "79453_TC-RESHOP-BND-03",
+   "bookCid": "de25353d-cf16-45de-990c-cefd24772916",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYWDHI&k7dUUEM2MDUxNTE2MDU0NEQxNDEyMjAyNsDZJDU1ZGUxMGUyLTAwNWUtNDBiMy05OWU2LTMyOTRkNTIxNWM5ZQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "An empty passengers array is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers: Enter at least one passenger type along with its count",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "15a2eecf-d76d-4eab-8298-5860d9aa259a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:26:49.230Z",
+   "ms": 1272,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "4f53fc57-f32f-44d5-b751-8121ea932c4b",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:26:50.518Z",
+   "ms": 5236,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "3d16087e-cbcb-4360-aada-2b1e99bab842",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:26:55.757Z",
+   "ms": 160,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "de25353d-cf16-45de-990c-cefd24772916",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:26:55.923Z",
+   "ms": 40533,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "21582e62-b939-4a92-ac16-cf3cd004d0a4",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:27:36.459Z",
+   "ms": 10050,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_BND-03",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "aaf70fa9-a2ad-45a9-84bf-ecb438102cf5",
+   "file": "06_Reshop_BND-03_req_res.json",
+   "at": "2026-12-14T11:27:46.512Z",
+   "ms": 123,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYWDHI / gdsPNR \"\" (Book, UAE); tickets GF-722137052368(Booked)",
+  "cleanup OYWDHI: Void 200 cid 4fa35ea7-1b8e-4151-b778-1456daaba2c9 [\"722137052368:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

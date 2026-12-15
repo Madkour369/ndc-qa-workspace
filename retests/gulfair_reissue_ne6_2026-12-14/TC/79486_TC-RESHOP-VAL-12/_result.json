@@ -1,0 +1,130 @@
+{
+ "id": "79486_TC-RESHOP-VAL-12",
+ "title": "TC-RESHOP-VAL-12 - offerId values are unique within one Reshop response",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-RESHOP-VAL-12"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYNZCE",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:32:56.161Z",
+   "voided": true,
+   "case": "79486_TC-RESHOP-VAL-12",
+   "bookCid": "1a6153b6-7cad-46f7-aa15-9eab5d8db5a4",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYNZCE&k7dUUEM2MDUxNTE2MDU3M0QxNDEyMjAyNsDZJDY5NDZmYmNlLWY3YjQtNDg4YS04MGQ4LTllY2YyZWJiYTM0Yg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "unique offerIds",
+   "verdict": "PASS",
+   "detail": "20 offers, 20 unique",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0c0d7d94-3ace-42bd-815d-f227c8ff53e5",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:32:09.595Z",
+   "ms": 1497,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "8b89d1f7-0cb5-4eb9-873e-3ee366d670a3",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:32:11.126Z",
+   "ms": 5196,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "77a63ddc-adc5-4207-b810-ef9cfcb27ec4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:32:16.327Z",
+   "ms": 189,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "1a6153b6-7cad-46f7-aa15-9eab5d8db5a4",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:32:16.521Z",
+   "ms": 39637,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "aabfd453-2a4f-4be3-861c-9bd44b2338dd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:32:56.161Z",
+   "ms": 10127,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "d1a5d022-4ade-44fd-838b-4c6e1f65e3cf",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:33:06.294Z",
+   "ms": 11506,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYNZCE / gdsPNR \"\" (Book, UAE); tickets GF-722137052276(Booked)",
+  "cleanup OYNZCE: Void 200 cid 178d952a-77de-46c7-a5c3-eb519a149180 [\"722137052276:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

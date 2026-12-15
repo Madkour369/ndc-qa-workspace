@@ -1,0 +1,154 @@
+{
+ "id": "79525_TC-EXCHANGE-SEC-01",
+ "title": "TC-EXCHANGE-SEC-01 - Exchange without the x-api-key header returns 401",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-EXCHANGE-SEC-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+ "pnrs": [
+  {
+   "pnr": "SAUDMN",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:44:55.235Z",
+   "voided": true,
+   "case": "79525_TC-EXCHANGE-SEC-01",
+   "bookCid": "1b5499a9-edce-4da7-aa70-aea5f3614e9f",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SAUDMN&k7dUUEM2MDUxNTE2MDYyNkQxNDEyMjAyNsDZJDEzMzMzY2Q3LTM3OGUtNGIxZS04OGEzLTZjYWQ0Zjc3MmM4MA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "no x-api-key -> 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "2cb3a76d-8960-44d7-ba11-ee5a689eae5a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:44:09.031Z",
+   "ms": 1338,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "950a70fa-ec10-4452-a182-aff43148ff36",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:44:10.406Z",
+   "ms": 5068,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "5e56b10d-75df-4f05-bdcd-c8bb26568577",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:44:15.480Z",
+   "ms": 159,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "1b5499a9-edce-4da7-aa70-aea5f3614e9f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:44:15.644Z",
+   "ms": 39587,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "280ad3cb-6bce-4a95-8230-599867adada0",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:44:55.236Z",
+   "ms": 9661,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f0226500-509f-4ee0-82f8-3cc38a14454f",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:45:04.903Z",
+   "ms": 11748,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "28f76610-c3e0-47b2-9563-52a6a92ba4f0",
+   "file": "07_Reprice_req_res.json",
+   "at": "2026-12-14T11:45:16.669Z",
+   "ms": 8062,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Exchange_NoApiKey",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 401,
+   "cid": "256b1b88-6e15-46a8-a3ff-08fce51ced61",
+   "file": "08_Exchange_NoApiKey_req_res.json",
+   "at": "2026-12-14T11:45:24.737Z",
+   "ms": 166,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SAUDMN / gdsPNR \"\" (Book, UAE); tickets GF-722137052429(Booked)",
+  "cleanup SAUDMN: Void 200 cid ff8c6227-3cd0-4cb8-bc4f-4035c570bbb0 [\"722137052429:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

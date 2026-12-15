@@ -1,0 +1,50 @@
+{
+  "step": 12,
+  "endpoint": "POST api/v2/FlightBooking/Void",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Void",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-15T09:24:08.132Z",
+  "durationMs": 6935,
+  "correlationId": "95b2b495-8614-49e6-a59d-fffc13afb9e4",
+  "responseCorrelationId": "95b2b495-8614-49e6-a59d-fffc13afb9e4",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "95b2b495-8614-49e6-a59d-fffc13afb9e4",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "RXWHMG",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137053611",
+          "carrierCode": "GF"
+        }
+      ]
+    }
+  },
+  "response": {
+    "voided": true,
+    "voidedTickets": [
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "722137053609",
+        "carrierCode": "GF"
+      }
+    ],
+    "passengersVoidedAncillaries": {},
+    "emdTickets": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

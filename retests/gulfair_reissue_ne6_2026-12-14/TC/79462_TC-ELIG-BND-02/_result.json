@@ -1,0 +1,130 @@
+{
+ "id": "79462_TC-ELIG-BND-02",
+ "title": "TC-ELIG-BND-02 - A pnr with leading and trailing spaces is handled (no server error)",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-ELIG-BND-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters",
+ "pnrs": [
+  {
+   "pnr": "OYGXVB",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:28:17.826Z",
+   "voided": true,
+   "case": "79462_TC-ELIG-BND-02",
+   "bookCid": "3daa0059-fec4-4f40-92cf-14c676791783",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYGXVB&k7dUUEM2MDUxNTE2MDU0N0QxNDEyMjAyNsDZJGE1YzQ2ZjdlLWVjZWItNGM3Yy05YThkLWZhMGI3YzJmMDM1NA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Boundary",
+   "name": "A pnr with leading and trailing spaces is handled (no server error)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "1657daed-cdc6-4b5f-b011-ba42a92ef278",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:27:30.691Z",
+   "ms": 1394,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "7d90e7b5-5ce8-4902-b96a-89fcaa2500a8",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:27:32.107Z",
+   "ms": 5107,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "748974d0-d42f-48aa-94ae-72a142ac2f7c",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:27:37.217Z",
+   "ms": 184,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "3daa0059-fec4-4f40-92cf-14c676791783",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:27:37.407Z",
+   "ms": 40416,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "0b202699-8330-4248-8bba-94bac20043b3",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:28:17.827Z",
+   "ms": 8989,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_BND-02",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "96f986ee-921f-47b0-afad-86a38ef17c2e",
+   "file": "06_Eligibility_BND-02_req_res.json",
+   "at": "2026-12-14T11:28:26.820Z",
+   "ms": 119,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYGXVB / gdsPNR \"\" (Book, UAE); tickets GF-722137052255(Booked)",
+  "cleanup OYGXVB: Void 200 cid fbc3064c-8b7b-4d25-9693-e14f343c3f76 [\"722137052255:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

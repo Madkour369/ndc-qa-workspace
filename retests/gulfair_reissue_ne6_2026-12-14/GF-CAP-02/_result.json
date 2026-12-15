@@ -1,0 +1,91 @@
+{
+ "id": "GF-CAP-02",
+ "title": "EGY credentialsSelector: Search/FareConfirm priced in EGP but Book fails at the supplier payment step",
+ "phase": "2_capability",
+ "category": "Negative",
+ "csv": [
+  "TC-RI-CAP-03",
+  "TC-RI-SEC-09"
+ ],
+ "bugs": [
+  "#68543",
+  "#80784"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | ERR.SP.PROVIDER_ERROR: Unable to switch to EGP & PaymentInfo: 15129.00 EGP & ACCEPTED",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Book",
+   "category": "Positive",
+   "name": "EGY-selector Gulf Air booking created",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | ERR.SP.PROVIDER_ERROR: Unable to switch to EGP & PaymentInfo: 15129.00 EGP & ACCEPTED",
+   "ref": "TC-RI-CAP-03"
+  },
+  {
+   "endpoint": "Book",
+   "category": "Security",
+   "name": "error body does not echo the raw supplier SOAP request/response",
+   "verdict": "FAIL",
+   "detail": "OriginalSupplierRequest/OriginalSupplierResponse returned (TPConnects SecurityHeader agent, agency name, travel agent id, full order payload)",
+   "ref": "TC-RI-SEC-09 / #80784"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "9f25ab8b-37fa-47f4-99b8-297b3a0b2f7c",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T08:58:11.873Z",
+   "ms": 1945,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "62715e8c-286a-4479-a7ab-dc0ab060ade2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T08:58:13.836Z",
+   "ms": 5232,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "2b6b90cc-2366-490a-9223-d8840b8ab1c7",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T08:58:19.073Z",
+   "ms": 171,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 409,
+   "cid": "a025aab5-f866-4d99-babd-1a723dc2ccb2",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T08:58:19.251Z",
+   "ms": 2483,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 15129 EGP ECONOMY N ECONOMY SMART canBeHeld true: GF80 CAI-BAH 2027-01-13T04:20:00",
+  "Book failed: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | ERR.SP.PROVIDER_ERROR: Unable to switch to EGP & PaymentInfo: 15129.00 EGP & ACCEPTED"
+ ]
+}

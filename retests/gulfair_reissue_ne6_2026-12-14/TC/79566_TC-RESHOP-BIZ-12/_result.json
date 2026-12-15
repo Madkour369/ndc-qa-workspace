@@ -1,0 +1,142 @@
+{
+ "id": "79566_TC-RESHOP-BIZ-12",
+ "title": "TC-RESHOP-BIZ-12 - Change penalty per passenger type for an ADT, CHD and INF booking",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-12"
+ ],
+ "bugs": [
+  "GF-BUG-01"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OZBCXR",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1,
+    "CHD": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:49:59.633Z",
+   "voided": true,
+   "case": "79566_TC-RESHOP-BIZ-12",
+   "bookCid": "c6565dee-f311-4a90-b8ce-a54bd8515b94",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OZBCXR&k7dUUEM2MDUxNTE2MDY0OUQxNDEyMjAyNsDZJGQ1YmJkYzExLTFhZmItNDgyMi04OTEwLTYwMmU0ZjU3ZTMxYQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "one modifyPrice line per type (ADT, CHD, INF)",
+   "verdict": "PASS",
+   "detail": "types ADTx1, CHDx1, INFx1",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "ADT penalty equals the fare-rule date-change fee (null) and INF penalty is not higher than ADT",
+   "verdict": "FAIL",
+   "detail": "per-type penalty {\"ADT\":0,\"CHD\":0,\"INF\":0}; offer penalty 0; line keys passengerTypeCode,passengerQuantity,paxTotalAmount,paxBaseAmount,paxTotalTaxAmount,penalty,taxesAndFees",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "7087b6a3-bc41-4857-acba-aa0719c2be97",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:49:04.309Z",
+   "ms": 1856,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "3afc6349-1a0f-4a2c-aab3-9e11f577f17b",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:49:06.233Z",
+   "ms": 5469,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "3a89207a-8545-4c5e-bef8-cc0d72f151be",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:49:11.706Z",
+   "ms": 183,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c6565dee-f311-4a90-b8ce-a54bd8515b94",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:49:11.893Z",
+   "ms": 47733,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "15819d7f-5491-4b8a-b4ca-b5cbce04b98e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:49:59.634Z",
+   "ms": 14215,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "61e1cb57-76db-4545-9803-5c3d3ad613cc",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:50:13.858Z",
+   "ms": 12642,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2440 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OZBCXR / gdsPNR \"\" (Book, UAE); tickets GF-722137052447(Booked), GF-722137052448(Booked), GF-722137052449(Booked)",
+  "cleanup OZBCXR: Void 200 cid 70833230-6fc8-48df-a5a6-eec921cb725f [\"722137052447:Voided\",\"722137052448:Voided\",\"722137052449:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

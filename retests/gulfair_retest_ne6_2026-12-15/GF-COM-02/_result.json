@@ -1,0 +1,201 @@
+{
+ "id": "GF-COM-02",
+ "title": "Exchange after the original ticket was voided (after Reprice)",
+ "phase": "4_negative_validation_security",
+ "category": "Negative",
+ "csv": [
+  "TC-RI-COMMIT-NEG-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "PASS",
+ "summary": "Exchange after void HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+ "pnrs": [
+  {
+   "pnr": "RWOOKJ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:23:58.393Z",
+   "voided": true,
+   "case": "GF-COM-02",
+   "bookCid": "57201615-9cec-4205-8739-6863352242c6",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Negative",
+   "name": "Exchange rejected after the original ticket was voided",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1 ",
+   "ref": "TC-RI-COMMIT-NEG-08"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a3386efa-e6e7-48aa-9682-4ca5e787a52a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:23:12.278Z",
+   "ms": 1242,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "bf30581a-1e4c-4398-85db-2cdf3047af00",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:23:13.535Z",
+   "ms": 4953,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "23178576-7ca2-49fb-9009-cbb5267dea82",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:23:18.490Z",
+   "ms": 197,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "57201615-9cec-4205-8739-6863352242c6",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:23:18.692Z",
+   "ms": 39699,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c3029218-3831-4cbb-a8ea-0bcbb129bec0",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T09:23:58.394Z",
+   "ms": 9738,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "89b41a6c-3663-4973-b631-79d346691604",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T09:24:08.134Z",
+   "ms": 3730,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "435cc7f0-fed5-471e-89e2-6bcecfb057ae",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-15T09:24:11.866Z",
+   "ms": 10086,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "544bcaa6-654b-4bd6-8f92-5a8f62a86883",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-15T09:24:21.959Z",
+   "ms": 7835,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c09c60bb-bc5e-4c64-a0bf-6a0d556c83e2",
+   "file": "09_Retrieve_BeforeVoid_req_res.json",
+   "at": "2026-12-15T09:24:29.795Z",
+   "ms": 9094,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "ep": "Void",
+   "status": 200,
+   "cid": "d522d8b3-7c10-4fff-9560-4d8584184a2d",
+   "file": "10_Void_req_res.json",
+   "at": "2026-12-15T09:24:38.892Z",
+   "ms": 6372,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 409,
+   "cid": "469e8a41-56b7-4b8d-b236-4a10e2438603",
+   "file": "11_Retrieve_AfterVoid_req_res.json",
+   "at": "2026-12-15T09:24:45.265Z",
+   "ms": 3364,
+   "raw": true
+  },
+  {
+   "n": 12,
+   "step": "Exchange_AfterVoid",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 409,
+   "cid": "1272258f-7750-4da5-baec-c92c7f312417",
+   "file": "12_Exchange_AfterVoid_req_res.json",
+   "at": "2026-12-15T09:24:48.635Z",
+   "ms": 3586,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RWOOKJ / gdsPNR \"\" (Book, UAE); tickets GF-722137053702(Booked)",
+  "cleanup RWOOKJ: Void 200 cid d522d8b3-7c10-4fff-9560-4d8584184a2d [\"722137053702:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

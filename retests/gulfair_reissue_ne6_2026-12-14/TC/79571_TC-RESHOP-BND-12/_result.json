@@ -1,0 +1,140 @@
+{
+ "id": "79571_TC-RESHOP-BND-12",
+ "title": "TC-RESHOP-BND-12 - Reissue amount for a 9-passenger booking (5 ADT + 2 CHD + 2 INF) adds up across all passengers",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-RESHOP-BND-12"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OZURZG",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 5,
+    "CHD": 2,
+    "INF": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:21:35.163Z",
+   "voided": true,
+   "case": "79571_TC-RESHOP-BND-12",
+   "bookCid": "58a0e4cd-b585-4e6b-8851-e197d591f7bb",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OZURZG&k7dUUEM2MDUxNTE2MDc1MUQxNDEyMjAyNsDZJDNjOTAxZjI5LTA4ZDAtNDM2ZS1iNDhmLWE0ZmQ3YjUwMDI3ZA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "passenger quantities cover 9 passengers",
+   "verdict": "PASS",
+   "detail": "ADTx5, CHDx2, INFx2",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "sum(paxTotal x quantity) = totalPayable",
+   "verdict": "PASS",
+   "detail": "0 vs 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "d9869307-9d40-482f-b0ed-2216d098f5b3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:20:22.854Z",
+   "ms": 3589,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "1e0e8191-f3fe-4b3a-9bcf-60343295fe17",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:20:26.477Z",
+   "ms": 5546,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "81db916c-98c9-47fa-bde0-53e190572038",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:20:32.027Z",
+   "ms": 199,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "58a0e4cd-b585-4e6b-8851-e197d591f7bb",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:20:32.230Z",
+   "ms": 62927,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "f78dca4a-6b23-4b38-beb9-a4a58d91d3fc",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:21:35.167Z",
+   "ms": 16635,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f7a99640-ec1b-4744-94e5-99e5430b81cb",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T12:21:51.815Z",
+   "ms": 17310,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 7640 AED ECONOMY S ECONOMY SMART canBeHeld true: GF505 DXB-BAH 2027-01-13T12:50:00",
+  "PNR OZURZG / gdsPNR \"\" (Book, UAE); tickets GF-722137052727(Booked), GF-722137052728(Booked), GF-722137052729(Booked), GF-722137052730(Booked), GF-722137052731(Booked), GF-722137052732(Booked), GF-722137052733(Booked), GF-722137052734(Booked), GF-722137052735(Booked)",
+  "cleanup OZURZG: Void 200 cid 95227b54-2b87-4033-998e-2e4419a07e32 [\"722137052727:Voided\",\"722137052728:Voided\",\"722137052729:Voided\",\"722137052730:Voided\",\"722137052731:Voided\",\"722137052732:Voided\",\"722137052733:Voided\",\"722137052734:Voided\",\"722137052735:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

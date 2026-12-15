@@ -1,0 +1,142 @@
+{
+ "id": "79631_TC-ELIG-SEC-08",
+ "title": "TC-ELIG-SEC-08 - Error for an unknown PNR equals the error for a real PNR with wrong credentials (no existence oracle)",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "409/400",
+ "pnrs": [
+  {
+   "pnr": "PHVHRP",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:20:11.452Z",
+   "voided": true,
+   "case": "79631_TC-ELIG-SEC-08",
+   "bookCid": "25222b14-7d48-4cac-b49e-83cf7190c9bb",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "PHVHRP&k7dUUEM2MDUxNTE2MTA5MUQxNTEyMjAyNsDZJGU0OGFiNGVmLTZlYTUtNGIxYy04NTFhLTU5MDQ2ODA0YzBiZg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "same status and error code for both",
+   "verdict": "FAIL",
+   "detail": "unknown: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. / real+wrong: HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "eca1d6b9-d389-41fc-aebe-21161fc710dd",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:19:23.685Z",
+   "ms": 1259,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "9bb1ea17-630e-4f87-b52a-f75caad6f3b8",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:19:24.973Z",
+   "ms": 5130,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "758fad44-7625-4b0f-91a3-c6cb16b34504",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:19:30.105Z",
+   "ms": 207,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "25222b14-7d48-4cac-b49e-83cf7190c9bb",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:19:30.316Z",
+   "ms": 41133,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d6537e3a-2e8a-4f71-8210-dc442ef3f5af",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T09:20:11.453Z",
+   "ms": 10043,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_UnknownPnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "316eb8d5-2c12-43f1-9691-a549a8492d33",
+   "file": "06_Eligibility_UnknownPnr_req_res.json",
+   "at": "2026-12-15T09:20:21.502Z",
+   "ms": 2801,
+   "raw": true
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_RealPnr_WrongToken",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "7acfde66-2280-45f4-8126-0c36b0f69e0f",
+   "file": "07_Eligibility_RealPnr_WrongToken_req_res.json",
+   "at": "2026-12-15T09:20:24.312Z",
+   "ms": 136,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PHVHRP / gdsPNR \"\" (Book, UAE); tickets GF-722137053595(Booked)",
+  "cleanup PHVHRP: Void 200 cid da554a2b-daf4-423b-b531-75b044387d19 [\"722137053595:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

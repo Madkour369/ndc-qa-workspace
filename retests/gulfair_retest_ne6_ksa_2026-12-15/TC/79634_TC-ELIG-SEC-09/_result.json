@@ -1,0 +1,210 @@
+{
+ "id": "79634_TC-ELIG-SEC-09",
+ "title": "TC-ELIG-SEC-09 - Supplier names with changed case, padding or several suppliers are rejected",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "\"gulfair\" 200, \"GULFAIR\" 200, \" GulfAir \" 200, \"GulfAir,AJet\" 409, \"GulfAir AJet\" 400",
+ "pnrs": [
+  {
+   "pnr": "RVOYLQ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:41:30.419Z",
+   "voided": true,
+   "case": "79634_TC-ELIG-SEC-09",
+   "bookCid": "9b574d79-40c7-4a25-bd68-cc1362827a9d",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RVOYLQ&k7dUUEM2MDUxNzE2MTE4NEQxNTEyMjAyNsDZJDJhOTNkNWZiLTFhMzAtNDY0ZS05ZWQ4LTU3ZGJmMzAwNDQwMQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "supplier \"gulfair\" rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "supplier \"GULFAIR\" rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "supplier \" GulfAir \" rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "supplier \"GulfAir,AJet\" rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SalamAir does not exists",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "supplier \"GulfAir AJet\" rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.Supplier. Path: $.supplier | LineNumber: 0 | BytePositionInLine: 26.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a0481329-4d6d-4535-8d94-64510f9cbd57",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:40:45.887Z",
+   "ms": 1275,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "569d867c-d045-4f6b-941d-bb459d92e2b5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:40:47.187Z",
+   "ms": 5226,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "db093453-edb0-4012-acda-96befa0c0b1f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:40:52.417Z",
+   "ms": 209,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "9b574d79-40c7-4a25-bd68-cc1362827a9d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:40:52.629Z",
+   "ms": 37787,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "18806dd8-30da-414d-8b9b-fed3facf868d",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:41:30.420Z",
+   "ms": 8404,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_supplier_gulfair",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "2da3b909-7d37-4550-956b-479433f62b1e",
+   "file": "06_Eligibility_supplier_gulfair_req_res.json",
+   "at": "2026-12-15T11:41:38.827Z",
+   "ms": 3392,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_supplier_GULFAIR",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "a165a34f-01b9-4a86-87e8-979de106e405",
+   "file": "07_Eligibility_supplier_GULFAIR_req_res.json",
+   "at": "2026-12-15T11:41:42.222Z",
+   "ms": 3404,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_supplier_GulfAir",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "08309277-71eb-4c20-8afb-26eb9773d90c",
+   "file": "08_Eligibility_supplier_GulfAir_req_res.json",
+   "at": "2026-12-15T11:41:45.629Z",
+   "ms": 3502,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Eligibility_supplier_GulfAir_AJet",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "9127efd2-5877-481e-ac0e-6e81ef613aa2",
+   "file": "09_Eligibility_supplier_GulfAir_AJet_req_res.json",
+   "at": "2026-12-15T11:41:49.133Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Eligibility_supplier_GulfAir_AJet",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "d79f2b69-3898-46a4-b254-08456838a76b",
+   "file": "10_Eligibility_supplier_GulfAir_AJet_req_res.json",
+   "at": "2026-12-15T11:41:49.259Z",
+   "ms": 116,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RVOYLQ / gdsPNR \"\" (Book, KSA); tickets GF-722137053899(Booked)",
+  "cleanup RVOYLQ: Void 200 cid 35728714-b694-4c8d-9a72-f3458b39009e [\"722137053899:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

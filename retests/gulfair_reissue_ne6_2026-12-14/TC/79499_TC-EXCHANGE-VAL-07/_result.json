@@ -1,0 +1,170 @@
+{
+ "id": "79499_TC-EXCHANGE-VAL-07",
+ "title": "TC-EXCHANGE-VAL-07 - The Exchange selectedOffer equals the Reprice selectedOffer",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-EXCHANGE-VAL-07"
+ ],
+ "bugs": [
+  "GF-BUG-14"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OPFXSB",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:33:51.168Z",
+   "voided": false,
+   "case": "79499_TC-EXCHANGE-VAL-07",
+   "bookCid": "a7ad253b-d3f0-4556-be0e-0697302a725b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OPFXSB&k7dUUEM2MDUxNTE2MDU4MEQxNDEyMjAyNsDZJDlkZTg0YjA0LTgzNTktNDc5Mi05OTYzLTcwYjA4NDdjZTg0Ng==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Validation",
+   "name": "same flights, fare family and totals",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; reprice 501@2027-01-20T07:45 ECONOMY SMART 0 / exchange 501@2027-01-20T07:45 ECONOMY SMART 920",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "6b63c448-8aca-4541-b7ea-45ec6f17e05d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:33:00.544Z",
+   "ms": 1218,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "b02f3f04-4316-4869-ac9e-9f6464cd309c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:33:01.788Z",
+   "ms": 5243,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "40b5be22-d5da-4f91-955b-a07a37bad61e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:33:07.033Z",
+   "ms": 158,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "a7ad253b-d3f0-4556-be0e-0697302a725b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:33:07.197Z",
+   "ms": 43963,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "22974e7d-3556-4b21-897e-86391b04bba6",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:33:51.169Z",
+   "ms": 9867,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "ec8015fa-8fff-4145-aa81-2202a25eb521",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T11:34:01.039Z",
+   "ms": 9291,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a96e98bf-9dc1-438c-a194-6be4a93bb8ab",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T11:34:10.333Z",
+   "ms": 11962,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "94396799-8a40-4179-8c37-5ab94b86a6a0",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-14T11:34:22.319Z",
+   "ms": 8223,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "2f4b030f-922b-4df0-9dd3-6f6b038e9eb9",
+   "file": "09_Exchange_req_res.json",
+   "at": "2026-12-14T11:34:30.544Z",
+   "ms": 30879,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OPFXSB / gdsPNR \"\" (Book, UAE); tickets GF-722137052283(Booked)",
+  "cleanup OPFXSB: first Void 409 (cid f0e1edea-7bf3-4973-ab13-a837c163dfa2), retry after 20 s 409 (cid 717a2b63-a499-4605-a289-dd0e6b13c1f2)",
+  "cleanup OPFXSB: Void 409 cid 717a2b63-a499-4605-a289-dd0e6b13c1f2 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

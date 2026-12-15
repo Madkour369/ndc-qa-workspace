@@ -1,0 +1,82 @@
+# Gulf Air Reissue / Exchange QA – ne6 Container App (2026-12-14)
+
+- Run: 2026-12-14 08:38:34 → 10:21:31 UTC, **1h 42m 56s** (phases and latency: `reissue/reports/GulfAir_Reissue_QA_Report*.html|.md`)
+- Supplier `GulfAir` (TPConnects), selectors UAE (AED, main), KSA (SAR), EGY (Book fails, GF-BUG-13)
+- Coverage source ADO #66441 = **Implement Oman Air Reissue** (not Gulf Air); 414 attachments in `story_66441_attachments/` (credential values redacted in the local copies only; ADO untouched)
+- 27 cases, 646 graded checks: 559 PASS / 78 FAIL / 1 BLOCKED; cases 5 PASS / 19 FAIL / 3 BLOCKED; #66441 CSV coverage 122/158 (`_coverage_66441.md`)
+- Credential scan: 860 evidence files + 3 reports, 0 findings
+
+## Notion bugs (Issue Tracking DB, Status Open, no assignee)
+
+| ID | Severity | Endpoint | Title | Notion |
+|---|---|---|---|---|
+| GF-BUG-01 | High | Reissue/Reshop, Reprice, Exchange | Date-change penalty is never applied: modifyPrice.penalty is 0 on every offer although the fare rules list AED 257-588 change fees | https://app.notion.com/p/GF-BUG-01-GulfAir-Reissue-Reissue-Reshop-Reprice-Exchange-Date-change-penalty-is-never-appli-43664d547cab813581fbfe0d5a75b31b |
+| GF-BUG-02 | High | Reissue/Reshop, Reprice | taxDifference is always 0: the whole fare difference is reported as baseDifference even when the new fare has higher taxes | https://app.notion.com/p/GF-BUG-02-GulfAir-Reissue-Reissue-Reshop-Reprice-taxDifference-is-always-0-the-whole-fare-di-43664d547cab816a9cd0f89f8dd2f431 |
+| GF-BUG-03 | High | Reissue/Exchange, Reprice | Cross-booking ids accepted: Exchange with booking A's Reprice responseId and booking B's offerId reissues booking B (Reprice A/B mix also 200) | https://app.notion.com/p/GF-BUG-03-GulfAir-Reissue-Reissue-Exchange-Reprice-Cross-booking-ids-accepted-Exchange-with--43664d547cab817792f6eea84b773008 |
+| GF-BUG-04 | High | Errors on Book, Void, Retrieve, Eligibility, Reshop, Exchange, CancelAfterHold | Error responses return the raw supplier SOAP (OriginalSupplierRequest/Response) incl. TPConnects agent, agency name, travel-agent id and internal device IP | https://app.notion.com/p/GF-BUG-04-GulfAir-Reissue-Errors-on-Book-Void-Retrieve-Eligibility-Reshop-Exchange-CancelAf-43664d547cab81efbd9cede1a3b9c9b9 |
+| GF-BUG-05 | Medium | Reissue/Reshop | Reshop offers[].priceDetails show the amount due (difference) instead of the new itinerary price; Exchange then shows the full fare | https://app.notion.com/p/GF-BUG-05-GulfAir-Reissue-Reissue-Reshop-Reshop-offers-priceDetails-show-the-amount-due-dif-43664d547cab81d19e0fd7f152c6956a |
+| GF-BUG-06 | Medium | Reissue/Reshop | Reshop returns no penalty text: priceClasses rulesAndPenalties are empty while V2 Search returns the change/cancel rules | https://app.notion.com/p/GF-BUG-06-GulfAir-Reissue-Reissue-Reshop-Reshop-returns-no-penalty-text-priceClasses-rulesAnd-43664d547cab81e2b10ae400e8ed1866 |
+| GF-BUG-07 | Medium | FlightBooking/Void | Void of a reissued ticket fails with 409 "Unknown: Error description not available" (supplier HTTP 500); reissued PNRs cannot be voided the same day | https://app.notion.com/p/GF-BUG-07-GulfAir-Reissue-FlightBooking-Void-Void-of-a-reissued-ticket-fails-with-409-Unknown-43664d547cab81dd9f9ae1a275fd75dd |
+| GF-BUG-08 | Medium | FlightBooking/Retrieve | voidCapability is "VoidNotAllowed" on a freshly ticketed booking that Void then voids successfully | https://app.notion.com/p/GF-BUG-08-GulfAir-Reissue-FlightBooking-Retrieve-voidCapability-is-VoidNotAllowed-on-a-fresh-43664d547cab817e8848e15f885fd486 |
+| GF-BUG-09 | Medium | Reissue/Reshop | Passenger types/counts that do not match the booking are accepted and priced (2 ADT or ADT+CHD on a 1-ADT booking) | https://app.notion.com/p/GF-BUG-09-GulfAir-Reissue-Reissue-Reshop-Passenger-types-counts-that-do-not-match-the-booking--43664d547cab819fb2cff858a93bcc5c |
+| GF-BUG-10 | Medium | Reissue/Exchange | Duplicate Exchange and Exchange with a superseded Reprice return 200 after the booking was already reissued; the superseded call reports totalPayable 0 for an offer that was not applied | https://app.notion.com/p/GF-BUG-10-GulfAir-Reissue-Reissue-Exchange-Duplicate-Exchange-and-Exchange-with-a-superseded-R-43664d547cab81a595a2e437442cd82c |
+| GF-BUG-11 | Medium | Reissue/Eligibility, Reshop | Unknown PNR or a PNR with another booking's bookingToken returns a supplier 409 ("603 Access denied" / "403 ... does not match") instead of a 4xx not-found/validation error | https://app.notion.com/p/GF-BUG-11-GulfAir-Reissue-Reissue-Eligibility-Reshop-Unknown-PNR-or-a-PNR-with-another-bookin-43664d547cab81f1b9d2f8ba988fe5fb |
+| GF-BUG-12 | Medium | Reissue/Reshop | Unknown airport (ZZZ/XXX) and dates with no availability return 409 "201: Offers are not available" with raw supplier SOAP instead of 400 / empty result | https://app.notion.com/p/GF-BUG-12-GulfAir-Reissue-Reissue-Reshop-Unknown-airport-ZZZ-XXX-and-dates-with-no-availabil-43664d547cab813abf0de3cae7a7c4f1 |
+| GF-BUG-13 | Medium | FlightBooking/Book | EGY credentialsSelector: Search/FareConfirm price Gulf Air in EGP but Book fails with 409 "Unable to switch to EGP & PaymentInfo" | https://app.notion.com/p/GF-BUG-13-GulfAir-Reissue-FlightBooking-Book-EGY-credentialsSelector-Search-FareConfirm-price-43664d547cab81d697e3c5705a27bd30 |
+| GF-BUG-14 | Low | Reissue/Exchange | Exchange response: tickets carrierCode null and marketingFlightNumber zero-padded ("0501") unlike Search/Reshop/Reprice ("501") | https://app.notion.com/p/GF-BUG-14-GulfAir-Reissue-Reissue-Exchange-Exchange-response-tickets-carrierCode-null-and-mar-43664d547cab81ed98dbcf075d08d785 |
+| GF-BUG-15 | Low | Reissue/Exchange | Exchange response references price classes that are not returned: priceClasses {} and baggageDetailsRefId "" when the fare family changes | https://app.notion.com/p/GF-BUG-15-GulfAir-Reissue-Reissue-Exchange-Exchange-response-references-price-classes-that-are-43664d547cab8162ab85d4344fbe091b |
+| GF-BUG-16 | Low | Reissue/Eligibility, Reshop | gdsPNR is not validated: a wrong gdsPNR is accepted (200) by Eligibility and Reshop | https://app.notion.com/p/GF-BUG-16-GulfAir-Reissue-Reissue-Eligibility-Reshop-gdsPNR-is-not-validated-a-wrong-gdsPNR--43664d547cab8147ac65cc91360cdc02 |
+| GF-BUG-17 | Low | FlightBooking/Retrieve | Retrieve of a voided booking returns 409 "RESERVATION PREVIOUSLY CANCELLED -1" with raw supplier SOAP instead of the booking in a cancelled state | https://app.notion.com/p/GF-BUG-17-GulfAir-Reissue-FlightBooking-Retrieve-Retrieve-of-a-voided-booking-returns-409-RES-43664d547cab81628c56ca5641ad333f |
+
+## Active PNRs (reissued tickets; API Void returns 409, need manual cancellation)
+
+QVKWGD (smoke), QOPXPO, QNMMEU, TLRUKO, QRFJIW, QNMQSP, TBOXMO, QZSADO, QPMPGH, TIQMUO, QUXDSG, TBZFLS (KSA), QRQSYC, QXZZKJ, QOKKBS, TJIIBG, TMERMT
+
+Voided/cancelled: QQDVNT, QOIPBO (probe), QQXBNN, QQOBXU, QWCTGH, QOXPBH, TFFPSJ, QQVGFI, QOFUOD, QNIGZX, QOFMKN, QOHRIB, QQHLHB (`cleanup_sweep.log`).
+
+## Observations (not logged)
+
+- Business booking: Reshop returns only Business offers (no Economy downgrade) - GF-POS-07, needs product confirmation.
+- PnrReprice not supported for GulfAir (409 OperationNotSupported "GulfAir does not exists").
+- Bookings with a seat or paid bag cannot be exchanged (by design, BUSINESS_CONFLICT).
+- Issued tickets are reported with ticketStatus "Booked".
+- Retrieve field name typo "journyesSelectedAncillaries".
+- Error body casing differs: PascalCase (117 errors) vs camelCase (20 validation errors).
+
+## Files
+
+- `<case>/` request/response JSON per call, `_chain.md`, `_result.json`; `_smoke_GF-POS-01/`, `_blocked_first_attempt/` (GF-POS-04/05 blocked by the 57-char adult+infant name limit before the fix)
+- `_timing.jsonl`, `_run_calls.jsonl`, `_probe_calls.jsonl`, `run_console_1..3.log`, `cleanup_sweep.log`, `_gf_bugs.json`
+- Harness `reissue/harness/gf/` (run_ne6, probe*, regrade*, coverage_66441, make_report, make_md, notion_cards, secret_scan); `lib.mjs` change: mask also redacts TravelAgentID/apiKey/secretKey, optional Content-Type override
+
+## Second pass: standalone #66441 test cases (2026-12-14, 11:16-12:23 UTC)
+
+- Why: the first pass ran 27 suite cases; its "0 Not Executed" counted only those suites. CSV rows were credited through the suites (0 standalone runs) and the 315 ADO Test Cases were only tag-mapped.
+- Runner `reissue/harness/gf/run_tc.src.mjs` (built by `build_run_tc.mjs` into `run_tc.mjs`): one case per ADO Test Case / CSV-only row, each with its own fresh PNR, voided at the end of the case where the API allows it. 8 shards + 3 long-wait cases; evidence `TC/<id>_<TC-ID>/`; smoke run kept in `_smoke_tc/`; first attempts of 4 re-run cases in `_tc_superseded/`.
+- ADO Test Cases (315): PENDING 80, PASS 186, N/A 4, FAIL 40, BLOCKED 4, INCONCLUSIVE 1. CSV rows (158): PASS 83, FAIL 24, SUITE ONLY 15, NOT RUN 2, N/A 10, PENDING 16, N/A (verified) 5, BLOCKED 3. Full map: `_coverage_66441.md`.
+- 79597 (parallel Exchange of two different offers) was regraded INCONCLUSIVE (not a defect, see its _chain.md).
+- New defects (Notion cards created): GF-BUG-18 (Medium) Retrieve after Exchange drops booking data: infant parentPaxRefId and residentCountry become null, baggageDetails null and priceClasses empty; GF-BUG-19 (Low) Reshop date with a time-zone offset searches the previous day: "2027-01-10T00:00:00+04:00" returns 2027-01-09 flights; GF-BUG-20 (Medium) Lenient request binding: a numeric supplier is mapped by enum index (supplier 1 -> SabreNdc), supplier is matched case-insensitively and with spaces, and count accepts a string; GF-BUG-21 (Medium) Void ignores voidTickets: Void of booking A with booking B's ticket number returns 200 and voids A's own ticket; GF-BUG-22 (Medium) Reshop ignores passengers[].paxIds: ids that are not in the booking (ZZ99, PAX3, QQ77) return 200 with offers; GF-BUG-23 (Medium) Passenger age is not re-checked for the new date: an infant who is 2 (and a child who is 12) on the new travel date is still priced as INF (CHD); GF-BUG-24 (Low) [Needs PO/supplier confirmation] Reshop of a Business booking returns only Business offers (no Economy downgrade), while an Economy booking gets Business upgrade offers; GF-BUG-25 (Low) No request-size limit: a 5 MB Reshop body is accepted and processed (HTTP 200 after 16.8 s)
+- Failures reproducing existing bugs: GF-BUG-01: 79506, 79566, 79568, 79569; GF-BUG-02: 79560; GF-BUG-03: 79441, 79444, 79612, 79613, 79629; GF-BUG-04: 79532, 79636; GF-BUG-05: 79499, 79562, 79563, 79577; GF-BUG-06: 79507; GF-BUG-07: 79538, 79543; GF-BUG-09: 79431, 79432; GF-BUG-10: 79446; GF-BUG-11: 79631, 79632; GF-BUG-12: 79438; GF-BUG-16: 79469, 79471, 79481, 79623.
+- Active PNRs after the final sweep (`tc_cleanup_sweep.log`): 53, all holding Exchange-reissued tickets that Void refuses (GF-BUG-07): SAPLVV, OYKYOL, OYSUDN, OZVSGU, OZQFQD, SJZCXN, OYIDMB, OYDWAU, OYDOJY, OPFEIN, SJNART, SHRHVO, SIKHQJ, OPFMPG, OONRGZ, SAENAX, OPWQFM, OYNLEO, SEQGYN, SMBRJM, OYSKMS, OPEBEC, SAJBES, OYFKLB, OYHMZQ, SBMJFU, OXGGJU, OYFZWC, OPFXSB, OXUXJW, OYUZAG, SJFZTO, OYXXUS, OXDMWR, OWCZTK, SATGVQ, OWGRPF, OXLCFS, OZDRQI, SFARWV, SKKQLX, OYRNLW, OYHODX, OYTBCI, SJBXSH, SIYRAE, OPGBYF, SBHOGU, OYHAZL, OYAKCQ, OOJPSN, OYHXEN, OYQFER.
+- Not run (on hold): 80 ADO Test Cases marked PENDING in ADO (66 passenger-split/paxIds + 14 multi-passenger/repeat-reissue); they needed the QC owner OK (released and run in the third pass, below).
+
+## Third pass: the 80 released PENDING #66441 cases (2026-12-14, 13:25-14:10 UTC)
+
+- Scope: the 80 ADO Test Cases that were PENDING (66 passenger-split / paxIds + 14 multi-passenger / repeat-reissue), released by the QC owner. Same runner (`run_tc.src.mjs`, PENDING section), mode `pshard:k/n`, workers 41-51; one fresh PNR per case (UAE; 79705 also KSA RUH-BAH).
+- Grading basis: Gulf Air Eligibility returns only {"isChangeable":true} (no isSplitSupported), so the split cases are graded as for a supplier without split support (TC-SPLIT-NEG-10: a partial paxIds selection must be rejected with 409, and an Exchange must never reissue passengers that were not selected).
+- Result (80): FAIL 61, PASS 17, N/A (verified) 1 (79655), BLOCKED 1 (79652: needs a split-capable supplier; no flag).
+- PASS: 79641, 79642, 79643, 79647, 79648, 79650, 79651, 79653, 79654, 79658, 79659, 79669, 79673, 79700, 79701, 79713, 79719.
+- Coverage now: ADO Test Cases (315) FAIL 101, PASS 203, N/A 4, N/A (verified) 1, BLOCKED 5, INCONCLUSIVE 1, PENDING 0. CSV rows (158) PASS 87, FAIL 40, SUITE ONLY 11, NOT RUN 2, N/A 10, N/A (verified) 5, BLOCKED 3, PENDING 0.
+- Main finding: GF-BUG-22 raised to **High** and its Notion card updated (title, Priority, "Update 2026-12-14" section): passengers[].paxIds is ignored. A one-passenger selection is priced for the whole PNR and Exchange returns 200 and reissues EVERY passenger on the same PNR (79686 OXXUUP: PAX2 selected, PAX1 722137052646 -> 722137052648 and PAX2 722137052647 -> 722137052649; 79702 SHMSVS: 9 ADT, PAX9 selected, all 9 reissued). Every paxIds validation case returns 200 (unknown id, wrong type, duplicate, count mismatch, string, blank, 5000 chars, SQL-like, case). Infant pairing is not checked against parentPaxRefId (79676, 79677 200; 79675 infant alone refused only by the count rule, 400 NDC-INT-TEC-A0001 "INF count must be less than or equal to ADT count", expected 409). GF-BUG-22 now lists 58 cases.
+- Duplicates linked (no new card): GF-BUG-01: 79595 (back to the original flight: total 100 = baseDifference 100, penalty 0); GF-BUG-09: 79645, 79646, 79660; GF-BUG-10: 79692, 79694; GF-BUG-18: 79644. No new Gulf Air defect needed its own card.
+- Question for the QC owner (not logged): 79649 TC-EXCHANGE-BND-02: five exchanges and a sixth on one PNR all returned 200; Gulf Air shows no exchange limit (the 5-exchange limit in the case was observed on Oman Air).
+- Re-runs: ne6 returned 502/503 on Search at about 13:20 UTC; 3 attempts created no PNR, moved to `_tc_superseded/host_down_1/`, re-run after the health probe returned 200 at 13:25:43. Shard 8 was skipped by the launcher (no trailing newline) and run manually as workers 48-50. 79702 was first graded BLOCKED on a 409 "201: Offers are not available" (no 9-seat availability on D+37, not a split rejection); the harness now retries D+44, and the re-run (worker 51) FAILed; the first attempt is in `_tc_superseded/`.
+- PNRs: 82 bookings in the third pass (incl. the superseded 79702 attempt); 44 voided the same day, 38 hold Exchange-reissued tickets that Void refuses (GF-BUG-07) and need manual cancellation: OXXUUP, OYHZZF, SMEZSI, OPUUIB, OPBETO, SKABSR, SLNVFC, OYTJXZ, SHNOKE, OYTSIH, OYQKQT, SHYPVS, OPGCNT, SJYYBB, OYQOFH, SLTKPZ, OXQZAR, OXVKDK, OYOCMO, SLGVTQ, OPEAZC, OYZKOT, OWOQCX, OXFDMD, OYGEMU, OXSTKP, OYSNYC, OXEPVT, OYGSXJ, OZSODZ, SMPPZO, SIVZQJ, SIFIUR, OYHMVF, OXDRXC, OYDNQH, SAWKEK, SHMSVS.
+- Final sweep (`tc_cleanup_sweep.log`, `_tc_active_pnrs.json`, all workers): 91 active standalone-case PNRs (the 53 earlier ones plus the 38 above); with the first-pass suite PNRs, 108 active in total (see the report's Active PNRs section).
+- ADO #83724 / #83725: the 3 older Void attachments were not touched (owner instruction).
+
+## Notion verification and final timing (2026-12-14, after the third pass)
+
+- Notion Issue Tracking DB: 25 GF-BUG cards, exactly one per GF-BUG-01..25, none missing, no duplicates, no card for 79649. Priority matches the severity on every card (GF-BUG-22 = High). Statuses were set by the team and were not changed: Testing 1, Open 9, Won’t fix 15.
+- The case ids linked as duplicates in the second and third passes were recorded only in `_gf_bugs.json`; a "Linked test cases (complete list, 2026-12-14, all three passes on ne6)" block was appended to the 16 cards that missed some: GF-BUG-01, GF-BUG-02, GF-BUG-03, GF-BUG-04, GF-BUG-05, GF-BUG-06, GF-BUG-07, GF-BUG-09, GF-BUG-10, GF-BUG-11, GF-BUG-12, GF-BUG-14, GF-BUG-15, GF-BUG-16, GF-BUG-18, GF-BUG-24. Re-check: every linked case id is on its card (`reissue/harness/gf/notion_verify.mjs`, result `_notion_verify.json`).
+- Timing (same per-call timestamps as the report header): Start Time 08:58:05 UTC, End Time 14:09:20 UTC, Total Execution Duration 5h 11m 15s (active execution 2h 40m 27s). First pass 08:58:05-10:10:47 (1h 12m 42s), second pass 11:16:28-12:22:37 (1h 6m 9s), third pass 13:25:47-14:09:20 (0h 43m 33s; 14:10:03 / 44m 16s with the last case's cleanup calls). Session 08:38:34-14:10:03 (5h 31m 28s).

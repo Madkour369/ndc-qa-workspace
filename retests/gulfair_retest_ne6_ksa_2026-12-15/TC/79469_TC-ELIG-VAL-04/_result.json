@@ -1,0 +1,130 @@
+{
+ "id": "79469_TC-ELIG-VAL-04",
+ "title": "TC-ELIG-VAL-04 - A missing \"gdsPNR\" field is rejected",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-ELIG-VAL-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "PBXIXE",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:34:24.180Z",
+   "voided": true,
+   "case": "79469_TC-ELIG-VAL-04",
+   "bookCid": "27c60f8b-d931-49b6-b952-50da672028ed",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "PBXIXE&k7dUUEM2MDUxNzE2MTE3MEQxNTEyMjAyNsDZJGM0YWJiYWIzLThiNzctNDViNS1hNmM1LTk4ZjZhMTE1NGYzNA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Validation",
+   "name": "A missing \"gdsPNR\" field is rejected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0be2f779-fb99-468f-996f-c361d87f9ef8",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:33:37.463Z",
+   "ms": 1259,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "c75c9020-8b7f-4106-bbcc-02e90e0aa33f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:33:38.739Z",
+   "ms": 5162,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "c5b627cd-1f2d-4600-b85a-637d13a9524a",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:33:43.903Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "27c60f8b-d931-49b6-b952-50da672028ed",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:33:44.075Z",
+   "ms": 40100,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "e940ed89-5909-4ce5-8c2e-f5d5ad2ea44c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:34:24.180Z",
+   "ms": 9486,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_VAL-04",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "6668c915-f76e-4c45-bd06-3585f213a31c",
+   "file": "06_Eligibility_VAL-04_req_res.json",
+   "at": "2026-12-15T11:34:33.669Z",
+   "ms": 3793,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PBXIXE / gdsPNR \"\" (Book, KSA); tickets GF-722137053891(Booked)",
+  "cleanup PBXIXE: Void 200 cid 138ffdba-b434-4989-a70d-274b6beac1f1 [\"722137053891:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

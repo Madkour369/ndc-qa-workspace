@@ -1,0 +1,154 @@
+{
+ "id": "79429_TC-RESHOP-NEG-03",
+ "title": "TC-RESHOP-NEG-03 - Reshop rejects a cancelled hold",
+ "phase": "9_individual_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-RESHOP-NEG-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+ "pnrs": [
+  {
+   "pnr": "OYLTIG",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Hold",
+   "createdAt": "2026-12-14T11:21:05.238Z",
+   "voided": true,
+   "case": "79429_TC-RESHOP-NEG-03",
+   "bookCid": "ada6815b-c402-41ed-9bec-13316fa35bf0",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYLTIG&k7dUUEM2MDUxNTE2MDUwOUQxNDEyMjAyNsDZJDMwMDNiYzEzLTA3M2UtNDMwYy04ODUzLTFlMGE5MzFhMDhiYw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "cancelled hold rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b7294099-c40d-46b8-8a50-f2f14f5d0059",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:20:45.222Z",
+   "ms": 1355,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "26f9b212-87b6-47bf-bd73-ca85a30e558b",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:20:46.590Z",
+   "ms": 5273,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "3789c223-d6f9-4510-bf74-4bf175cf67d4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:20:51.865Z",
+   "ms": 158,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "ep": "Hold",
+   "status": 200,
+   "cid": "ada6815b-c402-41ed-9bec-13316fa35bf0",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-14T11:20:52.040Z",
+   "ms": 13196,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "a10954db-9378-4a44-958f-86e45fcb5e2b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:21:05.238Z",
+   "ms": 3992,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "CancelAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/CancelAfterHold",
+   "ep": "CancelAfterHold",
+   "status": 200,
+   "cid": "59a36bf9-4213-44f6-9c6b-0b1afb58df17",
+   "file": "06_CancelAfterHold_req_res.json",
+   "at": "2026-12-14T11:21:09.233Z",
+   "ms": 2882,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_AfterCancel",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 409,
+   "cid": "4e8f4534-caed-471e-ab6f-0ef147eedfd2",
+   "file": "07_Retrieve_AfterCancel_req_res.json",
+   "at": "2026-12-14T11:21:12.115Z",
+   "ms": 1179,
+   "raw": true
+  },
+  {
+   "n": 8,
+   "step": "Reshop_AfterCancel",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "b183e444-fffc-446d-8b28-17d431cd6789",
+   "file": "08_Reshop_AfterCancel_req_res.json",
+   "at": "2026-12-14T11:21:13.299Z",
+   "ms": 1604,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYLTIG / gdsPNR \"\" (Hold, UAE); tickets none",
+  "cleanup OYLTIG: CancelAfterHold 200 cid 59a36bf9-4213-44f6-9c6b-0b1afb58df17; CANCELLED"
+ ]
+}

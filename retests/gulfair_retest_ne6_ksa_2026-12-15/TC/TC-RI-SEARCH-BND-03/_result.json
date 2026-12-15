@@ -1,0 +1,132 @@
+{
+ "id": "TC-RI-SEARCH-BND-03",
+ "title": "TC-RI-SEARCH-BND-03 - An infant who turns 2 before the new travel date is rejected or re-typed as a child",
+ "phase": "9_individual_csv",
+ "category": "Boundary",
+ "csv": [
+  "TC-RI-SEARCH-BND-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "RULFBI",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:29:40.721Z",
+   "voided": true,
+   "case": "TC-RI-SEARCH-BND-03",
+   "bookCid": "5c24a627-57ba-464c-b822-16f48a196c56",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RULFBI&k7dUUEM2MDUxNzE2MTE0OEQxNTEyMjAyNsDZJGUyOTcwZDIyLTA4OGYtNGYzMi1iYzkwLTcxZDY0N2JmYmY1ZQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "infant aged 2 on D+37: Reshop rejected, or offers price the passenger as CHD",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; offer passenger types ADT,INF",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b128a016-8da9-4f81-9825-76eae0dfb5c7",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:28:49.656Z",
+   "ms": 1420,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "e2afb05d-be64-4f73-8b99-b4b4119cff75",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:28:51.094Z",
+   "ms": 5343,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "8ef76c09-1610-4ae3-a1bb-b61c3e983a51",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:28:56.439Z",
+   "ms": 170,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "5c24a627-57ba-464c-b822-16f48a196c56",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:28:56.618Z",
+   "ms": 44098,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "20666cca-26e4-45fe-a0f9-34657371dcbd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:29:40.722Z",
+   "ms": 10739,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "adcb6126-2b3b-4032-bb52-a44874178998",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T11:29:51.464Z",
+   "ms": 13006,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1066 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RULFBI / gdsPNR \"\" (Book, KSA); tickets GF-722137054034(Booked), GF-722137054035(Booked)",
+  "DOBs sent: {\"INF\":\"2025-01-17T00:00:00\"}; booked D+30 2027-01-14, new date D+37 2027-01-21",
+  "cleanup RULFBI: Void 200 cid badd72af-6b26-4b6f-a5ce-b6d3d1e80acd [\"722137054034:Voided\",\"722137054035:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

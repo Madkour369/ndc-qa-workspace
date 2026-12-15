@@ -1,0 +1,42 @@
+{
+  "step": 29,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T11:34:06.576Z",
+  "durationMs": 121,
+  "correlationId": "46385768-f622-48fb-b843-3b4df1742673",
+  "responseCorrelationId": "46385768-f622-48fb-b843-3b4df1742673",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "46385768-f622-48fb-b843-3b4df1742673",
+      "x-api-key": "<redacted>"
+    },
+    "body": "{\"pnr\": \"RQHIDX\", \"searchCriteria\": [ "
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "46385768-f622-48fb-b843-3b4df1742673",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "request",
+        "value": "The request field is required."
+      },
+      {
+        "name": "$.searchCriteria[0]",
+        "value": "Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.searchCriteria[0] | LineNumber: 0 | BytePositionInLine: 38."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

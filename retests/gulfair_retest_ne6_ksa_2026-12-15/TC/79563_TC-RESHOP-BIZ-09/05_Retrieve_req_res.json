@@ -1,0 +1,294 @@
+{
+  "step": 5,
+  "endpoint": "POST api/v2/FlightBooking/Retrieve",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Retrieve",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T11:31:29.363Z",
+  "durationMs": 10561,
+  "correlationId": "ae708bd3-51c5-4d45-8c22-7adf799ad11d",
+  "responseCorrelationId": "ae708bd3-51c5-4d45-8c22-7adf799ad11d",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "ae708bd3-51c5-4d45-8c22-7adf799ad11d",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "KSA",
+      "pnr": "PAKVRD",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    }
+  },
+  "response": {
+    "fareType": null,
+    "bookedCredentialsSelector": "KSA",
+    "holdExpirationDate": null,
+    "bookingStatus": "Booked",
+    "pcc": "",
+    "isSplitPnrSupported": false,
+    "supplier": "GulfAir",
+    "pnr": "PAKVRD",
+    "gdsPNR": "",
+    "bookingToken": "<masked-bookingToken>",
+    "voidCapability": "FullVoidOnlyAllowed",
+    "creationDate": "2026-12-15T00:00:00",
+    "ticketingDate": "2026-12-15T00:00:00",
+    "tickets": {
+      "PAX1": {
+        "ticketStatus": "Booked",
+        "ticketNumber": "722137054039",
+        "carrierCode": "GF"
+      }
+    },
+    "passengersSelectedAncillaries": {},
+    "passengersSelectedSeats": {},
+    "journeys": {
+      "GF-GF501-1": {
+        "origin": "DXB",
+        "destination": "BAH",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "GF-GF501-GF501-2027011407-2027011408-O"
+        ]
+      }
+    },
+    "flightSegments": {
+      "GF-GF501-GF501-2027011407-2027011408-O": {
+        "origin": "DXB",
+        "destination": "BAH",
+        "departureDateTime": "2027-01-14T07:45:00",
+        "arrivalDateTime": "2027-01-14T08:15:00",
+        "departureTerminal": "TERMINAL 1",
+        "arrivalTerminal": null,
+        "flightTime": 30,
+        "operatingCarrierCode": "GF",
+        "operatingFlightNumber": "0501",
+        "marketingCarrierCode": "GF",
+        "marketingFlightNumber": "0501",
+        "equipment": "32N"
+      }
+    },
+    "priceClasses": {
+      "ECONOMY SMART": {
+        "priceClassName": "ECONOMY SMART",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      }
+    },
+    "baggageDetails": {
+      "35KG,6KG": {
+        "carryOnBaggage": "6.00 KG",
+        "checkInBaggage": "35.00 KG"
+      }
+    },
+    "passengersList": {
+      "PAX1": {
+        "title": "MR",
+        "name": {
+          "first": "AHMED",
+          "middle": null,
+          "last": "AUTOMATION"
+        },
+        "birthDate": "1996-05-20T00:00:00",
+        "gender": "Male",
+        "passengerTypeCode": "ADT",
+        "contactRefId": "CNCT-1",
+        "travelDocument": {
+          "name": {
+            "first": "AHMED",
+            "middle": null,
+            "last": "AUTOMATION"
+          },
+          "nationality": "EG",
+          "expirationDate": "2031-12-14T00:00:00",
+          "issuanceDate": null,
+          "documentNumber": "A24463801",
+          "documentType": "Passport",
+          "gender": "Male",
+          "birthCountry": "EG",
+          "birthDate": "1996-05-20T00:00:00",
+          "issuanceCountryCode": "EG"
+        },
+        "parentPaxRefId": null,
+        "nationality": "EG",
+        "residentCountry": "EG",
+        "age": 30
+      }
+    },
+    "contacts": {
+      "CNCT-1": {
+        "email": "AUTOMATION@EXAMPLE.COM",
+        "phone": {
+          "type": "",
+          "countryDialingCode": "20",
+          "phoneNumber": "1001234567"
+        },
+        "address": {
+          "line1": null,
+          "line2": null,
+          "city": "",
+          "countryCode": ""
+        }
+      }
+    },
+    "selectedOffer": {
+      "offerId": "c0841106-1c8d-43d9-931b-72ac2fb3a57b",
+      "offerJourneys": [
+        "GF-GF501-1"
+      ],
+      "passengerFareBreakdown": [
+        {
+          "passengerRefId": "PAX1",
+          "paxTotalAmount": {
+            "amount": 966,
+            "currency": "SAR"
+          },
+          "paxTotalAncillaryAmount": {
+            "amount": 0,
+            "currency": "SAR"
+          },
+          "passengerAncillaries": [],
+          "paxTotalSeatAmount": {
+            "amount": 0,
+            "currency": "SAR"
+          },
+          "passengerSeats": [],
+          "passengerTypeCode": "ADT",
+          "paxTotalTaxAmount": {
+            "amount": 372,
+            "currency": "SAR"
+          },
+          "paxBaseAmount": {
+            "amount": 594,
+            "currency": "SAR"
+          },
+          "taxesAndFees": [
+            {
+              "code": "AE",
+              "amount": {
+                "amount": 77,
+                "currency": "SAR"
+              }
+            },
+            {
+              "code": "F6",
+              "amount": {
+                "amount": 52,
+                "currency": "SAR"
+              }
+            },
+            {
+              "code": "TP",
+              "amount": {
+                "amount": 6,
+                "currency": "SAR"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 231,
+                "currency": "SAR"
+              }
+            },
+            {
+              "code": "ZR",
+              "amount": {
+                "amount": 6,
+                "currency": "SAR"
+              }
+            }
+          ],
+          "segmentDetails": [
+            {
+              "segmentRefId": "GF-GF501-GF501-2027011407-2027011408-O",
+              "priceClassRefId": "ECONOMY SMART",
+              "baggageDetailsRefId": "35KG,6KG",
+              "cabinCode": "ECONOMY",
+              "rbd": "S"
+            }
+          ],
+          "discount": null
+        }
+      ],
+      "priceDetails": {
+        "totalAncillariesAmount": {
+          "amount": 0,
+          "currency": "SAR"
+        },
+        "totalPassengersAncillaries": [],
+        "totalSelectedSeatsAmount": {
+          "amount": 0,
+          "currency": "SAR"
+        },
+        "totalSelectedSeats": [],
+        "totalAmount": {
+          "amount": 966,
+          "currency": "SAR"
+        },
+        "totalTaxAmount": {
+          "amount": 372,
+          "currency": "SAR"
+        },
+        "totalBaseAmount": {
+          "amount": 594,
+          "currency": "SAR"
+        },
+        "taxesAndFees": [
+          {
+            "code": "AE",
+            "amount": {
+              "amount": 77,
+              "currency": "SAR"
+            }
+          },
+          {
+            "code": "F6",
+            "amount": {
+              "amount": 52,
+              "currency": "SAR"
+            }
+          },
+          {
+            "code": "TP",
+            "amount": {
+              "amount": 6,
+              "currency": "SAR"
+            }
+          },
+          {
+            "code": "YQ",
+            "amount": {
+              "amount": 231,
+              "currency": "SAR"
+            }
+          },
+          {
+            "code": "ZR",
+            "amount": {
+              "amount": 6,
+              "currency": "SAR"
+            }
+          }
+        ],
+        "discount": null
+      },
+      "refundability": "UnKnown",
+      "isDealCodeApplied": null,
+      "appliedDealCode": null,
+      "isPromoted": false,
+      "appliedPromotionCode": ""
+    },
+    "isBspCommissionApplied": false,
+    "diRemarks": []
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

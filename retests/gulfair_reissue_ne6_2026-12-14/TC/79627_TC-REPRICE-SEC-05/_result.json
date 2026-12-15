@@ -1,0 +1,154 @@
+{
+ "id": "79627_TC-REPRICE-SEC-05",
+ "title": "TC-REPRICE-SEC-05 - Extra client-supplied fields on Reprice are ignored and cannot change the quote",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REPRICE-SEC-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYCRAN",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:09:37.788Z",
+   "voided": true,
+   "case": "79627_TC-REPRICE-SEC-05",
+   "bookCid": "da12ce44-48ab-426b-9436-9dc1696365b0",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYCRAN&k7dUUEM2MDUxNTE2MDczNkQxNDEyMjAyNsDZJGJmNDdlNzE5LTQ2YmMtNDRkMS05Y2QzLTk3NmE3YzkwYWQ1Ng=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "quote unchanged (or extras rejected)",
+   "verdict": "PASS",
+   "detail": "HTTP 200; payable 0 -> 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "06b2fd4e-c116-4e0d-a57b-7b84e532411f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:08:51.855Z",
+   "ms": 1291,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "62e483d8-3c9c-4d5c-8c28-a2c918640717",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:08:53.231Z",
+   "ms": 5165,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "f3b3fb82-ba3f-43e8-8330-a072fbf7c90b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:08:58.402Z",
+   "ms": 217,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "da12ce44-48ab-426b-9436-9dc1696365b0",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:08:58.640Z",
+   "ms": 39139,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "401af4cf-d3fa-421b-8ee4-e71da9f94ae1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:09:37.790Z",
+   "ms": 9186,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "b5b5a141-b71e-465c-9fd5-8f834e587b21",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T12:09:47.002Z",
+   "ms": 10382,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "2fa0a68f-e71c-411a-ae31-10d0a8a85734",
+   "file": "07_Reprice_req_res.json",
+   "at": "2026-12-14T12:09:57.418Z",
+   "ms": 8115,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_WithClientPrices",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "f9a4d603-2413-4fb7-a6ee-5f5e18050a75",
+   "file": "08_Reprice_WithClientPrices_req_res.json",
+   "at": "2026-12-14T12:10:05.537Z",
+   "ms": 8150,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYCRAN / gdsPNR \"\" (Book, UAE); tickets GF-722137052617(Booked)",
+  "cleanup OYCRAN: Void 200 cid 3d3bc32f-46ef-41fe-98ef-233f9c6fa5fa [\"722137052617:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

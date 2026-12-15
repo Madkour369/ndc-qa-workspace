@@ -1,0 +1,575 @@
+{
+  "note": "Cleanup, not part of the test chain",
+  "retrieveBefore": {
+    "n": 185,
+    "case": "79541_FLOW-V2-RI-04",
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-14T11:50:48.829Z",
+    "ms": 9412,
+    "correlationId": "2d3df1bc-30ff-43cf-80ea-4f25d13339a8",
+    "respCorrelationId": "2d3df1bc-30ff-43cf-80ea-4f25d13339a8",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OYHODX",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": null,
+      "bookedCredentialsSelector": "UAE",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "GulfAir",
+      "pnr": "OYHODX",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "VoidNotAllowed",
+      "creationDate": "2026-12-14T00:00:00",
+      "ticketingDate": "2026-12-14T00:00:00",
+      "tickets": {
+        "PAX1": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137052559",
+          "carrierCode": "GF"
+        }
+      },
+      "passengersSelectedAncillaries": {},
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "GF-GF540-1": {
+          "origin": "BAH",
+          "destination": "AUH",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "GF-GF540-GF540-2027012001-2027012003-O"
+          ]
+        }
+      },
+      "flightSegments": {
+        "GF-GF540-GF540-2027012001-2027012003-O": {
+          "origin": "BAH",
+          "destination": "AUH",
+          "departureDateTime": "2027-01-20T01:35:00",
+          "arrivalDateTime": "2027-01-20T03:55:00",
+          "departureTerminal": null,
+          "arrivalTerminal": "TERMINAL A",
+          "flightTime": 140,
+          "operatingCarrierCode": "GF",
+          "operatingFlightNumber": "0540",
+          "marketingCarrierCode": "GF",
+          "marketingFlightNumber": "0540",
+          "equipment": "320"
+        }
+      },
+      "priceClasses": {},
+      "baggageDetails": null,
+      "passengersList": {
+        "PAX1": {
+          "title": "MR",
+          "name": {
+            "first": "AHMED",
+            "middle": null,
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "CNCT-1",
+          "travelDocument": {
+            "name": {
+              "first": "AHMED",
+              "middle": null,
+              "last": "AUTOMATION"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-13T00:00:00",
+            "issuanceDate": null,
+            "documentNumber": "A92401701",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EG"
+          },
+          "parentPaxRefId": null,
+          "nationality": "EG",
+          "residentCountry": null,
+          "age": 30
+        }
+      },
+      "contacts": {
+        "CNCT-1": {
+          "email": "AUTOMATION@EXAMPLE.COM",
+          "phone": {
+            "type": "",
+            "countryDialingCode": "20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": null,
+            "line2": null,
+            "city": "",
+            "countryCode": ""
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "452cffa7-939c-477d-9508-c353cdbf6882",
+        "offerJourneys": [
+          "GF-GF540-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX1",
+            "paxTotalAmount": {
+              "amount": 3635,
+              "currency": "AED"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "passengerAncillaries": [],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 1085,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 2550,
+              "currency": "AED"
+            },
+            "taxesAndFees": [
+              {
+                "code": "ZR",
+                "amount": {
+                  "amount": 5,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 950,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "BH",
+                "amount": {
+                  "amount": 120,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "HM",
+                "amount": {
+                  "amount": 10,
+                  "currency": "AED"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF540-GF540-2027012001-2027012003-O",
+                "priceClassRefId": "FALCON GOLD SMART",
+                "baggageDetailsRefId": "",
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPassengersAncillaries": [],
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalSelectedSeats": [],
+          "totalAmount": {
+            "amount": 3635,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 1085,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 2550,
+            "currency": "AED"
+          },
+          "taxesAndFees": [
+            {
+              "code": "ZR",
+              "amount": {
+                "amount": 5,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 950,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "BH",
+              "amount": {
+                "amount": 120,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "HM",
+              "amount": {
+                "amount": 10,
+                "currency": "AED"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "UnKnown",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "2d3df1bc-30ff-43cf-80ea-4f25d13339a8",
+      "x-api-key": "<masked>"
+    }
+  },
+  "void": {
+    "n": 187,
+    "case": "79541_FLOW-V2-RI-04",
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Void",
+    "at": "2026-12-14T11:51:18.646Z",
+    "ms": 781,
+    "correlationId": "4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1",
+    "respCorrelationId": "4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1",
+    "status": 409,
+    "networkError": null,
+    "req": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OYHODX",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137052559",
+          "carrierCode": "GF"
+        }
+      ]
+    },
+    "res": {
+      "Status": 409,
+      "TransactionId": "4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1",
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Name": "Unknown",
+          "Value": "Error description not available"
+        }
+      ],
+      "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderCancelRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel GF</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <BookingRef>\n          <BookingID><masked-bookingToken></BookingID>\n          <BookingRefTypeCode>TPC</BookingRefTypeCode>\n        </BookingRef>\n        <Order>\n          <OrderID>OYHODX</OrderID>\n          <OwnerCode>GF</OwnerCode>\n          <OwnerTypeCode>ORA</OwnerTypeCode>\n        </Order>\n        <OrderCancelProcessing>\n          <ReasonCode>Void</ReasonCode>\n        </OrderCancelProcessing>\n      </Request>\n    </IATA_OrderCancelRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+      "OriginalSupplierResponse": "<Map><timestamp>1797249078222</timestamp><status>500</status><error>Internal Server Error</error><path>/soap</path></Map>"
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1",
+      "x-api-key": "<masked>"
+    }
+  },
+  "retrieveAfter": {
+    "n": 188,
+    "case": "79541_FLOW-V2-RI-04",
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-14T11:51:19.428Z",
+    "ms": 8573,
+    "correlationId": "de124bd3-ffcf-427a-94fa-f1a75b2f338f",
+    "respCorrelationId": "de124bd3-ffcf-427a-94fa-f1a75b2f338f",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OYHODX",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": null,
+      "bookedCredentialsSelector": "UAE",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "GulfAir",
+      "pnr": "OYHODX",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "VoidNotAllowed",
+      "creationDate": "2026-12-14T00:00:00",
+      "ticketingDate": "2026-12-14T00:00:00",
+      "tickets": {
+        "PAX1": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137052559",
+          "carrierCode": "GF"
+        }
+      },
+      "passengersSelectedAncillaries": {},
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "GF-GF540-1": {
+          "origin": "BAH",
+          "destination": "AUH",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "GF-GF540-GF540-2027012001-2027012003-O"
+          ]
+        }
+      },
+      "flightSegments": {
+        "GF-GF540-GF540-2027012001-2027012003-O": {
+          "origin": "BAH",
+          "destination": "AUH",
+          "departureDateTime": "2027-01-20T01:35:00",
+          "arrivalDateTime": "2027-01-20T03:55:00",
+          "departureTerminal": null,
+          "arrivalTerminal": "TERMINAL A",
+          "flightTime": 140,
+          "operatingCarrierCode": "GF",
+          "operatingFlightNumber": "0540",
+          "marketingCarrierCode": "GF",
+          "marketingFlightNumber": "0540",
+          "equipment": "320"
+        }
+      },
+      "priceClasses": {},
+      "baggageDetails": null,
+      "passengersList": {
+        "PAX1": {
+          "title": "MR",
+          "name": {
+            "first": "AHMED",
+            "middle": null,
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "CNCT-1",
+          "travelDocument": {
+            "name": {
+              "first": "AHMED",
+              "middle": null,
+              "last": "AUTOMATION"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-13T00:00:00",
+            "issuanceDate": null,
+            "documentNumber": "A92401701",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EG"
+          },
+          "parentPaxRefId": null,
+          "nationality": "EG",
+          "residentCountry": null,
+          "age": 30
+        }
+      },
+      "contacts": {
+        "CNCT-1": {
+          "email": "AUTOMATION@EXAMPLE.COM",
+          "phone": {
+            "type": "",
+            "countryDialingCode": "20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": null,
+            "line2": null,
+            "city": "",
+            "countryCode": ""
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "0b9797e4-9c7a-418d-a968-641b5e908a35",
+        "offerJourneys": [
+          "GF-GF540-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX1",
+            "paxTotalAmount": {
+              "amount": 3635,
+              "currency": "AED"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "passengerAncillaries": [],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 1085,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 2550,
+              "currency": "AED"
+            },
+            "taxesAndFees": [
+              {
+                "code": "ZR",
+                "amount": {
+                  "amount": 5,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 950,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "BH",
+                "amount": {
+                  "amount": 120,
+                  "currency": "AED"
+                }
+              },
+              {
+                "code": "HM",
+                "amount": {
+                  "amount": 10,
+                  "currency": "AED"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF540-GF540-2027012001-2027012003-O",
+                "priceClassRefId": "FALCON GOLD SMART",
+                "baggageDetailsRefId": "",
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPassengersAncillaries": [],
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalSelectedSeats": [],
+          "totalAmount": {
+            "amount": 3635,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 1085,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 2550,
+            "currency": "AED"
+          },
+          "taxesAndFees": [
+            {
+              "code": "ZR",
+              "amount": {
+                "amount": 5,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 950,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "BH",
+              "amount": {
+                "amount": 120,
+                "currency": "AED"
+              }
+            },
+            {
+              "code": "HM",
+              "amount": {
+                "amount": 10,
+                "currency": "AED"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "UnKnown",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "de124bd3-ffcf-427a-94fa-f1a75b2f338f",
+      "x-api-key": "<masked>"
+    }
+  }
+}

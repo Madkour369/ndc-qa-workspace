@@ -1,0 +1,150 @@
+{
+ "id": "79614_TC-RESHOP-SEC-08",
+ "title": "TC-RESHOP-SEC-08 - CR/LF header-injection payloads in string fields do not create response headers",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-RESHOP-SEC-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "pnr 400, credentialsSelector 400",
+ "pnrs": [
+  {
+   "pnr": "OXUUGO",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:03:12.721Z",
+   "voided": true,
+   "case": "79614_TC-RESHOP-SEC-08",
+   "bookCid": "c08665c3-fa06-4dc7-bc0c-f6a91fe3a4a3",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXUUGO&k7dUUEM2MDUxNTE2MDcwN0QxNDEyMjAyNsDZJDA1NzYwYjMwLTc3MWQtNGQ5MS04NWQzLTBlNjI4MGQzMDg0Ng=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "pnr: no injected response header, no server error",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters; response headers content-encoding,content-type,correlationid,date,server,transfer-encoding,vary",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "credentialsSelector: no injected response header, no server error",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.credentialsSelector: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credentialsSelector | LineNumber: 0 | BytePositionI; response headers content-encoding,content-type,correlationid,date,server,transfer-encoding,vary",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "7705997c-76b8-4d0e-8ff6-5f6fa78aa7a6",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:02:22.352Z",
+   "ms": 1360,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ef5b28a6-dc9c-47b5-b652-d17486fe30c5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:02:23.822Z",
+   "ms": 4958,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "a1004c44-1173-40cb-930a-bea47d277fbd",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:02:28.784Z",
+   "ms": 224,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c08665c3-fa06-4dc7-bc0c-f6a91fe3a4a3",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:02:29.014Z",
+   "ms": 43702,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "1755d4f1-26b4-4a0b-93da-9136372c69cc",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:03:12.723Z",
+   "ms": 9509,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_CRLF_pnr",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "6ffd9b3e-e9f3-45a0-9a0e-3f571e724073",
+   "file": "06_Reshop_CRLF_pnr_req_res.json",
+   "at": "2026-12-14T12:03:22.240Z",
+   "ms": 127,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_CRLF_credentialsSelector",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "b3f965e1-17b7-4f60-b3a0-d92dcd24acc5",
+   "file": "07_Reshop_CRLF_credentialsSelector_req_res.json",
+   "at": "2026-12-14T12:03:22.374Z",
+   "ms": 127,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXUUGO / gdsPNR \"\" (Book, UAE); tickets GF-722137052600(Booked)",
+  "cleanup OXUUGO: Void 200 cid 89ed110d-0b3a-40d7-a962-6e6ad2fcbb81 [\"722137052600:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

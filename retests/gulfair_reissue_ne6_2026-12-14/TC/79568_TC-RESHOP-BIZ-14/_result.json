@@ -1,0 +1,133 @@
+{
+ "id": "79568_TC-RESHOP-BIZ-14",
+ "title": "TC-RESHOP-BIZ-14 - Change penalty matches the exchange penalty in the booked fare rules",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-14"
+ ],
+ "bugs": [
+  "GF-BUG-01"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYZNQV",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:50:44.853Z",
+   "voided": true,
+   "case": "79568_TC-RESHOP-BIZ-14",
+   "bookCid": "c520792e-b7fd-47bb-a0f3-0a6375efc5ae",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYZNQV&k7dUUEM2MDUxNTE2MDY1MkQxNDEyMjAyNsDZJDQ2NGNiMzZmLWY4NTQtNDVkYy04ZDIwLTRlMTUyODQ0YzhkMg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "same-family offers: penalty = 257",
+   "verdict": "FAIL",
+   "detail": "5 ECONOMY SMART offers; penalties 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b60ff8b1-80aa-462e-a318-7f7a9c93a9d9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:49:56.816Z",
+   "ms": 1486,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "a5ae1345-0518-4728-9501-b160d385edd2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:49:58.338Z",
+   "ms": 5496,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "6ce05d6c-fa79-49c2-8b29-2b142f11408e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:50:03.847Z",
+   "ms": 156,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c520792e-b7fd-47bb-a0f3-0a6375efc5ae",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:50:04.011Z",
+   "ms": 40833,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "9657efb8-321f-4d56-b75d-a681e89d26ec",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:50:44.854Z",
+   "ms": 11018,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "b839c51d-818b-4d60-bbc5-8b976ecc92e8",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:50:55.878Z",
+   "ms": 12077,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYZNQV / gdsPNR \"\" (Book, UAE); tickets GF-722137052560(Booked)",
+  "booked ECONOMY SMART: fare rule date-change fee 257",
+  "cleanup OYZNQV: Void 200 cid cc9e5857-e7c3-4eee-ab04-29904afbe64a [\"722137052560:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

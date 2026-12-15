@@ -1,0 +1,47 @@
+{
+  "step": 1,
+  "endpoint": "POST api/v2/FlightSearch/Search",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightSearch/Search",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T13:25:27.127Z",
+  "durationMs": 699,
+  "correlationId": "928ee663-dfba-4e0b-97a5-c08874c81987",
+  "responseCorrelationId": null,
+  "httpStatus": 503,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "928ee663-dfba-4e0b-97a5-c08874c81987",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-13T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 2
+        },
+        {
+          "passengerTypeCode": "INF",
+          "count": 1
+        }
+      ],
+      "applyUpselling": false,
+      "isDebug": false
+    }
+  },
+  "response": "upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused",
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

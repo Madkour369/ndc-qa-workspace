@@ -1,0 +1,51 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Eligibility",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Eligibility",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T12:03:02.239Z",
+  "durationMs": 127,
+  "correlationId": "d42ff9bc-709a-4c12-ac5d-05c582e74643",
+  "responseCorrelationId": "d42ff9bc-709a-4c12-ac5d-05c582e74643",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "d42ff9bc-709a-4c12-ac5d-05c582e74643",
+      "x-api-key": "<redacted>"
+    },
+    "body": "<?xml version=\"1.0\"?><!DOCTYPE r [<!ENTITY x SYSTEM \"file:///etc/passwd\">]><r><supplier>GulfAir</supplier><pnr>&x;</pnr></r>"
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "d42ff9bc-709a-4c12-ac5d-05c582e74643",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "",
+        "value": ""
+      },
+      {
+        "name": "request",
+        "value": "The request field is required."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "responseHeaders": {
+    "content-encoding": "br",
+    "content-type": "application/json; charset=utf-8",
+    "correlationid": "d42ff9bc-709a-4c12-ac5d-05c582e74643",
+    "date": "Mon, 14 Dec 2026 12:03:00 GMT",
+    "server": "Kestrel",
+    "transfer-encoding": "chunked",
+    "vary": "Accept-Encoding"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

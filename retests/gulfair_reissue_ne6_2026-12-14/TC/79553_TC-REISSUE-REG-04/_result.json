@@ -1,0 +1,130 @@
+{
+ "id": "79553_TC-REISSUE-REG-04",
+ "title": "TC-REISSUE-REG-04 - Retrieve of a never-reissued booking returns the documented fields",
+ "phase": "9_individual_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-REISSUE-REG-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYQAHO",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:47:47.740Z",
+   "voided": true,
+   "case": "79553_TC-REISSUE-REG-04",
+   "bookCid": "7b9ba309-a612-4108-9f2f-efc44b922520",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYQAHO&k7dUUEM2MDUxNTE2MDYzN0QxNDEyMjAyNsDZJGRhNTk3Mjc2LTNlMzQtNGM2OS04MzgwLWI2YzIwNWYzMTQzNQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Retrieve",
+   "category": "Regression",
+   "name": "documented fields present",
+   "verdict": "PASS",
+   "detail": "HTTP 200; missing -; keys fareType,bookedCredentialsSelector,holdExpirationDate,bookingStatus,pcc,isSplitPnrSupported,supplier,pnr,gdsPNR,bookingToken,voidCapability,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "45d03621-cf39-4a6d-b7c5-6572bde5a605",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:47:00.843Z",
+   "ms": 1340,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ee39f029-02a4-44c6-9c32-114814184acb",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:47:02.223Z",
+   "ms": 5140,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "b551d194-a592-4aa7-aac2-46111f05d4c5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:47:07.370Z",
+   "ms": 161,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "7b9ba309-a612-4108-9f2f-efc44b922520",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:47:07.546Z",
+   "ms": 40188,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "8aabb593-e2d4-4f68-92ea-946c10a8de41",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:47:47.741Z",
+   "ms": 10291,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_Again",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "66624489-f5aa-4cf9-8471-78f6bb29b9fa",
+   "file": "06_Retrieve_Again_req_res.json",
+   "at": "2026-12-14T11:47:58.036Z",
+   "ms": 9721,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYQAHO / gdsPNR \"\" (Book, UAE); tickets GF-722137052436(Booked)",
+  "cleanup OYQAHO: Void 200 cid 303f846c-c58f-403a-aa25-84da29e98e78 [\"722137052436:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

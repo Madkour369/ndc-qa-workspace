@@ -1,0 +1,166 @@
+{
+ "id": "79593_TC-REISSUE-BIZ-12",
+ "title": "TC-REISSUE-BIZ-12 - Abandoning a whole-booking reissue after Reprice leaves the booking unchanged",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-REISSUE-BIZ-12"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SLWFCT",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:58:09.140Z",
+   "voided": true,
+   "case": "79593_TC-REISSUE-BIZ-12",
+   "bookCid": "0801ec30-59ea-4656-9b30-b8445e84c430",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SLWFCT&k7dUUEM2MDUxNTE2MDY4M0QxNDEyMjAyNsDZJDdhMWUzYWI4LTAwYmQtNDU4Zi05YTg1LTBlMzZmYTFmZjNkMA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Retrieve",
+   "category": "Business Rule",
+   "name": "same tickets, itinerary and total",
+   "verdict": "PASS",
+   "detail": "tickets GF-722137052469(Booked) / GF-722137052469(Booked); itin DXB-BAH 2027-01-13 / DXB-BAH 2027-01-13",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "e66a8b08-f5f4-4909-bc0c-d6db970c6602",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:57:22.345Z",
+   "ms": 1264,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "83d187e6-4801-459c-b754-cd65323f6f9c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:57:23.655Z",
+   "ms": 5125,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "0ae74e13-dd52-4954-9004-a90f43d4070b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:57:28.784Z",
+   "ms": 201,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0801ec30-59ea-4656-9b30-b8445e84c430",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:57:28.993Z",
+   "ms": 40141,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "a09fa0f6-5318-4bf3-b8a7-6604cbfe839b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:58:09.141Z",
+   "ms": 10255,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_Before",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "964b2bda-8b32-4f3a-98de-3a4a57b9fafe",
+   "file": "06_Retrieve_Before_req_res.json",
+   "at": "2026-12-14T11:58:19.403Z",
+   "ms": 9727,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "9124efdd-7989-4c65-8288-d54b901bdf19",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T11:58:29.138Z",
+   "ms": 10562,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "94e59983-e95e-4f1f-b643-ff5b3acf05b2",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-14T11:58:39.718Z",
+   "ms": 8166,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Retrieve_After_NoExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "b292e0be-0bee-4a97-914c-de915088ee89",
+   "file": "09_Retrieve_After_NoExchange_req_res.json",
+   "at": "2026-12-14T11:58:47.895Z",
+   "ms": 10490,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SLWFCT / gdsPNR \"\" (Book, UAE); tickets GF-722137052469(Booked)",
+  "cleanup SLWFCT: Void 200 cid 5ce799b1-ff91-4f94-b467-9aeedca976ba [\"722137052469:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

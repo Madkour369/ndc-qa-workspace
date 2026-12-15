@@ -1,0 +1,130 @@
+{
+ "id": "79503_TC-RESHOP-BIZ-01",
+ "title": "TC-RESHOP-BIZ-01 - Every Reshop offer has isRepriceRequired = true",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OPEUPA",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:35:38.001Z",
+   "voided": true,
+   "case": "79503_TC-RESHOP-BIZ-01",
+   "bookCid": "eb0a85f3-db1e-4f9b-99d4-54ed61c22d41",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OPEUPA&k7dUUEM2MDUxNTE2MDU4NkQxNDEyMjAyNsDZJDZjZWQ4ZjdiLTRjZDgtNGU1MC04NjRkLWQ2NDY3NjBiMzI4Mw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "isRepriceRequired = true on every offer",
+   "verdict": "PASS",
+   "detail": "0/20 offers without it (values: true)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "ecf194f5-566d-44c2-a287-ffb43688a255",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:34:50.046Z",
+   "ms": 1463,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "9bf4b77f-5d2b-4071-901a-ba4e9ccec369",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:34:51.536Z",
+   "ms": 5205,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "af31331b-54df-49e0-a50d-ea0e8cfa0778",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:34:56.746Z",
+   "ms": 190,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "eb0a85f3-db1e-4f9b-99d4-54ed61c22d41",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:34:56.946Z",
+   "ms": 41051,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "86d47f39-55fe-4419-82d4-769878a228ab",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:35:38.002Z",
+   "ms": 10600,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "c8454def-81d5-4dd9-a41c-61f2a08bde47",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:35:48.605Z",
+   "ms": 10552,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OPEUPA / gdsPNR \"\" (Book, UAE); tickets GF-722137052288(Booked)",
+  "cleanup OPEUPA: Void 200 cid 42b87971-22db-4a0f-a083-6c78b08eb785 [\"722137052288:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

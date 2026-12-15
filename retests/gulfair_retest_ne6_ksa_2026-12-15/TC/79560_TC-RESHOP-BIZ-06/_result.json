@@ -1,0 +1,130 @@
+{
+ "id": "79560_TC-RESHOP-BIZ-06",
+ "title": "TC-RESHOP-BIZ-06 - modifyPrice.taxesAndFees lists the original ticket taxes credited as negative amounts",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "PHRMBU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:37:08.480Z",
+   "voided": true,
+   "case": "79560_TC-RESHOP-BIZ-06",
+   "bookCid": "f6888992-b81c-48f0-963f-a0a80dc06d3b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "PHRMBU&k7dUUEM2MDUxNzE2MTE4MUQxNTEyMjAyNsDZJGZlYzYyYzkzLTU3YjQtNDQwMS04NzJhLWMzZWI2YWFhMDg5Yw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "credited (negative) original taxes listed",
+   "verdict": "FAIL",
+   "detail": "taxesAndFees []",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "825b3972-4f6d-4380-8ac1-3d40b9c0b145",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:36:22.505Z",
+   "ms": 1302,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5bb6bab5-a99e-4d08-ab9f-43c0ae0add0f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:36:23.826Z",
+   "ms": 5446,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "18a58f55-6e28-4fc3-95d7-3b46e8bf2e52",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:36:29.278Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "f6888992-b81c-48f0-963f-a0a80dc06d3b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:36:29.448Z",
+   "ms": 39021,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7b266e5d-e4fa-4647-9de4-20a783b83c54",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:37:08.483Z",
+   "ms": 9641,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a5db9be2-09f9-4957-9bdc-6a8284a323af",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T11:37:18.127Z",
+   "ms": 9367,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PHRMBU / gdsPNR \"\" (Book, KSA); tickets GF-722137054053(Booked)",
+  "cleanup PHRMBU: Void 200 cid 42a0a861-ab2e-4c28-b93a-d8ca40e8faa6 [\"722137054053:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

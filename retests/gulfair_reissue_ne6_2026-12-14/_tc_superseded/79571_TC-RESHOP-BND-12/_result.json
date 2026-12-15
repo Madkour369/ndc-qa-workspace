@@ -1,0 +1,58 @@
+{
+ "id": "79571_TC-RESHOP-BND-12",
+ "title": "TC-RESHOP-BND-12 - Reissue amount for a 9-passenger booking (5 ADT + 2 CHD + 2 INF) adds up across all passengers",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-RESHOP-BND-12"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "AddPassengerDetails HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Duplicate passengers detected",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b2a28a57-fb2b-47fd-b6d1-3ac90c732e43",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:52:08.963Z",
+   "ms": 1783,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "6cc698fb-1779-466c-864e-4bde8cc9aa59",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:52:10.828Z",
+   "ms": 5094,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 400,
+   "cid": "8c4ff8f5-f636-4c99-89f3-d4fc4d6686a0",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:52:15.928Z",
+   "ms": 174,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 7640 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "BLOCKED: AddPassengerDetails HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Duplicate passengers detected"
+ ]
+}

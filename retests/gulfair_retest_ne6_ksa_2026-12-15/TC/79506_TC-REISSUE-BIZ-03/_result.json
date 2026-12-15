@@ -1,0 +1,144 @@
+{
+ "id": "79506_TC-REISSUE-BIZ-03",
+ "title": "TC-REISSUE-BIZ-03 - The supplier change fee or penalty is returned in the reissue pricing",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-REISSUE-BIZ-03"
+ ],
+ "bugs": [
+  "GF-BUG-01"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ROGDYG",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:29:44.617Z",
+   "voided": true,
+   "case": "79506_TC-REISSUE-BIZ-03",
+   "bookCid": "a60da048-885d-47cb-9f6d-4b9dd7dff4b6",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "ROGDYG&k7dUUEM2MDUxNzE2MTE0OUQxNTEyMjAyNsDZJDYxMDVlNWJhLWE4MzQtNGVhYi1iOWJkLTE5NmFmOGUxOWNhNg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "penalty returned and equal to the fare-rule fee 263",
+   "verdict": "FAIL",
+   "detail": "booked ECONOMY SMART; reshop penalty 0; reprice penalty 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "bf7bac34-e83a-4066-a6bf-29948a026b87",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:28:57.252Z",
+   "ms": 1572,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "fa77f9f0-2bfa-4b6b-869f-8e7e5d865c83",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:28:58.846Z",
+   "ms": 5544,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "af931636-b890-4344-acef-ba097e846afc",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:29:04.401Z",
+   "ms": 333,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "a60da048-885d-47cb-9f6d-4b9dd7dff4b6",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:29:04.737Z",
+   "ms": 39876,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "43e3348d-f1b5-496f-9d56-be26bef4064c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:29:44.618Z",
+   "ms": 10498,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3ae665c4-88fa-4b4b-9285-a66dc924ca40",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T11:29:55.120Z",
+   "ms": 10549,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "e1d6fc89-9996-44d9-927d-b796d60affa6",
+   "file": "07_Reprice_req_res.json",
+   "at": "2026-12-15T11:30:05.679Z",
+   "ms": 9156,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR ROGDYG / gdsPNR \"\" (Book, KSA); tickets GF-722137054036(Booked)",
+  "cleanup ROGDYG: Void 200 cid f714e676-8b07-4c72-a4e0-3a4836fd01d5 [\"722137054036:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

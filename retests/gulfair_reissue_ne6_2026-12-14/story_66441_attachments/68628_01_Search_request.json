@@ -1,0 +1,33 @@
+{
+  "label": "Search",
+  "method": "POST",
+  "url": "https://ndc-supplier-integration-uat.azurewebsites.net/api/v2/FlightSearch/Search",
+  "headers": {
+    "x-api-key": "<redacted>",
+    "Client-Id": "NDC-Core",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "supplier": "OmanAirV17",
+    "credentialsSelector": "EGY",
+    "searchCriteria": [
+      {
+        "origin": "DXB",
+        "destination": "MCT",
+        "date": "2026-12-24T00:00:00"
+      }
+    ],
+    "passengers": [
+      {
+        "passengerTypeCode": "ADT",
+        "count": 2
+      },
+      {
+        "passengerTypeCode": "CHD",
+        "count": 1
+      }
+    ],
+    "applyUpselling": false,
+    "isDebug": false
+  }
+}

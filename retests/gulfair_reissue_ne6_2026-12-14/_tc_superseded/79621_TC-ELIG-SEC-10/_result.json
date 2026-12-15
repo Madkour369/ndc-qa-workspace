@@ -1,0 +1,46 @@
+{
+ "id": "79621_TC-ELIG-SEC-10",
+ "title": "TC-ELIG-SEC-10 - API key accepted only in the x-api-key header and never echoed",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-10"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "FareConfirm HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: \"Oops! Something went wrong on our end.\"Please try again in a moment. If the issue persists, contact support team.",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "1f42a3f3-1391-4b91-8b00-d60da1063614",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:03:59.485Z",
+   "ms": 1313,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 409,
+   "cid": "21e7fe2b-c53f-4145-b0ff-7bedaf1bc4f7",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:04:00.870Z",
+   "ms": 3693,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "BLOCKED: FareConfirm HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: \"Oops! Something went wrong on our end.\"Please try again in a moment. If the issue persists, contact support team."
+ ]
+}

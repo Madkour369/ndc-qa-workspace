@@ -1,0 +1,93 @@
+// Data loader for the Gulf Air ne6 Reissue QA report (2026-12-14). Builds the case/finding model consumed by the
+// report-template renderer in make_report.js. Timing comes only from this run's own records:
+// per-call executedAtUtc/durationMs in the evidence files, _timing.jsonl phase events and _run_calls.jsonl.
+const fs = require('fs'), path = require('path');
+module.exports = function load(DIR, esc, escBr) {
+  const REL = '../../retests/gulfair_reissue_ne6_2026-12-14/';
+  const BASE = 'https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/';
+  const ado = id => `https://dev.azure.com/tilde-technology/NDCIntegrations/_workitems/edit/${id}`;
+  const rd = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+  const jl = f => fs.existsSync(path.join(DIR, f)) ? fs.readFileSync(path.join(DIR, f), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
+  const ORDER = ['GF-CAP-01', 'GF-CAP-02', ...Array.from({ length: 17 }, (_, i) => `GF-POS-${String(i + 1).padStart(2, '0')}`), 'GF-NEG-01', 'GF-VAL-01', 'GF-VAL-02', 'GF-SEC-01', 'GF-COM-01', 'GF-COM-02', 'GF-BIZ-01', 'GF-BIZ-02'];
+  const ids = ORDER.filter(id => fs.existsSync(path.join(DIR, id, '_result.json')));
+  const BUGS = fs.existsSync(path.join(DIR, '_gf_bugs.json')) ? rd('_gf_bugs.json') : { bugs: [], notReproduced: [] };
+  const ST = { PASS: 'PASS', 'PASS (partial)': 'PASS', FAIL: 'FAIL/DEFECT', BLOCKED: 'BLOCKED', ERROR: 'NOT EXECUTED', INCONCLUSIVE: 'BLOCKED' };
+  const cases = [], findings = [], unknowns = [], notRepro = [];
+  const allChecks = [];
+  for (const id of ids) {
+    const R = rd(`${id}/_result.json`);
+    const calls = fs.readdirSync(path.join(DIR, id)).filter(f => /^\d+_.*_req_res\.json$/.test(f)).sort().map(f => ({ f, r: rd(`${id}/${f}`) }));
+    const traces = calls.map(({ f, r }) => { const s = Date.parse(r.executedAtUtc); return { name: f.replace(/^\d+_/, '').replace(/_req_res\.json$/, ''), method: 'POST', url: r.endpoint.replace(/^POST\s+/, ''), status: r.httpStatus, ms: r.durationMs, start: s, end: s + r.durationMs, cid: r.correlationId, echoed: r.responseCorrelationId === r.correlationId, ids: [] }; });
+    R.checks.forEach(k => allChecks.push({ ...k, case: id }));
+    const fails = R.checks.filter(k => k.verdict === 'FAIL'), blk = R.checks.filter(k => k.verdict === 'BLOCKED');
+    const focus = calls.find(({ r }) => r.httpStatus >= 400 && /Reissue|Book|Void/.test(r.endpoint)) || calls[calls.length - 1];
+    const respStr = focus ? JSON.stringify(focus.r.response, null, 2) : '""';
+    const checksTxt = R.checks.map((k, i) => `${i + 1}. [${k.verdict}] ${k.endpoint} / ${k.category}: ${k.name}${k.ref ? ` (${k.ref})` : ''} :: ${k.detail}`).join('\n');
+    const bugIds = BUGS.bugs.filter(b => (b.cases || []).includes(id)).map(b => b.id);
+    const c = {
+      id, title: R.title, statusRaw: ST[R.verdict] || 'NOT EXECUTED', typeRaw: R.category, funcCat: R.category,
+      module: [...new Set(traces.map(t => t.url.split('/').pop()))].join(' / '), method: 'POST', endpoint: focus ? focus.r.endpoint.replace(/^POST\s+/, '') : '',
+      pre: `Fresh PNR(s) booked in this case (Search -> FareConfirm -> AddPassengerDetails -> Book) and voided/cancelled at the end where the API allowed it. #66441 test cases: ${R.csv.join(', ') || '-'}. #66441 bug patterns: ${R.bugs.join(', ') || '-'}.`,
+      data: `Headers: x-api-key=<staging key>; Client-Id=NDC-Core; Content-Type=application/json; CorrelationId=<GUID per call>. Supplier GulfAir, credentialsSelector ${R.pnrs[0]?.sel || 'UAE'}. PNRs: ${R.pnrs.map(p => `${p.pnr} (${p.voided ? 'voided/cancelled' : 'ACTIVE'})`).join(', ') || 'none'}. Evidence: retests/gulfair_reissue_ne6_2026-12-14/${id}/`,
+      steps: traces.map((t, i) => `${i + 1}. ${t.name} → HTTP ${t.status} (${t.ms} ms)`),
+      exp: `Every graded check passes (${R.checks.length} checks; expectations per #66441 test case and the Oman Air bug pattern named in each check).`,
+      actual: `${R.verdict}: ${R.summary}\n${fails.length} FAIL, ${blk.length} BLOCKED, ${R.checks.filter(k => k.verdict === 'PASS').length} PASS, ${R.checks.filter(k => k.verdict === 'INFO').length} INFO.\n${checksTxt}${R.obs.length ? '\nObservations:\n' + R.obs.slice(0, 25).join('\n') : ''}`,
+      http: [...new Set(traces.map(t => t.status))].join(' / '), exec: 'Live API', at: traces[0]?.start ?? null,
+      pri: fails.length ? 'High' : '', src: '#66441 (Oman Air Reissue) test cases applied to Gulf Air', files: `${id}/ (${calls.length} request/response files + _chain.md)`, bugs: bugIds, last: '',
+      corr: traces.map(t => `${t.name}=${t.cid}`).join('; '), retest: null,
+      traces, req: focus?.r.request.body ?? '', evName: focus ? focus.f.replace(/^\d+_/, '').replace(/_req_res\.json$/, '') : '',
+      resp: respStr.length > 6000 ? respStr.slice(0, 6000) + `\n… truncated (${respStr.length} characters); full response in ${id}/${focus.f}` : JSON.parse(respStr),
+      reqNote: 'Request headers sent: x-api-key=&lt;redacted&gt;, Client-Id=NDC-Core, Content-Type=application/json, CorrelationId (per call). bookingToken and supplier credentials are redacted in the evidence.',
+      extraEvidence: `<div><b>Chain:</b> <a href="${esc(REL + id + '/_chain.md')}" target="_blank">${esc(id)}/_chain.md</a></div><div><b>Evidence files:</b> ${calls.map(({ f }) => `<a href="${esc(REL + id + '/' + f)}" target="_blank">${esc(f)}</a>`).join(' &middot; ')}</div>`,
+    };
+    cases.push(c);
+    if (R.verdict === 'BLOCKED' || blk.length) unknowns.push(`<div class="finding unknown_resolution"><div class="kind">Blocked &mdash; ${esc(id)}</div>\n${esc(R.title)} <span class="mono">(<a href="#tc-${esc(id)}">${esc(id)}</a>)</span>\n<div>${escBr(R.verdict === 'BLOCKED' ? R.summary : blk.map(k => `${k.endpoint}: ${k.name} :: ${k.detail}`).join('\n'))}</div>\n</div>`);
+  }
+  for (const b of BUGS.bugs) {
+    const tcRef = (b.cases || []).map(id => `<a href="#tc-${esc(id)}">${esc(id)}</a>`).join(', ');
+    const notion = b.notionUrl ? ` &middot; Notion: <a href="${esc(b.notionUrl)}" target="_blank" rel="noopener">${esc(b.notionTitle || 'card')}</a>` : ' &middot; Notion: draft (not created)';
+    findings.push(`<div class="finding defect"><div class="kind">Defect &mdash; ${esc(b.id)} &middot; ${esc(b.severity)} &middot; ${esc(b.endpoint)} (new, Gulf Air)</div>\n<b>${esc(b.title)}</b> <span class="mono">(${tcRef})</span>${notion}\n<div><b>Actual:</b> ${escBr(b.actual)}</div>\n<details class="evidence"><summary>Expected &middot; repro &middot; correlation IDs &middot; evidence</summary><div class="ev-body"><div><b>Expected:</b> ${escBr(b.expected)}</div><div><b>Repro:</b><br>${escBr(b.repro)}</div><div><b>Correlation IDs:</b><br>${b.cids.map(x => `<code>${esc(x)}</code>`).join('<br>')}</div><div><b>Evidence:</b><br>${b.evidence.map(p => `<a href="${esc(REL + p)}" target="_blank">${esc(p)}</a>`).join('<br>')}</div>${b.related ? `<div><b>Related:</b> ${escBr(b.related)}</div>` : ''}</div></details>\n</div>`);
+  }
+  for (const n of BUGS.notReproduced || []) notRepro.push(`<div class="finding" style="border:1px solid var(--good);background:var(--good-wash)"><div class="kind">Not reproduced on Gulf Air &mdash; Oman Air pattern ${esc(n.bug)}</div>\n${esc(n.title)}\n<div>${escBr(n.note)}</div>\n</div>`);
+
+  // ---- endpoint x category matrix ----
+  const eps = [...new Set(allChecks.map(k => k.endpoint))]; const cats = [...new Set(allChecks.map(k => k.category))];
+  const cell = (e, c) => { const ks = allChecks.filter(k => k.endpoint === e && k.category === c); if (!ks.length) return '<td></td>'; const n = v => ks.filter(k => k.verdict === v).length; return `<td>${n('PASS')}/${n('FAIL')}/${n('BLOCKED')}${n('INFO') ? ` <span style="color:var(--ink-muted)">+${n('INFO')}i</span>` : ''}</td>`; };
+  const tot = (ks) => { const n = v => ks.filter(k => k.verdict === v).length; return `${n('PASS')}/${n('FAIL')}/${n('BLOCKED')}`; };
+  const matrixHtml = `<table class="ev-table"><thead><tr><th>Endpoint \\ Category</th>${cats.map(c => `<th>${esc(c)}</th>`).join('')}<th>Total P/F/B</th></tr></thead><tbody>${eps.map(e => `<tr><td>${esc(e)}</td>${cats.map(c => cell(e, c)).join('')}<td><b>${tot(allChecks.filter(k => k.endpoint === e))}</b></td></tr>`).join('')}<tr><td><b>Total</b></td>${cats.map(c => `<td><b>${tot(allChecks.filter(k => k.category === c))}</b></td>`).join('')}<td><b>${tot(allChecks)}</b></td></tr></tbody></table><div style="font-size:12px;color:var(--ink-muted)">Cells: PASS/FAIL/BLOCKED graded checks (i = informational, not graded). ${allChecks.length} checks over ${ids.length} cases.</div>`;
+
+  // ---- coverage ----
+  const COV = fs.existsSync(path.join(DIR, '_coverage_66441.json')) ? rd('_coverage_66441.json') : { rows: [], ado: [], total: 0, adoTotal: 0, summary: {} };
+  const coverageHtml = `<div>${esc(JSON.stringify(COV.summary))}</div><table class="ev-table"><thead><tr><th>#66441 CSV test case</th><th>Category</th><th>Title</th><th>Coverage on Gulf Air</th></tr></thead><tbody>${COV.rows.map(r => `<tr><td class="mono">${esc(r.id)}</td><td>${esc(r.cat)}</td><td>${esc(r.title.slice(0, 140))}</td><td>${esc(r.cov)}</td></tr>`).join('')}</tbody></table><div style="margin-top:8px">ADO test cases (${COV.adoTotal}) mapped by endpoint tag: ${esc(JSON.stringify(COV.adoSummary || {}))}. Full map: <a href="${esc(REL + '_coverage_66441.md')}" target="_blank">_coverage_66441.md</a></div>`;
+
+  // ---- timing model ----
+  const ev = jl('_timing.jsonl'); const t = x => Date.parse(x.at);
+  const runStart = t(ev.find(e => e.event === 'run_start')); const runEndEv = ev.find(e => e.event === 'run_end'); const runEnd = runEndEv ? t(runEndEv) : Math.max(...ev.map(t));
+  const WHAT = { '1_ado_discovery': 'ADO #66441: story, 357 child items, comments and 414 attachments downloaded and parsed', '2_capability_probe': 'Supplier value, selectors, routes, fare families; EGY/UAE/KSA booking probes; probe PNRs voided', '2_capability': 'Runner capability cases GF-CAP-01/02', '3_positive': 'Positive exchange matrix GF-POS-01..17 (incl. the GF-POS-01 smoke run)', '4_negative_validation_security': 'Negative, validation, security and commit-concurrency cases', '5_business_rules': 'Eligibility / fare-family / held-booking rules', '6_cleanup_check': 'Final Retrieve/Void sweep of every PNR in the state file', '7_reporting': 'Coverage map, HTML/MD reports, link/syntax checks, secret scan', '8_notion': 'Notion duplicate check and card creation' };
+  const open = {}; const acc = {};
+  for (const e of ev) { if (e.event === 'phase_start' || (e.event === 'run_start' && e.phase)) { open[e.phase] = t(e); } if (e.event === 'phase_end' && open[e.phase] != null) { (acc[e.phase] ||= []).push([open[e.phase], t(e)]); delete open[e.phase]; } }
+  // a phase still open closes at the next phase_start (discovery -> probe)
+  const starts = ev.filter(e => e.event === 'phase_start' || e.event === 'run_start').map(e => ({ p: e.phase, s: t(e) })).sort((a, b) => a.s - b.s);
+  for (const [p, s] of Object.entries(open)) { const nx = starts.find(x => x.s > s && x.p !== p); (acc[p] ||= []).push([s, nx ? nx.s : runEnd]); }
+  const phases = Object.entries(acc).map(([name, iv]) => ({ name, start: Math.min(...iv.map(x => x[0])), end: Math.max(...iv.map(x => x[1])), ms: iv.reduce((a, x) => a + (x[1] - x[0]), 0), what: WHAT[name] || '' })).sort((a, b) => a.start - b.start);
+  const calls = jl('_run_calls.jsonl'); const by = {};
+  for (const c of calls) { const ep = c.route.replace(/^api\/v\d\//i, m => m.toLowerCase()); (by[ep] ||= []).push(c); }
+  const lat = Object.entries(by).map(([ep, cs]) => { const ms = cs.map(c => c.ms).sort((a, b) => a - b); return { ep, n: ms.length, err: cs.filter(c => c.status >= 400 || !c.status).length, min: ms[0], avg: Math.round(ms.reduce((a, b) => a + b, 0) / ms.length), p95: ms[Math.max(0, Math.ceil(0.95 * ms.length) - 1)], max: ms[ms.length - 1] }; }).sort((a, b) => b.n - a.n);
+  const timingModel = { runStart, runEnd, phases, lat, latN: calls.length };
+
+  // ---- PNRs ----
+  const pnrs = ids.flatMap(id => rd(`${id}/_result.json`).pnrs.map(p => ({ ...p, case: id })));
+  const extraPnrs = BUGS.extraPnrs || [];
+  const active = [...pnrs.filter(p => !p.voided), ...extraPnrs.filter(p => !p.voided)];
+  const cleanupIntro = `${pnrs.length + extraPnrs.length} PNRs were created (${pnrs.length} in the reported cases, ${extraPnrs.length} in the probe/smoke runs); ${active.length} remain active. Reissued Gulf Air tickets cannot be voided through the API (Void returns 409, see the findings) and ReleasePnr applies only to GDS bookings, so these need manual cancellation on the supplier side.`;
+  const cleanupItems = active.map(p => `${esc(p.pnr)} &middot; ${esc(p.case)} &middot; ${esc(p.sel || 'UAE')} &middot; ${p.exchanged ? 'reissued ticket, Void 409' : 'not voided'}`);
+  const pass = cases.filter(c => c.statusRaw === 'PASS').length, fail = cases.filter(c => c.statusRaw === 'FAIL/DEFECT').length, block = cases.filter(c => c.statusRaw === 'BLOCKED').length;
+  const hd = { h1: 'Gulf Air – Reissue / Exchange QA suite and story-driven bug hunt on ne6 (2026-12-14)', supplier: 'GulfAir', cred: 'UAE (AED); KSA (SAR) and EGY also exercised', base: BASE,
+    subLinked: `Coverage source: User Story <a href="${ado(66441)}" target="_blank" rel="noopener">#66441</a> "Implement Oman Air Reissue" (Pending) &ndash; note: #66441 is the <b>Oman Air</b> story; its generic Reissue test cases and Oman Air bug patterns were applied to Gulf Air &middot; ne6 Container App ${esc(BASE)} &middot; API v2 &middot; supplier GulfAir (TPConnects)` };
+  const notes = `<ul><li>Runner <code>reissue/harness/gf/run_ne6.mjs</code> (probe: <code>gf/probe*.mjs</code>); per-case results <code>&lt;case&gt;/_result.json</code> and <code>_chain.md</code>; consoles <code>run_console_1.log</code> (capability + smoke) and <code>run_console_2.log</code> (matrix).</li>
+<li>GF-POS-01 ran twice: the first (smoke) run, kept as <code>_smoke_GF-POS-01/</code>, had two harness defects (flight-number comparison and post-void checks after a failed Void); it was re-run with a fresh PNR. The smoke calls are not counted as test-case execution.</li>
+<li>Evidence keeps raw staging payloads; only credentials are redacted (x-api-key, bookingToken, IATANumber/AgencyID/TravelAgentID and the TPConnects SecurityHeader apiKey/secretKey inside echoed supplier SOAP). ${esc(BUGS.secretScan || '')}</li></ul>`;
+  return { hd, cases, findings, unknowns, notRepro, notes, cleanupItems, cleanupIntro, matrixHtml, coverageHtml, coverage: COV, timingModel,
+    coverageExtra: [`${ids.length} Gulf Air cases (${allChecks.length} graded checks) covering ${COV.summary?.covered ?? '?'} of ${COV.total} #66441 CSV test cases; ${BUGS.bugs.length} new Gulf Air defects`],
+    descExtra: [`Result: ${pass} cases PASS, ${fail} FAIL, ${block} BLOCKED; checks ${allChecks.filter(k => k.verdict === 'PASS').length} PASS / ${allChecks.filter(k => k.verdict === 'FAIL').length} FAIL / ${allChecks.filter(k => k.verdict === 'BLOCKED').length} BLOCKED`] };
+};

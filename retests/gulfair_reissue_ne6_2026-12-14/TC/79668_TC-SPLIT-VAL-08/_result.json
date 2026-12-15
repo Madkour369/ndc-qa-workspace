@@ -1,0 +1,142 @@
+{
+ "id": "79668_TC-SPLIT-VAL-08",
+ "title": "TC-SPLIT-VAL-08 - An empty paxIds array is handled consistently",
+ "phase": "9_pending_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-SPLIT-VAL-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "200/200",
+ "pnrs": [
+  {
+   "pnr": "OYHEEW",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:33:12.744Z",
+   "voided": true,
+   "case": "79668_TC-SPLIT-VAL-08",
+   "bookCid": "c2c6ab8b-01bf-42fa-b315-cb2a8699c7c3",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYHEEW&k7dUUEM2MDUxNTE2MDc3M0QxNDEyMjAyNsDZJGFjYmI2ODA0LTlkMjMtNGRjYS05NjEwLWUzYzM1Nzk4YzExOQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "paxIds [] handled like no paxIds (same status) and the 1-of-2 count is rejected",
+   "verdict": "FAIL",
+   "detail": "[] HTTP 200 / none HTTP 200",
+   "ref": "GF-BUG-09"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c720a98d-a612-4e62-9d8d-8db7f79988f0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:32:23.762Z",
+   "ms": 1858,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "87246763-00b2-4e11-93d3-0bbab77bebd5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:32:25.636Z",
+   "ms": 5027,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "fea7a82c-0a31-4f34-a676-80be444414b6",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:32:30.672Z",
+   "ms": 200,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c2c6ab8b-01bf-42fa-b315-cb2a8699c7c3",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:32:30.877Z",
+   "ms": 41863,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "2e7abe5c-ac1b-4b17-b867-76d864b9ea9c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:33:12.745Z",
+   "ms": 10803,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_EmptyPaxIds_count1",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "098dce88-ef2e-462a-95fa-0d221a6f2457",
+   "file": "06_Reshop_EmptyPaxIds_count1_req_res.json",
+   "at": "2026-12-14T13:33:23.551Z",
+   "ms": 11955,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_NoPaxIds_count1",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "2f0ed591-d01d-4524-afea-7ac0b4e7b9dd",
+   "file": "07_Reshop_NoPaxIds_count1_req_res.json",
+   "at": "2026-12-14T13:33:35.514Z",
+   "ms": 11063,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYHEEW / gdsPNR \"\" (Book, UAE); tickets GF-722137052759(Booked), GF-722137052760(Booked)",
+  "cleanup OYHEEW: Void 200 cid 9a2af45c-c515-42be-b1df-bba36fdb5871 [\"722137052759:Voided\",\"722137052760:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

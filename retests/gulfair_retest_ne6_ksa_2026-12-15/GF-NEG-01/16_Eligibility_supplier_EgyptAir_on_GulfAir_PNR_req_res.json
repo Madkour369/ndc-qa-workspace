@@ -1,0 +1,42 @@
+{
+  "step": 16,
+  "endpoint": "POST api/v2/Reissue/Eligibility",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Eligibility",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "EgyptAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T11:28:00.502Z",
+  "durationMs": 129,
+  "correlationId": "b2e49d28-19c3-4b64-9eb7-d36994f81646",
+  "responseCorrelationId": "b2e49d28-19c3-4b64-9eb7-d36994f81646",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "b2e49d28-19c3-4b64-9eb7-d36994f81646",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "KSA",
+      "pnr": "PAOAHK",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>"
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "b2e49d28-19c3-4b64-9eb7-d36994f81646",
+    "ErrorCode": "OperationNotSupported",
+    "ErrorMessage": "This action is not currently supported by the selected supplier.",
+    "Context": [
+      {
+        "Name": "OperationNotSupported",
+        "Value": "EgyptAir does not exists"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

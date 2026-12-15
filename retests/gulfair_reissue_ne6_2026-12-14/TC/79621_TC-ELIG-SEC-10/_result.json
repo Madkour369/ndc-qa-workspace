@@ -1,0 +1,171 @@
+{
+ "id": "79621_TC-ELIG-SEC-10",
+ "title": "TC-ELIG-SEC-10 - API key accepted only in the x-api-key header and never echoed",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-10"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "401/401/200",
+ "pnrs": [
+  {
+   "pnr": "SJQEUU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:21:27.690Z",
+   "voided": true,
+   "case": "79621_TC-ELIG-SEC-10",
+   "bookCid": "6ba9ef7b-5e9d-4183-a771-c26b65d6dd4c",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SJQEUU&k7dUUEM2MDUxNTE2MDc1MkQxNDEyMjAyNsDZJDQyYWFlYzJhLWQxNDEtNGM0Ni04NmYwLTE1NmFhMTI1Zjg2Nw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "key sent as Authorization: Bearer (no x-api-key) -> 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "key sent in the JSON body (no header) -> 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "x-api-key header accepted and key never echoed in any response",
+   "verdict": "PASS",
+   "detail": "HTTP 200; echoed: false",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "5a8a4ea5-05fe-4f0e-9447-ac7eb5409efb",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:20:37.922Z",
+   "ms": 3897,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "62df21aa-1d73-4434-b7c1-3c4019257b42",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:20:41.846Z",
+   "ms": 4970,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "e46d34c4-9636-4f4c-8e72-f045a60d6235",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:20:46.822Z",
+   "ms": 204,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "6ba9ef7b-5e9d-4183-a771-c26b65d6dd4c",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:20:47.030Z",
+   "ms": 40658,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "262cbc3a-b08d-494b-aeb4-0230c12921b1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:21:27.694Z",
+   "ms": 10140,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_KeyAsBearer",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 401,
+   "cid": "9a45ff09-3812-4128-8b89-1c425bd55289",
+   "file": "06_Eligibility_KeyAsBearer_req_res.json",
+   "at": "2026-12-14T12:21:37.846Z",
+   "ms": 129,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_KeyInBody",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 401,
+   "cid": "4879e30f-dc76-4299-87ca-80cfd5914c30",
+   "file": "07_Eligibility_KeyInBody_req_res.json",
+   "at": "2026-12-14T12:21:37.982Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_KeyInHeader",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "b44cc00c-b16f-4a67-987f-2e706de35cb3",
+   "file": "08_Eligibility_KeyInHeader_req_res.json",
+   "at": "2026-12-14T12:21:38.106Z",
+   "ms": 4724,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF505 DXB-BAH 2027-01-13T12:50:00",
+  "PNR SJQEUU / gdsPNR \"\" (Book, UAE); tickets GF-722137052736(Booked)",
+  "Query-string variant not sent on purpose: it would place the real key in URLs and server access logs.",
+  "cleanup SJQEUU: Void 200 cid cc5be1b8-4eba-4303-82be-097821410db3 [\"722137052736:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

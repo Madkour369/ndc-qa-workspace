@@ -1,0 +1,130 @@
+{
+ "id": "79517_TC-ELIG-SEC-02",
+ "title": "TC-ELIG-SEC-02 - Eligibility with an invalid x-api-key returns 401",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+ "pnrs": [
+  {
+   "pnr": "OYFVFM",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:43:39.015Z",
+   "voided": true,
+   "case": "79517_TC-ELIG-SEC-02",
+   "bookCid": "ebc862e2-cec8-4034-afaa-d8115c9728eb",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYFVFM&k7dUUEM2MDUxNTE2MDYyMkQxNDEyMjAyNsDZJGIzNmI0MWExLThmOGMtNGQyNC1iZWFkLWZjZDNlMTMzZjRmMg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "random x-api-key -> 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "b7d9ac34-124c-4a53-9f74-8d348eb3fdf5",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:42:50.075Z",
+   "ms": 1322,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ee273641-f333-4f82-9fff-373affd5f209",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:42:51.427Z",
+   "ms": 5151,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "85d6291d-0bde-4846-bcdd-76c2ce9681f1",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:42:56.585Z",
+   "ms": 169,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ebc862e2-cec8-4034-afaa-d8115c9728eb",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:42:56.763Z",
+   "ms": 42248,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "4418e94a-99cf-4835-9c49-9a55911c8d2b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:43:39.016Z",
+   "ms": 9183,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_InvalidApiKey",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 401,
+   "cid": "b6c9b7d2-ea94-48c0-83e4-81976de40501",
+   "file": "06_Eligibility_InvalidApiKey_req_res.json",
+   "at": "2026-12-14T11:43:48.203Z",
+   "ms": 124,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYFVFM / gdsPNR \"\" (Book, UAE); tickets GF-722137052539(Booked)",
+  "cleanup OYFVFM: Void 200 cid 3814d666-2a09-4b05-99cd-d6eb85685374 [\"722137052539:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

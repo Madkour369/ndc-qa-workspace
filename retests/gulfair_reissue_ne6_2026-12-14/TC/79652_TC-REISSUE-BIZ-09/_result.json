@@ -1,0 +1,130 @@
+{
+ "id": "79652_TC-REISSUE-BIZ-09",
+ "title": "TC-REISSUE-BIZ-09 - A passenger split creates a new PNR once the split flag exists",
+ "phase": "9_pending_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-REISSUE-BIZ-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "Waiting for the split feature on Gulf Air (case says: expect BLOCKED until the flag exists). Eligibility {\"isChangeable\":true}: no isSplitSupported flag.",
+ "pnrs": [
+  {
+   "pnr": "OYXUTQ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:32:43.783Z",
+   "voided": true,
+   "case": "79652_TC-REISSUE-BIZ-09",
+   "bookCid": "282c688b-6658-4de5-ac8d-45eb961834f1",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYXUTQ&k7dUUEM2MDUxNTE2MDc3MUQxNDEyMjAyNsDZJGJlNDMyNzE1LTU3ZWItNDE0MC05NDNmLThkYTMxYWUzNzY3Nw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Business Rule",
+   "name": "split availability flag present",
+   "verdict": "INFO",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "3a580c35-a424-4fb3-91ee-dd004dd26a60",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:31:53.650Z",
+   "ms": 2119,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "69b0ee94-1467-43f5-a0cc-9b4bc3f91b4b",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:31:55.784Z",
+   "ms": 5286,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7bd599af-0edb-44ed-8e1c-2d84780cb3dc",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:32:01.073Z",
+   "ms": 192,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "282c688b-6658-4de5-ac8d-45eb961834f1",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:32:01.270Z",
+   "ms": 42510,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "2078340b-ffb2-461f-8306-773cedbcaf7f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:32:43.787Z",
+   "ms": 10516,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "c974079c-e8aa-41f1-86f3-06b9d3d6879d",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-14T13:32:54.306Z",
+   "ms": 4064,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYXUTQ / gdsPNR \"\" (Book, UAE); tickets GF-722137052666(Booked), GF-722137052667(Booked)",
+  "cleanup OYXUTQ: Void 200 cid 0d2d90c5-8691-475d-bbac-9f1b80a9213e [\"722137052666:Voided\",\"722137052667:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

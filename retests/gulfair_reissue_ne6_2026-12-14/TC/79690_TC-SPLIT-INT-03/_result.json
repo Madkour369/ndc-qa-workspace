@@ -1,0 +1,205 @@
+{
+ "id": "79690_TC-SPLIT-INT-03",
+ "title": "TC-SPLIT-INT-03 - Whether Retrieve shows the link between the parent and the new PNR",
+ "phase": "9_pending_tc",
+ "category": "Integration",
+ "csv": [
+  "TC-SPLIT-INT-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053117\",\"PAX2\":\"722137053118\"} after {\"PAX1\":\"722137053037\",\"PAX2\":\"722137053124\"}; r",
+ "pnrs": [
+  {
+   "pnr": "SHYPVS",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:43:10.854Z",
+   "voided": false,
+   "case": "79690_TC-SPLIT-INT-03",
+   "bookCid": "c1f68576-a16d-4fd5-885a-d6adff411ded",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SHYPVS&k7dUUEM2MDUxNTE2MDg3MEQxNDEyMjAyNsDZJDU0MDQ1YTMwLTlmM2EtNDlmYy04Y2NhLTIyYzFjYWU5NWZlNQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx2",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx2",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053117\",\"PAX2\":\"722137053118\"} after {\"PAX1\":\"722137053037\",\"PAX2\":\"722137053124\"}; reissued PAX1,PAX2; Exchange pnr SHYPVS (parent SHYPVS); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr SHYPVS; parent SHYPVS; originalPnr absent",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "46427daf-9499-40b3-b0b3-a4ea750efb84",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:42:12.768Z",
+   "ms": 1648,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "78058b2c-80f0-4433-95fd-e6ae32486e4a",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:42:14.434Z",
+   "ms": 5332,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "e67c6bc8-ddb7-42ee-83e7-20e435d6186b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:42:19.768Z",
+   "ms": 201,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c1f68576-a16d-4fd5-885a-d6adff411ded",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:42:19.971Z",
+   "ms": 50879,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "8674fc22-2acb-49ad-ab8b-b7c439bcf5f1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:43:10.855Z",
+   "ms": 13228,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "817a7ce4-7f85-4a24-bb00-4f59634f5e56",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:43:24.087Z",
+   "ms": 18370,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f6f0d92f-462f-46bc-90d1-ce56fe4ba021",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:43:42.460Z",
+   "ms": 13441,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "4317a8b9-c1c0-4405-a79a-926705c57658",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T13:43:55.911Z",
+   "ms": 8655,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "1ff216fc-c4fe-4752-ac7a-20af5ee0309b",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-14T13:44:04.569Z",
+   "ms": 33641,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "96facb8d-4e27-410d-bbb5-3760ea999e5f",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-14T13:44:38.215Z",
+   "ms": 9931,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SHYPVS / gdsPNR \"\" (Book, UAE); tickets GF-722137053117(Booked), GF-722137053118(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]}]",
+  "cleanup SHYPVS: first Void 409 (cid 3e9473de-14c0-43d8-b7cf-fed5a26b6662), retry after 20 s 409 (cid 34349f33-0433-4b37-a0f2-570d4c639237)",
+  "cleanup SHYPVS: Void 409 cid 34349f33-0433-4b37-a0f2-570d4c639237 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

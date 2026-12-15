@@ -1,0 +1,135 @@
+{
+ "id": "79582_TC-RESHOP-NEG-18",
+ "title": "TC-RESHOP-NEG-18 - Moving the outbound leg of a round trip to a date after the return date is rejected",
+ "phase": "9_individual_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-RESHOP-NEG-18"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journey must depart on or after the previous one.",
+ "pnrs": [
+  {
+   "pnr": "OYEMOH",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-20T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:54:17.134Z",
+   "voided": true,
+   "case": "79582_TC-RESHOP-NEG-18",
+   "bookCid": "f70ccd70-e585-440e-8e6d-5e20ce5bfe0a",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYEMOH&k7dUUEM2MDUxNTE2MDY2OEQxNDEyMjAyNsDZJDhiZWI5N2UxLTI2ZDUtNGZjMi1hNmVlLTQzOTEzNGI0MmYzMQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Negative",
+   "name": "outbound after return rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journey must depart on or after the previous one.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "200d564e-7dc9-490e-a2f8-a794f7018ba1",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:53:25.499Z",
+   "ms": 3509,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "4b5fd704-4e1d-4457-840b-9afee68ce0ea",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:53:29.255Z",
+   "ms": 5642,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "77734469-9924-45c5-bff9-a43fb2f51c4c",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:53:34.907Z",
+   "ms": 210,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "f70ccd70-e585-440e-8e6d-5e20ce5bfe0a",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:53:35.129Z",
+   "ms": 41997,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7944a9ae-444e-42db-a42d-8acd2f3792d5",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:54:17.136Z",
+   "ms": 11427,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_Outbound_D+45_after_return_D+37",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "594db27c-3393-4475-a11d-4981cd6d1bf9",
+   "file": "06_Reshop_Outbound_D+45_after_return_D+37_req_res.json",
+   "at": "2026-12-14T11:54:28.570Z",
+   "ms": 4988,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF504 BAH-DXB 2027-01-20T09:40:00",
+  "PNR OYEMOH / gdsPNR \"\" (Book, UAE); tickets GF-722137052458(Booked)",
+  "cleanup OYEMOH: Void 200 cid 9b87fd0a-0e31-4044-9259-6372fcba39e3 [\"722137052458:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

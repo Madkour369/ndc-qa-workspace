@@ -1,0 +1,143 @@
+{
+ "id": "79697_TC-SPLIT-NEG-08",
+ "title": "TC-SPLIT-NEG-08 - A price change after the split returns 409 naming the new PNR and sends no commit",
+ "phase": "9_pending_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-SPLIT-NEG-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+ "pnrs": [
+  {
+   "pnr": "SEGFYG",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:45:10.866Z",
+   "voided": true,
+   "case": "79697_TC-SPLIT-NEG-08",
+   "bookCid": "de37e2e5-07ca-4823-bff1-21aff655ed55",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SEGFYG&k7dUUEM2MDUxNTE2MDg3NUQxNDEyMjAyNsDZJDdhNzk3NjBmLTdiNGItNDQ1NS1iNTc5LWIyNWYxYWJmNjNjYw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx2",
+   "ref": "TC-SPLIT-NEG-10"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "19be11de-cf79-4871-bfff-f68693e2840d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:44:20.171Z",
+   "ms": 1276,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5ee85bfd-e3a3-4043-8ea7-a99a207cb1d1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:44:21.465Z",
+   "ms": 5079,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "f57dadb0-d86d-431e-b107-90ba6f8468f3",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:44:26.546Z",
+   "ms": 199,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "de37e2e5-07ca-4823-bff1-21aff655ed55",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:44:26.770Z",
+   "ms": 44092,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "dd254dcb-9622-48d7-a725-c16639f7c8a7",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:45:10.867Z",
+   "ms": 10587,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "0628b9d9-f0f6-48cc-bed7-4cd8eb899f1d",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:45:21.458Z",
+   "ms": 10488,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a8a2f4ee-9157-42be-8bd0-d9d300a10a71",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:45:31.949Z",
+   "ms": 11570,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SEGFYG / gdsPNR \"\" (Book, UAE); tickets GF-722137053128(Booked), GF-722137053129(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]}]",
+  "cleanup SEGFYG: Void 200 cid e20da895-d652-4be3-8d3c-a61ed3df4db3 [\"722137053128:Voided\",\"722137053129:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

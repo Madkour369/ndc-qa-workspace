@@ -1,0 +1,154 @@
+{
+ "id": "79464_TC-REPRICE-BND-01",
+ "title": "TC-REPRICE-BND-01 - Repricing the same Reshop offer twice returns the same price",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-REPRICE-BND-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYEOXF",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:28:58.854Z",
+   "voided": true,
+   "case": "79464_TC-REPRICE-BND-01",
+   "bookCid": "d8ff34d9-9f13-425a-ae7d-19c5df85fbe7",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYEOXF&k7dUUEM2MDUxNTE2MDU1MkQxNDEyMjAyNsDZJDFlMzlmMjIxLTQxNWEtNDIxYy1iMDY4LWI4YzdhMjlmMzJkNw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reprice",
+   "category": "Boundary",
+   "name": "second Reprice: HTTP 200 and same totals",
+   "verdict": "PASS",
+   "detail": "HTTP 200; total 0/0, payable 0/0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c1a6b3e3-d5d8-4d7a-a08d-01ac3295edd3",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:28:12.734Z",
+   "ms": 1835,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "18b5fb62-2f01-4038-b797-adec5e32df9c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:28:14.593Z",
+   "ms": 4954,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "67493604-bcc8-4a8a-a99a-d0b7e1ce992e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:28:19.551Z",
+   "ms": 152,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "d8ff34d9-9f13-425a-ae7d-19c5df85fbe7",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:28:19.708Z",
+   "ms": 39143,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "838ae436-13e8-4ff5-9a7a-8a1f982114e6",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:28:58.855Z",
+   "ms": 10855,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3d01f2ed-cce5-48dd-9bb5-75cf30b14eb9",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:29:09.713Z",
+   "ms": 13314,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "deab255b-02ae-461c-b9a1-41789879a8b6",
+   "file": "07_Reprice_req_res.json",
+   "at": "2026-12-14T11:29:23.040Z",
+   "ms": 7957,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Second",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "4b275855-5c9d-4d71-99b1-f5c35a8ba413",
+   "file": "08_Reprice_Second_req_res.json",
+   "at": "2026-12-14T11:29:30.999Z",
+   "ms": 7474,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYEOXF / gdsPNR \"\" (Book, UAE); tickets GF-722137052373(Booked)",
+  "cleanup OYEOXF: Void 200 cid 0fa1e780-01e3-466a-8c57-e26b3a4bbe74 [\"722137052373:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

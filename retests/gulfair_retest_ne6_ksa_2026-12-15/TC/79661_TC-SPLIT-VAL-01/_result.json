@@ -1,0 +1,131 @@
+{
+ "id": "79661_TC-SPLIT-VAL-01",
+ "title": "TC-SPLIT-VAL-01 - count greater than the number of paxIds is rejected",
+ "phase": "9_pending_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-SPLIT-VAL-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "RPFXBB",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:34:46.023Z",
+   "voided": true,
+   "case": "79661_TC-SPLIT-VAL-01",
+   "bookCid": "4f48a7e0-92b8-4469-a262-fd962e9302df",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RPFXBB&k7dUUEM2MDUxNzE2MTE3MkQxNTEyMjAyNsDZJDM1ODgzZGRjLWRmMmUtNGM5YS05OWEyLWYwM2NjZDU4NGM0OQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "count greater than the number of paxIds is rejected (4xx, no 5xx)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 18 offers priced for ADTx2; sent [{\"passengerTypeCode\":\"ADT\",\"count\":2,\"paxIds\":[\"PAX1\"]}]",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "fb258cae-3df0-45ce-aa62-8b07fa8e3739",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:33:57.701Z",
+   "ms": 1181,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "956a57a2-b03a-484d-894e-862ccd352042",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:33:58.909Z",
+   "ms": 5740,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "8b9ab708-86dc-4785-b76d-9777f6cc35d1",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:34:04.652Z",
+   "ms": 161,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "4f48a7e0-92b8-4469-a262-fd962e9302df",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:34:04.816Z",
+   "ms": 41204,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "1b971a36-dbdd-40dc-8d80-803957ec4135",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:34:46.024Z",
+   "ms": 11809,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_VAL-01",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3fbfe3cc-3c66-4a4d-8354-21dae0b87867",
+   "file": "06_Reshop_VAL-01_req_res.json",
+   "at": "2026-12-15T11:34:57.836Z",
+   "ms": 13664,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1932 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RPFXBB / gdsPNR \"\" (Book, KSA); tickets GF-722137054046(Booked), GF-722137054047(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []",
+  "cleanup RPFXBB: Void 200 cid cba6d830-18e8-46e6-a819-68f60c909999 [\"722137054046:Voided\",\"722137054047:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

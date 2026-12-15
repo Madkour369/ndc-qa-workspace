@@ -1,0 +1,150 @@
+{
+ "id": "79594_TC-RESHOP-VAL-16",
+ "title": "TC-RESHOP-VAL-16 - A date with a time part or a time-zone offset searches the intended local day",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-RESHOP-VAL-16"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "PASS",
+ "summary": "time_2330 200, offset_plus4 200",
+ "pnrs": [
+  {
+   "pnr": "PANDNX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-04T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:21:37.565Z",
+   "voided": true,
+   "case": "79594_TC-RESHOP-VAL-16",
+   "bookCid": "fbe89cb1-eddb-4fc9-9994-23dd3fd6ad0e",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "PANDNX&k7dUUEM2MDUxNTE2MTEwMEQxNTEyMjAyNsDZJDQzZGE1OWRjLTlmNGEtNDYzZC04NDRjLWZkMWI0Y2IwNjcwNg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "time_2330: no server error and offers depart on 2027-01-11",
+   "verdict": "PASS",
+   "detail": "HTTP 200; departure days 2027-01-11",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "offset_plus4: no server error and offers depart on 2027-01-11",
+   "verdict": "PASS",
+   "detail": "HTTP 200; departure days 2027-01-11",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "66662cc8-863c-48fc-b248-18f1e7940855",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:20:49.951Z",
+   "ms": 1713,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "328dbeb4-1142-46b7-b453-75f273083540",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:20:51.689Z",
+   "ms": 5241,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "65a6828a-58fb-4bfb-b26a-a94069f27079",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:20:56.932Z",
+   "ms": 208,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "fbe89cb1-eddb-4fc9-9994-23dd3fd6ad0e",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:20:57.143Z",
+   "ms": 40419,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "2b717a5a-6e03-48c8-98db-7d0ac59f4592",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T09:21:37.566Z",
+   "ms": 9842,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_time_2330",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "a68973ad-84a5-49a5-9d5a-395357d5cba8",
+   "file": "06_Reshop_time_2330_req_res.json",
+   "at": "2026-12-15T09:21:47.411Z",
+   "ms": 12558,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_offset_plus4",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3673175d-1adb-42d2-99ff-01b0a0a3a2a5",
+   "file": "07_Reshop_offset_plus4_req_res.json",
+   "at": "2026-12-15T09:21:59.978Z",
+   "ms": 11578,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-04T07:35:00",
+  "PNR PANDNX / gdsPNR \"\" (Book, UAE); tickets GF-722137053606(Booked)",
+  "cleanup PANDNX: Void 200 cid c24f3dbf-4f0f-4fcf-b3c7-2f9cc99ef0c2 [\"722137053606:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

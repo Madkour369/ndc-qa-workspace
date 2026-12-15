@@ -1,0 +1,1529 @@
+{
+ "at": "2026-12-15T09:35:52.150Z",
+ "out": [
+  {
+   "id": "GF-BUG-01",
+   "severity": "High",
+   "title": "Date-change penalty is never applied: modifyPrice.penalty is 0 on every offer although the fare rules list AED 257-588 change fees",
+   "rows": [
+    {
+     "case": "TC/79506_TC-REISSUE-BIZ-03",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "penalty returned and equal to the fare-rule fee 257",
+       "now": "FAIL",
+       "detail": "booked ECONOMY SMART; reshop penalty 0; reprice penalty 0",
+       "old": "booked ECONOMY SMART; reshop penalty 0; reprice penalty 0"
+      }
+     ],
+     "cids": [
+      "Search=c4c4f422-709a-4cf4-9d29-32210dcb2112",
+      "FareConfirm=75ab0d97-51c0-4bdb-aa12-69722c5f6cbb",
+      "AddPassengerDetails=caf1fc8b-8901-4c9d-8eb7-914a9b3c4417",
+      "Book=9b397db0-c7da-458a-b6d2-1c9fce1f5f4d",
+      "Retrieve=4eda0926-a425-42c2-bdf6-83a935873eec",
+      "Reshop=16a80201-a7f9-43ca-836e-4ddcb4892870",
+      "Reprice=e3a31724-3ac1-4488-9641-431fbd943ca9"
+     ]
+    },
+    {
+     "case": "TC/79569_TC-RESHOP-BIZ-15",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "LIGHT (ECONOMY LIGHT): same-family penalty = fare-rule fee 331",
+       "now": "FAIL",
+       "detail": "HTTP 200; 5 offers; penalties 170",
+       "old": "HTTP 200; 5 offers; penalties 0"
+      },
+      {
+       "name": "SMART (ECONOMY SMART): same-family penalty = fare-rule fee 257",
+       "now": "FAIL",
+       "detail": "HTTP 200; 5 offers; penalties 0",
+       "old": "HTTP 200; 5 offers; penalties 0"
+      },
+      {
+       "name": "FG_SMART (FALCON GOLD SMART): same-family penalty = fare-rule fee 588",
+       "now": "FAIL",
+       "detail": "HTTP 200; 5 offers; penalties 300",
+       "old": "HTTP 200; 5 offers; penalties 0"
+      }
+     ],
+     "cids": [
+      "LIGHT_Search=ea6308f4-2d12-43a9-9074-7a51311197dc",
+      "LIGHT_FareConfirm=787a614f-adab-4148-9bba-9e2474d94749",
+      "LIGHT_AddPassengerDetails=4bf8968c-8165-4d70-a59d-9a36b97f9c10",
+      "LIGHT_Book=2acebc03-0cd0-4ef4-ab2a-0ee4fbd3d9b7",
+      "LIGHT_Retrieve=1cb24914-0b9a-4290-9c16-bdad3ec5fa76",
+      "LIGHT_Reshop=0cffb096-ec3e-4fe8-b95a-d130c3e49270",
+      "SMART_Search=72fdb945-a838-46dc-9a94-a7a423a356e4",
+      "SMART_FareConfirm=f4f719dc-8fed-4abc-ac40-be20dcb38353",
+      "SMART_AddPassengerDetails=da3516d4-ca27-45f7-9b73-e9084536876e",
+      "SMART_Book=498efc64-3d2b-497c-826f-1d10725a17ff",
+      "SMART_Retrieve=663ef6d1-feee-46a9-a5d1-4acfd1373b0d",
+      "SMART_Reshop=dff22a63-4615-4a8d-8152-dc064041d22d",
+      "FLEX_Search=4729d64b-e935-4eb3-ad55-97492a0f7df4",
+      "FLEX_FareConfirm=7b61cc5d-cb6d-484b-aa8d-b508ed87c233",
+      "FLEX_AddPassengerDetails=90612d3b-deab-4265-88cf-4ac647bd2bf1",
+      "FLEX_Book=f71d46dd-0979-4593-be65-1b0c666401f9",
+      "FLEX_Retrieve=02dfa565-081c-43aa-94e6-4df1a9fb13dd",
+      "FLEX_Reshop=66bc349a-e8be-4f5a-b982-07341d9d3c1e",
+      "FG_SMART_Search=8066986f-f005-4b1b-9d3c-b8946f9f355f",
+      "FG_SMART_FareConfirm=56f782ce-1298-4ab1-a442-f0b83f6f3457",
+      "FG_SMART_AddPassengerDetails=a0b277fb-0ff6-4940-a44f-a7090154a139",
+      "FG_SMART_Book=dc510379-d584-4679-935f-a7169a34e29d",
+      "FG_SMART_Retrieve=f2f9e393-5331-4e4f-89b6-fdccfe1c4738",
+      "FG_SMART_Reshop=735b3038-384d-4754-b954-60cb0a031b70",
+      "FG_FLEX_Search=4ce6398c-8de4-4b10-86e8-b50ec8fe1ce6",
+      "FG_FLEX_FareConfirm=020bb064-cfd3-40e7-8735-1a478f1b0bc5",
+      "FG_FLEX_AddPassengerDetails=a07ec650-daa2-4258-80a3-c2df7e00388b",
+      "FG_FLEX_Book=7eea0d65-9d0d-4cff-a2e5-fdf51c81bd4f",
+      "FG_FLEX_Retrieve=228e5426-9480-4e4b-899f-3e14a5820f68",
+      "FG_FLEX_Reshop=2f1694bd-b819-4c89-8b78-f46c026014bb"
+     ]
+    },
+    {
+     "case": "GF-BIZ-01",
+     "caseVerdict": "PASS",
+     "verdict": "PASS",
+     "checks": [
+      {
+       "name": "Light fare: change penalty or not-changeable",
+       "now": "PASS",
+       "detail": "isChangeable true; same-family penalties 170 (Light fares normally carry a change fee)",
+       "old": "isChangeable true; same-family penalties 0 (Light fares normally carry a change fee)"
+      }
+     ],
+     "cids": [
+      "LIGHT_Search=cbeaa36b-5a60-4af8-8270-bd38286d19ee",
+      "LIGHT_FareConfirm=1321f9aa-77cb-4ef4-a777-99c1d1371de8",
+      "LIGHT_AddPassengerDetails=534df3c4-b4ae-4e1a-b798-2042eb227558",
+      "LIGHT_Book=d6135848-20cd-4f6f-b13a-1912135dd3e0",
+      "LIGHT_Retrieve=5c15f6a5-cbc6-4f0a-ac88-9df08c0e6045",
+      "LIGHT_Eligibility=20e14c40-148d-43db-aed1-4b83674d678b",
+      "LIGHT_Reshop=c765af97-0046-4809-9d23-94eeb92d198e",
+      "FLEX_Search=1722b767-5512-4f00-a039-f4848195541e",
+      "FLEX_FareConfirm=557b8b4d-0dda-4f28-9253-d3720cab8ee4",
+      "FLEX_AddPassengerDetails=0b9afcd3-718b-44fc-a1e5-0cd0334cea15",
+      "FLEX_Book=14e6b54a-b765-47e0-95bc-54e11b6be614",
+      "FLEX_Retrieve=4fbf1cde-4f64-44a5-854d-b18cfa0f18be",
+      "FLEX_Eligibility=2ba74d89-53c7-4a91-8c1b-0ad71c78f670",
+      "FLEX_Reshop=dadd4003-e15e-46e1-a22d-c9f2fb02eb9f"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-02",
+   "severity": "High",
+   "title": "taxDifference is always 0: the whole fare difference is reported as baseDifference even when the new fare has higher taxes",
+   "rows": [
+    {
+     "case": "TC/79562_TC-RESHOP-BIZ-08",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "differences = new minus original on every offer",
+       "now": "FAIL",
+       "detail": "15/20: new 140/0 vs orig 560/360 -> diff -420/-360, got 140/0; new 2430/345 vs orig 560/360 -> diff 1870/-15, got 2430/345",
+       "old": "15/20: new 140/0 vs orig 560/360 -> diff -420/-360, got 140/0; new 2775/0 vs orig 560/360 -> diff 2215/-360, got 2775/0"
+      }
+     ],
+     "cids": [
+      "Search=7fd76c15-72cd-4dd2-b875-d7b755864351",
+      "FareConfirm=9b76faa3-9700-4e56-9a62-3c2b1faf40ef",
+      "AddPassengerDetails=a82c0f5f-f507-4388-bcce-b6a9e29a5981",
+      "Book=052c8831-3079-4983-8db6-e8898cfb40cf",
+      "Retrieve=18189358-927b-4106-a1f1-80eb75f811c1",
+      "Reshop=31f958df-d83b-4693-8e9c-bfefcafad774"
+     ]
+    },
+    {
+     "case": "TC/79560_TC-RESHOP-BIZ-06",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "credited (negative) original taxes listed",
+       "now": "FAIL",
+       "detail": "taxesAndFees []",
+       "old": "taxesAndFees []"
+      }
+     ],
+     "cids": [
+      "Search=1c64b40d-ad10-4242-80c7-ca452a75063c",
+      "FareConfirm=065609c5-4e6b-4951-8bae-8ec7e74cfed2",
+      "AddPassengerDetails=a7f3f076-79b4-459d-bb64-1498bd935fe5",
+      "Book=6f0e83ad-61bd-4680-9245-1e3362eb1a27",
+      "Retrieve=b4c65747-42b6-4116-9f19-974d0680ee9b",
+      "Reshop=a1531cc3-6250-4142-8e40-18e779e461a1"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-03",
+   "severity": "High",
+   "title": "Cross-booking ids accepted: Exchange with booking A's Reprice responseId and booking B's offerId reissues booking B (Reprice A/B mix also 200)",
+   "rows": [
+    {
+     "case": "TC/79444_TC-REPRICE-NEG-04",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "mixed ids rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=84e5b829-7b14-4941-a13c-cf2c4f4f8638",
+      "FareConfirm=f324f211-09f8-449d-b83a-3b2c3f104d91",
+      "AddPassengerDetails=45dfadee-54b3-4b73-8c16-d1f3be35387e",
+      "Book=292553c4-4403-4ac4-b043-8f8ea6f09484",
+      "Retrieve=5c9b2549-8ade-47d2-a1df-b55913e5489e",
+      "Reshop_A_D+37=ca2bb1f8-e4c2-4fdd-82b3-5996fde9a9a8",
+      "Reshop_B_D+41=76eb77af-b95e-426b-9655-dbb49b486b19",
+      "Reprice_ResponseB_OfferA=79e9da96-1353-42cc-962e-a740e2d6d3d0"
+     ]
+    },
+    {
+     "case": "TC/79629_TC-EXCHANGE-SEC-08",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "altered_responseId rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      },
+      {
+       "name": "altered_offerId rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      },
+      {
+       "name": "nothing exchanged (tickets unchanged)",
+       "now": "FAIL",
+       "detail": "before GF-722137053582(Booked) / after GF-722137053481(Booked)",
+       "old": "before GF-722137052603(Booked) / after GF-722137052605(Booked)"
+      }
+     ],
+     "cids": [
+      "Search=02a94605-1df2-489b-950d-869f6db75ada",
+      "FareConfirm=3181db38-1340-4d16-8080-76d264aefc52",
+      "AddPassengerDetails=7c3e6fba-dcb4-4888-ad6c-1d259ad670e6",
+      "Book=47cd4373-9699-47df-8450-836058e7fda0",
+      "Retrieve=343748d0-c218-4705-8a7a-538e18854d4f",
+      "Retrieve_Before=dc160bb7-1598-4643-8e67-eb6346dc7f93",
+      "Reshop=be27090c-d2da-4753-ad71-4acbd249156f",
+      "Reprice=9705fb3f-6621-4c67-b6cc-db4aeb3910c9",
+      "Exchange_swapped=e3c65269-bc94-4a9a-904e-c1bca90a4c0b",
+      "Exchange_altered_responseId=5a8924f9-e03b-4497-b24a-05e3e4a6c236",
+      "Exchange_altered_offerId=98c377d7-8167-43c8-865d-7bbb0b1c698c",
+      "Retrieve_After=5c9860d6-43cd-4f1a-917e-71ce47f5c2d8"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-04",
+   "severity": "High",
+   "title": "Error responses return the raw supplier SOAP (OriginalSupplierRequest/Response) incl. TPConnects agent, agency name, travel-agent id and internal device IP",
+   "rows": [
+    {
+     "case": "TC/79532_TC-REISSUE-SEC-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "no raw supplier payload / credentials in error bodies",
+       "now": "FAIL",
+       "detail": "Reshop 409 raw=true; Reshop 409 raw=true; Eligibility 400 raw=false",
+       "old": "Reshop 409 raw=true; Reshop 409 raw=true; Eligibility 400 raw=false"
+      }
+     ],
+     "cids": [
+      "Search=5e240876-aa9d-4205-bb34-237a2b8c3526",
+      "FareConfirm=663d6a78-5d4f-436e-8e18-50304b6bc52a",
+      "AddPassengerDetails=89d48384-68fe-4576-b07d-5cbb9f5efead",
+      "Book=3633bf2d-5a86-47b0-bbaa-77aa40745ddd",
+      "Retrieve=5855bbd3-fd7e-42c3-8af7-89ed5fde73fe",
+      "Reshop_D+361_SupplierError=fcae9b86-4ba9-44fc-b5a4-36ac9afdb3f2",
+      "Reshop_ZZZ_SupplierError=7936ce19-2a57-484d-8423-6a4d3b36f245",
+      "Eligibility_WrongToken=78b437c7-cedb-4654-b0fe-e04ac11a963e"
+     ]
+    },
+    {
+     "case": "TC/79636_TC-REISSUE-SEC-03",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "error body has no OriginalSupplierRequest/Response",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.; raw true | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; raw true | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue resh",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.; raw true"
+      },
+      {
+       "name": "error body has no OriginalSupplierRequest/Response",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.; raw true | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; raw true | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue resh",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; raw true"
+      }
+     ],
+     "cids": [
+      "Search=80a08f12-c9f3-4df6-aee1-728df94aa592",
+      "FareConfirm=233badeb-691a-4cba-8369-5797c8ee7347",
+      "AddPassengerDetails=aa12b5ff-d3b0-4048-af44-1a8ca70f64a6",
+      "Book=68bb4123-0178-488c-ba41-bae3fdd4ac29",
+      "Retrieve=650ee86c-ede5-46e1-ba08-d5798f2620fc",
+      "Eligibility_UnknownPnr=ba22a2fb-16e5-4aaa-81ac-356658af10cb",
+      "Reshop_ZZZ=a4cc3374-e45b-47bc-9ff6-ed0eb8817f2f",
+      "Reprice_UnknownIds=01436fbf-5521-4db4-aa46-e7e702ecff27",
+      "Exchange_UnknownIds=25ff6cc0-4abb-42da-88aa-5a90c14a144c"
+     ]
+    },
+    {
+     "case": "GF-CAP-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "error body does not echo the raw supplier SOAP request/response",
+       "now": "FAIL",
+       "detail": "OriginalSupplierRequest/OriginalSupplierResponse returned (TPConnects SecurityHeader agent, agency name, travel agent id, full order payload)",
+       "old": "OriginalSupplierRequest/OriginalSupplierResponse returned (TPConnects SecurityHeader agent, agency name, travel agent id, full order payload)"
+      }
+     ],
+     "cids": [
+      "Search=92bc5ada-c7c0-48af-8b19-d46d83990570",
+      "FareConfirm=77c2be62-411f-4e0b-a97c-6584fac8072e",
+      "AddPassengerDetails=3e0b77c4-06eb-4b2a-8ae0-b0e86abcd6c9",
+      "Book=54697920-096e-4fc3-be02-7d20fd151ab0"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-05",
+   "severity": "Medium",
+   "title": "Reshop offers[].priceDetails show the amount due (difference) instead of the new itinerary price; Exchange then shows the full fare",
+   "rows": [
+    {
+     "case": "TC/79563_TC-RESHOP-BIZ-09",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "priceDetails.totalAmount = Search totalAmount for the same flight and family",
+       "now": "FAIL",
+       "detail": "20/20 differ; e.g. ECONOMY SMART reshop 0 vs search 920; ECONOMY FLEX reshop 140 vs search 1060",
+       "old": "20/20 differ; e.g. ECONOMY SMART reshop 0 vs search 920; ECONOMY FLEX reshop 140 vs search 1060"
+      }
+     ],
+     "cids": [
+      "Search=b448359b-213c-4f8d-88f7-846ebcc0e1e8",
+      "FareConfirm=dfe68e24-2078-4399-8c2e-b06f9aea6866",
+      "AddPassengerDetails=6f4f0c4f-177d-4572-bec9-de1ff3f5be18",
+      "Book=909adc33-26b9-4001-bf79-00e906d6d3f6",
+      "Retrieve=c0ad3bfc-811d-4d9e-81fb-925182e3c6ae",
+      "Reshop=b7965c25-cc71-4578-a426-e0680d085bb5",
+      "Search_SameDay_Reference=9b8b7daa-73f2-4f25-9ed1-5b9ec1934b60"
+     ]
+    },
+    {
+     "case": "GF-POS-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "offers[].priceDetails equals the V2 Search price of the same flight/RBD/family",
+       "now": "FAIL",
+       "detail": "Reshop priceDetails total 0 AED (base 0, tax 0) vs Search total 920 AED (base 560, tax 360); original booking total 920 AED; modifyPrice.totalPayable 0",
+       "old": "Reshop priceDetails total 0 AED (base 0, tax 0) vs Search total 920 AED (base 560, tax 360); original booking total 920 AED; modifyPrice.totalPayable 0"
+      }
+     ],
+     "cids": [
+      "Search=9f850245-dbba-411f-a50c-833499756cd4",
+      "FareConfirm=1363743c-56a9-4b11-b4b6-80fea7e55a56",
+      "AddPassengerDetails=49edb13c-2a16-49d9-8e78-5f7368a0b29d",
+      "Book=c56b65db-8f05-42df-9dd0-5779783a001d",
+      "Retrieve=46597b94-5d82-4b19-80b6-34d279706aa8",
+      "Retrieve_BeforeReissue=a7fa4c78-bcbe-47ed-b518-917036a17821",
+      "Eligibility=1d228f74-dc93-463e-b199-bdc8ad19b96d",
+      "Reshop=e5c02c9a-6a68-4a52-bef3-b3d8f759607c",
+      "Reprice=90b27259-5a66-4a62-9104-d20af14fcd1b",
+      "Exchange=522417ca-a022-401d-b2bc-f1f810a0484a",
+      "Retrieve_AfterExchange=e1c4f40b-1da3-40a4-b54e-63f3e024080d",
+      "Search_SameDay_Reference=745d869c-de48-43f3-8419-950fe5c19053",
+      "Void_OriginalExchangedTicket=e7e29117-6113-4249-83af-0b2ccdaa6f7e",
+      "CancelAfterHold_OnReissuedPNR=bb9f2291-700a-4eb3-8db3-12991a64a976",
+      "Retrieve_BeforeVoid=03ea73cb-993f-4b2d-aded-7bafdfc9d4fa",
+      "Void=1825e1a9-270d-42a8-bf05-717dfe9ba79a",
+      "Retrieve_AfterVoid=c750b0b0-4828-4007-ba1a-f5fa4322041e"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-06",
+   "severity": "Medium",
+   "title": "Reshop returns no penalty text: priceClasses rulesAndPenalties are empty while V2 Search returns the change/cancel rules",
+   "rows": [
+    {
+     "case": "TC/79507_TC-RESHOP-BIZ-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "every offer carries the date-change penalty in rulesAndPenalties",
+       "now": "FAIL",
+       "detail": "0/20 offers; priceClasses 4",
+       "old": "0/20 offers; priceClasses 4"
+      }
+     ],
+     "cids": [
+      "Search=13993e7b-c033-4117-a164-c9c5e016da07",
+      "FareConfirm=35e8d82c-9116-4eed-93e5-91415eb5249f",
+      "AddPassengerDetails=f63d5f49-e94a-4450-bcff-8aaa81deafb2",
+      "Book=daf9e155-c9ce-474e-a1dd-933e59a855ad",
+      "Retrieve=6d0ddba2-3bc9-4d14-b75e-355bd5c53981",
+      "Reshop=d3c1fc6c-f29f-4e7c-84c7-7df8b8ba18af"
+     ]
+    },
+    {
+     "case": "GF-POS-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "exchange penalty text returned (rulesAndPenalties)",
+       "now": "FAIL",
+       "detail": "no rulesAndPenalties/penalty text on any of 20 offers (offer keys: isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice)",
+       "old": "no rulesAndPenalties/penalty text on any of 20 offers (offer keys: isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice)"
+      }
+     ],
+     "cids": [
+      "Search=9f850245-dbba-411f-a50c-833499756cd4",
+      "FareConfirm=1363743c-56a9-4b11-b4b6-80fea7e55a56",
+      "AddPassengerDetails=49edb13c-2a16-49d9-8e78-5f7368a0b29d",
+      "Book=c56b65db-8f05-42df-9dd0-5779783a001d",
+      "Retrieve=46597b94-5d82-4b19-80b6-34d279706aa8",
+      "Retrieve_BeforeReissue=a7fa4c78-bcbe-47ed-b518-917036a17821",
+      "Eligibility=1d228f74-dc93-463e-b199-bdc8ad19b96d",
+      "Reshop=e5c02c9a-6a68-4a52-bef3-b3d8f759607c",
+      "Reprice=90b27259-5a66-4a62-9104-d20af14fcd1b",
+      "Exchange=522417ca-a022-401d-b2bc-f1f810a0484a",
+      "Retrieve_AfterExchange=e1c4f40b-1da3-40a4-b54e-63f3e024080d",
+      "Search_SameDay_Reference=745d869c-de48-43f3-8419-950fe5c19053",
+      "Void_OriginalExchangedTicket=e7e29117-6113-4249-83af-0b2ccdaa6f7e",
+      "CancelAfterHold_OnReissuedPNR=bb9f2291-700a-4eb3-8db3-12991a64a976",
+      "Retrieve_BeforeVoid=03ea73cb-993f-4b2d-aded-7bafdfc9d4fa",
+      "Void=1825e1a9-270d-42a8-bf05-717dfe9ba79a",
+      "Retrieve_AfterVoid=c750b0b0-4828-4007-ba1a-f5fa4322041e"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-07",
+   "severity": "Medium",
+   "title": "Void of a reissued ticket fails with 409 \"Unknown: Error description not available\" (supplier HTTP 500); reissued PNRs cannot be voided the same day",
+   "rows": [
+    {
+     "case": "TC/79538_TC-EXCHANGE-INT-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Void of the reissued ticket: HTTP 200 and tickets Voided",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available; after: GF-722137053585(Booked)",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available; after: GF-722137052430(Booked)"
+      }
+     ],
+     "cids": [
+      "Search=308dcd9f-7cd9-4594-865f-8d78738a1cb6",
+      "FareConfirm=a9880ddd-e166-4ed8-8731-6ce15a737ebc",
+      "AddPassengerDetails=9a659805-c58b-4f0c-9a2c-0429b9a005d9",
+      "Book=329b4004-541a-460b-8269-3bff1d1b54d4",
+      "Retrieve=43cf54c7-2e4a-41d4-8e46-9b2d56a7d4bc",
+      "Retrieve_BeforeReissue=05bd006f-2b1a-4449-b33d-fab8b0650fe6",
+      "Reshop=8dbcd01a-da6a-47eb-8acb-a54888dfd497",
+      "Reprice=6d3b4c05-86ce-4890-b1a3-ed953290684f",
+      "Exchange=f2fd6737-9f21-4ca1-8aa7-5c66217e1fd4",
+      "Retrieve_BeforeVoid=8a1bfe2c-897e-45b8-a16d-6a4e1da9c652",
+      "Void=bef70377-1a78-4fa9-b0d5-10cda17f076e",
+      "Retrieve_AfterVoid=ae408b1c-77d5-4946-9223-e830cebe2199"
+     ]
+    },
+    {
+     "case": "GF-POS-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "reissued ticket can be voided the same day",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available \"\"; Retrieve voidCapability before the Void \"VoidNotAllowed\"",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available \"\"; Retrieve voidCapability before the Void \"VoidNotAllowed\""
+      }
+     ],
+     "cids": [
+      "Search=9f850245-dbba-411f-a50c-833499756cd4",
+      "FareConfirm=1363743c-56a9-4b11-b4b6-80fea7e55a56",
+      "AddPassengerDetails=49edb13c-2a16-49d9-8e78-5f7368a0b29d",
+      "Book=c56b65db-8f05-42df-9dd0-5779783a001d",
+      "Retrieve=46597b94-5d82-4b19-80b6-34d279706aa8",
+      "Retrieve_BeforeReissue=a7fa4c78-bcbe-47ed-b518-917036a17821",
+      "Eligibility=1d228f74-dc93-463e-b199-bdc8ad19b96d",
+      "Reshop=e5c02c9a-6a68-4a52-bef3-b3d8f759607c",
+      "Reprice=90b27259-5a66-4a62-9104-d20af14fcd1b",
+      "Exchange=522417ca-a022-401d-b2bc-f1f810a0484a",
+      "Retrieve_AfterExchange=e1c4f40b-1da3-40a4-b54e-63f3e024080d",
+      "Search_SameDay_Reference=745d869c-de48-43f3-8419-950fe5c19053",
+      "Void_OriginalExchangedTicket=e7e29117-6113-4249-83af-0b2ccdaa6f7e",
+      "CancelAfterHold_OnReissuedPNR=bb9f2291-700a-4eb3-8db3-12991a64a976",
+      "Retrieve_BeforeVoid=03ea73cb-993f-4b2d-aded-7bafdfc9d4fa",
+      "Void=1825e1a9-270d-42a8-bf05-717dfe9ba79a",
+      "Retrieve_AfterVoid=c750b0b0-4828-4007-ba1a-f5fa4322041e"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-08",
+   "severity": "Medium",
+   "title": "voidCapability is \"VoidNotAllowed\" on a freshly ticketed booking that Void then voids successfully",
+   "rows": [
+    {
+     "case": "all retest bookings (call logs)",
+     "verdict": "PASS",
+     "summary": "36 fresh bookings voided before any Exchange: voidCapability on the first Retrieve [\"FullVoidOnlyAllowed\"]; 0 said VoidNotAllowed but Void returned 200",
+     "sample": [
+      {
+       "pnr": "PBUFVY",
+       "voidCapability": "FullVoidOnlyAllowed",
+       "voidStatus": 200,
+       "voidCid": "c0093835-2a9f-4e7d-b87f-1cec24aa1ddf",
+       "retrieveCid": "f526166b-4dbd-4b7c-87cf-9510d3523001"
+      },
+      {
+       "pnr": "RZUANK",
+       "voidCapability": "FullVoidOnlyAllowed",
+       "voidStatus": 200,
+       "voidCid": "389138e4-64e1-4464-b5c6-3935f2cb8e55",
+       "retrieveCid": "5c15f6a5-cbc6-4f0a-ac88-9df08c0e6045"
+      },
+      {
+       "pnr": "ROFYVS",
+       "voidCapability": "FullVoidOnlyAllowed",
+       "voidStatus": 200,
+       "voidCid": "87d10a6a-0681-4470-80ac-5ed606f8681e",
+       "retrieveCid": "4fbf1cde-4f64-44a5-854d-b18cfa0f18be"
+      }
+     ]
+    }
+   ],
+   "verdict": "Fixed"
+  },
+  {
+   "id": "GF-BUG-09",
+   "severity": "Medium",
+   "title": "Passenger types/counts that do not match the booking are accepted and priced (2 ADT or ADT+CHD on a 1-ADT booking)",
+   "rows": [
+    {
+     "case": "TC/79431_TC-RESHOP-NEG-06",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Passengers with an extra type not in the booking is rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=0e3dc911-646c-4fe7-8eef-aaa20ec93042",
+      "FareConfirm=bc61aaf0-2aad-4de6-8294-e4970282bc36",
+      "AddPassengerDetails=66633cd4-4d0d-4724-9062-357ae8c5a112",
+      "Book=a05bf661-8ecf-45d1-9df2-5968f3d9c2f6",
+      "Retrieve=d156b295-e0db-4d9f-b51c-161c94af253b",
+      "Reshop_NEG-06=2f7ddfcb-ff73-467a-aaf2-9379f60a25b3"
+     ]
+    },
+    {
+     "case": "TC/79645_TC-RESHOP-NEG-05",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Passengers with fewer adults than the booking is rejected (4xx)",
+       "now": "FAIL",
+       "detail": "HTTP 200; 18 offers priced for ADTx2",
+       "old": "HTTP 200; 18 offers priced for ADTx2"
+      }
+     ],
+     "cids": [
+      "Search=0af3d0f7-c291-48b6-b4c9-8d378c6b6b20",
+      "FareConfirm=52408cfc-a275-439d-8eaf-e03e63660d98",
+      "AddPassengerDetails=6ee1715a-1d11-4ef6-b5aa-18bea314a830",
+      "Book=928e4185-c613-4d39-b144-5db0935840f2",
+      "Retrieve=ae36e77d-ede4-42c7-9ac9-ac0095072815",
+      "Reshop_ADT1=adffb794-d48c-4722-b252-b7cca68322bf"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-10",
+   "severity": "Medium",
+   "title": "Duplicate Exchange and Exchange with a superseded Reprice return 200 after the booking was already reissued; the superseded call reports totalPayable 0 for an offer that was not applied",
+   "rows": [
+    {
+     "case": "TC/79446_TC-EXCHANGE-NEG-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "second Exchange rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=439ca603-2744-49b1-8c31-d4915cadeeaa",
+      "FareConfirm=cf33c838-a546-4a9e-bfb6-532a869b8998",
+      "AddPassengerDetails=8bc72bb8-1aa5-4db3-b0f4-087b9672fd97",
+      "Book=b929b42b-4161-4e39-804d-478618da238f",
+      "Retrieve=699aadf5-4d0f-40a5-a642-74bb632055e4",
+      "Retrieve_BeforeReissue=cbc54200-af45-49b2-bc3a-6a96e53159e7",
+      "Reshop=45532369-4442-45cf-92a2-92ffd1f3960e",
+      "Reprice=10154b4b-e597-4532-9534-4a8ae5a0b456",
+      "Exchange=2ceb3d4e-4285-4fee-8ef4-dca0c361859c",
+      "Exchange_Second=df0cb72e-c99c-4dd7-9912-85113c0e1f29",
+      "Retrieve_After=537a0c9b-5937-4394-a9b1-6d120582dd08"
+     ]
+    },
+    {
+     "case": "GF-COM-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "duplicate Exchange after success does not issue another ticket",
+       "now": "FAIL",
+       "detail": "HTTP 200 GF-722137053607(Booked)",
+       "old": "HTTP 200 GF-722137052123(Booked)"
+      },
+      {
+       "name": "Exchange with the superseded first Reprice rejected after the booking was reissued",
+       "now": "FAIL",
+       "detail": "HTTP 200 GF-722137053607(Booked)",
+       "old": "HTTP 200 GF-722137052123(Booked)"
+      }
+     ],
+     "cids": [
+      "Search=d58bc928-818e-4e61-bdfc-b9f3838a1d07",
+      "FareConfirm=bb89d399-32c5-45ff-92cc-e20c0e2a5a1e",
+      "AddPassengerDetails=e8fbbed9-9708-48a2-af61-73a6b4eb7392",
+      "Book=0fa3689a-8948-42a2-aa8d-9c08bec4dfbc",
+      "Retrieve=81d82b24-33f0-4916-970d-7bbfe5f778e7",
+      "Retrieve_BeforeReissue=94fdad7a-3ae6-4a0e-845f-85ffe6219e45",
+      "Eligibility=8a758743-5041-4fd3-a4a4-ab9eafc992a5",
+      "Reshop=15aac837-6494-4b09-a59b-309c228d208c",
+      "Reprice_1_offer0=0f3fd045-094d-4a75-b6b5-957a6f638ce6",
+      "Reprice_2_offer1=b803c691-462d-4163-8198-4297883861c9",
+      "Exchange_Concurrent_B=f30e7394-7f0b-4d28-af15-61bca27dca92",
+      "Exchange_Concurrent_A=607dec30-2364-4615-8536-0c2846758382",
+      "Exchange_Duplicate=aded1ffb-22fb-4e27-aa85-63f4d2daaac8",
+      "Exchange_SupersededReprice_1=9cfe0a16-5176-4beb-a012-3f866d781d75",
+      "Retrieve_After=8cf8b202-9cf2-4b36-a6ed-5f410bbfb554"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-11",
+   "severity": "Medium",
+   "title": "Unknown PNR or a PNR with another booking's bookingToken returns a supplier 409 (\"603 Access denied\" / \"403 ... does not match\") instead of a 4xx not-found/validation error",
+   "rows": [
+    {
+     "case": "TC/79631_TC-ELIG-SEC-08",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "same status and error code for both",
+       "now": "FAIL",
+       "detail": "unknown: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. / real+wrong: HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+       "old": "unknown: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. / real+wrong: HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid"
+      }
+     ],
+     "cids": [
+      "Search=eca1d6b9-d389-41fc-aebe-21161fc710dd",
+      "FareConfirm=9bb1ea17-630e-4f87-b52a-f75caad6f3b8",
+      "AddPassengerDetails=758fad44-7625-4b0f-91a3-c6cb16b34504",
+      "Book=25222b14-7d48-4cac-b49e-83cf7190c9bb",
+      "Retrieve=d6537e3a-2e8a-4f71-8210-dc442ef3f5af",
+      "Eligibility_UnknownPnr=316eb8d5-2c12-43f1-9691-a549a8492d33",
+      "Eligibility_RealPnr_WrongToken=7acfde66-2280-45f4-8126-0c36b0f69e0f"
+     ]
+    },
+    {
+     "case": "TC/79632_TC-RESHOP-SEC-12",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "same status and error code",
+       "now": "FAIL",
+       "detail": "unknown: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. / real+wrong token: HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+       "old": "unknown: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. / real+wrong token: HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an i"
+      }
+     ],
+     "cids": [
+      "Search=826e9fdc-130e-4274-a043-3efdf1ddd2bf",
+      "FareConfirm=fefbdc12-d842-40f1-a24c-0ecc2a5cf403",
+      "AddPassengerDetails=19b2c153-e0e6-4c96-90ec-c3608c6eb9da",
+      "Book=9a3cf637-9b56-4bd5-910f-e5041b64eac4",
+      "Retrieve=9a1176c7-6652-411e-a0e9-ac05705f81a1",
+      "Reshop_UnknownPnr=0bc2a418-ef5e-40d2-94be-2fe9398ac053",
+      "Reshop_RealPnr_WrongToken=fc157cc2-60e2-4aaf-9ec3-3cac449508ac"
+     ]
+    },
+    {
+     "case": "GF-NEG-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "unknown PNR",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body] | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]"
+      },
+      {
+       "name": "PNR A with bookingToken of B",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body] | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]"
+      },
+      {
+       "name": "unknown PNR",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body] | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking. [raw supplier SOAP in body]"
+      },
+      {
+       "name": "PNR A with bookingToken of B",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body] | HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID [raw supplier SOAP in body]"
+      }
+     ],
+     "cids": [
+      "A_Search=36774d4c-0e35-4d74-a005-3f1cfa3e1f1d",
+      "A_FareConfirm=e84e9c89-f663-43b4-9ab3-97fb0ffc942a",
+      "A_AddPassengerDetails=8d8c0c6e-cd5f-467c-bf3e-24536fcd6a1c",
+      "A_Book=630b99ed-045c-45a6-839c-b61b089129d0",
+      "A_Retrieve=f526166b-4dbd-4b7c-87cf-9510d3523001",
+      "B_Search=27b68b16-1651-4ec3-8858-1ed41e03d850",
+      "B_FareConfirm=709ed301-f4b6-4953-a930-79a891913bf8",
+      "B_AddPassengerDetails=ccfb87aa-717e-45d1-80cb-c603121f264a",
+      "B_Book=862ca904-7605-40e4-b466-1ba9035c61ba",
+      "B_Retrieve=738ff3ce-6871-4a2f-892f-43ecb1b6739d",
+      "Eligibility_unknown_PNR=d4930533-f8b0-4158-bb93-4c72d1413b83",
+      "Eligibility_invalid_bookingToken=3360cec8-f5b2-4435-adae-021e650e4cfb",
+      "Eligibility_PNR_A_with_bookingToken_of_B=b1715bcb-db37-487d-a720-c8b79fe6d7fe",
+      "Eligibility_missing_bookingToken=94e800b6-80fb-4e6e-a5d6-4c6190110e2c",
+      "Eligibility_wrong_gdsPNR=c92aba54-e442-4d2e-b11a-482aec92c359",
+      "Eligibility_supplier_EgyptAir_on_GulfAir_PNR=d5e6ab9d-9c9e-4430-8825-26290bbb1242",
+      "Eligibility_invalid_credentialsSelector_XXX=5d3205ff-e3dc-447e-9c1c-7e0fced564f0",
+      "Eligibility_other_valid_selector_KSA_on_UAE_booking=137625df-c1cc-47a8-b72b-5cce5af235da",
+      "Reshop_unknown_PNR=21861da1-1ab0-48a4-bdba-e0c844628fae",
+      "Reshop_invalid_bookingToken=2076b227-e0a8-4008-b867-b2792310fb3b",
+      "Reshop_PNR_A_with_bookingToken_of_B=fc554b9f-7bed-4ae8-95b9-20a27349897f",
+      "Reshop_missing_bookingToken=0243d055-65d5-4017-afe9-e0136f5ecb4b",
+      "Reshop_wrong_gdsPNR=743c69f1-7c73-4266-a3cc-40fc636efd8b",
+      "Reshop_supplier_EgyptAir_on_GulfAir_PNR=8dd8a39c-90cc-4c4e-a9b2-79dfb28c53b6",
+      "Reshop_invalid_credentialsSelector_XXX=f27d6fc3-67f6-4e92-94c3-5e1eb12459a4",
+      "Reshop_other_valid_selector_KSA_on_UAE_booking=ae029b6e-f2a3-42d7-b1e7-9cbe3930f1f9",
+      "Reshop_pax_2_ADT_on_1_ADT_booking=38d21b32-9c0e-4e8a-9e0d-079a202ad5ae",
+      "Reshop_pax_CHD_on_ADT_booking=de3ebed6-cd09-4bbf-8eef-a0cfea6aedf8",
+      "Reshop_pax_INF_without_adult=75f2ca91-5421-4908-92ba-3de80c3c0dd8",
+      "Reshop_pax_invalid_type_XYZ=38187214-ea42-47e9-a031-878e6bd63f90",
+      "A_Reshop=f9303677-bb86-46a8-98a7-9809346f190d",
+      "B_Reshop=7115f7d2-461f-4e34-b367-2f5bd810eabc",
+      "Reprice_ResponseIdA_OfferIdB=1a5d2936-91bf-4ea9-84d8-1dae93dbbd97",
+      "Reprice_WithV2SearchIds=d281148f-d34f-4dbb-ab51-5eb5e3e0faf7",
+      "Reprice_InvalidOfferId=592fc7fd-ff7c-48c1-96b3-3753fa178e7e",
+      "A_Reshop_Rerun=fed19a63-1593-43c9-82cd-c01a3ed1cb8e",
+      "Reprice_StaleResponseId_AfterRerun=02cab866-c42e-45f2-856f-07dfb4960d7d",
+      "Exchange_WithoutReprice_ReshopIds=e36b507c-051d-40ef-a11d-c3eebb50973c",
+      "B_Reprice=9117b30f-8233-467e-af60-382bc59288d1",
+      "A_Reprice=f0c4cf74-7773-45ba-b1b4-f06ca5720e09",
+      "Exchange_RepriceA_OfferB=3b81276a-64ec-45aa-9a5d-15838b3efbca",
+      "Exchange_InvalidIds=849ce75e-1d69-44ab-9304-297ef75d651c"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-12",
+   "severity": "Medium",
+   "title": "Unknown airport (ZZZ/XXX) and dates with no availability return 409 \"201: Offers are not available\" with raw supplier SOAP instead of 400 / empty result",
+   "rows": [
+    {
+     "case": "TC/79438_TC-RESHOP-NEG-15",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "unserved DXB-LYR: HTTP 200 with 0 offers (no error)",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; 0 offers",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available; 0 offers"
+      }
+     ],
+     "cids": [
+      "Search=af3be314-7dde-45e1-970d-16eb046289f9",
+      "FareConfirm=e9ebcbbe-52d5-4565-b9ab-7fb705a970d9",
+      "AddPassengerDetails=2aa802a4-a2df-4a7a-a5f1-210908320c73",
+      "Book=adfc081a-a628-4bd6-a9fc-394d688878dd",
+      "Retrieve=77c7dd60-efe6-4bd1-a694-9a8964ee6ec1",
+      "Reshop_DXB-LYR=0aa52702-1707-47b0-b3ae-fd3e28275f5a"
+     ]
+    },
+    {
+     "case": "GF-VAL-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "unknown origin ZZZ",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]"
+      },
+      {
+       "name": "unknown origin XXX",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]"
+      },
+      {
+       "name": "far date D+355",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]"
+      },
+      {
+       "name": "beyond schedule D+400",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available [raw supplier SOAP in body]"
+      }
+     ],
+     "cids": [
+      "Search=5b9c07f1-467d-49f7-90c0-23117538d5ee",
+      "FareConfirm=8d632952-68d4-4636-bc2f-f75006af75c0",
+      "AddPassengerDetails=57c53db1-af58-449d-abfc-1b6a51f7dd1f",
+      "Book=952b906a-9ae8-49ee-9a42-d9aa8fdce098",
+      "Retrieve=c17d9871-81f4-418d-8f3c-5db98628df86",
+      "Reshop_lowercase_airports_dxb_bah=9c7519f3-7cc4-4f88-b8a1-dccbe0ad9f82",
+      "Reshop_unknown_origin_ZZZ=4354037c-d424-4f28-b596-77842f76f40e",
+      "Reshop_unknown_origin_XXX=36352465-5ac8-4b8f-8c4a-96ece808ee24",
+      "Reshop_malformed_airport_D1=961d4963-579d-4ddb-b95c-ae4447ff9625",
+      "Reshop_four_letter_airport_DXBB=d6935c6e-8bdf-45e9-8d8f-e760af1ee4b9",
+      "Reshop_origin_equals_destination=8551855a-232e-4888-b669-db62f0a7cf9b",
+      "Reshop_unserved_route_DXB-JFK=f78cafb2-066f-42e7-98d4-4ed75bfddfa8",
+      "Reshop_past_date_D-3=5fdb6c95-0836-4915-b6d3-8942b79d88b4",
+      "Reshop_today_D+0=a1bed039-7273-4367-9054-d7f9899a5c89",
+      "Reshop_tomorrow_D+1=e2eb9489-319a-494f-98a9-561601d625a9",
+      "Reshop_far_date_D+355=aacd3660-1ae6-43fb-9150-62cc08fc897d",
+      "Reshop_beyond_schedule_D+400=ff665b27-12e7-49d9-a612-7cfb86b711ba",
+      "Reshop_invalid_date_2027-13-45=fe0d0536-e5f5-4ccb-9411-201caebb3433",
+      "Reshop_same_itinerary_as_original=e21e27bc-982f-4591-8110-8ee8dcc5bfd0",
+      "Reshop_OW_to_RT_trip_type_change=9cde9188-1d0a-4c44-9143-9c935c93038f",
+      "Reshop_empty_searchCriteria=d5efd863-9849-4ba7-93fa-f278d2410ff3",
+      "Reshop_missing_searchCriteria=eaf7601d-d011-4c9d-8f43-b12160190f2c",
+      "Reshop_missing_passengers=b67da67c-391e-42f3-a67b-e54d14238c11",
+      "Reshop_missing_pnr=3175ba5f-16f5-4749-8264-03715a84287c",
+      "Reshop_pnr_wrong_type_number=a4d21c6a-729b-4e30-9f18-594b8079e1db",
+      "Reshop_count_zero=1899b344-438d-4390-919b-231d398a2657",
+      "Reshop_unknown_extra_fields=babf5a3b-edfc-4dc7-8252-0f08b7d96157",
+      "Reshop_injection_in_pnr=f180611d-739a-4a75-ba22-21829b354758",
+      "Reshop_malformed_JSON=1973824a-12b4-4855-96b8-db61a33b3141",
+      "Reshop_wrong_content_type_text_plain=b8065762-c065-4347-8498-6e380c54b488",
+      "Eligibility_missing_gdsPNR=21491ba6-889c-4e69-9af6-6ea01650c1ed",
+      "Eligibility_empty_body=fdf5ca71-6760-4593-9002-4c1cf700b95c",
+      "Reprice_empty_body=8ec2895d-67ee-4ae2-bbc6-d5ed5402d9cf",
+      "Exchange_empty_body=bfbc870c-4f1f-4616-b459-e2f73b958d0b"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-13",
+   "severity": "Medium",
+   "title": "EGY credentialsSelector: Search/FareConfirm price Gulf Air in EGP but Book fails with 409 \"Unable to switch to EGP & PaymentInfo\"",
+   "rows": [
+    {
+     "case": "GF-CAP-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "EGY-selector Gulf Air booking created",
+       "now": "FAIL",
+       "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | ERR.SP.PROVIDER_ERROR: Unable to switch to EGP & PaymentInfo: 15876.00 EGP & ACCEPTED",
+       "old": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | ERR.SP.PROVIDER_ERROR: Unable to switch to EGP & PaymentInfo: 15129.00 EGP & ACCEPTED"
+      }
+     ],
+     "cids": [
+      "Search=92bc5ada-c7c0-48af-8b19-d46d83990570",
+      "FareConfirm=77c2be62-411f-4e0b-a97c-6584fac8072e",
+      "AddPassengerDetails=3e0b77c4-06eb-4b2a-8ae0-b0e86abcd6c9",
+      "Book=54697920-096e-4fc3-be02-7d20fd151ab0"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-14",
+   "severity": "Low",
+   "title": "Exchange response: tickets carrierCode null and marketingFlightNumber zero-padded (\"0501\") unlike Search/Reshop/Reprice (\"501\")",
+   "rows": [
+    {
+     "case": "GF-POS-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "flight number format same as Reshop/Reprice",
+       "now": "FAIL",
+       "detail": "reprice marketingFlightNumber \"501\" / exchange \"0501\"",
+       "old": "reprice marketingFlightNumber \"501\" / exchange \"0501\""
+      },
+      {
+       "name": "tickets carry carrierCode and ticketStatus",
+       "now": "PASS",
+       "detail": "{\"PAX1\":{\"ticketStatus\":\"Booked\",\"ticketNumber\":\"722137053480\",\"carrierCode\":\"GF\"}}",
+       "old": "{\"PAX1\":{\"ticketStatus\":\"Booked\",\"ticketNumber\":\"722137051760\",\"carrierCode\":null}}"
+      }
+     ],
+     "cids": [
+      "Search=9f850245-dbba-411f-a50c-833499756cd4",
+      "FareConfirm=1363743c-56a9-4b11-b4b6-80fea7e55a56",
+      "AddPassengerDetails=49edb13c-2a16-49d9-8e78-5f7368a0b29d",
+      "Book=c56b65db-8f05-42df-9dd0-5779783a001d",
+      "Retrieve=46597b94-5d82-4b19-80b6-34d279706aa8",
+      "Retrieve_BeforeReissue=a7fa4c78-bcbe-47ed-b518-917036a17821",
+      "Eligibility=1d228f74-dc93-463e-b199-bdc8ad19b96d",
+      "Reshop=e5c02c9a-6a68-4a52-bef3-b3d8f759607c",
+      "Reprice=90b27259-5a66-4a62-9104-d20af14fcd1b",
+      "Exchange=522417ca-a022-401d-b2bc-f1f810a0484a",
+      "Retrieve_AfterExchange=e1c4f40b-1da3-40a4-b54e-63f3e024080d",
+      "Search_SameDay_Reference=745d869c-de48-43f3-8419-950fe5c19053",
+      "Void_OriginalExchangedTicket=e7e29117-6113-4249-83af-0b2ccdaa6f7e",
+      "CancelAfterHold_OnReissuedPNR=bb9f2291-700a-4eb3-8db3-12991a64a976",
+      "Retrieve_BeforeVoid=03ea73cb-993f-4b2d-aded-7bafdfc9d4fa",
+      "Void=1825e1a9-270d-42a8-bf05-717dfe9ba79a",
+      "Retrieve_AfterVoid=c750b0b0-4828-4007-ba1a-f5fa4322041e"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-15",
+   "severity": "Low",
+   "title": "Exchange response references price classes that are not returned: priceClasses {} and baggageDetailsRefId \"\" when the fare family changes",
+   "rows": [
+    {
+     "case": "GF-POS-06",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Exchange baggage/priceClass references resolve",
+       "now": "FAIL",
+       "detail": "1/1 dangling",
+       "old": "1/1 dangling"
+      }
+     ],
+     "cids": [
+      "Search=0ff11a9f-1b06-4c6a-8c9d-72a35cbcb825",
+      "FareConfirm=6ebab4cc-962e-40dc-83fc-963d09d0d277",
+      "AddPassengerDetails=79d60170-2682-4f2d-aca2-786ff64bdcd8",
+      "Book=b800504b-089c-4147-9918-fd05cec8bc9c",
+      "Retrieve=0cffd3e8-7df8-449e-a6c5-794922c8cee8",
+      "Retrieve_BeforeReissue=e5cd65cb-60a1-45fb-9cd0-4fb446e5eb03",
+      "Eligibility=a713670c-1028-4f82-b7ee-43d814801d03",
+      "Reshop=9168172f-04aa-49a3-af8c-9dc07b82fb72",
+      "Reprice=6474f40b-456f-48d6-a36f-28edc6a5f3b0",
+      "Exchange=f0136e54-e33c-49c4-a8fa-aea862c8eaa2",
+      "Retrieve_AfterExchange=87ef18ad-4861-42ba-a715-7a8658380d65"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-16",
+   "severity": "Low",
+   "title": "gdsPNR is not validated: a wrong gdsPNR is accepted (200) by Eligibility and Reshop",
+   "rows": [
+    {
+     "case": "TC/79469_TC-ELIG-VAL-04",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "A missing \"gdsPNR\" field is rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=994b788f-fdd3-4313-8cf5-d2eac8f1d60c",
+      "FareConfirm=8de66ecf-3dcf-47d6-b34b-0614672aa540",
+      "AddPassengerDetails=b66b43e5-4f9b-4903-b506-c5b915023700",
+      "Book=d268c1a9-f5d3-45b4-b3f9-996ec4c45866",
+      "Retrieve=753bc7b4-efdf-49d4-bb39-2fc9dca6ffa7",
+      "Eligibility_VAL-04=5e36b115-9ba8-44fc-a928-1cfba8d7325f"
+     ]
+    },
+    {
+     "case": "TC/79471_TC-ELIG-VAL-06",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "empty gdsPNR rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=9d9361af-9dbd-4638-84ea-e3afbb5c1d0d",
+      "FareConfirm=acea1b57-195f-4318-8f7b-4f2b4ca9f4e1",
+      "AddPassengerDetails=680c93f8-4998-487a-9a0b-da3f94614d20",
+      "Book=2cee967e-c6d6-4962-b57c-780fb2a261b2",
+      "Retrieve=f64c863b-ba3e-4eb2-8fcc-d745e2ef9582",
+      "Eligibility_Empty_pnr=e5d7d8cd-ff6f-4e44-b63b-7083bdb643b7",
+      "Eligibility_Empty_gdsPNR=fe8c8867-9988-4fd2-ab30-8fbb0ec2e417",
+      "Eligibility_Empty_bookingToken=5933967a-824b-46b5-a50e-0c7095470491"
+     ]
+    },
+    {
+     "case": "GF-NEG-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "wrong gdsPNR",
+       "now": "FAIL",
+       "detail": "HTTP 200 {\"isChangeable\":true} | HTTP 200 {\"responseId\":\"3a2c890b-ff97-4cd6-8c96-2ca7c25dfda4\",\"supplier\":\"GulfAir\",\"journeys\":{\"GF-GF501-1\":{\"origin\":\"DXB\",\"dest",
+       "old": "HTTP 200 {\"isChangeable\":true}"
+      },
+      {
+       "name": "wrong gdsPNR",
+       "now": "FAIL",
+       "detail": "HTTP 200 {\"isChangeable\":true} | HTTP 200 {\"responseId\":\"3a2c890b-ff97-4cd6-8c96-2ca7c25dfda4\",\"supplier\":\"GulfAir\",\"journeys\":{\"GF-GF501-1\":{\"origin\":\"DXB\",\"dest",
+       "old": "HTTP 200 {\"responseId\":\"2b351412-fce0-4f35-9fae-c76b9c612d4f\",\"supplier\":\"GulfAir\",\"journeys\":{\"GF-GF501-1\":{\"origin\":\"DXB\",\"dest"
+      }
+     ],
+     "cids": [
+      "A_Search=36774d4c-0e35-4d74-a005-3f1cfa3e1f1d",
+      "A_FareConfirm=e84e9c89-f663-43b4-9ab3-97fb0ffc942a",
+      "A_AddPassengerDetails=8d8c0c6e-cd5f-467c-bf3e-24536fcd6a1c",
+      "A_Book=630b99ed-045c-45a6-839c-b61b089129d0",
+      "A_Retrieve=f526166b-4dbd-4b7c-87cf-9510d3523001",
+      "B_Search=27b68b16-1651-4ec3-8858-1ed41e03d850",
+      "B_FareConfirm=709ed301-f4b6-4953-a930-79a891913bf8",
+      "B_AddPassengerDetails=ccfb87aa-717e-45d1-80cb-c603121f264a",
+      "B_Book=862ca904-7605-40e4-b466-1ba9035c61ba",
+      "B_Retrieve=738ff3ce-6871-4a2f-892f-43ecb1b6739d",
+      "Eligibility_unknown_PNR=d4930533-f8b0-4158-bb93-4c72d1413b83",
+      "Eligibility_invalid_bookingToken=3360cec8-f5b2-4435-adae-021e650e4cfb",
+      "Eligibility_PNR_A_with_bookingToken_of_B=b1715bcb-db37-487d-a720-c8b79fe6d7fe",
+      "Eligibility_missing_bookingToken=94e800b6-80fb-4e6e-a5d6-4c6190110e2c",
+      "Eligibility_wrong_gdsPNR=c92aba54-e442-4d2e-b11a-482aec92c359",
+      "Eligibility_supplier_EgyptAir_on_GulfAir_PNR=d5e6ab9d-9c9e-4430-8825-26290bbb1242",
+      "Eligibility_invalid_credentialsSelector_XXX=5d3205ff-e3dc-447e-9c1c-7e0fced564f0",
+      "Eligibility_other_valid_selector_KSA_on_UAE_booking=137625df-c1cc-47a8-b72b-5cce5af235da",
+      "Reshop_unknown_PNR=21861da1-1ab0-48a4-bdba-e0c844628fae",
+      "Reshop_invalid_bookingToken=2076b227-e0a8-4008-b867-b2792310fb3b",
+      "Reshop_PNR_A_with_bookingToken_of_B=fc554b9f-7bed-4ae8-95b9-20a27349897f",
+      "Reshop_missing_bookingToken=0243d055-65d5-4017-afe9-e0136f5ecb4b",
+      "Reshop_wrong_gdsPNR=743c69f1-7c73-4266-a3cc-40fc636efd8b",
+      "Reshop_supplier_EgyptAir_on_GulfAir_PNR=8dd8a39c-90cc-4c4e-a9b2-79dfb28c53b6",
+      "Reshop_invalid_credentialsSelector_XXX=f27d6fc3-67f6-4e92-94c3-5e1eb12459a4",
+      "Reshop_other_valid_selector_KSA_on_UAE_booking=ae029b6e-f2a3-42d7-b1e7-9cbe3930f1f9",
+      "Reshop_pax_2_ADT_on_1_ADT_booking=38d21b32-9c0e-4e8a-9e0d-079a202ad5ae",
+      "Reshop_pax_CHD_on_ADT_booking=de3ebed6-cd09-4bbf-8eef-a0cfea6aedf8",
+      "Reshop_pax_INF_without_adult=75f2ca91-5421-4908-92ba-3de80c3c0dd8",
+      "Reshop_pax_invalid_type_XYZ=38187214-ea42-47e9-a031-878e6bd63f90",
+      "A_Reshop=f9303677-bb86-46a8-98a7-9809346f190d",
+      "B_Reshop=7115f7d2-461f-4e34-b367-2f5bd810eabc",
+      "Reprice_ResponseIdA_OfferIdB=1a5d2936-91bf-4ea9-84d8-1dae93dbbd97",
+      "Reprice_WithV2SearchIds=d281148f-d34f-4dbb-ab51-5eb5e3e0faf7",
+      "Reprice_InvalidOfferId=592fc7fd-ff7c-48c1-96b3-3753fa178e7e",
+      "A_Reshop_Rerun=fed19a63-1593-43c9-82cd-c01a3ed1cb8e",
+      "Reprice_StaleResponseId_AfterRerun=02cab866-c42e-45f2-856f-07dfb4960d7d",
+      "Exchange_WithoutReprice_ReshopIds=e36b507c-051d-40ef-a11d-c3eebb50973c",
+      "B_Reprice=9117b30f-8233-467e-af60-382bc59288d1",
+      "A_Reprice=f0c4cf74-7773-45ba-b1b4-f06ca5720e09",
+      "Exchange_RepriceA_OfferB=3b81276a-64ec-45aa-9a5d-15838b3efbca",
+      "Exchange_InvalidIds=849ce75e-1d69-44ab-9304-297ef75d651c"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-17",
+   "severity": "Low",
+   "title": "Retrieve of a voided booking returns 409 \"RESERVATION PREVIOUSLY CANCELLED -1\" with raw supplier SOAP instead of the booking in a cancelled state",
+   "rows": [
+    {
+     "case": "all retest bookings (call logs)",
+     "verdict": "FAIL",
+     "summary": "36 Retrieves after a successful Void: 36 returned 4xx (409 [{\"Name\":\"OK\",\"Value\":\"Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1\"}]), 36 with raw supplier payload",
+     "sample": [
+      {
+       "pnr": "PBUFVY",
+       "status": 409,
+       "cid": "73a465a3-cf6e-4133-ba1c-ef60cbf348e2",
+       "err": "[{\"Name\":\"OK\",\"Value\":\"Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1\"}]",
+       "raw": true
+      },
+      {
+       "pnr": "RZUANK",
+       "status": 409,
+       "cid": "550750ab-eafa-48b7-abf0-0154fced80af",
+       "err": "[{\"Name\":\"OK\",\"Value\":\"Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1\"}]",
+       "raw": true
+      },
+      {
+       "pnr": "ROFYVS",
+       "status": 409,
+       "cid": "d84648bb-3936-4e44-983d-52014ea0f0af",
+       "err": "[{\"Name\":\"OK\",\"Value\":\"Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1\"}]",
+       "raw": true
+      }
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-18",
+   "severity": "Medium",
+   "title": "Retrieve after Exchange drops booking data: infant parentPaxRefId and residentCountry become null, baggageDetails null and priceClasses empty",
+   "rows": [
+    {
+     "case": "TC/79644_TC-EXCHANGE-BIZ-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "infant still linked to its adult after Exchange",
+       "now": "FAIL",
+       "detail": "before [{\"id\":\"PAX2\",\"parent\":\"PAX1\"}] / after [{\"id\":\"PAX2\",\"parent\":null}]",
+       "old": "before [{\"id\":\"PAX2\",\"parent\":\"PAX1\"}] / after [{\"id\":\"PAX2\",\"parent\":null}]"
+      }
+     ],
+     "cids": [
+      "Search=93849757-ea4a-4614-ae29-655856a84823",
+      "FareConfirm=841ddad4-16e1-4314-b2f3-edb7841fca4d",
+      "AddPassengerDetails=02829181-fd3c-4556-ba37-e77e195a1629",
+      "Book=856e8bdb-720a-4f4e-a3b6-c6ade65ea8e0",
+      "Retrieve=f857dd3c-b987-498c-90fc-bf547a232a92",
+      "Retrieve_BeforeReissue=58638b70-8fe1-4e07-ab94-5cb25b14e591",
+      "Reshop=6669ee54-d28c-46a4-94ab-13b3b9234548",
+      "Reprice=7ec0db71-a99e-411c-b581-f0189e45cd87",
+      "Exchange=518a258a-59c5-4065-aaae-df7fa18594f0",
+      "Retrieve_AfterExchange=1686beb5-c6c2-49b8-9434-0723cfb821e0"
+     ]
+    },
+    {
+     "case": "TC/79589_TC-RETRIEVE-BIZ-07",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "baggageDetails = repriced offer baggage",
+       "now": "FAIL",
+       "detail": "retrieve [] / reprice []",
+       "old": "retrieve [] / reprice []"
+      }
+     ],
+     "cids": [
+      "Search=145c10f1-407b-4f02-83a0-166a93cb5b57",
+      "FareConfirm=451b68cf-971c-41e7-a83f-07321ece125d",
+      "AddPassengerDetails=4859fc2a-6462-40de-96f3-4dc6b825d36f",
+      "Book=85d6894a-3e75-45ce-aa9c-b2dcf7a134ae",
+      "Retrieve=0b1bac14-15b5-43b0-b1ca-34b2438d2a57",
+      "Retrieve_BeforeReissue=10c923a4-1d6b-4f42-af1e-cc0e412ba78c",
+      "Reshop=f320f6be-4204-4e13-aa83-0add0dc88e3b",
+      "Reprice=5686971c-f8c6-4a91-b038-b7d6be383c9d",
+      "Exchange=e8ac1f1e-0f48-41c8-8bf4-2dfadd7452a9",
+      "Retrieve_AfterExchange=fa31f908-d2bb-40e3-951f-64a9d08c004d"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-19",
+   "severity": "Low",
+   "title": "Reshop date with a time-zone offset searches the previous day: \"2027-01-10T00:00:00+04:00\" returns 2027-01-09 flights",
+   "rows": [
+    {
+     "case": "TC/79594_TC-RESHOP-VAL-16",
+     "caseVerdict": "PASS",
+     "verdict": "PASS",
+     "checks": [
+      {
+       "name": "offset_plus4: no server error and offers depart on 2027-01-10",
+       "now": "PASS",
+       "detail": "HTTP 200; departure days 2027-01-11",
+       "old": "HTTP 200; departure days 2027-01-09"
+      }
+     ],
+     "cids": [
+      "Search=66662cc8-863c-48fc-b248-18f1e7940855",
+      "FareConfirm=328dbeb4-1142-46b7-b453-75f273083540",
+      "AddPassengerDetails=65a6828a-58fb-4bfb-b26a-a94069f27079",
+      "Book=fbe89cb1-eddb-4fc9-9994-23dd3fd6ad0e",
+      "Retrieve=2b717a5a-6e03-48c8-98db-7d0ac59f4592",
+      "Reshop_time_2330=a68973ad-84a5-49a5-9d5a-395357d5cba8",
+      "Reshop_offset_plus4=3673175d-1adb-42d2-99ff-01b0a0a3a2a5"
+     ]
+    }
+   ],
+   "verdict": "Fixed"
+  },
+  {
+   "id": "GF-BUG-20",
+   "severity": "Medium",
+   "title": "Lenient request binding: a numeric supplier is mapped by enum index (supplier 1 -> SabreNdc), supplier is matched case-insensitively and with spaces, and count accepts a string",
+   "rows": [
+    {
+     "case": "TC/79602_TC-RESHOP-VAL-17",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "A numeric supplier value is rejected and never routes to another supplier",
+       "now": "FAIL",
+       "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SabreNdc does not exists",
+       "old": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SabreNdc does not exists"
+      }
+     ],
+     "cids": [
+      "Search=a0c6bfa4-9f24-4fb6-a7ca-4a476b75601c",
+      "FareConfirm=3a907b30-fd34-410b-9210-6ce4eeafe8d6",
+      "AddPassengerDetails=8d186a66-885f-4868-9ca4-83cede8412e0",
+      "Book=138f6e4e-89c4-4251-965e-586c9386d0f2",
+      "Retrieve=0a7c2452-39bf-45f6-86f5-70846cf101f3",
+      "Reshop_VAL-17=01a8f84e-47cb-413c-9a5c-cb8c8285725a"
+     ]
+    },
+    {
+     "case": "TC/79634_TC-ELIG-SEC-09",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "supplier \"gulfair\" rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200 | HTTP 200",
+       "old": "HTTP 200"
+      },
+      {
+       "name": "supplier \"GULFAIR\" rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200 | HTTP 200",
+       "old": "HTTP 200"
+      },
+      {
+       "name": "supplier \" GulfAir \" rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "Search=4e7cbe97-5118-4435-b439-40c21316ed7e",
+      "FareConfirm=e3c33aeb-dcdf-4283-a476-4a15f8958835",
+      "AddPassengerDetails=a5ff682a-3fb2-458a-baa7-1201a18c55c0",
+      "Book=154da889-0a5d-4471-b85f-f81ab22158e5",
+      "Retrieve=b4ad7eed-6975-461f-b6dc-9b54c60a6abe",
+      "Eligibility_supplier_gulfair=c80bb7dc-266f-4640-94a8-7514655a49c4",
+      "Eligibility_supplier_GULFAIR=90970aaa-b04d-446a-bc63-0258c28e7a20",
+      "Eligibility_supplier_GulfAir=ca6708b4-7397-4045-9f25-0f44750d1971",
+      "Eligibility_supplier_GulfAir_AJet=dcc6bdfa-dc5c-411c-a5d3-b541f64e2274",
+      "Eligibility_supplier_GulfAir_AJet=c30b31b4-2828-4fea-9200-e2862ec79cfe"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-21",
+   "severity": "Medium",
+   "title": "Void ignores voidTickets: Void of booking A with booking B's ticket number returns 200 and voids A's own ticket",
+   "rows": [
+    {
+     "case": "TC/79635_TC-REISSUE-SEC-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Void of A with B's ticket numbers rejected",
+       "now": "FAIL",
+       "detail": "HTTP 200",
+       "old": "HTTP 200"
+      }
+     ],
+     "cids": [
+      "A_Search=ceb19456-e457-4889-bef6-9d766423fd9c",
+      "A_FareConfirm=de7581e5-a8a9-4765-b9d8-5a3d62ec2a74",
+      "A_AddPassengerDetails=d20a2c36-fddc-4287-83f8-9f7c94321b12",
+      "A_Book=098c2fc3-87ec-40e7-866f-02191aefe775",
+      "A_Retrieve=d6dc9559-0e95-45f0-bf90-4458e020dc67",
+      "B_Search=1767d6bf-0e64-4000-94a1-1e94ce850cc7",
+      "B_FareConfirm=1c6131ff-d4db-4249-b677-20d99fee517f",
+      "B_AddPassengerDetails=d166e3c4-4092-4e7b-8f59-c23e747144fe",
+      "B_Book=4be51c1b-4b18-4e28-aed3-938ddcca4ea4",
+      "B_Retrieve=200766e2-b761-4497-9295-eef7c3692a61",
+      "B_Retrieve_Before=6c173107-0a58-470a-9ae0-c59565f97fa9",
+      "Void_A_with_B_tickets=95b2b495-8614-49e6-a59d-fffc13afb9e4",
+      "B_Retrieve_After=b33f9b1e-10dc-45b0-a8d4-887baa24b46a"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-22",
+   "severity": "High",
+   "title": "passengers[].paxIds is ignored: a one-passenger selection is priced and exchanged for the whole PNR (passengers who were not selected get new tickets); invalid paxIds are accepted; Eligibility has no isSplitSupported",
+   "rows": [
+    {
+     "case": "TC/79686_TC-SPLIT-POS-04",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+       "now": "FAIL",
+       "detail": "HTTP 200; 20 offers priced for ADTx2",
+       "old": "HTTP 200; 20 offers priced for ADTx2"
+      },
+      {
+       "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+       "now": "FAIL",
+       "detail": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053473\",\"PAX2\":\"722137053474\"} after {\"PAX1\":\"722137053587\",\"PAX2\":\"722137053588\"}; reissued PAX1,PAX2; Exchange pnr RYWLQO (parent RYWLQO); originalPnr absent",
+       "old": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137052646\",\"PAX2\":\"722137052647\"} after {\"PAX1\":\"722137052648\",\"PAX2\":\"722137052649\"}; reissued PAX1,PAX2; Exchange pnr OXXUUP (parent OXXUUP); originalPnr absent"
+      }
+     ],
+     "cids": [
+      "Search=e10a39f1-9012-40db-aad9-2edd4bb992ca",
+      "FareConfirm=86246f8d-fcd4-45e7-87da-e44d28345462",
+      "AddPassengerDetails=d37793f1-0c8a-4411-bd6e-ea434d102bfd",
+      "Book=bfeb7f04-d479-42d3-992a-a940373c5d1e",
+      "Retrieve=ae938b2b-119d-4d78-af40-56397a221109",
+      "Retrieve_BeforeSplit=73e4dcc9-c480-4668-ab95-7ef863b16607",
+      "Reshop_Split=d86d66ef-e1d9-40fe-b1b7-162066c3e2f5",
+      "Reprice_Split=7ea811dd-4cc4-4f2f-aab5-f12529c641bc",
+      "Exchange_Split=d115cd79-033a-4742-99e8-778abd4315e3",
+      "Retrieve_AfterSplit=bf6611ba-8239-49d0-acc5-c86dd685dcab"
+     ]
+    },
+    {
+     "case": "TC/79657_TC-SPLIT-POS-02",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+       "now": "FAIL",
+       "detail": "HTTP 200; 18 offers priced for ADTx2",
+       "old": "HTTP 200; 20 offers priced for ADTx2"
+      }
+     ],
+     "cids": [
+      "Search=a026c158-c41e-4f80-9bb1-2c2e920663a7",
+      "FareConfirm=76869362-f651-40f6-8074-fc8e553c03c9",
+      "AddPassengerDetails=388deed5-1794-4660-9e3d-8e3c3593c1db",
+      "Book=cf7e03be-f0f2-4aaa-9ade-116ea4377b2e",
+      "Retrieve=9b318930-23a7-4cce-a170-f04aca748976",
+      "Retrieve_BeforeSplit=7da28c8b-5ffd-4d41-94d6-2202acd65ded",
+      "Reshop_Split=c8e8f611-e53d-418a-acc2-82d3087af198"
+     ]
+    },
+    {
+     "case": "TC/79656_TC-SPLIT-REG-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "isChangeable = true and isSplitSupported = false",
+       "now": "FAIL",
+       "detail": "HTTP 200 {\"isChangeable\":true} (isSplitSupported absent)",
+       "old": "HTTP 200 {\"isChangeable\":true} (isSplitSupported absent)"
+      }
+     ],
+     "cids": [
+      "Search=6d858f7a-4f5c-4a48-a94d-e4ac01dd5c9e",
+      "FareConfirm=3dba319a-f2e4-42f2-9ed6-7c23debfbf66",
+      "AddPassengerDetails=0e724ab8-e870-48b0-a692-9933154ada74",
+      "Book=76d742fe-fac8-4d9b-8b93-c5b15499876a",
+      "Retrieve=e308303f-d15e-4d88-a6ea-3739bf172161",
+      "Eligibility=389eccc5-1a8b-4039-9977-e4b08d52d085"
+     ]
+    },
+    {
+     "case": "TC/79661_TC-SPLIT-VAL-01",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "count greater than the number of paxIds is rejected (4xx, no 5xx)",
+       "now": "FAIL",
+       "detail": "HTTP 200; 18 offers priced for ADTx2; sent [{\"passengerTypeCode\":\"ADT\",\"count\":2,\"paxIds\":[\"PAX1\"]}]",
+       "old": "HTTP 200; 20 offers priced for ADTx2; sent [{\"passengerTypeCode\":\"ADT\",\"count\":2,\"paxIds\":[\"PAX1\"]}]"
+      }
+     ],
+     "cids": [
+      "Search=78108953-adc5-4371-aa33-ece9b642dbdf",
+      "FareConfirm=1543f58a-2d37-4d1d-9a49-7f8a99639c27",
+      "AddPassengerDetails=14db21ea-f64f-4aee-88e1-7c871f27e756",
+      "Book=09d9f172-3bed-47ae-b4b9-5ff9ba6d9842",
+      "Retrieve=a5f74db0-802b-4e8c-afc4-8fb54240555c",
+      "Reshop_VAL-01=8af3065c-773b-48d2-ac69-60cdb55ab873"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-23",
+   "severity": "Medium",
+   "title": "Passenger age is not re-checked for the new date: an infant who is 2 (and a child who is 12) on the new travel date is still priced as INF (CHD)",
+   "rows": [
+    {
+     "case": "TC/TC-RI-SEARCH-BND-03",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "infant aged 2 on D+37: Reshop rejected, or offers price the passenger as CHD",
+       "now": "FAIL",
+       "detail": "HTTP 200; offer passenger types ADT,INF",
+       "old": "HTTP 200; offer passenger types ADT,INF"
+      }
+     ],
+     "cids": [
+      "Search=d4cc5616-1258-43d2-829c-d2d9419c732c",
+      "FareConfirm=19c52757-ba33-43ad-8819-736849038cf2",
+      "AddPassengerDetails=a2a56884-9e5d-4f44-a641-304478b092ab",
+      "Book=f48d9671-8307-400c-9ce2-1b5eeefe8d09",
+      "Retrieve=238b74f0-c0d7-45b9-ab8a-60b160e25aed",
+      "Reshop=893f165f-ce9e-46ad-bfd0-a2eeeadf422f"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-24",
+   "severity": "Low",
+   "title": "[Needs PO/supplier confirmation] Reshop of a Business booking returns only Business offers (no Economy downgrade), while an Economy booking gets Business upgrade offers",
+   "rows": [
+    {
+     "case": "TC/79510_TC-RESHOP-BIZ-03",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "Economy offers returned for the Business booking",
+       "now": "FAIL",
+       "detail": "0/10 Economy offers (cabins: BUSINESS)",
+       "old": "0/10 Economy offers (cabins: BUSINESS)"
+      }
+     ],
+     "cids": [
+      "Search=a5b4fc90-22c2-488d-ae2c-05f25b7ea34d",
+      "FareConfirm=1994d904-313e-4f3b-845f-28b046e344d2",
+      "AddPassengerDetails=6de61cff-ff9f-4d0a-947e-474362004700",
+      "Book=933b2595-c5c7-44e6-a11c-0a3266a378ed",
+      "Retrieve=7c0ae168-cdba-430a-b5ed-9d56e0c6a749",
+      "Reshop=33fff65d-d37c-4d80-aab4-413d4377927d"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  },
+  {
+   "id": "GF-BUG-25",
+   "severity": "Low",
+   "title": "No request-size limit: a 5 MB Reshop body is accepted and processed (HTTP 200 after 16.8 s)",
+   "rows": [
+    {
+     "case": "TC/79616_TC-RESHOP-SEC-09",
+     "caseVerdict": "FAIL",
+     "verdict": "FAIL",
+     "checks": [
+      {
+       "name": "5 MB body: rejected (4xx) within 60 s, no 5xx",
+       "now": "FAIL",
+       "detail": "HTTP 200 17053 ms ",
+       "old": "HTTP 200 16827 ms "
+      }
+     ],
+     "cids": [
+      "Search=7fb901b7-20c5-42a9-88c2-408aea2cc681",
+      "FareConfirm=9729636f-6543-4199-80b2-72d2380bd9d1",
+      "AddPassengerDetails=db39bd7a-8ad7-44fa-b30a-43bde1dd1e0c",
+      "Book=7952f79b-9527-4ff8-9005-43a316dfa199",
+      "Retrieve=6eccbbe3-0bee-4f06-8c9b-5ffcbc41219d",
+      "Reshop_5MB_body=d0c75611-3a6d-46eb-9126-fa32b4401290",
+      "Reshop_5000_searchCriteria=c2d37947-a750-496c-8954-9c3f4fb00c2d"
+     ]
+    }
+   ],
+   "verdict": "Not Fixed"
+  }
+ ]
+}

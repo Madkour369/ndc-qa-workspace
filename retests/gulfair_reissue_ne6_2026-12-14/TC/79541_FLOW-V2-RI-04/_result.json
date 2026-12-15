@@ -1,0 +1,224 @@
+{
+ "id": "79541_FLOW-V2-RI-04",
+ "title": "FLOW-V2-RI-04 - A destination change (BAH-DXB -> BAH-AUH) completes end to end",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "FLOW-V2-RI-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYHODX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "BAH",
+     "DXB",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:49:25.024Z",
+   "voided": false,
+   "case": "79541_FLOW-V2-RI-04",
+   "bookCid": "fc0c0f03-36d0-4fb4-a3fd-cd1b8a47f883",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYHODX&k7dUUEM2MDUxNTE2MDY0N0QxNDEyMjAyNsDZJDcxMTQ4ZDYxLTk0MjItNGM4YS1iYzk4LWI1Y2FlM2RhMDExMw==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Positive",
+   "name": "Exchange HTTP 200",
+   "verdict": "PASS",
+   "detail": "HTTP 200 null-722137052559(Booked)",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "new ticket numbers issued (different from the original)",
+   "verdict": "PASS",
+   "detail": "before 722137052557 / exchange 722137052559",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve shows the new itinerary",
+   "verdict": "PASS",
+   "detail": "HTTP 200; want BAH-AUH 2027-01-20; have BAH-AUH 2027-01-20",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve lists the tickets returned by Exchange",
+   "verdict": "PASS",
+   "detail": "retrieve 722137052559 / exchange 722137052559",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "taxes recalculated for the new destination (tax total differs or tax lines change)",
+   "verdict": "PASS",
+   "detail": "tax before 355 / after 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0b3382ff-0d65-41b5-b3a2-451dae9d9b8b",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:48:37.303Z",
+   "ms": 1589,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "c2ffa246-edc5-4e0b-b044-5c621bfac74f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:48:38.928Z",
+   "ms": 5085,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "c94baffc-2af7-421c-8c54-9e5fcb5ed209",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:48:44.017Z",
+   "ms": 160,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "fc0c0f03-36d0-4fb4-a3fd-cd1b8a47f883",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:48:44.184Z",
+   "ms": 40835,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "8bc34320-a774-44c6-8a6e-eba5e0eaf48d",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:49:25.025Z",
+   "ms": 10319,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "f67d16a1-1c15-4cea-bc3a-103da571d53c",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T11:49:35.356Z",
+   "ms": 10632,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "83720454-0952-4538-875c-6d7d0eaee4ac",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-14T11:49:45.994Z",
+   "ms": 4240,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "bbc00657-5c49-4d2b-8a7e-242f5bf1d5f6",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-14T11:49:50.236Z",
+   "ms": 9683,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "db24f754-ddf4-4132-80dd-6d2f514b76bf",
+   "file": "09_Reprice_req_res.json",
+   "at": "2026-12-14T11:49:59.933Z",
+   "ms": 8965,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "9329a352-66ed-471b-a73e-2d9310488fae",
+   "file": "10_Exchange_req_res.json",
+   "at": "2026-12-14T11:50:08.903Z",
+   "ms": 31199,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d3e0b1ec-b2ca-4c5d-a4bd-bebfca99525a",
+   "file": "11_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-14T11:50:40.108Z",
+   "ms": 8717,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1015 AED ECONOMY W ECONOMY SMART canBeHeld true: GF500 BAH-DXB 2027-01-13T01:10:00",
+  "PNR OYHODX / gdsPNR \"\" (Book, UAE); tickets GF-722137052557(Booked)",
+  "cleanup OYHODX: first Void 409 (cid 72565a15-ee0c-4071-9c0c-3be969c6cbd3), retry after 20 s 409 (cid 4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1)",
+  "cleanup OYHODX: Void 409 cid 4bfbaddc-e1e1-4f1b-95d3-bf61477b80b1 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

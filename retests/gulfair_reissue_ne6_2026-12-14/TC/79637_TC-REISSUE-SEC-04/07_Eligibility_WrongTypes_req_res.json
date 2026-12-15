@@ -1,0 +1,65 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Eligibility",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Eligibility",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": [
+    "GulfAir"
+  ],
+  "credentialsSelector": 5,
+  "executedAtUtc": "2026-12-14T12:08:21.800Z",
+  "durationMs": 125,
+  "correlationId": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+  "responseCorrelationId": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": [
+        "GulfAir"
+      ],
+      "credentialsSelector": 5,
+      "pnr": {
+        "x": 1
+      },
+      "responseId": 7,
+      "selectedOfferId": true,
+      "searchCriteria": "x",
+      "passengers": 1
+    }
+  },
+  "response": {
+    "status": 400,
+    "transactionId": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+    "errorCode": "1001",
+    "errorMessage": "Validation errors occurred. Please check your request.",
+    "context": [
+      {
+        "name": "request",
+        "value": "The request field is required."
+      },
+      {
+        "name": "$.supplier",
+        "value": "The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.Supplier. Path: $.supplier | LineNumber: 0 | BytePositionInLine: 13."
+      }
+    ],
+    "originalSupplierRequest": null,
+    "originalSupplierResponse": null
+  },
+  "responseHeaders": {
+    "content-encoding": "br",
+    "content-type": "application/json; charset=utf-8",
+    "correlationid": "17e4c92f-a18c-4b66-8ef7-e45a016bfc17",
+    "date": "Mon, 14 Dec 2026 12:08:20 GMT",
+    "server": "Kestrel",
+    "transfer-encoding": "chunked",
+    "vary": "Accept-Encoding"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

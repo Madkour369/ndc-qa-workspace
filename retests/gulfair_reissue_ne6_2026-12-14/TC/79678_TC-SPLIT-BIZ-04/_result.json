@@ -1,0 +1,206 @@
+{
+ "id": "79678_TC-SPLIT-BIZ-04",
+ "title": "TC-SPLIT-BIZ-04 - An adult and the infant who travels with them split together to a new PNR",
+ "phase": "9_pending_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-SPLIT-BIZ-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2,INFx1 | HTTP 200; selected PAX1,PAX3; tickets before {\"PAX1\":\"722137053311\",\"PAX2\":\"722137053312\",\"PAX3\":\"722137053313\"} after {\"PAX1\":\"722137053236",
+ "pnrs": [
+  {
+   "pnr": "SIFIUR",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T14:07:28.552Z",
+   "voided": false,
+   "case": "79678_TC-SPLIT-BIZ-04",
+   "bookCid": "6c5695bb-6e1d-4e08-90d3-8249fbcea246",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SIFIUR&k7dUUEM2MDUxNTE2MDkxN0QxNDEyMjAyNsDZJDU0MzQwYjJiLTkyZDctNDFjNy1iMzg2LTViNjEyODRiN2QxYQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 18 offers priced for ADTx2,INFx1",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx2,INFx1",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX1,PAX3; tickets before {\"PAX1\":\"722137053311\",\"PAX2\":\"722137053312\",\"PAX3\":\"722137053313\"} after {\"PAX1\":\"722137053236\",\"PAX2\":\"722137053237\",\"PAX3\":\"722137053318\"}; reissued PAX1,PAX2,PAX3; Exchange pnr SIFIUR (parent SIFIUR); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr SIFIUR; parent SIFIUR; originalPnr absent",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "4c707e0a-3c85-4882-8ff4-3fadafeb295a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T14:06:35.743Z",
+   "ms": 1613,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "2360b468-6cde-4e66-9a4a-8f265da3544e",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T14:06:37.371Z",
+   "ms": 5329,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "9b3a65a7-1304-4ff4-b5f4-5f16804720f6",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T14:06:42.708Z",
+   "ms": 155,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "6c5695bb-6e1d-4e08-90d3-8249fbcea246",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T14:06:42.870Z",
+   "ms": 45678,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "5f4e2de2-0eb8-4987-8e03-c57f7fa45d40",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T14:07:28.553Z",
+   "ms": 10392,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "416b0cbc-9192-4586-a1cd-927ac5fc573d",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T14:07:38.958Z",
+   "ms": 10928,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3d49cc0f-add6-47f6-bc2d-21a4b223470f",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T14:07:49.895Z",
+   "ms": 11710,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "ba66364e-4e2f-4fee-9bc7-3607a77d805b",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T14:08:01.616Z",
+   "ms": 9517,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "c23774f8-e704-47f4-82f9-7f5b94c78780",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-14T14:08:11.136Z",
+   "ms": 39649,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "edca4824-a557-406b-8d8d-8501b200cb60",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-14T14:08:50.789Z",
+   "ms": 9538,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2440 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SIFIUR / gdsPNR \"\" (Book, UAE); tickets GF-722137053311(Booked), GF-722137053312(Booked), GF-722137053313(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"},{\"id\":\"PAX3\",\"type\":\"INF\"}]; infant link [{\"id\":\"PAX3\",\"parent\":\"PAX1\"}]; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX1\"]},{\"passengerTypeCode\":\"INF\",\"count\":1,\"paxIds\":[\"PAX3\"]}]",
+  "cleanup SIFIUR: first Void 409 (cid e57c5cb5-2d33-4b6e-92ca-da2ea1b7ef93), retry after 20 s 409 (cid a62505d6-9b5d-4ed7-80dd-46b98f14861f)",
+  "cleanup SIFIUR: Void 409 cid a62505d6-9b5d-4ed7-80dd-46b98f14861f ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

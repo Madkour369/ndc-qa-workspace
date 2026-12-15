@@ -1,0 +1,70 @@
+{
+  "endpoint": "POST api/v2/FlightBooking/Void",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T13:08:18.066Z",
+  "durationMs": 10680,
+  "correlationId": "252218cd-a4a9-4d4a-bcb2-6e69190709a3",
+  "httpStatus": 200,
+  "request": {
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "KSA",
+      "pnr": "RZFYGT",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "QA",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054511",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054512",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054513",
+          "carrierCode": "GF"
+        },
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "722137054514",
+          "carrierCode": "GF"
+        }
+      ]
+    }
+  },
+  "response": {
+    "voided": true,
+    "voidedTickets": [
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "722137054511",
+        "carrierCode": "GF"
+      },
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "722137054512",
+        "carrierCode": "GF"
+      },
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "722137054513",
+        "carrierCode": "GF"
+      },
+      {
+        "ticketStatus": "Voided",
+        "ticketNumber": "722137054514",
+        "carrierCode": "GF"
+      }
+    ],
+    "passengersVoidedAncillaries": {},
+    "emdTickets": null
+  },
+  "note": "Raw staging payload. Only credentials are redacted."
+}

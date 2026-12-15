@@ -1,0 +1,586 @@
+{
+ "id": "GF-POS-01",
+ "title": "OW 1 ADT date change: full chain Search -> ... -> Exchange -> post-exchange Retrieve -> Void, plus Search price reference and void-after-reissue negatives",
+ "phase": "3_positive",
+ "category": "Positive",
+ "csv": [
+  "TC-RI-CAP-01",
+  "TC-RI-CAP-03",
+  "TC-RI-SEARCH-POS-01",
+  "TC-RI-REVIEW-POS-01",
+  "TC-RI-COMMIT-POS-01",
+  "TC-RI-RETRIEVE-INT-01",
+  "TC-RI-VOID-POS-01",
+  "TC-RI-VOID-NEG-01",
+  "TC-RI-VOID-NEG-02",
+  "TC-RI-DT-BIZ-01",
+  "TC-RI-DT-BIZ-10",
+  "TC-RI-PRICING-BIZ-04",
+  "TC-RI-PRICING-BIZ-11",
+  "TC-RI-PRICING-BIZ-12",
+  "FLOW-V2-RI-01",
+  "FLOW-V2-RI-05",
+  "FLOW-V2-RI-PW-01",
+  "TC-RI-NFR-06"
+ ],
+ "bugs": [
+  "#68540",
+  "#68542",
+  "#68830",
+  "#69242",
+  "#79402",
+  "#80983",
+  "#78792",
+  "#68628",
+  "#78794",
+  "#68545",
+  "#68627",
+  "#68863",
+  "#68757",
+  "#69241",
+  "#69240"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "exchange ECONOMY SMART DXB-BAH D+30 -> D+37; Exchange HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "RXSZSF",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-15T09:13:57.816Z",
+   "voided": false,
+   "case": "GF-POS-01",
+   "bookCid": "c56b65db-8f05-42df-9dd0-5779783a001d",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Positive",
+   "name": "ticketed booking is changeable",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": "TC-RI-DT-BIZ-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Positive",
+   "name": "Reshop returns offers",
+   "verdict": "PASS",
+   "detail": "20 offers (cid e5c02c9a-6a68-4a52-bef3-b3d8f759607c)",
+   "ref": "TC-RI-SEARCH-POS"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "amounts have at most 2 decimals",
+   "verdict": "PASS",
+   "detail": "0/20 offers with >2 decimals",
+   "ref": "#78794"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "modifyPrice baseDifference+taxDifference+penalty = totalPayable",
+   "verdict": "PASS",
+   "detail": "all 20 offers reconcile",
+   "ref": "#78792 / TC-RI-PRICING-BIZ-04"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "baseDifference+taxDifference = totalPayableWithoutPenalty",
+   "verdict": "PASS",
+   "detail": "reconciles",
+   "ref": "#68628"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "per-passenger lines add up to totalPayable",
+   "verdict": "PASS",
+   "detail": "reconciles",
+   "ref": "TC-RI-PRICING-BIZ-05"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "all amounts in the booking currency AED",
+   "verdict": "PASS",
+   "detail": "all AED",
+   "ref": "#68543 / TC-RI-PRICING-BIZ-12"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Response field",
+   "name": "offers match requested route and date",
+   "verdict": "PASS",
+   "detail": "all on DXB-BAH 2027-01-21",
+   "ref": "#68865 / TC-RI-SEARCH-POS-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Response field",
+   "name": "priceClass / baggage references resolve",
+   "verdict": "PASS",
+   "detail": "priceClassRefId unresolved 0/20, baggageDetailsRefId dangling 0/20, null 20/20; priceClasses 4, baggageDetails 0",
+   "ref": "#68545"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "exchange penalty text returned (rulesAndPenalties)",
+   "verdict": "FAIL",
+   "detail": "no rulesAndPenalties/penalty text on any of 20 offers (offer keys: isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice)",
+   "ref": "#69240 / TC-RI-PRICING-BIZ-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "one fare family carries one change penalty",
+   "verdict": "PASS",
+   "detail": "ECONOMY SMART: 0; ECONOMY FLEX: 0; FALCON GOLD SMART: 0; FALCON GOLD FLEX: 0",
+   "ref": "#78793"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Positive",
+   "name": "Reprice 200",
+   "verdict": "PASS",
+   "detail": "cid 90b27259-5a66-4a62-9104-d20af14fcd1b",
+   "ref": "TC-RI-REVIEW-POS-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Response field",
+   "name": "repriced flights equal the selected Reshop offer",
+   "verdict": "PASS",
+   "detail": "reshop 501@2027-01-21T07:45 / reprice 501@2027-01-21T07:45",
+   "ref": "TC-RI-REVIEW-VAL-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "repriced totalPayable equals Reshop totalPayable",
+   "verdict": "PASS",
+   "detail": "reshop 0 / reprice 0",
+   "ref": "TC-RI-REVIEW-BND-01"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "priceDetails reconcile (base+tax=total, taxes sum)",
+   "verdict": "PASS",
+   "detail": "reconciles",
+   "ref": "#68700"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Positive",
+   "name": "Exchange 200",
+   "verdict": "PASS",
+   "detail": "cid 522417ca-a022-401d-b2bc-f1f810a0484a; tickets GF-722137053480(Booked)",
+   "ref": "TC-RI-COMMIT-POS-01"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "new ticket numbers returned and different from the original",
+   "verdict": "PASS",
+   "detail": "before 722137053472 / exchange 722137053480",
+   "ref": "#68830"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "voidCapability present",
+   "verdict": "PASS",
+   "detail": "voidCapability \"VoidNotAllowed\"",
+   "ref": "#68540"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "creationDate and ticketingDate present",
+   "verdict": "PASS",
+   "detail": "creationDate 2026-12-15T00:00:00, ticketingDate 2026-12-15T00:00:00",
+   "ref": "#68542"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange priceDetails reconcile",
+   "verdict": "PASS",
+   "detail": "base 560 + tax 360 = 920 AED",
+   "ref": "#69242 / #79402"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "flight number format same as Reshop/Reprice",
+   "verdict": "FAIL",
+   "detail": "reprice marketingFlightNumber \"501\" / exchange \"0501\"",
+   "ref": "TC-RI-SEARCH-VAL-03"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "tickets carry carrierCode and ticketStatus",
+   "verdict": "PASS",
+   "detail": "{\"PAX1\":{\"ticketStatus\":\"Booked\",\"ticketNumber\":\"722137053480\",\"carrierCode\":\"GF\"}}",
+   "ref": "TC-RI-COMMIT-POS-01"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "Exchange selectedOffer flights equal the repriced offer",
+   "verdict": "PASS",
+   "detail": "reprice 501@2027-01-21T07:45 / exchange 501@2027-01-21T07:45",
+   "ref": "#80983"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange payable equals the repriced payable",
+   "verdict": "PASS",
+   "detail": "reprice 0 / exchange 0",
+   "ref": "#80983"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange currency equals booking currency AED",
+   "verdict": "PASS",
+   "detail": "currencies AED",
+   "ref": "#68543"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "Exchange baggage/priceClass references resolve",
+   "verdict": "PASS",
+   "detail": "0/1 dangling",
+   "ref": "#68545"
+  },
+  {
+   "endpoint": "Retrieve (post-exchange)",
+   "category": "Integration",
+   "name": "itinerary shows the new flights",
+   "verdict": "PASS",
+   "detail": "want DXB-BAH 2027-01-21; have DXB-BAH 2027-01-21",
+   "ref": "TC-RI-RETRIEVE-INT-01"
+  },
+  {
+   "endpoint": "Retrieve (post-exchange)",
+   "category": "Integration",
+   "name": "ticket count unchanged and tickets are the new ones",
+   "verdict": "PASS",
+   "detail": "before GF-722137053472(Booked) / after GF-722137053480(Booked) / exchange 722137053480",
+   "ref": "TC 79642 / TC-RI-RETRIEVE-INT-01"
+  },
+  {
+   "endpoint": "Retrieve (post-exchange)",
+   "category": "Response field",
+   "name": "voidCapability on the reissued booking",
+   "verdict": "PASS",
+   "detail": "voidCapability \"VoidNotAllowed\"",
+   "ref": "#68627"
+  },
+  {
+   "endpoint": "Retrieve (post-exchange)",
+   "category": "Response field",
+   "name": "date-time format unchanged by the reissue",
+   "verdict": "PASS",
+   "detail": "before 2027-01-14T07:45:00 / after 2027-01-21T07:45:00",
+   "ref": "#68863"
+  },
+  {
+   "endpoint": "Retrieve (post-exchange)",
+   "category": "Business Rule",
+   "name": "Retrieve priceDetails reconcile",
+   "verdict": "PASS",
+   "detail": "total 920 AED (before 920 AED)",
+   "ref": "TC-RI-PRICING-BIZ-11"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "offers[].priceDetails equals the V2 Search price of the same flight/RBD/family",
+   "verdict": "FAIL",
+   "detail": "Reshop priceDetails total 0 AED (base 0, tax 0) vs Search total 920 AED (base 560, tax 360); original booking total 920 AED; modifyPrice.totalPayable 0",
+   "ref": "#68757"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "taxDifference = new tax - original tax (not the full new tax)",
+   "verdict": "PASS",
+   "detail": "taxDifference 0; Search tax 360 - original tax 360 = 0",
+   "ref": "#69241"
+  },
+  {
+   "endpoint": "Void",
+   "category": "Negative",
+   "name": "original (exchanged) ticket cannot be voided after reissue",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available \"\"",
+   "ref": "TC-RI-VOID-NEG-01"
+  },
+  {
+   "endpoint": "CancelAfterHold",
+   "category": "Negative",
+   "name": "CancelAfterHold on a reissued (ticketed) PNR is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available",
+   "ref": "TC-RI-VOID-NEG-02"
+  },
+  {
+   "endpoint": "Void",
+   "category": "Positive",
+   "name": "reissued ticket can be voided the same day",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available \"\"; Retrieve voidCapability before the Void \"VoidNotAllowed\"",
+   "ref": "TC-RI-VOID-POS-01 / FLOW-V2-RI-05"
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Business Rule",
+   "name": "voided booking is not changeable",
+   "verdict": "BLOCKED",
+   "detail": "the reissued ticket could not be voided (Void 409), so there is no voided reissued booking to test",
+   "ref": "TC-RI-DT-BIZ-10"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "9f850245-dbba-411f-a50c-833499756cd4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:13:07.518Z",
+   "ms": 2380,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "1363743c-56a9-4b11-b4b6-80fea7e55a56",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:13:09.932Z",
+   "ms": 5868,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "49edb13c-2a16-49d9-8e78-5f7368a0b29d",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:13:15.802Z",
+   "ms": 277,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c56b65db-8f05-42df-9dd0-5779783a001d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:13:16.085Z",
+   "ms": 41710,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "46597b94-5d82-4b19-80b6-34d279706aa8",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T09:13:57.817Z",
+   "ms": 12431,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "a7fa4c78-bcbe-47ed-b518-917036a17821",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-15T09:14:10.256Z",
+   "ms": 10592,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "1d228f74-dc93-463e-b199-bdc8ad19b96d",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-15T09:14:20.852Z",
+   "ms": 3792,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "e5c02c9a-6a68-4a52-bef3-b3d8f759607c",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-15T09:14:24.647Z",
+   "ms": 12087,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "90b27259-5a66-4a62-9104-d20af14fcd1b",
+   "file": "09_Reprice_req_res.json",
+   "at": "2026-12-15T09:14:36.757Z",
+   "ms": 8241,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "522417ca-a022-401d-b2bc-f1f810a0484a",
+   "file": "10_Exchange_req_res.json",
+   "at": "2026-12-15T09:14:45.000Z",
+   "ms": 35958,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "e1c4f40b-1da3-40a4-b54e-63f3e024080d",
+   "file": "11_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-15T09:15:20.963Z",
+   "ms": 12281,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Search_SameDay_Reference",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "745d869c-de48-43f3-8419-950fe5c19053",
+   "file": "12_Search_SameDay_Reference_req_res.json",
+   "at": "2026-12-15T09:15:33.247Z",
+   "ms": 2450,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "Void_OriginalExchangedTicket",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "ep": "Void",
+   "status": 409,
+   "cid": "e7e29117-6113-4249-83af-0b2ccdaa6f7e",
+   "file": "13_Void_OriginalExchangedTicket_req_res.json",
+   "at": "2026-12-15T09:15:35.719Z",
+   "ms": 473,
+   "raw": true
+  },
+  {
+   "n": 14,
+   "step": "CancelAfterHold_OnReissuedPNR",
+   "endpoint": "POST api/v2/FlightBooking/CancelAfterHold",
+   "ep": "CancelAfterHold",
+   "status": 409,
+   "cid": "bb9f2291-700a-4eb3-8db3-12991a64a976",
+   "file": "14_CancelAfterHold_OnReissuedPNR_req_res.json",
+   "at": "2026-12-15T09:15:36.194Z",
+   "ms": 417,
+   "raw": true
+  },
+  {
+   "n": 15,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "03ea73cb-993f-4b2d-aded-7bafdfc9d4fa",
+   "file": "15_Retrieve_BeforeVoid_req_res.json",
+   "at": "2026-12-15T09:15:36.613Z",
+   "ms": 12108,
+   "raw": false
+  },
+  {
+   "n": 16,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "ep": "Void",
+   "status": 409,
+   "cid": "1825e1a9-270d-42a8-bf05-717dfe9ba79a",
+   "file": "16_Void_req_res.json",
+   "at": "2026-12-15T09:15:48.723Z",
+   "ms": 358,
+   "raw": true
+  },
+  {
+   "n": 17,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c750b0b0-4828-4007-ba1a-f5fa4322041e",
+   "file": "17_Retrieve_AfterVoid_req_res.json",
+   "at": "2026-12-15T09:15:49.082Z",
+   "ms": 7727,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RXSZSF / gdsPNR \"\" (Book, UAE); tickets GF-722137053472(Booked)",
+  "chosen Reshop offer GF501 DXB-BAH 2027-01-21T07:45:00 ECONOMY S ECONOMY SMART; priceDetails 0 AED (base 0, tax 0); modifyPrice base 0, tax 0, penalty 0, payable 0",
+  "cleanup RXSZSF: Void 409 cid 1825e1a9-270d-42a8-bf05-717dfe9ba79a ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available",
+  "cleanup RXSZSF: first Void 409 (cid aeb5a4d8-3eb6-434a-b287-8fd9c60da66e), retry after 20 s 409 (cid f9a38395-6a38-4396-8bc7-52471669e073)",
+  "cleanup RXSZSF: Void 409 cid f9a38395-6a38-4396-8bc7-52471669e073 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

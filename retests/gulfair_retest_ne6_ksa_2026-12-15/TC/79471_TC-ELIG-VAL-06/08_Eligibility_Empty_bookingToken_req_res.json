@@ -1,0 +1,42 @@
+{
+  "step": 8,
+  "endpoint": "POST api/v2/Reissue/Eligibility",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Eligibility",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T11:33:17.944Z",
+  "durationMs": 120,
+  "correlationId": "d5a3aac8-1b4e-4861-8835-0a7af9ba50ff",
+  "responseCorrelationId": "d5a3aac8-1b4e-4861-8835-0a7af9ba50ff",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "d5a3aac8-1b4e-4861-8835-0a7af9ba50ff",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "KSA",
+      "pnr": "ROKYNL",
+      "gdsPNR": "",
+      "bookingToken": ""
+    }
+  },
+  "response": {
+    "Status": 400,
+    "TransactionId": "d5a3aac8-1b4e-4861-8835-0a7af9ba50ff",
+    "ErrorCode": "NDC-INT-TEC-A0001",
+    "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+    "Context": [
+      {
+        "Name": "bookingToken",
+        "Value": "Booking Token is required for TPConnects."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

@@ -1,0 +1,205 @@
+{
+ "id": "79703_TC-SPLIT-BND-03",
+ "title": "TC-SPLIT-BND-03 - Splitting all but one passenger leaves exactly one passenger on the parent",
+ "phase": "9_pending_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-SPLIT-BND-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 18 offers priced for ADTx3 | HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053180\",\"PAX2\":\"722137053181\",\"PAX3\":\"722137053182\"} after {\"PAX1\":\"722137053080",
+ "pnrs": [
+  {
+   "pnr": "OYOCMO",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 3
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:53:03.447Z",
+   "voided": false,
+   "case": "79703_TC-SPLIT-BND-03",
+   "bookCid": "819a7894-f5d2-4c89-a385-e25ed49fd8bc",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYOCMO&k7dUUEM2MDUxNTE2MDg5NEQxNDEyMjAyNsDZJDI2YTA3YWNhLTgyY2ItNGQyZC1iZmNlLWY0YmQyOGJjNDQ5ZA==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 18 offers priced for ADTx3",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx3",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053180\",\"PAX2\":\"722137053181\",\"PAX3\":\"722137053182\"} after {\"PAX1\":\"722137053080\",\"PAX2\":\"722137053189\",\"PAX3\":\"722137053081\"}; reissued PAX1,PAX2,PAX3; Exchange pnr OYOCMO (parent OYOCMO); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr OYOCMO; parent OYOCMO; originalPnr absent",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "74e28cc0-8518-4622-8635-f349649bc58b",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:52:06.228Z",
+   "ms": 1820,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "4635fe36-b1d6-47c3-8eed-3e99a2884510",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:52:08.068Z",
+   "ms": 5248,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "5f761a6c-bf4e-41c2-9519-1aa1b00eef29",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:52:13.318Z",
+   "ms": 183,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "819a7894-f5d2-4c89-a385-e25ed49fd8bc",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:52:13.509Z",
+   "ms": 49934,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "bfbfd7f7-3c1a-43f9-b479-3c4dc0d8e43f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:53:03.448Z",
+   "ms": 13375,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "fc6c7c3b-2a11-4511-aebc-3874c2fb910b",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:53:16.827Z",
+   "ms": 12003,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "400c4505-9f95-48ce-8f3a-61070d21ce5d",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:53:28.834Z",
+   "ms": 14285,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "36e680a8-73d9-43da-a59d-be4beb48340d",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-14T13:53:43.132Z",
+   "ms": 9197,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "21a2d761-e65e-48d5-b563-c4704ee69b8a",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-14T13:53:52.331Z",
+   "ms": 40543,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "1b0aacb1-81f6-4f9a-9478-8bc94ca4886e",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-14T13:54:32.882Z",
+   "ms": 12176,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2760 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYOCMO / gdsPNR \"\" (Book, UAE); tickets GF-722137053180(Booked), GF-722137053181(Booked), GF-722137053182(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"},{\"id\":\"PAX3\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":2,\"paxIds\":[\"PAX2\",\"PAX3\"]}]",
+  "cleanup OYOCMO: first Void 409 (cid 939b658b-76a4-4fed-89f8-fb826ed2d7a0), retry after 20 s 409 (cid 8216d693-f85e-4497-8669-20e305b3cf75)",
+  "cleanup OYOCMO: Void 409 cid 8216d693-f85e-4497-8669-20e305b3cf75 ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

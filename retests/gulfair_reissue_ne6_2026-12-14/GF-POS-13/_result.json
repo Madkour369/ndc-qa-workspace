@@ -1,0 +1,183 @@
+{
+ "id": "GF-POS-13",
+ "title": "Seat bought at booking, then date-change reissue: seat handling after Exchange",
+ "phase": "3_positive",
+ "category": "Positive",
+ "csv": [
+  "FLOW-V2-RI-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "BLOCKED by design: Gulf Air (TPConnects) bookings holding a seat or paid ancillary cannot be exchanged; Eligibility isChangeable false and Reshop 409 BUSINESS_CONFLICT \"TPConnects does not exchange orders with ancillaries\".",
+ "pnrs": [
+  {
+   "pnr": "QQOBXU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T09:35:08.489Z",
+   "voided": true,
+   "case": "GF-POS-13",
+   "bookCid": "e46e5364-9015-4ac2-9803-f54c2b6a1786",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED"
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Book",
+   "category": "Positive",
+   "name": "Book with a seat",
+   "verdict": "PASS",
+   "detail": "seats {\"PAX1\":{\"GF-GF501-GF501-2027011307-2027011308-O\":{\"cellCode\":\"17A\",\"price\":{\"amount\":0,\"currency\":\"AED\"}}}}",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Positive",
+   "name": "ticketed booking is changeable",
+   "verdict": "INFO",
+   "detail": "HTTP 200 {\"isChangeable\":false} [QC regrade FAIL -> INFO: by design: the API states \"TPConnects does not exchange orders with ancillaries\" (BUSINESS_CONFLICT) and Eligibility consistently returns isChangeable false for bookings with a seat or paid bag]",
+   "ref": "TC-RI-DT-BIZ-01"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Positive",
+   "name": "Reshop returns offers",
+   "verdict": "INFO",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking holds ancillaries (paid bags, seats, ...). TPConnects does not exchange orders with ancillaries.; 0 offers [QC regrade FAIL -> INFO: by design: the API states \"TPConnects does not exchange orders with ancillaries\" (BUSINESS_CONFLICT) and Eligibility consistently returns isChangeable false for bookings with a seat or paid bag]",
+   "ref": "TC-RI-SEARCH-POS"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "898f4fc6-02de-4b8b-b236-0ae58153ae8d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T09:34:11.888Z",
+   "ms": 1294,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "8fe8fd0d-70ea-461d-8599-b8efb44dcbe2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T09:34:13.206Z",
+   "ms": 5030,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "b4b4fab1-fafc-4fe7-9637-7d29e2de1e1c",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T09:34:18.241Z",
+   "ms": 161,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "SeatMap",
+   "endpoint": "POST api/v2/SeatMap/Seat",
+   "ep": "Seat",
+   "status": 200,
+   "cid": "15280504-5325-49a7-833c-cb36cf38cb7d",
+   "file": "04_SeatMap_req_res.json",
+   "at": "2026-12-14T09:34:18.412Z",
+   "ms": 3054,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "e46e5364-9015-4ac2-9803-f54c2b6a1786",
+   "file": "05_Book_req_res.json",
+   "at": "2026-12-14T09:34:21.510Z",
+   "ms": 46974,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "3b30f640-822f-4659-be07-761292a700af",
+   "file": "06_Retrieve_req_res.json",
+   "at": "2026-12-14T09:35:08.490Z",
+   "ms": 9607,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "a489b5cc-999f-4f0d-8aaf-b31f7f55ebff",
+   "file": "07_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T09:35:18.102Z",
+   "ms": 9904,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "d48f8f5a-91be-4f35-98e7-3e19442174ff",
+   "file": "08_Eligibility_req_res.json",
+   "at": "2026-12-14T09:35:28.017Z",
+   "ms": 3732,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "ebb3c81a-2bf4-4ee5-b40d-9be93feada7c",
+   "file": "09_Reshop_req_res.json",
+   "at": "2026-12-14T09:35:31.752Z",
+   "ms": 3732,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "seat chosen: 17A (AvailableFree)",
+  "PNR QQOBXU / gdsPNR \"\" (Book, UAE); tickets GF-722137052109(Booked)",
+  "cleanup QQOBXU: Void 200 cid d1b5346d-03a0-485b-b6d8-55db560f7b63 [\"722137052109:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "QC regrade: 2 check(s) -> INFO (by design: the API states \"TPConnects does not exchange orders with ancillaries\" (BUSINESS_CONFLICT) and Eligibility consistently returns isChangeable false for bookings with a seat or paid bag)."
+ ]
+}

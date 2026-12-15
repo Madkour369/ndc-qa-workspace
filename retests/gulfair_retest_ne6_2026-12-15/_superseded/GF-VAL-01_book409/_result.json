@@ -1,0 +1,83 @@
+{
+ "id": "GF-VAL-01",
+ "title": "Reshop request validation: airports, dates, criteria, field types, JSON/Content-Type, injection",
+ "phase": "4_negative_validation_security",
+ "category": "Validation",
+ "csv": [
+  "TC-RI-SEARCH-NEG-04",
+  "TC-RI-SEARCH-NEG-05",
+  "TC-RI-SEARCH-NEG-01",
+  "TC-RI-SEARCH-NEG-07",
+  "TC-RI-SEARCH-NEG-08",
+  "TC-RI-SEARCH-NEG-09",
+  "TC-RI-SEARCH-BND-01",
+  "TC-RI-SEARCH-VAL-01",
+  "TC-RI-NFR-04",
+  "TC-RI-SEC-07"
+ ],
+ "bugs": [
+  "#68613",
+  "#68621",
+  "#79451"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "BLOCKED",
+ "summary": "Book HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 400: Error occurred while getting response from GF supplier",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "df8b2352-537c-4333-8897-9df2f2c61373",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T09:18:34.087Z",
+   "ms": 1493,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "9ec3597a-2126-4f64-9acb-8e3f4523aa93",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T09:18:35.596Z",
+   "ms": 5147,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "972da192-fe18-4b12-abe9-f5a1829eb893",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T09:18:40.745Z",
+   "ms": 189,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 409,
+   "cid": "d3c794e2-5939-4a8a-a5f4-16eb284db8cc",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T09:18:40.939Z",
+   "ms": 11187,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "Book failed: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 400: Error occurred while getting response from GF supplier"
+ ]
+}

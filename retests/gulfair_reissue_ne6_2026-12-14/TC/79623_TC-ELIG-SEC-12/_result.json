@@ -1,0 +1,198 @@
+{
+ "id": "79623_TC-ELIG-SEC-12",
+ "title": "TC-ELIG-SEC-12 - Repeated wrong gdsPNR or bookingToken are rejected consistently and do not lock the owner out",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-12"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "200,400,200,400,200 then 200",
+ "pnrs": [
+  {
+   "pnr": "OXCFHA",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:03:05.612Z",
+   "voided": true,
+   "case": "79623_TC-ELIG-SEC-12",
+   "bookCid": "ae1631bc-84f5-48cc-950c-2368e0946dc2",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXCFHA&k7dUUEM2MDUxNTE2MDcwNkQxNDEyMjAyNsDZJDc2NzA5MThkLThiYzctNGY1MC04NzgwLWI1MjBmNjUzYWIzZA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "5 wrong attempts rejected consistently",
+   "verdict": "FAIL",
+   "detail": "200,400,200,400,200",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "owner request still succeeds afterwards (no lock-out)",
+   "verdict": "PASS",
+   "detail": "HTTP 200",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "8583d440-1b27-4d9e-b214-d31021240f32",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:02:19.377Z",
+   "ms": 1339,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5a1d7b9c-68b3-409a-8d2b-8670790775e8",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:02:20.775Z",
+   "ms": 4916,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "9c2a40b3-7ee6-4da8-90b2-c40d5f39ace4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:02:25.697Z",
+   "ms": 259,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ae1631bc-84f5-48cc-950c-2368e0946dc2",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:02:25.960Z",
+   "ms": 39641,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c83f4364-0024-4169-bf33-dcff51913f5c",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:03:05.614Z",
+   "ms": 11348,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_Wrong_gdsPNR_1",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "0df5913c-b396-4312-b8ed-a6cd50e833ec",
+   "file": "06_Eligibility_Wrong_gdsPNR_1_req_res.json",
+   "at": "2026-12-14T12:03:16.967Z",
+   "ms": 4575,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_Wrong_token_2",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "becca28f-6704-4aa4-8d74-61b006e87a9a",
+   "file": "07_Eligibility_Wrong_token_2_req_res.json",
+   "at": "2026-12-14T12:03:21.545Z",
+   "ms": 140,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_Wrong_gdsPNR_3",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "37faf6ad-29e4-4317-aa7d-055a33acd60f",
+   "file": "08_Eligibility_Wrong_gdsPNR_3_req_res.json",
+   "at": "2026-12-14T12:03:21.688Z",
+   "ms": 5434,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Eligibility_Wrong_token_4",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "2f4febba-2ac5-4391-94bd-b2e735d8e618",
+   "file": "09_Eligibility_Wrong_token_4_req_res.json",
+   "at": "2026-12-14T12:03:27.128Z",
+   "ms": 137,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Eligibility_Wrong_gdsPNR_5",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "21f075f3-62e1-4395-8bb4-713ab4de8a20",
+   "file": "10_Eligibility_Wrong_gdsPNR_5_req_res.json",
+   "at": "2026-12-14T12:03:27.268Z",
+   "ms": 4353,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Eligibility_Owner_After",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "e1cc0b20-308f-4bcc-bbf3-0e2986f1cfd9",
+   "file": "11_Eligibility_Owner_After_req_res.json",
+   "at": "2026-12-14T12:03:31.623Z",
+   "ms": 3720,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXCFHA / gdsPNR \"\" (Book, UAE); tickets GF-722137052599(Booked)",
+  "cleanup OXCFHA: Void 200 cid 99d29216-1084-4b7b-94ae-5c224c8b8aa1 [\"722137052599:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

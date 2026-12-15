@@ -1,0 +1,143 @@
+{
+ "id": "79592_TC-REPRICE-BND-02",
+ "title": "TC-REPRICE-BND-02 - Reprice after a 30-minute wait following Reshop is handled",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-REPRICE-BND-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer expired at 2026-12-14T11:38:02Z. Run the reissue reshop again and select an offer from the new response.",
+ "pnrs": [
+  {
+   "pnr": "SLIBDL",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:17:44.182Z",
+   "voided": true,
+   "case": "79592_TC-REPRICE-BND-02",
+   "bookCid": "86ad684f-7711-469b-9871-6e4aaaf3fbab",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SLIBDL&k7dUUEM2MDUxNTE2MDQ4N0QxNDEyMjAyNsDZJGRlZTQzMDQ2LWVhMjgtNDBkNC04NzQ5LWMyMzExYTc3Y2JjOA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reprice",
+   "category": "Boundary",
+   "name": "Reprice 30 min after Reshop: priced (200) or rejected as expired (4xx), no server error",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer expired at 2026-12-14T11:38:02Z. Run the reissue reshop again and select an offer from the new response.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "05fee662-30bd-4c7a-9e09-b504560c2fc0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:16:55.962Z",
+   "ms": 2204,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "688172c5-d47c-43d2-a78c-d77eaa4c04a2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:16:58.181Z",
+   "ms": 5346,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7269e3e7-cc1d-4835-a278-8e7facc9dbb8",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:17:03.530Z",
+   "ms": 201,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "86ad684f-7711-469b-9871-6e4aaaf3fbab",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:17:03.735Z",
+   "ms": 40443,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "ca2521cc-fd1b-4705-a73d-575d86508167",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:17:44.187Z",
+   "ms": 8991,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "ad4ed974-847f-488e-95a6-3cfe70e67751",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:17:53.181Z",
+   "ms": 10770,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice_After30min",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 409,
+   "cid": "6766291f-a049-47c4-848d-f6bb72b227c4",
+   "file": "07_Reprice_After30min_req_res.json",
+   "at": "2026-12-14T11:48:03.967Z",
+   "ms": 695,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SLIBDL / gdsPNR \"\" (Book, UAE); tickets GF-722137052316(Booked)",
+  "waiting 30 minutes from 2026-12-14T11:18:03.958Z",
+  "cleanup SLIBDL: Void 200 cid b180cf98-a59c-4d00-961c-af45deac3b2d [\"722137052316:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

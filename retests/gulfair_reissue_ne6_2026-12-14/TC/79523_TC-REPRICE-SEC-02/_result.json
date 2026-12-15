@@ -1,0 +1,142 @@
+{
+ "id": "79523_TC-REPRICE-SEC-02",
+ "title": "TC-REPRICE-SEC-02 - Reprice with an invalid x-api-key returns 401",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REPRICE-SEC-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+ "pnrs": [
+  {
+   "pnr": "OYNKPC",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:39:56.836Z",
+   "voided": true,
+   "case": "79523_TC-REPRICE-SEC-02",
+   "bookCid": "76150b14-2119-4988-b02e-1a59b8f3d671",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYNKPC&k7dUUEM2MDUxNTE2MDYwNUQxNDEyMjAyNsDZJDJkMzAwOTdhLTc1ZDQtNGUwYy1hNWJlLTk4ODU3NTk4ZmU3OQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "random x-api-key -> 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "370883ab-ac08-43d4-8e89-c1d362908d65",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:39:08.480Z",
+   "ms": 1851,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "a0bdb336-cb42-4dc5-9a47-58be0bddc927",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:39:10.366Z",
+   "ms": 5182,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "ea14e708-f838-4ecb-a577-9f28a05bbb48",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:39:15.550Z",
+   "ms": 153,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "76150b14-2119-4988-b02e-1a59b8f3d671",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:39:15.709Z",
+   "ms": 41120,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "ac183278-ef0e-4937-9dfd-4f620fce161e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:39:56.837Z",
+   "ms": 10251,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f1e9f7f7-ff3c-43df-822e-a4ff9ef79a69",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:40:07.091Z",
+   "ms": 11042,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reprice_InvalidApiKey",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 401,
+   "cid": "2633051e-e1a7-4eae-b91c-a7c3130d7434",
+   "file": "07_Reprice_InvalidApiKey_req_res.json",
+   "at": "2026-12-14T11:40:18.150Z",
+   "ms": 122,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYNKPC / gdsPNR \"\" (Book, UAE); tickets GF-722137052407(Booked)",
+  "cleanup OYNKPC: Void 200 cid 08a57841-ab82-430c-ba61-133713900e3a [\"722137052407:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

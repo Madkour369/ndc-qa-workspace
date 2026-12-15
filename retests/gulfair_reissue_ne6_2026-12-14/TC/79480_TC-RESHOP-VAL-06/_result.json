@@ -1,0 +1,130 @@
+{
+ "id": "79480_TC-RESHOP-VAL-06",
+ "title": "TC-RESHOP-VAL-06 - A missing \"pnr\" field is rejected",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-RESHOP-VAL-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required.",
+ "pnrs": [
+  {
+   "pnr": "OXDCUC",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:30:28.931Z",
+   "voided": true,
+   "case": "79480_TC-RESHOP-VAL-06",
+   "bookCid": "9d92d731-67e9-431c-a139-0ce42d04d629",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OXDCUC&k7dUUEM2MDUxNTE2MDU1OUQxNDEyMjAyNsDZJGJkODFhYWYxLTI4NmUtNDk3Ni04Y2U0LWVkZTBlMWQ3OTAxNQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "A missing \"pnr\" field is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "74c5753f-c84b-414a-8f53-e09c909c7fd9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:29:40.296Z",
+   "ms": 1263,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "1e667ecd-e48c-41f9-9bbc-4e926196ef17",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:29:41.608Z",
+   "ms": 4994,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "a2a5fc00-9fa0-46e8-8cae-473fe30f198d",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:29:46.606Z",
+   "ms": 202,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "9d92d731-67e9-431c-a139-0ce42d04d629",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:29:46.814Z",
+   "ms": 42114,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "b667607e-fd4e-4801-b183-c4aa2bdcca78",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:30:28.932Z",
+   "ms": 10137,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_VAL-06",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "aab8f375-a335-4e8f-9b4f-3c26d9c4d4f1",
+   "file": "06_Reshop_VAL-06_req_res.json",
+   "at": "2026-12-14T11:30:39.083Z",
+   "ms": 129,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OXDCUC / gdsPNR \"\" (Book, UAE); tickets GF-722137052381(Booked)",
+  "cleanup OXDCUC: Void 200 cid 82492bfe-c72d-4cf5-857f-9cbf0210a19c [\"722137052381:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

@@ -1,0 +1,486 @@
+{
+ "id": "79619_TC-EXCHANGE-SEC-06",
+ "title": "TC-EXCHANGE-SEC-06 - Other HTTP methods on the four Reissue routes return 405 and cause no side effect",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-EXCHANGE-SEC-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "all 404/405",
+ "pnrs": [
+  {
+   "pnr": "OYFBEW",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:07:38.120Z",
+   "voided": true,
+   "case": "79619_TC-EXCHANGE-SEC-06",
+   "bookCid": "ec502af8-b29f-4597-b1d7-ea423e59bdf9",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYFBEW&k7dUUEM2MDUxNTE2MDcyN0QxNDEyMjAyNsDZJDBjNTE0OTVlLWVhNGYtNDZmMi05ZjkxLTViMjNlY2E2N2JmZA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "GET -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "PUT -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "PATCH -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "DELETE -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "GET -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "PUT -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "PATCH -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "DELETE -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "GET -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "PUT -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "PATCH -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Security",
+   "name": "DELETE -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "GET -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "PUT -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "PATCH -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Security",
+   "name": "DELETE -> 405 (or 404)",
+   "verdict": "PASS",
+   "detail": "HTTP 405 ",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Security",
+   "name": "no side effect: tickets unchanged",
+   "verdict": "PASS",
+   "detail": "before GF-722137052609(Booked) / after GF-722137052609(Booked)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "dd054e78-81eb-4fea-91ff-e32e5bc756cd",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:06:51.197Z",
+   "ms": 1468,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "6cc8ef2e-c76b-4378-8e84-fe0e0ab310ee",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:06:52.730Z",
+   "ms": 4843,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "73d84772-71b7-4cd5-b456-cbff0071c3d5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:06:57.578Z",
+   "ms": 196,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ec502af8-b29f-4597-b1d7-ea423e59bdf9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:06:57.787Z",
+   "ms": 40324,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d4e08f51-db24-4de3-9e6a-d534fa74af41",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:07:38.122Z",
+   "ms": 10378,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_Before",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c22ee14e-f0f1-4499-9f76-7b912d22a9f4",
+   "file": "06_Retrieve_Before_req_res.json",
+   "at": "2026-12-14T12:07:48.506Z",
+   "ms": 9113,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "3b42c661-aa45-4178-ae55-8a7a500e25e5",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-14T12:07:57.627Z",
+   "ms": 11495,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "ea1f8ff9-1cf0-41ed-8efa-b205cb940c18",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-14T12:08:09.151Z",
+   "ms": 8233,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "GET_Eligibility",
+   "endpoint": "GET api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 405,
+   "cid": "e5814827-9c19-4c05-98ac-1e5393ec86e0",
+   "file": "09_GET_Eligibility_req_res.json",
+   "at": "2026-12-14T12:08:17.387Z",
+   "ms": 128,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "PUT_Eligibility",
+   "endpoint": "PUT api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 405,
+   "cid": "c975a342-bb71-48f7-be1f-f77cd1c78309",
+   "file": "10_PUT_Eligibility_req_res.json",
+   "at": "2026-12-14T12:08:17.521Z",
+   "ms": 606,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "PATCH_Eligibility",
+   "endpoint": "PATCH api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 405,
+   "cid": "74b714e7-adda-4c78-bdf6-3a0b6bf9fc5d",
+   "file": "11_PATCH_Eligibility_req_res.json",
+   "at": "2026-12-14T12:08:18.139Z",
+   "ms": 205,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "DELETE_Eligibility",
+   "endpoint": "DELETE api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 405,
+   "cid": "7ba6fc5f-682b-46ca-b204-d3fd8447da6b",
+   "file": "12_DELETE_Eligibility_req_res.json",
+   "at": "2026-12-14T12:08:18.354Z",
+   "ms": 198,
+   "raw": false
+  },
+  {
+   "n": 13,
+   "step": "GET_Reshop",
+   "endpoint": "GET api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 405,
+   "cid": "d92d141b-ee80-4b2c-890f-011dc09103e9",
+   "file": "13_GET_Reshop_req_res.json",
+   "at": "2026-12-14T12:08:18.554Z",
+   "ms": 124,
+   "raw": false
+  },
+  {
+   "n": 14,
+   "step": "PUT_Reshop",
+   "endpoint": "PUT api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 405,
+   "cid": "27223a2f-7fb3-44ef-b590-862941a51616",
+   "file": "14_PUT_Reshop_req_res.json",
+   "at": "2026-12-14T12:08:18.687Z",
+   "ms": 544,
+   "raw": false
+  },
+  {
+   "n": 15,
+   "step": "PATCH_Reshop",
+   "endpoint": "PATCH api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 405,
+   "cid": "a8d9a45a-171a-49ab-9bc7-ea29fb74369e",
+   "file": "15_PATCH_Reshop_req_res.json",
+   "at": "2026-12-14T12:08:19.233Z",
+   "ms": 167,
+   "raw": false
+  },
+  {
+   "n": 16,
+   "step": "DELETE_Reshop",
+   "endpoint": "DELETE api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 405,
+   "cid": "a4e4a6d1-14fb-469d-b77e-1e057e0be5d7",
+   "file": "16_DELETE_Reshop_req_res.json",
+   "at": "2026-12-14T12:08:19.407Z",
+   "ms": 191,
+   "raw": false
+  },
+  {
+   "n": 17,
+   "step": "GET_Reprice",
+   "endpoint": "GET api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 405,
+   "cid": "1937a363-f56c-4b0f-85e7-482ce2cd131c",
+   "file": "17_GET_Reprice_req_res.json",
+   "at": "2026-12-14T12:08:19.603Z",
+   "ms": 124,
+   "raw": false
+  },
+  {
+   "n": 18,
+   "step": "PUT_Reprice",
+   "endpoint": "PUT api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 405,
+   "cid": "4484e8b9-5c94-480f-9226-25183bbaecb2",
+   "file": "18_PUT_Reprice_req_res.json",
+   "at": "2026-12-14T12:08:19.734Z",
+   "ms": 525,
+   "raw": false
+  },
+  {
+   "n": 19,
+   "step": "PATCH_Reprice",
+   "endpoint": "PATCH api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 405,
+   "cid": "1fe4db3d-ed08-40bd-b7ba-c4a06e50923b",
+   "file": "19_PATCH_Reprice_req_res.json",
+   "at": "2026-12-14T12:08:20.264Z",
+   "ms": 208,
+   "raw": false
+  },
+  {
+   "n": 20,
+   "step": "DELETE_Reprice",
+   "endpoint": "DELETE api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 405,
+   "cid": "738309fe-a8bf-4ae8-a82e-573aae1c2eac",
+   "file": "20_DELETE_Reprice_req_res.json",
+   "at": "2026-12-14T12:08:20.482Z",
+   "ms": 171,
+   "raw": false
+  },
+  {
+   "n": 21,
+   "step": "GET_Exchange",
+   "endpoint": "GET api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 405,
+   "cid": "ceac33c9-24da-4bf0-a8ab-55db1299361b",
+   "file": "21_GET_Exchange_req_res.json",
+   "at": "2026-12-14T12:08:20.664Z",
+   "ms": 122,
+   "raw": false
+  },
+  {
+   "n": 22,
+   "step": "PUT_Exchange",
+   "endpoint": "PUT api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 405,
+   "cid": "f3f7b7ab-e76d-43e9-ba9b-ca67bd1af102",
+   "file": "22_PUT_Exchange_req_res.json",
+   "at": "2026-12-14T12:08:20.792Z",
+   "ms": 528,
+   "raw": false
+  },
+  {
+   "n": 23,
+   "step": "PATCH_Exchange",
+   "endpoint": "PATCH api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 405,
+   "cid": "b85fc0fe-953c-4128-b5e1-a68bd077788f",
+   "file": "23_PATCH_Exchange_req_res.json",
+   "at": "2026-12-14T12:08:21.331Z",
+   "ms": 136,
+   "raw": false
+  },
+  {
+   "n": 24,
+   "step": "DELETE_Exchange",
+   "endpoint": "DELETE api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 405,
+   "cid": "3d932da5-ee80-42b4-a6ac-f0ad7520be53",
+   "file": "24_DELETE_Exchange_req_res.json",
+   "at": "2026-12-14T12:08:21.472Z",
+   "ms": 116,
+   "raw": false
+  },
+  {
+   "n": 25,
+   "step": "Retrieve_After",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "9727a0e5-f78b-458b-9fa3-3cd7a34f152f",
+   "file": "25_Retrieve_After_req_res.json",
+   "at": "2026-12-14T12:08:21.593Z",
+   "ms": 9477,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYFBEW / gdsPNR \"\" (Book, UAE); tickets GF-722137052609(Booked)",
+  "cleanup OYFBEW: Void 200 cid cffe7335-9ee6-4ef7-a066-b05ebf649467 [\"722137052609:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "id": "79532_TC-REISSUE-SEC-01",
+ "title": "TC-REISSUE-SEC-01 - Error responses do not expose supplier credentials or raw supplier payloads",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-REISSUE-SEC-01"
+ ],
+ "bugs": [
+  "GF-BUG-04"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "409/409/400",
+ "pnrs": [
+  {
+   "pnr": "RZLFBX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:38:32.373Z",
+   "voided": true,
+   "case": "79532_TC-REISSUE-SEC-01",
+   "bookCid": "383bf681-1d27-4219-9955-8393ae22257f",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "RZLFBX&k7dUUEM2MDUxNzE2MTE4MkQxNTEyMjAyNsDZJDQ4MGZiMjg3LTY0MTEtNGUyYi1hY2RmLTEzOGZiNmYyNDZmYg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reissue",
+   "category": "Security",
+   "name": "no raw supplier payload / credentials in error bodies",
+   "verdict": "FAIL",
+   "detail": "Reshop 409 raw=true; Reshop 409 raw=true; Eligibility 400 raw=false",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "7f7f6d90-8408-478b-aae3-042dfba1f5bf",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:37:46.730Z",
+   "ms": 1222,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "aeb70f59-3f43-45ee-a780-993526e4f869",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:37:47.974Z",
+   "ms": 5138,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "26a0c038-ff6e-4eb0-aa60-2b150c8df464",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:37:53.115Z",
+   "ms": 156,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "383bf681-1d27-4219-9955-8393ae22257f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:37:53.280Z",
+   "ms": 39082,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "1f59f1d1-f501-4d3d-b47b-334f07b7f89e",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:38:32.377Z",
+   "ms": 8670,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_D+361_SupplierError",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "232ab134-c9d8-4ffa-b762-930d823f7662",
+   "file": "06_Reshop_D+361_SupplierError_req_res.json",
+   "at": "2026-12-15T11:38:41.050Z",
+   "ms": 8306,
+   "raw": true
+  },
+  {
+   "n": 7,
+   "step": "Reshop_ZZZ_SupplierError",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "8804d55f-d75b-4942-afb0-f19eb80fd2ec",
+   "file": "07_Reshop_ZZZ_SupplierError_req_res.json",
+   "at": "2026-12-15T11:38:49.357Z",
+   "ms": 8224,
+   "raw": true
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_WrongToken",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "0d38829d-160f-46ad-946e-9232ff060a17",
+   "file": "08_Eligibility_WrongToken_req_res.json",
+   "at": "2026-12-15T11:38:57.587Z",
+   "ms": 133,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR RZLFBX / gdsPNR \"\" (Book, KSA); tickets GF-722137054054(Booked)",
+  "cleanup RZLFBX: Void 200 cid 83a9cdac-b0e5-44d2-a54b-cdf7a1ae7229 [\"722137054054:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

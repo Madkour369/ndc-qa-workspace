@@ -1,0 +1,55 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": 1,
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T12:00:17.056Z",
+  "durationMs": 130,
+  "correlationId": "44a7a3e0-a956-49b8-8eac-72d9852db0be",
+  "responseCorrelationId": "44a7a3e0-a956-49b8-8eac-72d9852db0be",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "44a7a3e0-a956-49b8-8eac-72d9852db0be",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": 1,
+      "credentialsSelector": "UAE",
+      "pnr": "OYZMYK",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "BAH",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "44a7a3e0-a956-49b8-8eac-72d9852db0be",
+    "ErrorCode": "OperationNotSupported",
+    "ErrorMessage": "This action is not currently supported by the selected supplier.",
+    "Context": [
+      {
+        "Name": "OperationNotSupported",
+        "Value": "SabreNdc does not exists"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

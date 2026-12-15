@@ -1,0 +1,226 @@
+[
+ {
+  "chain": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange",
+  "files": {
+   "before": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange/05_Retrieve_BeforeReissue_req_res.json",
+   "reshop": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange/06_Reshop_req_res.json",
+   "reprice": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange/07_Reprice_req_res.json",
+   "exchange": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange/08_Exchange_req_res.json",
+   "after": "retests/gulfair_price_audit_ksa_2026-12-15/tax_live/T01_2ADT1CHD1INF_DXB-BAH_Upgrade_Exchange/09_Retrieve_AfterExchange_req_res.json"
+  },
+  "cids": {
+   "before": "f518f5cf-7a42-4307-adae-af73f1639c87",
+   "reshop": "65dda102-a6c0-4c1f-b323-c4cd5886f93c",
+   "reprice": "c2e68498-43d0-4fa4-bdfe-ece733ca421e",
+   "exchange": "582a2994-5812-4bde-aa63-2f933130e2ee",
+   "after": "37dcb26e-607f-4f6f-a784-7581355c4b43"
+  },
+  "paxTypes": {
+   "ADT": 2,
+   "CHD": 1,
+   "INF": 1
+  },
+  "cabinFamily": {},
+  "orig": {
+   "total": 2730,
+   "base": 1576,
+   "tax": 1154,
+   "codes": {
+    "AE": 231,
+    "F6": 156,
+    "TP": 18,
+    "YQ": 731,
+    "ZR": 18
+   }
+  },
+  "neu": {
+   "reprice": {
+    "total": 11130,
+    "base": 8720,
+    "tax": 2410,
+    "codes": {}
+   },
+   "exchange": {
+    "total": 11130,
+    "base": 8920,
+    "tax": 2210,
+    "codes": {
+     "YQ": 1787,
+     "AE": 231,
+     "TP": 18,
+     "ZR": 18,
+     "F6": 156
+    }
+   },
+   "retrieveAfter": {
+    "total": 11130,
+    "base": 8920,
+    "tax": 2210,
+    "codes": {
+     "YQ": 1787,
+     "AE": 231,
+     "TP": 18,
+     "ZR": 18,
+     "F6": 156
+    }
+   }
+  },
+  "expected": {
+   "taxDiff": 1056,
+   "baseDiff": 7344,
+   "totalDiff": 8400,
+   "codeDiff": {
+    "YQ": 1056
+   }
+  },
+  "paxExpected": {
+   "ADT": {
+    "n": 2,
+    "taxDiff": 352,
+    "baseDiff": 2526,
+    "codeDiff": {
+     "YQ": 352
+    }
+   },
+   "CHD": {
+    "n": 1,
+    "taxDiff": 352,
+    "baseDiff": 2046,
+    "codeDiff": {
+     "YQ": 352
+    }
+   },
+   "INF": {
+    "n": 1,
+    "taxDiff": 0,
+    "baseDiff": 246,
+    "codeDiff": {}
+   }
+  },
+  "reported": {
+   "reshop": {
+    "totalPayable": 5860,
+    "withoutPenalty": 5522,
+    "baseDiff": 4818,
+    "taxDiff": 704,
+    "penalty": 338,
+    "codes": {},
+    "pax": [
+     {
+      "type": "ADT",
+      "qty": 2,
+      "total": 1523.5,
+      "base": 1263,
+      "tax": 176,
+      "penalty": 84.5,
+      "codes": {}
+     },
+     {
+      "type": "CHD",
+      "qty": 1,
+      "total": 2567,
+      "base": 2046,
+      "tax": 352,
+      "penalty": 169,
+      "codes": {}
+     },
+     {
+      "type": "INF",
+      "qty": 1,
+      "total": 246,
+      "base": 246,
+      "tax": 0,
+      "penalty": 0,
+      "codes": {}
+     }
+    ]
+   },
+   "reprice": {
+    "totalPayable": 8907,
+    "withoutPenalty": 8400,
+    "baseDiff": 8400,
+    "taxDiff": 0,
+    "penalty": 507,
+    "codes": {},
+    "pax": [
+     {
+      "type": "ADT",
+      "qty": 2,
+      "total": 3047,
+      "base": 2878,
+      "tax": 0,
+      "penalty": 169,
+      "codes": {}
+     },
+     {
+      "type": "CHD",
+      "qty": 1,
+      "total": 2567,
+      "base": 2398,
+      "tax": 0,
+      "penalty": 169,
+      "codes": {}
+     },
+     {
+      "type": "INF",
+      "qty": 1,
+      "total": 246,
+      "base": 246,
+      "tax": 0,
+      "penalty": 0,
+      "codes": {}
+     }
+    ]
+   },
+   "exchange": {
+    "totalPayable": 8907,
+    "withoutPenalty": 8400,
+    "baseDiff": 8400,
+    "taxDiff": 0,
+    "penalty": 507,
+    "codes": {},
+    "pax": [
+     {
+      "type": "ADT",
+      "qty": 2,
+      "total": 3047,
+      "base": 2878,
+      "tax": 0,
+      "penalty": 169,
+      "codes": {}
+     },
+     {
+      "type": "CHD",
+      "qty": 1,
+      "total": 2567,
+      "base": 2398,
+      "tax": 0,
+      "penalty": 169,
+      "codes": {}
+     },
+     {
+      "type": "INF",
+      "qty": 1,
+      "total": 246,
+      "base": 246,
+      "tax": 0,
+      "penalty": 0,
+      "codes": {}
+     }
+    ]
+   }
+  },
+  "issues": [
+   "reshop: taxDifference 704 vs expected 1056",
+   "reshop: modifyPrice.taxesAndFees [] while tax codes changed {\"YQ\":1056}",
+   "reshop: totalPayableWithoutPenalty 5522 vs new total - original total 8400",
+   "reshop: baseDifference 4818 vs expected 7344",
+   "reprice: taxDifference 0 but new tax - original tax = 1056",
+   "reprice: modifyPrice.taxesAndFees [] while tax codes changed {\"YQ\":1056}",
+   "reprice: baseDifference 8400 vs expected 7344",
+   "exchange: taxDifference 0 but new tax - original tax = 1056",
+   "exchange: modifyPrice.taxesAndFees [] while tax codes changed {\"YQ\":1056}",
+   "exchange: baseDifference 8400 vs expected 7344"
+  ]
+ }
+]

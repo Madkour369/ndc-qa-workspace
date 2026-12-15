@@ -1,0 +1,132 @@
+{
+ "id": "79507_TC-RESHOP-BIZ-02",
+ "title": "TC-RESHOP-BIZ-02 - Exchange penalty text uses the rulesAndPenalties format",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-02"
+ ],
+ "bugs": [
+  "GF-BUG-06"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "PAOVWY",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:29:59.865Z",
+   "voided": true,
+   "case": "79507_TC-RESHOP-BIZ-02",
+   "bookCid": "0659bc6f-41c6-4f81-a78b-525388a0fafa",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "PAOVWY&k7dUUEM2MDUxNzE2MTE1MkQxNTEyMjAyNsDZJGEwZTYyMjBmLWE5MmEtNDFhYS05MzZkLWQ3NmRlZjcxNTkwOA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "every offer carries the date-change penalty in rulesAndPenalties",
+   "verdict": "FAIL",
+   "detail": "0/20 offers; priceClasses 4",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "76ccaf4f-c060-4ccf-8810-245587667623",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:29:10.696Z",
+   "ms": 1289,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "27fb46c8-41c6-4a39-8d9b-565c19ac708f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:29:11.999Z",
+   "ms": 5404,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "57b8ede0-477e-4457-ba91-1cf32da4c54e",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:29:17.405Z",
+   "ms": 171,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0659bc6f-41c6-4f81-a78b-525388a0fafa",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:29:17.579Z",
+   "ms": 42284,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "019c5fc5-ab55-410a-a23b-732dc4dbf3ad",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:29:59.866Z",
+   "ms": 11761,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "552a7ad9-b015-4c90-aa59-d4fb2459baef",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T11:30:11.629Z",
+   "ms": 12652,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 966 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PAOVWY / gdsPNR \"\" (Book, KSA); tickets GF-722137053878(Booked)",
+  "cleanup PAOVWY: Void 200 cid 2a84730b-549e-45cb-a087-8c1db2daf267 [\"722137053878:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

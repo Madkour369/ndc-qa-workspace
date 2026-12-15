@@ -1,0 +1,130 @@
+{
+ "id": "79413_TC-RESHOP-POS-05",
+ "title": "TC-RESHOP-POS-05 - Reshop offers include a higher cabin for an Economy booking (upgrade)",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-RESHOP-POS-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SHUYJV",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:17:19.063Z",
+   "voided": true,
+   "case": "79413_TC-RESHOP-POS-05",
+   "bookCid": "670c56fa-d228-4026-8784-50f8704abe15",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SHUYJV&k7dUUEM2MDUxNTE2MDQ4NUQxNDEyMjAyNsDZJGVjNzFlOGI1LWRiYjMtNDQyNy1iMDEwLTdiNjY4ODgxNTY2MA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Positive",
+   "name": "at least one Business offer",
+   "verdict": "PASS",
+   "detail": "10/20 Business offers (cabins: ECONOMY,BUSINESS)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "ad924e4d-c84b-4236-b294-1169fd4eae65",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:16:32.772Z",
+   "ms": 1438,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "368da886-2caa-440b-add7-16721a40e5d1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:16:34.221Z",
+   "ms": 5158,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "71db4679-af96-4eb8-98c5-6fb5c94287f0",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:16:39.382Z",
+   "ms": 190,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "670c56fa-d228-4026-8784-50f8704abe15",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:16:39.578Z",
+   "ms": 39483,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7d7e5544-0ee7-4a8f-9d5b-e5dba279f6ca",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:17:19.064Z",
+   "ms": 8599,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "b2072846-99e5-409c-9222-1cd8514d12ea",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:17:27.666Z",
+   "ms": 11104,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SHUYJV / gdsPNR \"\" (Book, UAE); tickets GF-722137052234(Booked)",
+  "cleanup SHUYJV: Void 200 cid ca207884-719d-4ff3-846f-be7a945ca4aa [\"722137052234:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

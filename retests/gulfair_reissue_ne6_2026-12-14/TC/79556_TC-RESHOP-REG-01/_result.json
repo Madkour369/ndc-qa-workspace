@@ -1,0 +1,130 @@
+{
+ "id": "79556_TC-RESHOP-REG-01",
+ "title": "TC-RESHOP-REG-01 - Reshop response keeps the documented fields",
+ "phase": "9_individual_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-RESHOP-REG-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OYJIOG",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:48:56.040Z",
+   "voided": true,
+   "case": "79556_TC-RESHOP-REG-01",
+   "bookCid": "b27ef498-22f7-427a-b57e-29a9332b1d48",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYJIOG&k7dUUEM2MDUxNTE2MDY0MkQxNDEyMjAyNsDZJDA4N2U0ODYwLTJjMDMtNGVlNC1iNzhmLWE5NDI1MDc4YjI5Nw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Regression",
+   "name": "documented top-level and offer fields present",
+   "verdict": "PASS",
+   "detail": "missing top -, offer -; offer keys isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "4e211281-14dd-429c-a5ba-94acfd6b96c6",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:48:06.843Z",
+   "ms": 1385,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "709935e3-a07e-4c47-9781-7d31e130b18e",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:48:08.266Z",
+   "ms": 5193,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "be6ef09f-ea8b-45ea-94fa-6edb412fcf1f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:48:13.464Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "b27ef498-22f7-427a-b57e-29a9332b1d48",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:48:13.636Z",
+   "ms": 42393,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c838ebee-b3c5-44b4-83fd-efda0c0228ac",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:48:56.043Z",
+   "ms": 10585,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "0c2a0feb-0c2b-4340-b36b-f53c07f983c4",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:49:06.632Z",
+   "ms": 10634,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYJIOG / gdsPNR \"\" (Book, UAE); tickets GF-722137052555(Booked)",
+  "cleanup OYJIOG: Void 200 cid 6d797d88-07c8-436d-9e0d-0a3d5448f8fa [\"722137052555:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

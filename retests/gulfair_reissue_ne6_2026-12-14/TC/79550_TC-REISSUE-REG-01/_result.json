@@ -1,0 +1,118 @@
+{
+ "id": "79550_TC-REISSUE-REG-01",
+ "title": "TC-REISSUE-REG-01 - The V2 booking chain (Search, FareConfirm, AddPassengerDetails, Book, Retrieve) still works for Gulf Air",
+ "phase": "9_individual_tc",
+ "category": "Regression",
+ "csv": [
+  "TC-REISSUE-REG-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "SLDABL",
+ "pnrs": [
+  {
+   "pnr": "SLDABL",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:45:55.312Z",
+   "voided": true,
+   "case": "79550_TC-REISSUE-REG-01",
+   "bookCid": "1de5bd7e-ddf1-4fd5-96c7-6fa959caac37",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SLDABL&k7dUUEM2MDUxNTE2MDYzMUQxNDEyMjAyNsDZJDRjYmY5YmU5LWJjZTMtNGUyMC1iODA4LTM5ZGYyOGQ3MDc5ZQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Booking chain",
+   "category": "Regression",
+   "name": "all five calls HTTP 200, PNR and ticket issued",
+   "verdict": "PASS",
+   "detail": "Search 200, FareConfirm 200, AddPassengerDetails 200, Book 200, Retrieve 200; tickets GF-722137052432(Booked)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a08a3648-9159-4a41-bf5e-112db9d12ef8",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:45:07.820Z",
+   "ms": 1279,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "b0a661e5-c992-4525-a3b8-76ae3aa0ea42",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:45:09.136Z",
+   "ms": 5043,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "1e04c0fb-bed7-44cb-a95f-f432632bbd7d",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:45:14.190Z",
+   "ms": 237,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "1de5bd7e-ddf1-4fd5-96c7-6fa959caac37",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:45:14.435Z",
+   "ms": 40869,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "6e141a94-7202-4e0c-b548-ed7b8eba2530",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:45:55.313Z",
+   "ms": 8863,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SLDABL / gdsPNR \"\" (Book, UAE); tickets GF-722137052432(Booked)",
+  "cleanup SLDABL: Void 200 cid 14d7d759-0cac-4b93-a9fa-8c25574c5137 [\"722137052432:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

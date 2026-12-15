@@ -1,0 +1,239 @@
+{
+ "id": "79705_TC-SPLIT-SEC-01",
+ "title": "TC-SPLIT-SEC-01 - A paxId of a booking made under another credentialsSelector cannot be split",
+ "phase": "9_pending_tc",
+ "category": "Security",
+ "csv": [
+  "TC-SPLIT-SEC-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "200/409",
+ "pnrs": [
+  {
+   "pnr": "OYDACC",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:34:13.900Z",
+   "voided": true,
+   "case": "79705_TC-SPLIT-SEC-01",
+   "bookCid": "bc0d79ac-2272-4c97-b707-4bd83c85cecf",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYDACC&k7dUUEM2MDUxNTE2MDc3OUQxNDEyMjAyNsDZJGNjMGI0OWU1LWY0ZTEtNDZkZS1iMDkxLWJlNjYzZmZlN2JjNA=="
+  },
+  {
+   "pnr": "OYCUWA",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "RUH",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:35:13.687Z",
+   "voided": true,
+   "case": "79705_TC-SPLIT-SEC-01",
+   "bookCid": "137f6f8d-15aa-4cf4-8799-39531db6f267",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "OYCUWA&k7dUUEM2MDUxNzE2MDc4MkQxNDEyMjAyNsDZJGY2MWY0N2I4LTkxYzktNGY5OS1iNTA0LWRhOWQ1M2M3NTZmYw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "KSA passenger id on the UAE booking: rejected (409), no split",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers",
+   "ref": "GF-BUG-22"
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "UAE booking addressed with credentialsSelector KSA: rejected (4xx)",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a638600f-9676-4c43-93d0-18732b16b9e0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:33:21.773Z",
+   "ms": 1374,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "6dade3ec-7fb5-47f9-a4e0-b2ecd13ed8fa",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:33:23.161Z",
+   "ms": 5193,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "b7067f5d-1438-4a07-b32b-e49205b48d47",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:33:28.355Z",
+   "ms": 203,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "bc0d79ac-2272-4c97-b707-4bd83c85cecf",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:33:28.565Z",
+   "ms": 45327,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "9a1cc559-d820-44a8-891c-83ee22e2b3a6",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:34:13.903Z",
+   "ms": 10943,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "KSA_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "e8afc4d0-0c6c-472f-8811-af444dd84af0",
+   "file": "06_KSA_Search_req_res.json",
+   "at": "2026-12-14T13:34:24.849Z",
+   "ms": 1955,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "KSA_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "100163ef-b1ad-44b6-97d2-6d201fdb5adf",
+   "file": "07_KSA_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:34:26.817Z",
+   "ms": 5359,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "KSA_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "d70309c1-14cd-485d-94c6-30000946ff5e",
+   "file": "08_KSA_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:34:32.178Z",
+   "ms": 214,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "KSA_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "137f6f8d-15aa-4cf4-8799-39531db6f267",
+   "file": "09_KSA_Book_req_res.json",
+   "at": "2026-12-14T13:34:32.393Z",
+   "ms": 41291,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "KSA_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "07f6398f-c1fa-4edf-875c-a8f7bb38ca2f",
+   "file": "10_KSA_Retrieve_req_res.json",
+   "at": "2026-12-14T13:35:13.688Z",
+   "ms": 9612,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Reshop_KSA_PaxId_on_UAE",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "cc38d469-cd7c-4dcb-adef-0dbcdde02e54",
+   "file": "11_Reshop_KSA_PaxId_on_UAE_req_res.json",
+   "at": "2026-12-14T13:35:23.302Z",
+   "ms": 11317,
+   "raw": false
+  },
+  {
+   "n": 12,
+   "step": "Reshop_UAE_Booking_under_KSA",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "f7536e89-681f-43a2-95d0-d15fabbd32a1",
+   "file": "12_Reshop_UAE_Booking_under_KSA_req_res.json",
+   "at": "2026-12-14T13:35:34.628Z",
+   "ms": 2354,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYDACC / gdsPNR \"\" (Book, UAE); tickets GF-722137052683(Booked), GF-722137052684(Booked)",
+  "KSA_offer 786 SAR ECONOMY W ECONOMY SMART canBeHeld true: GF162 RUH-BAH 2027-01-14T06:50:00",
+  "KSA_PNR OYCUWA / gdsPNR \"\" (Book, KSA); tickets GF-722137052800(Booked)",
+  "UAE booking OYDACC ids PAX1,PAX2; KSA booking OYCUWA ids PAX1 (positional ids, the KSA id also exists in the UAE booking)",
+  "cleanup OYDACC: Void 200 cid e7fce32b-8dd4-4c79-8749-76afcbe01a67 [\"722137052683:Voided\",\"722137052684:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED",
+  "cleanup OYCUWA: Void 200 cid a71956f3-0d12-4c36-b18d-6ddc373d2599 [\"722137052800:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

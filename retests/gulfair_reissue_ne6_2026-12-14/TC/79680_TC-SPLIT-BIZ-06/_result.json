@@ -1,0 +1,144 @@
+{
+ "id": "79680_TC-SPLIT-BIZ-06",
+ "title": "TC-SPLIT-BIZ-06 - A child split together with one adult leaves the other adult on the parent PNR",
+ "phase": "9_pending_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-SPLIT-BIZ-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2,CHDx1",
+ "pnrs": [
+  {
+   "pnr": "SDMQZN",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:39:16.583Z",
+   "voided": true,
+   "case": "79680_TC-SPLIT-BIZ-06",
+   "bookCid": "0b256db8-0dad-4bb4-b350-0bb893fd3b1e",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SDMQZN&k7dUUEM2MDUxNTE2MDgyOUQxNDEyMjAyNsDZJDNmYTA5MDhiLTBiYTktNDZiZS05ZDFkLTAxMWE4ZTE2MWYyNA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 20 offers priced for ADTx2,CHDx1",
+   "ref": "TC-SPLIT-NEG-10"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "db6948c6-d1c4-4462-b0ac-fed95009cab9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:37:59.503Z",
+   "ms": 1902,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "397c00a8-f344-4522-8946-24de275318d7",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:38:01.444Z",
+   "ms": 5644,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "2f7c9749-0c85-4451-951e-3edda0d898a9",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:38:07.090Z",
+   "ms": 168,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0b256db8-0dad-4bb4-b350-0bb893fd3b1e",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:38:07.260Z",
+   "ms": 69320,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "bbf4a917-7547-4932-bcf4-03499b448c70",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:39:16.584Z",
+   "ms": 19339,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "d3217cee-10cd-4fb8-a518-d5966c3c399b",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-14T13:39:35.927Z",
+   "ms": 19016,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "35d4d0d2-e04b-4dd9-a8d1-5ab05c6109cd",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-14T13:39:54.951Z",
+   "ms": 17988,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2760 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SDMQZN / gdsPNR \"\" (Book, UAE); tickets GF-722137052938(Booked), GF-722137052939(Booked), GF-722137052940(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"},{\"id\":\"PAX3\",\"type\":\"CHD\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]},{\"passengerTypeCode\":\"CHD\",\"count\":1,\"paxIds\":[\"PAX3\"]}]",
+  "cleanup SDMQZN: Void 200 cid 44e9800b-b87d-44cd-a867-94e2b4dc4f75 [\"722137052938:Voided\",\"722137052939:Voided\",\"722137052940:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

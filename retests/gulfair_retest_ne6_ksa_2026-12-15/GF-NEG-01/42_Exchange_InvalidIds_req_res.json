@@ -1,0 +1,41 @@
+{
+  "step": 42,
+  "endpoint": "POST api/v2/Reissue/Exchange",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Exchange",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "KSA",
+  "executedAtUtc": "2026-12-15T11:30:33.342Z",
+  "durationMs": 123,
+  "correlationId": "c8e78016-f732-4d27-a503-c870c7cb00da",
+  "responseCorrelationId": "c8e78016-f732-4d27-a503-c870c7cb00da",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "c8e78016-f732-4d27-a503-c870c7cb00da",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "KSA",
+      "responseId": "INVALID-RESPONSE-ID",
+      "selectedOfferId": "INVALID-OFFER-ID"
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "c8e78016-f732-4d27-a503-c870c7cb00da",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "BUSINESS_CONFLICT",
+        "Value": "The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

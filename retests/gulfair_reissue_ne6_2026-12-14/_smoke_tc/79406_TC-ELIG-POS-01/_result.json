@@ -1,0 +1,130 @@
+{
+ "id": "79406_TC-ELIG-POS-01",
+ "title": "TC-ELIG-POS-01 - Ticketed booked PNR: Eligibility HTTP 200 with isChangeable = true",
+ "phase": "9_individual_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-ELIG-POS-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OZQEUO",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:10:58.888Z",
+   "voided": true,
+   "case": "79406_TC-ELIG-POS-01",
+   "bookCid": "c122dd6f-fbe1-4a4e-b5fb-a9dda74ea595",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OZQEUO&k7dUUEM2MDUxNTE2MDQ2OEQxNDEyMjAyNsDZJDY1YzE2NWYxLWNhMmMtNDIzNi04ZTZlLTYyZmYwNDQxYzc0Yg=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Positive",
+   "name": "HTTP 200 and isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "f37e5ddb-c375-488d-bdaa-10ac6ed284db",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:09:38.106Z",
+   "ms": 34849,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "a1df3a94-8450-46a4-9b8e-0f0f7d77c251",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:10:12.970Z",
+   "ms": 6037,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "df9fb132-9b97-4623-bdb2-e9144e32b672",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:10:19.010Z",
+   "ms": 409,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "c122dd6f-fbe1-4a4e-b5fb-a9dda74ea595",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:10:19.426Z",
+   "ms": 39460,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "2ef67eb5-3960-4d7c-924c-aef9c20bc3c1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:10:58.890Z",
+   "ms": 9393,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "861b0c87-edf6-4ff9-8683-7d0787f548e6",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-14T11:11:08.293Z",
+   "ms": 4017,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OZQEUO / gdsPNR \"\" (Book, UAE); tickets GF-722137052195(Booked)",
+  "cleanup OZQEUO: Void 200 cid cca6669d-e598-4590-bb3c-035a4b7f3ad1 [\"722137052195:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

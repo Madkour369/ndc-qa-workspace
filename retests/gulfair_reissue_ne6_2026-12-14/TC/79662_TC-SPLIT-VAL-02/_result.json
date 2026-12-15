@@ -1,0 +1,131 @@
+{
+ "id": "79662_TC-SPLIT-VAL-02",
+ "title": "TC-SPLIT-VAL-02 - count smaller than the number of paxIds is rejected",
+ "phase": "9_pending_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-SPLIT-VAL-02"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OZVAAU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:54:24.648Z",
+   "voided": true,
+   "case": "79662_TC-SPLIT-VAL-02",
+   "bookCid": "46d9f552-53db-4dfe-b098-725b83a06f1d",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OZVAAU&k7dUUEM2MDUxNTE2MDg5OEQxNDEyMjAyNsDZJDU2MGQyMDc1LTlmNTMtNDExMi1hOWUxLTU5MzFmOTRiOTY3Yw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "count smaller than the number of paxIds is rejected (4xx, no 5xx)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 18 offers priced for ADTx2; sent [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX1\",\"PAX2\"]}]",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "e2a9c83c-08b8-48d8-8de3-52c359cc283d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:53:32.400Z",
+   "ms": 1705,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "20c53478-9be3-4855-b685-c7d144de9228",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:53:34.127Z",
+   "ms": 5748,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "adc8ff21-fc5e-45f0-858d-36c00a99a906",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:53:39.877Z",
+   "ms": 333,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "46d9f552-53db-4dfe-b098-725b83a06f1d",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:53:40.212Z",
+   "ms": 44433,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "99739340-53c6-4cda-8714-0e12753039c1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:54:24.650Z",
+   "ms": 12200,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_VAL-02",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "fda93e75-43ae-4591-a1b3-6943058c3fe6",
+   "file": "06_Reshop_VAL-02_req_res.json",
+   "at": "2026-12-14T13:54:36.854Z",
+   "ms": 12043,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1840 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OZVAAU / gdsPNR \"\" (Book, UAE); tickets GF-722137053078(Booked), GF-722137053079(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []",
+  "cleanup OZVAAU: Void 200 cid 25b24159-8c0f-4b54-b740-e98d7550d68c [\"722137053078:Voided\",\"722137053079:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

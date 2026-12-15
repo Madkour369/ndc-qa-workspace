@@ -1,0 +1,130 @@
+{
+ "id": "79459_TC-RESHOP-BND-09",
+ "title": "TC-RESHOP-BND-09 - An impossible calendar date (2027-02-30) is rejected",
+ "phase": "9_individual_tc",
+ "category": "Boundary",
+ "csv": [
+  "TC-RESHOP-BND-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.searchCriteria[0].date: The JSON value could not be converted to System.DateTime. Path: $.searchCriteria[0].date | LineNumber: 0 | BytePositionInLine: 272.",
+ "pnrs": [
+  {
+   "pnr": "OOTLNX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:26:04.327Z",
+   "voided": true,
+   "case": "79459_TC-RESHOP-BND-09",
+   "bookCid": "43fa3c8b-a78b-4081-821f-093c60d09059",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OOTLNX&k7dUUEM2MDUxNTE2MDUzNkQxNDEyMjAyNsDZJDU1MTI2YWNiLTJiNTEtNDk1My05NDMyLTYxMTgzZDg4ZDUwNA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Boundary",
+   "name": "An impossible calendar date (2027-02-30) is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.searchCriteria[0].date: The JSON value could not be converted to System.DateTime. Path: $.searchCriteria[0].date | LineNumber: 0 | BytePositionInLine: 272.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c2dabcac-9f80-4d70-957a-5858fe820eee",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:25:15.185Z",
+   "ms": 2339,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "e397fbf0-476b-495f-bc57-57a46e071aaf",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:25:17.551Z",
+   "ms": 4943,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "17f37c07-48b9-43bf-9a11-e08c3efcad40",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:25:22.501Z",
+   "ms": 233,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "43fa3c8b-a78b-4081-821f-093c60d09059",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:25:22.738Z",
+   "ms": 41586,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "aac2aa5f-d739-4073-b9f2-bae79c7e2d17",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:26:04.328Z",
+   "ms": 10949,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_BND-09",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "a0f0507b-3ad8-4bdc-8975-1c0374180bd4",
+   "file": "06_Reshop_BND-09_req_res.json",
+   "at": "2026-12-14T11:26:15.281Z",
+   "ms": 131,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OOTLNX / gdsPNR \"\" (Book, UAE); tickets GF-722137052251(Booked)",
+  "cleanup OOTLNX: Void 200 cid 609d1b4a-bbd9-4b3e-b20e-f7ff2f3766cc [\"722137052251:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

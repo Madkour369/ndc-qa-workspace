@@ -1,0 +1,40 @@
+{
+ "id": "79474_TC-ELIG-VAL-09",
+ "title": "TC-ELIG-VAL-09 - A malformed JSON body is rejected",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-ELIG-VAL-09"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.pnr: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 56.",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Validation",
+   "name": "malformed JSON -> 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.pnr: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 56.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Eligibility_MalformedJson",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "e91fc6a2-f3dd-4840-a141-7bd1f18a039e",
+   "file": "01_Eligibility_MalformedJson_req_res.json",
+   "at": "2026-12-14T11:30:44.850Z",
+   "ms": 120,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

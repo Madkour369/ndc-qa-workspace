@@ -1,0 +1,222 @@
+{
+ "id": "FLOW-V2-RI-PW-07",
+ "title": "FLOW-V2-RI-PW-07 - Pairwise 07: origin/destination change, 1 ADT + 1 INF, round trip, whole PNR",
+ "phase": "9_individual_csv",
+ "category": "Positive",
+ "csv": [
+  "FLOW-V2-RI-PW-07"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "SJZCXN",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-20T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:14:08.022Z",
+   "voided": false,
+   "case": "FLOW-V2-RI-PW-07",
+   "bookCid": "0996cafc-1115-46e5-b973-adb168b827c3",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SJZCXN&k7dUUEM2MDUxNTE2MDc0NEQxNDEyMjAyNsDZJDZhMmVhNTljLTRiOGUtNGZhMS1iOWViLTIxNTg3YmJkZWNiYg==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Exchange",
+   "category": "Positive",
+   "name": "Exchange HTTP 200",
+   "verdict": "PASS",
+   "detail": "HTTP 200 null-722137052631(Booked), null-722137052720(Booked)",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Response field",
+   "name": "new ticket numbers issued (different from the original)",
+   "verdict": "PASS",
+   "detail": "before 722137052627,722137052628 / exchange 722137052631,722137052720",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve shows the new itinerary",
+   "verdict": "PASS",
+   "detail": "HTTP 200; want AUH-BAH 2027-01-15 / BAH-AUH 2027-01-22; have AUH-BAH 2027-01-15 / BAH-AUH 2027-01-22",
+   "ref": ""
+  },
+  {
+   "endpoint": "Retrieve",
+   "category": "Integration",
+   "name": "Retrieve lists the tickets returned by Exchange",
+   "verdict": "PASS",
+   "detail": "retrieve 722137052631,722137052720 / exchange 722137052631,722137052720",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "6bf640f2-17b5-4587-999e-a8c52077fc25",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:13:14.314Z",
+   "ms": 3880,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "c97da9a6-5f10-402a-9b52-49dbd33f96c1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:13:18.650Z",
+   "ms": 5709,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7db0cbc4-7f5d-4405-97c9-a18d34ffca51",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:13:24.366Z",
+   "ms": 202,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0996cafc-1115-46e5-b973-adb168b827c3",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:13:24.577Z",
+   "ms": 43435,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "8408f6d7-9b66-4661-93a1-20732e4c4ab8",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:14:08.024Z",
+   "ms": 9638,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeReissue",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "18ee481f-5dbb-4430-b473-424c02a925e7",
+   "file": "06_Retrieve_BeforeReissue_req_res.json",
+   "at": "2026-12-14T12:14:17.675Z",
+   "ms": 10210,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "8477036e-e41b-426b-a3eb-77bb9a189367",
+   "file": "07_Eligibility_req_res.json",
+   "at": "2026-12-14T12:14:27.895Z",
+   "ms": 4206,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "822dedf6-f715-4212-bcd5-f3560aa8f09b",
+   "file": "08_Reshop_req_res.json",
+   "at": "2026-12-14T12:14:32.102Z",
+   "ms": 15120,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "c1f1a621-2606-4726-a899-322ff0aba0cc",
+   "file": "09_Reprice_req_res.json",
+   "at": "2026-12-14T12:14:47.497Z",
+   "ms": 9255,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "75de7149-21fb-40bb-bf8f-a985e664bcc3",
+   "file": "10_Exchange_req_res.json",
+   "at": "2026-12-14T12:14:56.758Z",
+   "ms": 35990,
+   "raw": false
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "eb29c878-e0d4-4502-b52b-97316f30f6d1",
+   "file": "11_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-14T12:15:32.763Z",
+   "ms": 8606,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2410 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF504 BAH-DXB 2027-01-20T09:40:00",
+  "PNR SJZCXN / gdsPNR \"\" (Book, UAE); tickets GF-722137052627(Booked), GF-722137052628(Booked)",
+  "cleanup SJZCXN: first Void 409 (cid ea3b7939-939c-490d-95f2-5bc960baf577), retry after 20 s 409 (cid 8b5804e5-dfc7-45ad-8b30-6b4716d4ed0a)",
+  "cleanup SJZCXN: Void 409 cid 8b5804e5-dfc7-45ad-8b30-6b4716d4ed0a ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

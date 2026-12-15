@@ -1,0 +1,135 @@
+{
+ "id": "79581_TC-RESHOP-BIZ-16",
+ "title": "TC-RESHOP-BIZ-16 - Round trip reshopped for the return leg only keeps the outbound leg unchanged",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-16"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "OZUSII",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ],
+    [
+     "BAH",
+     "DXB",
+     "2027-01-20T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:52:45.889Z",
+   "voided": true,
+   "case": "79581_TC-RESHOP-BIZ-16",
+   "bookCid": "0fff8334-22fa-472b-8b1f-7817eebea0fb",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OZUSII&k7dUUEM2MDUxNTE2MDY2MkQxNDEyMjAyNsDZJDg1YTQ5YjU2LWY4YzYtNDFiNS1iNTM1LTFmOGIwOTA2NjVhNw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "every offer keeps the booked outbound flight",
+   "verdict": "PASS",
+   "detail": "0/20 offers without GF0501 2027-01-13T07:45:00; e.g. -",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "a1df2fdb-75e9-468f-9ae7-a354399ff86e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:51:56.074Z",
+   "ms": 4098,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "a3f79728-d8d8-430f-bbed-c330c59c31b9",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:52:00.394Z",
+   "ms": 5736,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "7516d449-3855-49c8-aab9-12b1430bc436",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:52:06.140Z",
+   "ms": 165,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0fff8334-22fa-472b-8b1f-7817eebea0fb",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:52:06.312Z",
+   "ms": 39563,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "6830f6f9-c633-4137-80b6-6ca570626b75",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:52:45.891Z",
+   "ms": 10446,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "2e0c8fc5-4344-4889-9b8b-75c3ab9ad743",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-14T11:52:56.343Z",
+   "ms": 12318,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00 | GF504 BAH-DXB 2027-01-20T09:40:00",
+  "PNR OZUSII / gdsPNR \"\" (Book, UAE); tickets GF-722137052571(Booked)",
+  "cleanup OZUSII: Void 200 cid b721702b-0ecf-4184-817b-9870325a2e39 [\"722137052571:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

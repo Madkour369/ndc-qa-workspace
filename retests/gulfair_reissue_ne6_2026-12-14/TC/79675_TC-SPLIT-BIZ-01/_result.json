@@ -1,0 +1,132 @@
+{
+ "id": "79675_TC-SPLIT-BIZ-01",
+ "title": "TC-SPLIT-BIZ-01 - Selecting an infant without its adult is rejected with 409",
+ "phase": "9_pending_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-SPLIT-BIZ-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "FAIL",
+ "summary": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: INF count must be less than or equal to ADT count.",
+ "pnrs": [
+  {
+   "pnr": "OYTCYT",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T13:53:11.516Z",
+   "voided": true,
+   "case": "79675_TC-SPLIT-BIZ-01",
+   "bookCid": "f88d6a71-1689-42c3-ab74-480b8d84a62b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYTCYT&k7dUUEM2MDUxNTE2MDg5NUQxNDEyMjAyNsDZJDU5N2QwOGVhLWU3OTgtNGZmNi05YmZkLWU1N2Y5NjFhNGUyYw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "Selecting an infant without its adult is rejected with 409 (HTTP 409, no 5xx)",
+   "verdict": "FAIL",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: INF count must be less than or equal to ADT count.; sent [{\"passengerTypeCode\":\"INF\",\"count\":1,\"paxIds\":[\"PAX3\"]}]",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "4a28a488-736f-4e0f-a037-1218d31c13b0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T13:52:11.478Z",
+   "ms": 1745,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "4e705c3e-1244-4b47-a0bd-e6582f5960e5",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T13:52:13.251Z",
+   "ms": 5419,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "0305f5e2-5b3f-4346-b0e6-13d3436410e5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T13:52:18.673Z",
+   "ms": 195,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "f88d6a71-1689-42c3-ab74-480b8d84a62b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T13:52:18.871Z",
+   "ms": 52641,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "42e0686f-c4fa-4ff5-8abe-efeda93cb5bd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T13:53:11.517Z",
+   "ms": 12080,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_BIZ-01",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "cd09cb4f-a98e-41d2-bec4-46c1e9d43fc8",
+   "file": "06_Reshop_BIZ-01_req_res.json",
+   "at": "2026-12-14T13:53:23.602Z",
+   "ms": 141,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 2440 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYTCYT / gdsPNR \"\" (Book, UAE); tickets GF-722137053184(Booked), GF-722137053185(Booked), GF-722137053186(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"},{\"id\":\"PAX3\",\"type\":\"INF\"}]; infant link [{\"id\":\"PAX3\",\"parent\":\"PAX1\"}]",
+  "cleanup OYTCYT: Void 200 cid 04c847f5-fc21-4502-94b6-bbd34423587e [\"722137053184:Voided\",\"722137053185:Voided\",\"722137053186:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

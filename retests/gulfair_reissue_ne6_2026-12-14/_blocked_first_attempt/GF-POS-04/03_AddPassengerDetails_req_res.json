@@ -1,0 +1,120 @@
+{
+  "step": 3,
+  "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Passenger/AddPassengerDetails",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T09:11:27.366Z",
+  "durationMs": 176,
+  "correlationId": "2c7180d3-51d5-47dc-ad84-ee738df7b9ad",
+  "responseCorrelationId": "2c7180d3-51d5-47dc-ad84-ee738df7b9ad",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "2c7180d3-51d5-47dc-ad84-ee738df7b9ad",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "responseId": "b172cd4c-d0d5-4bbb-b9a9-1afd51988fd4",
+      "selectedOfferId": "9d03c5ce-e30e-4ef9-a70d-f32543975c50&3AAUqkdGLU9GRkVSLTKiR0bZJDg5ZmIzZDFmLWVlMzktNGRjMi05NTVlLWM0OWUzYmFkMzI0NYKuR0YtT0ZGRVJJVEVNLTGRpFBBWDGuR0YtT0ZGRVJJVEVNLTKRpFBBWDKkMTAyMKNBRUTZJDg5ZmIzZDFmLWVlMzktNGRjMi05NTVlLWM0OWUzYmFkMzI0NYHZJkdGLUdGNTAxLUdGNTAxLTIwMjcwMTEzMDctMjAyNzAxMTMwOC1PnaNEWEKjQkFI1v9rRyt81v9rRzKEoTHAHqJHRqM1MDGiR0ajNTAxozMyTqpHRi1HRjUwMS0xkAEAAZKQkMCqR0YtR0Y1MDEtMZGUo0JBSKNEWEKoRFhCQkFILTGRqkdGLUdGNTAxLTGnRUNPTk9NWaFToVnA",
+      "passengersList": {
+        "Pax1": {
+          "title": "MR",
+          "name": {
+            "first": "Ahmed",
+            "middle": "",
+            "last": "Automation"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "1",
+          "nationality": "EG",
+          "residentCountry": "EG",
+          "parentPaxRefId": null,
+          "travelDocument": {
+            "name": {
+              "first": "Ahmed",
+              "middle": "",
+              "last": "Automation"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-13T00:00:00",
+            "issuanceDate": "2024-12-14T00:00:00",
+            "documentNumber": "A48736601",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EG"
+          }
+        },
+        "Pax2": {
+          "title": "MSTR",
+          "name": {
+            "first": "Taha",
+            "middle": "",
+            "last": "Automation"
+          },
+          "birthDate": "2025-01-15T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "INF",
+          "contactRefId": "1",
+          "nationality": "EG",
+          "residentCountry": "EG",
+          "parentPaxRefId": "Pax1",
+          "travelDocument": {
+            "name": {
+              "first": "Taha",
+              "middle": "",
+              "last": "Automation"
+            },
+            "nationality": "EG",
+            "expirationDate": "2031-12-13T00:00:00",
+            "issuanceDate": "2025-02-14T00:00:00",
+            "documentNumber": "A48736602",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": "EG",
+            "birthDate": "2025-01-15T00:00:00",
+            "issuanceCountryCode": "EG"
+          }
+        }
+      },
+      "contactsList": {
+        "1": {
+          "email": "automation@example.com",
+          "phone": {
+            "type": "Personal",
+            "countryDialingCode": "+20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": "Line 1",
+            "line2": "Line 2",
+            "city": "Cairo",
+            "countryCode": "EG"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "Status": 400,
+    "TransactionId": "2c7180d3-51d5-47dc-ad84-ee738df7b9ad",
+    "ErrorCode": "NDC-INT-TEC-A0001",
+    "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+    "Context": [
+      {
+        "Value": "Adult (Ahmed Automation) and Infant (Taha Automation) data is too long: 75 characters, but the maximum allowed is 57 because the adult and infant have the same last name. The count includes, for both passengers, the first name, last name, title, passenger type code (ADT/INF), date of birth (yyyyMMdd) and ID/CR document number. Please shorten the names to reduce the total by at least 18 character(s)."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

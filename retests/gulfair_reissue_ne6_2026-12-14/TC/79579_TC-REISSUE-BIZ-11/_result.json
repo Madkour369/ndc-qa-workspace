@@ -1,0 +1,159 @@
+{
+ "id": "79579_TC-REISSUE-BIZ-11",
+ "title": "TC-REISSUE-BIZ-11 - How paid baggage and seat amounts are treated in the reissue price",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-REISSUE-BIZ-11"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "by design: booking with paid seat/baggage cannot be reissued on Gulf Air (Eligibility {\"isChangeable\":false}, Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking holds ancillaries (paid bags, seats, ...). TPConnects does not exchange orders with ancillaries.)",
+ "pnrs": [
+  {
+   "pnr": "SDNKMR",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:53:23.682Z",
+   "voided": true,
+   "case": "79579_TC-REISSUE-BIZ-11",
+   "bookCid": "ecb30e06-7217-4137-9d1b-661b459ae61b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SDNKMR&k7dUUEM2MDUxNTE2MDY2NUQxNDEyMjAyNsDZJGZiMDg2NDhiLThmZDQtNDQwOS1iMjRmLTAzNTU1NjA1NTIyMw=="
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "43db6c86-531c-42af-8b17-a363dd01c2a0",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:52:16.121Z",
+   "ms": 1390,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "3df254e0-9f36-460e-836e-7d2368595a62",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:52:17.577Z",
+   "ms": 4798,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "06e451d3-2712-4281-98f8-5424e5e61340",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:52:22.381Z",
+   "ms": 157,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "GetAncillary",
+   "endpoint": "POST api/v2/Ancillary/GetAncillary",
+   "ep": "GetAncillary",
+   "status": 200,
+   "cid": "dabe64dd-8eb4-4166-8b62-b7111e889670",
+   "file": "04_GetAncillary_req_res.json",
+   "at": "2026-12-14T11:52:22.548Z",
+   "ms": 2717,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "SeatMap",
+   "endpoint": "POST api/v2/SeatMap/Seat",
+   "ep": "Seat",
+   "status": 200,
+   "cid": "0467b9aa-ece4-4ae0-a9df-545e10b6c321",
+   "file": "05_SeatMap_req_res.json",
+   "at": "2026-12-14T11:52:25.271Z",
+   "ms": 3337,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "ecb30e06-7217-4137-9d1b-661b459ae61b",
+   "file": "06_Book_req_res.json",
+   "at": "2026-12-14T11:52:28.692Z",
+   "ms": 54983,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "429b3930-9161-42db-9e2a-e303a1e87373",
+   "file": "07_Retrieve_req_res.json",
+   "at": "2026-12-14T11:53:23.683Z",
+   "ms": 9900,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 200,
+   "cid": "167e5e53-a89e-4240-a88a-6f12ef44a3d3",
+   "file": "08_Eligibility_req_res.json",
+   "at": "2026-12-14T11:53:33.591Z",
+   "ms": 4949,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 409,
+   "cid": "7778dac8-301f-4ba2-aad5-246874831b2c",
+   "file": "09_Reshop_req_res.json",
+   "at": "2026-12-14T11:53:38.541Z",
+   "ms": 4277,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "ancillaries chosen: Baggage:BG-ATP 150 AED",
+  "seat chosen: 17A (AvailableFree)",
+  "PNR SDNKMR / gdsPNR \"\" (Book, UAE); tickets GF-722137052575(Booked)",
+  "cleanup SDNKMR: Void 200 cid 6e45371a-308b-4f50-95a2-cbb917de3cd7 [\"722137052575:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

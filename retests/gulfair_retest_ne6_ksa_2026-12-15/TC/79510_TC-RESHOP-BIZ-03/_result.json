@@ -1,0 +1,130 @@
+{
+ "id": "79510_TC-RESHOP-BIZ-03",
+ "title": "TC-RESHOP-BIZ-03 - A Business booking can be reshopped to Economy (downgrade)",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-03"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "PALBJX",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:31:29.143Z",
+   "voided": true,
+   "case": "79510_TC-RESHOP-BIZ-03",
+   "bookCid": "b1d8dead-5d19-4f00-a989-51ce20d516d5",
+   "offerFamily": "FALCON GOLD SMART",
+   "cabin": "BUSINESS",
+   "cur": "SAR",
+   "token0": "PALBJX&k7dUUEM2MDUxNzE2MTE1OEQxNTEyMjAyNsDZJDRiYjljNTVkLThiMjktNDBkNC1hMDIwLTQ4M2NkZjZhMjY2MQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "Economy offers returned for the Business booking",
+   "verdict": "FAIL",
+   "detail": "0/8 Economy offers (cabins: BUSINESS)",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "f162c91a-e94c-4d76-9c03-8a4ae96b8a14",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:30:36.330Z",
+   "ms": 2130,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ceac1025-b084-49d9-9502-39855d701cf9",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:30:38.472Z",
+   "ms": 5356,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "54ce445d-1f25-4376-baed-2129c9bce903",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:30:43.829Z",
+   "ms": 195,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "b1d8dead-5d19-4f00-a989-51ce20d516d5",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:30:44.030Z",
+   "ms": 45110,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "e7d06cb2-4516-4244-af28-278e9a95cf4f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:31:29.144Z",
+   "ms": 10418,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "8cd13903-d290-4848-9b78-80e8e67e09bf",
+   "file": "06_Reshop_req_res.json",
+   "at": "2026-12-15T11:31:39.567Z",
+   "ms": 11526,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 3792 SAR BUSINESS I FALCON GOLD SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PALBJX / gdsPNR \"\" (Book, KSA); tickets GF-722137053884(Booked)",
+  "cleanup PALBJX: Void 200 cid 6822a36a-08aa-4dab-9a81-c73e4db68cc2 [\"722137053884:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

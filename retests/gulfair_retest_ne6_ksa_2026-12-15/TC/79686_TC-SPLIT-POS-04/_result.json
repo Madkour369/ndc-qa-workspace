@@ -1,0 +1,205 @@
+{
+ "id": "79686_TC-SPLIT-POS-04",
+ "title": "TC-SPLIT-POS-04 - A split Exchange returns the new PNR in pnr and the parent PNR in originalPnr",
+ "phase": "9_pending_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-SPLIT-POS-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053871\",\"PAX2\":\"722137053872\"} after {\"PAX1\":\"722137053875\",\"PAX2\":\"722137054033\"}; r",
+ "pnrs": [
+  {
+   "pnr": "PALXHU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "sel": "KSA",
+   "mode": "Book",
+   "createdAt": "2026-12-15T11:26:40.594Z",
+   "voided": false,
+   "case": "79686_TC-SPLIT-POS-04",
+   "bookCid": "0d814a5f-67b7-48ac-b7d6-8cc88412b9e9",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "SAR",
+   "token0": "PALXHU&k7dUUEM2MDUxNzE2MTE0MkQxNTEyMjAyNsDZJGEwNjU3YmM4LTljMzUtNDhmMS05NjA1LTUzZWFhYmE4ZmRlYQ==",
+   "exchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "partial paxIds selection rejected with 409 (Gulf Air has no split support)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 18 offers priced for ADTx2",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Reprice",
+   "category": "Business Rule",
+   "name": "Reprice of the partial-selection offer (informational)",
+   "verdict": "INFO",
+   "detail": "HTTP 200; priced for ADTx2",
+   "ref": ""
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Business Rule",
+   "name": "Exchange of a partial selection does not reissue the passengers that were not selected",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053871\",\"PAX2\":\"722137053872\"} after {\"PAX1\":\"722137053875\",\"PAX2\":\"722137054033\"}; reissued PAX1,PAX2; Exchange pnr PALXHU (parent PALXHU); originalPnr absent",
+   "ref": "TC-SPLIT-NEG-10"
+  },
+  {
+   "endpoint": "Exchange",
+   "category": "Integration",
+   "name": "split output (informational on a supplier without split support): new PNR in pnr, parent in originalPnr",
+   "verdict": "INFO",
+   "detail": "pnr PALXHU; parent PALXHU; originalPnr absent",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "5b36be51-5118-485e-acb9-b9765d206a23",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T11:25:34.676Z",
+   "ms": 2710,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "0fc7dc76-7788-4eb0-a78b-7c92a3d9b815",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T11:25:37.405Z",
+   "ms": 9748,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "314770de-71c3-4f55-a4d0-bd753688e2be",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T11:25:47.157Z",
+   "ms": 1200,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0d814a5f-67b7-48ac-b7d6-8cc88412b9e9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T11:25:48.364Z",
+   "ms": 52227,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "33eed281-992b-4a6f-bcda-927fc730073f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T11:26:40.598Z",
+   "ms": 12325,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "c0321a90-77d2-4649-9437-8aa36a81f26e",
+   "file": "06_Retrieve_BeforeSplit_req_res.json",
+   "at": "2026-12-15T11:26:52.927Z",
+   "ms": 12462,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "838fde99-3932-4d53-a3cf-8755fb92f5a2",
+   "file": "07_Reshop_Split_req_res.json",
+   "at": "2026-12-15T11:27:05.392Z",
+   "ms": 13232,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "ep": "Reprice",
+   "status": 200,
+   "cid": "d2e70203-b459-47b6-898d-b223901d90c2",
+   "file": "08_Reprice_Split_req_res.json",
+   "at": "2026-12-15T11:27:18.633Z",
+   "ms": 8839,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange_Split",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "ep": "Exchange",
+   "status": 200,
+   "cid": "6f6dfe55-1a29-417e-abff-4fc2b72c011c",
+   "file": "09_Exchange_Split_req_res.json",
+   "at": "2026-12-15T11:27:27.477Z",
+   "ms": 40433,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterSplit",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "300903de-b36d-498d-8b03-114a98752aa1",
+   "file": "10_Retrieve_AfterSplit_req_res.json",
+   "at": "2026-12-15T11:28:07.913Z",
+   "ms": 11358,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1932 SAR ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-14T07:45:00",
+  "PNR PALXHU / gdsPNR \"\" (Book, KSA); tickets GF-722137053871(Booked), GF-722137053872(Booked)",
+  "booking passengers [{\"id\":\"PAX1\",\"type\":\"ADT\"},{\"id\":\"PAX2\",\"type\":\"ADT\"}]; infant link []; selection [{\"passengerTypeCode\":\"ADT\",\"count\":1,\"paxIds\":[\"PAX2\"]}]",
+  "cleanup PALXHU: first Void 409 (cid f5fc4f9e-b8f7-4b5f-af40-8dd033b54adf), retry after 20 s 409 (cid 96a58532-691b-4243-8e2c-6e45f43269dc)",
+  "cleanup PALXHU: Void 409 cid 96a58532-691b-4243-8e2c-6e45f43269dc ; Retrieve after: HTTP 200; STILL ACTIVE NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available"
+ ]
+}

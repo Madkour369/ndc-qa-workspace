@@ -1,0 +1,60 @@
+{
+ "id": "79654_TC-CAPCHECK-SPLIT-POS-01",
+ "title": "TC-CAPCHECK-SPLIT-POS-01 - Supplier under test returns offers on the run host before any split case",
+ "phase": "9_pending_tc",
+ "category": "Positive",
+ "csv": [
+  "TC-CAPCHECK-SPLIT-POS-01"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "D+30 25, D+37 25",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Search",
+   "category": "Positive",
+   "name": "DXB-BAH D+30: HTTP 200 with offers",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 25 offers",
+   "ref": ""
+  },
+  {
+   "endpoint": "Search",
+   "category": "Positive",
+   "name": "DXB-BAH D+37: HTTP 200 with offers",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 25 offers",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search_DXB-BAH_D30",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "00c79bfa-d793-41b5-9e29-1282b0fdd777",
+   "file": "01_Search_DXB-BAH_D30_req_res.json",
+   "at": "2026-12-14T13:31:08.430Z",
+   "ms": 1773,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "Search_DXB-BAH_D37",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "0dd13106-416e-40f0-9052-40a2be11c6cd",
+   "file": "02_Search_DXB-BAH_D37_req_res.json",
+   "at": "2026-12-14T13:31:10.219Z",
+   "ms": 1222,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

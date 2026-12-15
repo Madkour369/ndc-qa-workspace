@@ -1,0 +1,572 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "UAE",
+  "executedAtUtc": "2026-12-14T11:22:16.113Z",
+  "durationMs": 21558,
+  "correlationId": "13251c2a-c418-4895-b087-4feeeda74b47",
+  "responseCorrelationId": "13251c2a-c418-4895-b087-4feeeda74b47",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "13251c2a-c418-4895-b087-4feeeda74b47",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "UAE",
+      "pnr": "OPZFEA",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "DXB",
+          "destination": "SYD",
+          "date": "2027-01-20T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "responseId": "e277a97e-1bec-4099-adb9-0fd7d85e7548",
+    "supplier": "GulfAir",
+    "journeys": {
+      "GF-GF505-GF134-AI302-1": {
+        "origin": "DXB",
+        "destination": "SYD",
+        "numberOfStops": 2,
+        "segmentRefIds": [
+          "GF-GF505-GF505-2027012012-2027012013-O",
+          "GF-GF134-GF134-2027012014-2027012020-I",
+          "GF-AI302-AI302-2027012101-2027012119-I"
+        ]
+      }
+    },
+    "flightSegments": {
+      "GF-GF505-GF505-2027012012-2027012013-O": {
+        "origin": "DXB",
+        "destination": "BAH",
+        "departureDateTime": "2027-01-20T12:50:00",
+        "arrivalDateTime": "2027-01-20T13:20:00",
+        "departureTerminal": null,
+        "arrivalTerminal": null,
+        "flightTime": 90,
+        "operatingCarrierCode": "GF",
+        "operatingFlightNumber": "505",
+        "marketingCarrierCode": "GF",
+        "marketingFlightNumber": "505",
+        "equipment": "32N"
+      },
+      "GF-GF134-GF134-2027012014-2027012020-I": {
+        "origin": "BAH",
+        "destination": "DEL",
+        "departureDateTime": "2027-01-20T14:25:00",
+        "arrivalDateTime": "2027-01-20T20:45:00",
+        "departureTerminal": null,
+        "arrivalTerminal": null,
+        "flightTime": 230,
+        "operatingCarrierCode": "GF",
+        "operatingFlightNumber": "134",
+        "marketingCarrierCode": "GF",
+        "marketingFlightNumber": "134",
+        "equipment": "32Q"
+      },
+      "GF-AI302-AI302-2027012101-2027012119-I": {
+        "origin": "DEL",
+        "destination": "SYD",
+        "departureDateTime": "2027-01-21T01:00:00",
+        "arrivalDateTime": "2027-01-21T19:15:00",
+        "departureTerminal": null,
+        "arrivalTerminal": null,
+        "flightTime": 765,
+        "operatingCarrierCode": "AI",
+        "operatingFlightNumber": "302",
+        "marketingCarrierCode": "AI",
+        "marketingFlightNumber": "302",
+        "equipment": "77W"
+      }
+    },
+    "priceClasses": {
+      "ECONOMY SMART": {
+        "priceClassName": "ECONOMY SMART",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      },
+      "FALCON GOLD FLEX": {
+        "priceClassName": "FALCON GOLD FLEX",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      },
+      "ECONOMY FLEX": {
+        "priceClassName": "ECONOMY FLEX",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      },
+      "FALCON GOLD SMART": {
+        "priceClassName": "FALCON GOLD SMART",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      }
+    },
+    "baggageDetails": {},
+    "offers": [
+      {
+        "isRepriceRequired": true,
+        "offerId": "GF-OFFER-1&yAWYY9IAAA2q8BHcABKnR3VsZkFpcqNVQUWmT1BaRkVBt1RQQzYwNTE1MQYA9B0yRDE0MTIyMDI2sEdGMTYwMDI2RDI2MTIxNFOiR0aqR0YtT0ZGRVItMZGSrg0A8TBJVEVNLTGRpFBBWDGRrE9yZGVySXRlbUEwMaQ2Mzc1o0FFRNb/ax/WLNoMwHsiU2VsZWN0ZWRPZmZlciI6eyIJAFRJZCI6IlEAQi0xIiwXALBKb3VybmV5cyI6Wx4A8DFHRjUwNS1HRjEzNC1BSTMwMi0xIl0sIlBhc3NlbmdlckZhcmVCcmVha2Rvd24iOlt7IlBheFRvdGFsQW1vdW50bwAECgAAmwDwBS4wLCJDdXJyZW5jeSI6IkFFRCJ9TwACNAB0QnVuZGxlczEAQW51bGwdAATCAAMgAAYaAAOGAIBUeXBlQ29kZVIAMURUIjQAAYUANFRheE0ABogAHzCFAAZOQmFzZTAAD7gAB6BUYXhlc0FuZEZllQDwAltdLCJTZWdtZW50RGV0YWlsRQEAfwEBEwA0UmVmcwEEVQHmNTA1LTIwMjcwMTIwMTILADAzLU/EAJRyaWNlQ2xhc3M7AMBFQ09OT01ZIFNNQVLmAHNCYWdnYWdlbQADJgACNQFTQ2FiaW4TAQM3AN8iLCJSQkQiOiJXIn0slwADAOYBAgYABZcABgsATzIwLUmXAGECdwICBgADlwA0MTAxLgE/MTE5lwBOcl0sIkRpc2PQAgJgAQUBAwN2ARAiiwMBKgABtwEDkwEAdgIBiAIPVQIaAD4DD7kCGQFiAA+7Ai8M4wABVwALegMEyAACBQEPIgABAhwAkX0sIk1vZGlmeQ4BBQcB8AZQYXlhYmxlV2l0aG91dFBlbmFsdHkeAARYAA8jBAdQVGF4RGm4BEhlbmNlMwAPzgMEABABDzEAAw9kAAcCXwQINgAC6AAPqQAAD3YABAG8AQPmAAilAA90AAcOQwQFWwIPXAUBD/EEBwMaALBRdWFudGl0eSI6MUsAAlgFBF8BD2kBEQ8HBSAPOAEGD4YFIQ4VAg9sAQULfQXhfV19fSwiUmVzcG9uc2VsBZAiLCJTdXBwbGn4BkYzMCwi3gYfe94GBQAgB/AJcmlnaW4iOiJEWEIiLCJEZXN0aW5hdGlvFAD1B1NZRCIsIk51bWJlck9mU3RvcHMiOjL6BQEQBAD5BQhgAA/pBQsBEgYPewURDw0FFAEIAWNGbGlnaHR8BgzwAA+QAAkPAAENMUJBSBQB4HBhcnR1cmVEYXRlVGltewcAnQURLZoF/wRUMTI6NTA6MDAiLCJBcnJpdmFsKAAEMzM6MigABVIAhFRlcm1pbmFsfgMDQQAMFwAC4QACewDzBTkwLCJPcGVyYXRpbmdDYXJyaWVy/QYgR0baCAQcAAI1AAK9Ae8iOiI1MDUiLCJNYXJrZToABAUcAA86AAJQRXF1aXDwB2AiOiIzMk7LCA/NARQIZgEEUgEIZgI/REVMZgEQTzQ6MjVmARBDMjA6NCgAD2YBKRAyQgMPZwEhPzEzNGcBJAI6AApnARNRZwECjwoCBgAAewIPGAgBCGcBBFMBCGcBAs0DBRUBD6UCAWMxVDAxOjClAgOMAg8oAANPMTk6MWcBMD83NjVnAQYQQYIJBYMBC5QCPzMwMmcBBwE6AA/OAgUCOgAIZwFQNzdXIn2aCwDOCAGFCgDbBxR7TAoDgwonOnshACFOYQYECiIAICwixgZyRGVzY3JpcEIFUDAsIlJ15gsibmRZBxBpWwARW7YECtIKgSI6e319wsKB6AzxHqNBRFTZJDNkYzRjNDhmLWRlOTMtNDRmMC1hYzAzLWMyOGQ1MzhlYzk4ZIHZJoYDMzUwMQYAAh8CQzEzMDc3CvACMTMwOC1PqkdGLUdGNTAxLTE=",
+        "offerJourneys": [
+          "GF-GF505-GF134-AI302-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 6375,
+              "currency": "AED"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 6375,
+              "currency": "AED"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF505-GF505-2027012012-2027012013-O",
+                "priceClassRefId": "ECONOMY SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              },
+              {
+                "segmentRefId": "GF-GF134-GF134-2027012014-2027012020-I",
+                "priceClassRefId": "ECONOMY SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              },
+              {
+                "segmentRefId": "GF-AI302-AI302-2027012101-2027012119-I",
+                "priceClassRefId": "ECONOMY SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 6375,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 6375,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 6375,
+            "currency": "AED"
+          },
+          "taxDifference": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "baseDifference": {
+            "amount": 6375,
+            "currency": "AED"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPayable": {
+            "amount": 6375,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 6375,
+                "currency": "AED"
+              },
+              "paxBaseAmount": {
+                "amount": 6375,
+                "currency": "AED"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "GF-OFFER-2&yAWbY9IAAA2l8BHcABKnR3VsZkFpcqNVQUWmT1BaRkVBt1RQQzYwNTE1MQYA9B0yRDE0MTIyMDI2sEdGMTYwMDI2RDI2MTIxNFOiR0aqR0YtT0ZGRVItMpGSrg0A8TBJVEVNLTGRpFBBWDGRrE9yZGVySXRlbUEwMaQ2NjA1o0FFRNb/ax/WLNoMu3siU2VsZWN0ZWRPZmZlciI6eyIJAFRJZCI6IlEAQi0yIiwXALBKb3VybmV5cyI6Wx4A8DFHRjUwNS1HRjEzNC1BSTMwMi0xIl0sIlBhc3NlbmdlckZhcmVCcmVha2Rvd24iOlt7IlBheFRvdGFsQW1vdW50bwAECgAAmwDwBS4wLCJDdXJyZW5jeSI6IkFFRCJ9TwACNAB0QnVuZGxlczEAQW51bGwdAATCAAMgAAYaAAOGAIBUeXBlQ29kZVIAMURUIjQAAYUANFRheE0ABogAHzCFAAZOQmFzZTAAD7gAB6BUYXhlc0FuZEZllQDwAltdLCJTZWdtZW50RGV0YWlsRQEAfwEBEwA0UmVmcwEEVQHmNTA1LTIwMjcwMTIwMTILADAzLU/EAJRyaWNlQ2xhc3M7APMHRUNPTk9NWSBGTEVYIiwiQmFnZ2FnZWwAAyUAAjQBU0NhYmluEgEDNgDfIiwiUkJEIjoiVyJ9LJYAAwDlAQIGAAWWAAYLAE8yMC1JlgBgAnUCAgYAA5YANDEwMSwBPzExOZYATXJdLCJEaXNjzQICXgEF/gIDdAEQIogDASoAAbQBA5EBAHMCAYUCD1ICGgA7Aw+2AhkBYgAPuAIvDOMAAVcAC3cDBMgAAgUBDyIAAQIcAJF9LCJNb2RpZnkOAQUHAfAGUGF5YWJsZVdpdGhvdXRQZW5hbHR5HgAEWAAPaAMKIERptQQiZW5RAAQzAA/LAwQAEAEPMQADD2QABwJcBAg2AALoAA+pAAAPdgAEAbwBA+YAD9gAFgtABAVbAg9ZBQEP7gQHAxoAsFF1YW50aXR5IjoxSwACVQUELAEGNgEPBQEHDwQFIA84AQYPgwUhDhUCD2wBBQs6AeF9XX19LCJSZXNwb25zZWkFkCIsIlN1cHBsafUGRjMwLCLbBh972wYFAB0H8AlyaWdpbiI6IkRYQiIsIkRlc3RpbmF0aW8UAPUHU1lEIiwiTnVtYmVyT2ZTdG9wcyI6MvcFARAEAPYFCGAAD+YFCwEPBg95BREPDAUUAQgBY0ZsaWdodHkGDPAAD5AACQ8AAQ0xQkFIFAHgcGFydHVyZURhdGVUaW14BwCcBREtmQX/BFQxMjo1MDowMCIsIkFycml2YWwoAAQzMzoyKAAFUgCEVGVybWluYWx+AwNBAAwXAALhAAJ7APMFOTAsIk9wZXJhdGluZ0NhcnJpZXL7BiBHRtcIBBwAAjUAAr0B7yI6IjUwNSIsIk1hcmtlOgAEBRwADzoAAlBFcXVpcO0HYCI6IjMyTsgID80BFAhmAQRSAQhmAj9ERUxmARBPNDoyNWYBEEMyMDo0KAAPZgEpEDJCAw9nASE/MTM0ZwEkAjoACmcBE1FnAQKMCgIGAAB7Ag8XCAEIZwEEUwEIZwECzQMFFQEPpQIBYzFUMDE6MKUCA4wCDygAA08xOToxZwEwPzc2NWcBBhBBgAkFgwELlAIgMzDDCwWyAgoIAwE6AAUcAA86AAIIZwFQNzdXIn2XCwDOCAGCCgDbBxR7SgoCgAonOnsgACFOYQUECSEAICwixAZyRGVzY3JpcEAFUDAsIlJ14QsibmRXBxBpWQARW7QECs4KgSI6e319wsKB4wzxHqNBRFTZJDNkYzRjNDhmLWRlOTMtNDRmMC1hYzAzLWMyOGQ1MzhlYzk4ZIHZJoQDMzUwMQYAAh0CQzEzMDc0CvACMTMwOC1PqkdGLUdGNTAxLTE=",
+        "offerJourneys": [
+          "GF-GF505-GF134-AI302-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 6605,
+              "currency": "AED"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 6605,
+              "currency": "AED"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF505-GF505-2027012012-2027012013-O",
+                "priceClassRefId": "ECONOMY FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              },
+              {
+                "segmentRefId": "GF-GF134-GF134-2027012014-2027012020-I",
+                "priceClassRefId": "ECONOMY FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              },
+              {
+                "segmentRefId": "GF-AI302-AI302-2027012101-2027012119-I",
+                "priceClassRefId": "ECONOMY FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "ECONOMY",
+                "rbd": "W"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 6605,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 6605,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 6605,
+            "currency": "AED"
+          },
+          "taxDifference": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "baseDifference": {
+            "amount": 6605,
+            "currency": "AED"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPayable": {
+            "amount": 6605,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 6605,
+                "currency": "AED"
+              },
+              "paxBaseAmount": {
+                "amount": 6605,
+                "currency": "AED"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "GF-OFFER-3&yAWjY9IAAA3L8BHcABKnR3VsZkFpcqNVQUWmT1BaRkVBt1RQQzYwNTE1MQYA9B0yRDE0MTIyMDI2sEdGMTYwMDI2RDI2MTIxNFOiR0aqR0YtT0ZGRVItM5GSrg0A8TFJVEVNLTGRpFBBWDGRrE9yZGVySXRlbUEwMaUyMTU5NaNBRUTW/2sf1izaDOB7IlNlbGVjdGVkT2ZmZXIiOnsiCQBUSWQiOiJSAEItMyIsFwCwSm91cm5leXMiOlseAPAxR0Y1MDUtR0YxMzQtQUkzMDItMSJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudG8ABAoAAZwA8AUuMCwiQ3VycmVuY3kiOiJBRUQifVAAAjUAdEJ1bmRsZXMyAEFudWxsHQAEwwADIAAGGgADhwCAVHlwZUNvZGVSADFEVCI0AAGGADRUYXhNAAaJAB8whQAGTkJhc2UwAA+5AAigVGF4ZXNBbmRGZZYA8AJbXSwiU2VnbWVudERldGFpbEcBAIEBARMANFJlZnUBBFcB5jUwNS0yMDI3MDEyMDEyCwAwMy1PxQCUcmljZUNsYXNzOwDwAUZBTENPTiBHT0xEIFNNQVLrAHNCYWdnYWdlcQADKgACOgFTQ2FiaW4YAf8GQlVTSU5FU1MiLCJSQkQiOiJJIn0snAADAO0BAgYABZwABgsATzIwLUmcAGYCgwICBgADnAA0MTAxOAE/MTE5nABQokQifV0sIkRpc2PhAgJrAQUSAwOBARAinQMBKgABxgEDngEAhgIBmAIPZQIbAFADD8oCGQFjAA/MAjAM5QABWAALjAMEygACBwEPIgABAhwAkX0sIk1vZGlmeRABBQkB8AZQYXlhYmxlV2l0aG91dFBlbmFsdHkeAARYAA99AwsgRGnVBCJlblIABDQAD+EDBAASAQ8xAAMPZQAIAnMECDcAAuoAD6sAAA93AAQBvwED6AAP2gAXC1cEBWACD3IFAQ8GBQcDGgCwUXVhbnRpdHkiOjFLAAJtBQQuAQY4AQ8HAQgPHQUhDzsBBg+dBSEOGgIPbwEFCzwB4X1dfX0sIlJlc3BvbnNlggWQIiwiU3VwcGxpEAdGMzAsIvYGH3v2BgUAOAfwCXJpZ2luIjoiRFhCIiwiRGVzdGluYXRpbxQA9QdTWUQiLCJOdW1iZXJPZlN0b3BzIjoyEAYBFwQADwYIYAAP/wULASgGD4wFEQ8ZBRQBCAFjRmxpZ2h0kgYM8AAPkAAJDwABDTFCQUgUAeBwYXJ0dXJlRGF0ZVRpbZIHAKkFES2mBf8EVDEyOjUwOjAwIiwiQXJyaXZhbCgABDMzOjIoAAVSAIRUZXJtaW5hbIEDA0EADBcAAuEAAnsA8wU5MCwiT3BlcmF0aW5nQ2Fycmllcg8HIEdG8ggEHAACNQACvQHvIjoiNTA1IiwiTWFya2U6AAQFHAAPOgACUEVxdWlwBghgIjoiMzJO4ggPzQEUCGYBBFIBCGYCP0RFTGYBEE80OjI1ZgEQQzIwOjQoAA9mASkQMkIDD2cBIT8xMzRnASQCOgAKZwETUWcBAqcKAgYAAHsCDyQIAQhnAQRTAQhnAQLNAwUVAQ+lAgFjMVQwMTowpQIDjAIPKAADTzE5OjFnATA/NzY1ZwEGEEGTCQWDAQuUAj8zMDJnAQcBOgAPzgIFAjoACGcBUDc3VyJ9sQsA1QgBmwoA4Acfe5kKACc6eyUAIU5hCgQOJgAgLCLQBnJEZXNjcmlwSgVQMCwiUnUFDCJuZGQHEGljABFbvgQK7AqBIjp7fX3CwoEJDfEeo0FEVNkkM2RjNGM0OGYtZGU5My00NGYwLWFjMDMtYzI4ZDUzOGVjOThkgdkmjgMzNTAxBgACJwJDMTMwN0sK8AIxMzA4LU+qR0YtR0Y1MDEtMQ==",
+        "offerJourneys": [
+          "GF-GF505-GF134-AI302-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 21595,
+              "currency": "AED"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 21595,
+              "currency": "AED"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF505-GF505-2027012012-2027012013-O",
+                "priceClassRefId": "FALCON GOLD SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              },
+              {
+                "segmentRefId": "GF-GF134-GF134-2027012014-2027012020-I",
+                "priceClassRefId": "FALCON GOLD SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              },
+              {
+                "segmentRefId": "GF-AI302-AI302-2027012101-2027012119-I",
+                "priceClassRefId": "FALCON GOLD SMART",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "D"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 21595,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 21595,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 21595,
+            "currency": "AED"
+          },
+          "taxDifference": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "baseDifference": {
+            "amount": 21595,
+            "currency": "AED"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPayable": {
+            "amount": 21595,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 21595,
+                "currency": "AED"
+              },
+              "paxBaseAmount": {
+                "amount": 21595,
+                "currency": "AED"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      },
+      {
+        "isRepriceRequired": true,
+        "offerId": "GF-OFFER-4&yAWtY9IAAA3G8BHcABKnR3VsZkFpcqNVQUWmT1BaRkVBt1RQQzYwNTE1MQYA9B0yRDE0MTIyMDI2sEdGMTYwMDI2RDI2MTIxNFOiR0aqR0YtT0ZGRVItNJGSrg0A8TFJVEVNLTGRpFBBWDGRrE9yZGVySXRlbUEwMaUyMTg4NaNBRUTW/2sf1izaDNt7IlNlbGVjdGVkT2ZmZXIiOnsiCQBUSWQiOiJSAEItNCIsFwCwSm91cm5leXMiOlseAPAxR0Y1MDUtR0YxMzQtQUkzMDItMSJdLCJQYXNzZW5nZXJGYXJlQnJlYWtkb3duIjpbeyJQYXhUb3RhbEFtb3VudG8ABAoAAZwA8AUuMCwiQ3VycmVuY3kiOiJBRUQifVAAAjUAdEJ1bmRsZXMyAEFudWxsHQAEwwADIAAGGgADhwCAVHlwZUNvZGVSADFEVCI0AAGGADRUYXhNAAaJAB8whQAGTkJhc2UwAA+5AAigVGF4ZXNBbmRGZZYA8AJbXSwiU2VnbWVudERldGFpbEcBAIEBARMANFJlZnUBBFcB5jUwNS0yMDI3MDEyMDEyCwAwMy1PxQCUcmljZUNsYXNzOwDzC0ZBTENPTiBHT0xEIEZMRVgiLCJCYWdnYWdlcAADKQACOQFTQ2FiaW4XAf8GQlVTSU5FU1MiLCJSQkQiOiJJIn0smwADAOwBAgYABZsABgsATzIwLUmbAGUCgQICBgADmwA0MTAxNgE/MTE5mwBPokQifV0sIkRpc2PeAgJpAQUPAwN/ARAimgMBKgABwwEDnAEAgwIBlQIPYgIbAE0DD8cCGQFjAA/JAjAM5QABWAALiQMEygACBwEPIgABAhwAkX0sIk1vZGlmeRABBQkB8AZQYXlhYmxlV2l0aG91dFBlbmFsdHkeAARYAA96AwsgRGnSBCJlblIABDQAD94DBAASAQ8xAAMPZQAIAnAECDcAAuoAD6sAAA93AAQBvwED6AAP2gAXC1QEBWACD28FAQ8DBQcDGgCwUXVhbnRpdHkiOjFLAAJqBQQuAQY4AQ8HAQgPGgUhDzsBBg+aBSEOGgIPbwEFCzwB4X1dfX0sIlJlc3BvbnNlfwWQIiwiU3VwcGxpDQdGMzAsIvMGH3vzBgUANQfwCXJpZ2luIjoiRFhCIiwiRGVzdGluYXRpbxQA9QdTWUQiLCJOdW1iZXJPZlN0b3BzIjoyDQYBFwQADAYIYAAP/AULASUGD4oFEQ8YBRQBCAFjRmxpZ2h0jwYM8AAPkAAJDwABDTFCQUgUAeBwYXJ0dXJlRGF0ZVRpbY8HAKgFES2lBf8EVDEyOjUwOjAwIiwiQXJyaXZhbCgABDMzOjIoAAVSAIRUZXJtaW5hbIEDA0EADBcAAuEAAnsA8wU5MCwiT3BlcmF0aW5nQ2Fycmllcg0HIEdG7wgEHAACNQACvQHvIjoiNTA1IiwiTWFya2U6AAQFHAAPOgACUEVxdWlwAwhgIjoiMzJO3wgPzQEUCGYBBFIBCGYCP0RFTGYBEE80OjI1ZgEQQzIwOjQoAA9mASkQMkIDD2cBISAxM3QKBUsBD6EBAAUcAAtnAQI6AApnARNRZwECpAoCBgAAewIPIwgBCGcBBFMBCGcBAs0DBRUBD6UCAWMxVDAxOjClAgOMAg8oAANPMTk6MWcBMD83NjVnAQYQQZEJBYMBCy0BPzMwMs4CBwE6AA9nAQUCOgAIZwFQNzdXIn2uCwDVCAGYCgDgBx57lgonOnskACFOYQkEDSUAICwizgZyRGVzY3JpcEgFUDAsIlJ1AAwibmRiBxBpYQARW7wECugKgSI6e319wsKBBA3xHqNBRFTZJDNkYzRjNDhmLWRlOTMtNDRmMC1hYzAzLWMyOGQ1MzhlYzk4ZIHZJowDMzUwMQYAAiUCQzEzMDdICvACMTMwOC1PqkdGLUdGNTAxLTE=",
+        "offerJourneys": [
+          "GF-GF505-GF134-AI302-1"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 21885,
+              "currency": "AED"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 0,
+              "currency": "AED"
+            },
+            "paxBaseAmount": {
+              "amount": 21885,
+              "currency": "AED"
+            },
+            "taxesAndFees": [],
+            "segmentDetails": [
+              {
+                "segmentRefId": "GF-GF505-GF505-2027012012-2027012013-O",
+                "priceClassRefId": "FALCON GOLD FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              },
+              {
+                "segmentRefId": "GF-GF134-GF134-2027012014-2027012020-I",
+                "priceClassRefId": "FALCON GOLD FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "I"
+              },
+              {
+                "segmentRefId": "GF-AI302-AI302-2027012101-2027012119-I",
+                "priceClassRefId": "FALCON GOLD FLEX",
+                "baggageDetailsRefId": null,
+                "cabinCode": "BUSINESS",
+                "rbd": "D"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 21885,
+            "currency": "AED"
+          },
+          "totalTaxAmount": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalBaseAmount": {
+            "amount": 21885,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "discount": null
+        },
+        "modifyPrice": {
+          "totalPayableWithoutPenalty": {
+            "amount": 21885,
+            "currency": "AED"
+          },
+          "taxDifference": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "baseDifference": {
+            "amount": 21885,
+            "currency": "AED"
+          },
+          "penalty": {
+            "amount": 0,
+            "currency": "AED"
+          },
+          "totalPayable": {
+            "amount": 21885,
+            "currency": "AED"
+          },
+          "taxesAndFees": [],
+          "passengerFareBreakdown": [
+            {
+              "passengerTypeCode": "ADT",
+              "passengerQuantity": 1,
+              "paxTotalAmount": {
+                "amount": 21885,
+                "currency": "AED"
+              },
+              "paxBaseAmount": {
+                "amount": 21885,
+                "currency": "AED"
+              },
+              "paxTotalTaxAmount": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "penalty": {
+                "amount": 0,
+                "currency": "AED"
+              },
+              "taxesAndFees": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids, supplier security header)."
+}

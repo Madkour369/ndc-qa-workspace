@@ -1,0 +1,60 @@
+{
+ "id": "GF-POS-04",
+ "title": "1 ADT + 1 INF OW date change exchange",
+ "phase": "3_positive",
+ "category": "Positive",
+ "csv": [
+  "FLOW-V2-RI-PW-03",
+  "TC-RI-REVIEW-POS-02"
+ ],
+ "bugs": [
+  "#78792"
+ ],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "BLOCKED",
+ "summary": "AddPassengerDetails HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | undefined: Adult (Ahmed Automation) and Infant (Taha Automation) data is too long: 75 characters, but the maximum allowed is 57 because the adult and infant have the same last name. The count includes, for both",
+ "pnrs": [],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "6113899c-3e6a-41ca-89cd-a7c5a4d96d2d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T09:11:20.998Z",
+   "ms": 1326,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "6badcd5a-d8d8-4b3f-8362-91ebe5fe67f7",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T09:11:22.343Z",
+   "ms": 5019,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 400,
+   "cid": "2c7180d3-51d5-47dc-ad84-ee738df7b9ad",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T09:11:27.366Z",
+   "ms": 176,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1520 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00"
+ ]
+}

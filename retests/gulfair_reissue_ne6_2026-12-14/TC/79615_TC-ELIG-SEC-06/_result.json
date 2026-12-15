@@ -1,0 +1,170 @@
+{
+ "id": "79615_TC-ELIG-SEC-06",
+ "title": "TC-ELIG-SEC-06 - Control, bidirectional and oversized characters in identifiers are rejected without a server error",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-ELIG-SEC-06"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "control 400, bidi 400, oversized 400",
+ "pnrs": [
+  {
+   "pnr": "SBUOKK",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T12:01:46.504Z",
+   "voided": true,
+   "case": "79615_TC-ELIG-SEC-06",
+   "bookCid": "0ea0db5c-4477-4501-9444-bb99fc31009b",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SBUOKK&k7dUUEM2MDUxNTE2MDcwMEQxNDEyMjAyNsDZJDZkOTU2Y2JhLTU2MzktNGNlNC1hMTM1LTk2MGY0N2JmZDE1OA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "control pnr rejected (4xx, no 5xx)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | RegularExpressionValidator: PNR must be 5 to 8 alphanumeric characters.",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "bidi pnr rejected (4xx, no 5xx)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | RegularExpressionValidator: PNR must be 5 to 8 alphanumeric characters.",
+   "ref": ""
+  },
+  {
+   "endpoint": "Eligibility",
+   "category": "Security",
+   "name": "oversized pnr rejected (4xx, no 5xx)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "188044fb-af75-4ac3-b47d-d2ad6567b093",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T12:00:57.686Z",
+   "ms": 1400,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "ed5083d9-d689-4c46-afd9-82af32530e78",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T12:00:59.507Z",
+   "ms": 5228,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "19ed684a-de3f-450d-b2d9-1ac50a4406fe",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T12:01:04.738Z",
+   "ms": 162,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "0ea0db5c-4477-4501-9444-bb99fc31009b",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T12:01:04.906Z",
+   "ms": 41592,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "a8060f7e-fc80-487d-a3e9-48d8a0f7c987",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T12:01:46.505Z",
+   "ms": 9569,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_control_pnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "997712c7-6495-4310-b633-2474cf2ee930",
+   "file": "06_Eligibility_control_pnr_req_res.json",
+   "at": "2026-12-14T12:01:56.080Z",
+   "ms": 130,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_bidi_pnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "16915755-4565-44c5-bd1e-7f2e9bca0e82",
+   "file": "07_Eligibility_bidi_pnr_req_res.json",
+   "at": "2026-12-14T12:01:56.212Z",
+   "ms": 130,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_oversized_pnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "75e8ee1a-01ce-4849-ac90-f16f2cc5b68a",
+   "file": "08_Eligibility_oversized_pnr_req_res.json",
+   "at": "2026-12-14T12:01:56.347Z",
+   "ms": 239,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SBUOKK / gdsPNR \"\" (Book, UAE); tickets GF-722137052478(Booked)",
+  "cleanup SBUOKK: Void 200 cid 971f6b71-1722-499b-acb8-7b3f2a92cf2b [\"722137052478:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

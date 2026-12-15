@@ -1,0 +1,170 @@
+{
+ "id": "79531_TC-RESHOP-SEC-05",
+ "title": "TC-RESHOP-SEC-05 - Injection payloads in origin, destination and pnr are rejected safely",
+ "phase": "9_individual_tc",
+ "category": "Security",
+ "csv": [
+  "TC-RESHOP-SEC-05"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "origin 400, destination 400, pnr 400",
+ "pnrs": [
+  {
+   "pnr": "SMFBQV",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:41:27.897Z",
+   "voided": true,
+   "case": "79531_TC-RESHOP-SEC-05",
+   "bookCid": "8754a8d4-ba29-4283-bada-a8d9360421fe",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "SMFBQV&k7dUUEM2MDUxNTE2MDYxM0QxNDEyMjAyNsDZJDQ5NmRkYjk2LTUyN2QtNGIzMC1iM2U1LTk3ZmQ2NjhlMzI1MQ=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "origin: rejected (4xx), not echoed, clean error",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Origin: Origin must be a 3-letter IATA airport/city code.; echoed false; raw/stack false",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "destination: rejected (4xx), not echoed, clean error",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Destination: Destination must be a 3-letter IATA airport/city code.; echoed false; raw/stack false",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Security",
+   "name": "pnr: rejected (4xx), not echoed, clean error",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters; echoed false; raw/stack false",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "facd56cb-65c8-46e0-9336-147bded1a9f9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:40:39.511Z",
+   "ms": 1464,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "5eb1b3e3-7fdb-427d-bd80-7bcedb7abcbe",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:40:41.009Z",
+   "ms": 5184,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "6e6432e8-a9d0-4d78-867c-051738ae4472",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:40:46.201Z",
+   "ms": 153,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "8754a8d4-ba29-4283-bada-a8d9360421fe",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:40:46.359Z",
+   "ms": 41534,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "7f4d3e60-052e-4f5d-ac41-36047254caa7",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:41:27.898Z",
+   "ms": 10864,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_Injection_origin",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "cb6a644b-51db-48f0-8950-96795b14453f",
+   "file": "06_Reshop_Injection_origin_req_res.json",
+   "at": "2026-12-14T11:41:38.767Z",
+   "ms": 135,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Injection_destination",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "d5f246a7-78de-4d62-b967-b4f79cbaf04b",
+   "file": "07_Reshop_Injection_destination_req_res.json",
+   "at": "2026-12-14T11:41:38.910Z",
+   "ms": 125,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Injection_pnr",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "43a6d57c-0556-44b9-90a2-3af4abf0cb66",
+   "file": "08_Reshop_Injection_pnr_req_res.json",
+   "at": "2026-12-14T11:41:39.041Z",
+   "ms": 124,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR SMFBQV / gdsPNR \"\" (Book, UAE); tickets GF-722137052423(Booked)",
+  "cleanup SMFBQV: Void 200 cid bf484446-98fa-4c2e-9867-89cc791b35f8 [\"722137052423:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

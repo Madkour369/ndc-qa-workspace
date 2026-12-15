@@ -1,0 +1,4705 @@
+{
+ "total": 158,
+ "adoTotal": 315,
+ "summary": {
+  "executed": 103,
+  "not-run": 8,
+  "partly": 11,
+  "n/a": 28,
+  "covered-other": 8,
+  "covered": 122
+ },
+ "adoSummary": {
+  "Reshop": 124,
+  "Exchange": 55,
+  "Flow": 20,
+  "General (Response/Request)": 35,
+  "Reprice": 27,
+  "Eligibility": 36,
+  "Retrieve after reissue": 16,
+  "Split (N/A)": 1,
+  "Void": 1
+ },
+ "rows": [
+  {
+   "id": "TC-RI-CAP-01",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Reissue][Response] Verify the four V2 Reissue endpoints are deployed on the target host and answer for the target supplier.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-CAP-02",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Reissue][Request] Validate which supplier enum value (OmanAirV17 or OmainAir) the Reissue endpoints accept.",
+   "cov": "Executed: GF-CAP-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-CAP-03",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Book]&[Retrieve]&[Void][Response] Verify ticketed Oman Air bookings can be created and voided on the target host for the reissue arrange and cleanup.",
+   "cov": "Executed: GF-CAP-02 (FAIL), GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-CAP-04",
+   "scope": "RI-CAPCHECK",
+   "cat": "Negative",
+   "title": "[Reissue][Response] Verify a supplier that has not implemented the common Reissue interface returns 409 OperationNotSupported.",
+   "cov": "Executed: GF-CAP-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-01",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on a one-way single-segment ticket returns reissue options on the new date.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-02",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on the outbound only of a round trip returns options that keep the inbound unchanged.",
+   "cov": "Executed: GF-POS-02 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-03",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on the inbound only of a round trip returns options that keep the outbound unchanged.",
+   "cov": "Executed: GF-POS-02 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-04",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a whole-itinerary date change on a round trip returns options with both directions moved.",
+   "cov": "Executed: GF-POS-02 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-05",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a destination change returns options to the new destination from the original origin.",
+   "cov": "Executed: GF-POS-08 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-06",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify an origin change returns options from the new origin to the original destination.",
+   "cov": "Executed: GF-POS-09 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-07",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify changing both origin and destination in one request returns options for the new city pair.",
+   "cov": "Executed: GF-POS-09 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-08",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify an RBD change within the same cabin returns options in the requested booking class.",
+   "cov": "Executed: GF-POS-11 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-09",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a cabin upgrade from Economy to Business returns Business-cabin options.",
+   "cov": "Executed: GF-POS-06 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-10",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a cabin downgrade from Business to Economy returns Economy-cabin options.",
+   "cov": "Executed: GF-POS-07 (BLOCKED)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-11",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a combined date, destination and booking-class change in one request returns options that satisfy all three.",
+   "cov": "Executed: GF-POS-11 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-12",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on a connecting two-segment journey returns options with both segments re-planned consistently.",
+   "cov": "Executed: GF-POS-10 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-01",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a trip-type change from one-way to round trip is rejected.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-02",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a trip-type change from round trip to one-way is rejected.",
+   "cov": "Executed: GF-VAL-02 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-03",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a round trip changed into an open jaw (inbound origin differs from outbound destination) is handled as a trip-type change.",
+   "cov": "Executed: GF-VAL-02 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-04",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a request whose new itinerary equals the original is rejected or returns no options.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-05",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a request with no change criteria at all is rejected.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-06",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Verify the response when the requested booking class is sold out on the requested date.",
+   "cov": "Not run: no sold-out booking class available on staging"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-07",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a new departure date in the past is rejected.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-08",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate origin equal to destination is rejected.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-09",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate malformed airport codes in the change request are rejected.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-10",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate an unknown pnr is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-11",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a valid pnr with a bookingToken from another booking is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-12",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a reissue request that names a passenger or ticket not on the PNR is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-13",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a reissue request sent with a different supplier value than the one that booked the PNR is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-01",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Validate new departure date boundaries today, today+1 and the last bookable schedule date.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-02",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify the reissue cut-off before the original departure (original flight at D+1 versus D+14).",
+   "cov": "Not run: original flight at D+1 not booked (reissue cut-off not configured for Gulf Air)"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-03",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify an infant who turns 2 before the new travel date is rejected or re-typed as a child.",
+   "cov": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-04",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify a child who turns 12 before the new travel date is rejected or re-typed as an adult.",
+   "cov": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-05",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify passenger ages one day inside the INF and CHD limits on the new date keep their types.",
+   "cov": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-01",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Request] Validate each required field is rejected when missing, empty or of the wrong type.",
+   "cov": "Executed: GF-VAL-01 (FAIL), GF-NEG-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-02",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Response] Verify supplier, credentialsSelector, pnr and passengers in the response match the request.",
+   "cov": "Partly: Reshop response echoes supplier only (no credentialsSelector/pnr/passengers to compare)"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-03",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Response] Verify option ids and segment refs are unique and segment times are consistent.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (FAIL), GF-POS-03 (FAIL), GF-POS-04 (FAIL), GF-POS-05 (FAIL), GF-POS-06 (FAIL), GF-POS-08 (FAIL), GF-POS-09 (FAIL), GF-POS-10 (FAIL), GF-POS-11 (FAIL), GF-POS-12 (FAIL), GF-POS-15 (FAIL), GF-POS-16 (FAIL), GF-POS-17 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REVIEW-POS-01",
+   "scope": "RI-REVIEW",
+   "cat": "Positive",
+   "title": "[ReissueReview][Response] Verify Review of a selected option returns the full price breakdown and penalty text.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-REVIEW-POS-02",
+   "scope": "RI-REVIEW",
+   "cat": "Positive",
+   "title": "[ReissueReview][Response] Verify Review returns a per-passenger breakdown for ADT, CHD and INF.",
+   "cov": "Executed: GF-POS-03 (FAIL), GF-POS-04 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REVIEW-VAL-01",
+   "scope": "RI-REVIEW",
+   "cat": "Validation",
+   "title": "[ReissueReview][Response] Verify Review echoes pnr, supplier, credentialsSelector and the selected option unchanged.",
+   "cov": "Executed: GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-REVIEW-VAL-02",
+   "scope": "RI-REVIEW",
+   "cat": "Validation",
+   "title": "[ReissueReview][Request] Validate each required Review field is rejected when missing, empty or of the wrong type.",
+   "cov": "Executed: GF-VAL-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-01",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an option id from another PNR's reissue search is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-02",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an option id from an earlier search is rejected after the search is re-run.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-03",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an offerId from a new-booking V2 Search cannot be used for a reissue Review.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REVIEW-BND-01",
+   "scope": "RI-REVIEW",
+   "cat": "Boundary",
+   "title": "[ReissueReview][Response] Verify repeated Reviews of the same option within the validity window return the same price.",
+   "cov": "Executed: GF-POS-17 (FAIL), GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS)"
+  },
+  {
+   "id": "TC-RI-REVIEW-BND-02",
+   "scope": "RI-REVIEW",
+   "cat": "Boundary",
+   "title": "[ReissueReview][Request] Verify a Review sent after the reissue search has aged (5, 15, 30 minutes) is accepted or rejected as expired.",
+   "cov": "Not run: needs 5-30 minute waits between Reprice and Exchange"
+  },
+  {
+   "id": "TC-RI-COMMIT-POS-01",
+   "scope": "RI-COMMIT",
+   "cat": "Positive",
+   "title": "[ReissueCommit][Response] Verify Commit with a valid review id and form of payment creates a Reissue PNR with new tickets.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-COMMIT-POS-02",
+   "scope": "RI-COMMIT",
+   "cat": "Positive",
+   "title": "[ReissueCommit][Response] Verify an even exchange (amount due 0) completes without collecting payment.",
+   "cov": "Executed: GF-POS-17 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-01",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit without a prior Review (option id straight from Search) is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-02",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a review id that belongs to another PNR is rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-03",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a superseded review id is rejected after a newer Review exists for the same PNR.",
+   "cov": "Executed: GF-COM-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-04",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit after the Review validity has expired is rejected and asks for a new Review.",
+   "cov": "Not run: needs 5-30 minute waits between Reprice and Exchange"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-05",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify the behaviour when the supplier price changes between Review and Commit.",
+   "cov": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-06",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a duplicate Commit with the same review id does not issue a second ticket.",
+   "cov": "Executed: GF-COM-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-07",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate two concurrent Commits with the same review id produce exactly one reissue.",
+   "cov": "Executed: GF-COM-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-08",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit is rejected when the original ticket was voided after Review.",
+   "cov": "Executed: GF-COM-02 (PASS)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-09",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate only one of two parallel reissue flows on the same PNR can be committed.",
+   "cov": "Executed: GF-COM-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-10",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a supplier timeout during Commit returns a controlled error and leaves no half-issued state.",
+   "cov": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-11",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a malformed supplier response during Commit is mapped to the standard error model.",
+   "cov": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-12",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a declined form of payment rejects the Commit and keeps the original ticket valid.",
+   "cov": "N/A: V2 Exchange takes no form of payment in the request"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-01",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate Commit with amount due > 0 and no form of payment is rejected.",
+   "cov": "N/A: V2 Exchange takes no form of payment in the request"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-02",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate payment amount values that differ from the Review total are rejected.",
+   "cov": "N/A: V2 Exchange takes no form of payment in the request"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-03",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate each required Commit field is rejected when missing, empty or of the wrong type.",
+   "cov": "Executed: GF-VAL-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-01",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify reissuing one adult of a two-adult PNR splits that adult onto a new PNR.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-02",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify a child can be reissued alone and is split onto a new PNR.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-03",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify an infant moves with its adult when the adult is reissued.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-04",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify reissuing the adult without an infant leaves the infant with its own adult.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-05",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify selecting every passenger reissues the whole PNR onto a new Reissue PNR without a split.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-01",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Request] Validate an infant cannot be reissued alone.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-02",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Response] Verify the behaviour when a split would leave a child alone on the original PNR.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-03",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Request] Validate a passenger selection with a duplicated passenger ref is rejected.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-04",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Response] Verify the recovery state when the split succeeds but the reissue on the new PNR fails.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-BND-01",
+   "scope": "RI-SPLIT",
+   "cat": "Boundary",
+   "title": "[ReissueSplit][Request] Validate splitting 1 and then 8 passengers out of a 9-passenger PNR.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-SPLIT-INT-01",
+   "scope": "RI-SPLIT",
+   "cat": "Integration",
+   "title": "[ReissueSplit][Response] Verify the original and the split PNR reference each other and stay consistent after the split.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "TC-RI-REPEAT-POS-06",
+   "scope": "RI-REPEAT",
+   "cat": "Positive",
+   "title": "[ReissueRepeat][Response] Verify a Reissue PNR can itself be reissued again.",
+   "cov": "Executed: GF-POS-12 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REPEAT-BND-02",
+   "scope": "RI-REPEAT",
+   "cat": "Boundary",
+   "title": "[ReissueRepeat][Request] Verify the number of repeat reissues allowed on one ticket chain.",
+   "cov": "Executed: GF-POS-12 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REPEAT-NEG-05",
+   "scope": "RI-REPEAT",
+   "cat": "Negative",
+   "title": "[ReissueRepeat][Request] Validate the original PNR's exchanged tickets cannot be reissued again.",
+   "cov": "Partly: after a reissue only the PNR is addressable (no ticket selection in Reshop); superseded-offer reuse covered by GF-COM-01"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-01",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R01: Ticketed (Book) booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Valid.",
+   "cov": "Executed: GF-BIZ-01 (FAIL), GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-13 (INFO), GF-POS-14 (INFO), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-02",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R02: Ticketed (BookAfterHold) booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Valid.",
+   "cov": "Executed: GF-POS-15 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-03",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R03: Ticketed booking, Supported (date) change, Changeable, free fare, amount = 0, payment Absent.",
+   "cov": "Executed: GF-BIZ-01 (FAIL), GF-POS-17 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-04",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R04: Ticketed booking, Supported (class up) change, Changeable with penalty fare, amount > 0, payment Absent.",
+   "cov": "Executed: GF-POS-06 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-05",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R05: Ticketed booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Declined.",
+   "cov": "Executed: GF-BIZ-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-06",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R06: Ticketed booking, Supported (date) change, Not changeable fare, amount n/a, payment Valid.",
+   "cov": "Executed: GF-BIZ-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-07",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R07: Ticketed booking, Not supported (trip type) change, Changeable fare, amount n/a, payment Valid.",
+   "cov": "Covered: trip-type change OW->RT rejected with 409 BUSINESS_CONFLICT in GF-VAL-01 (Reshop_OW_to_RT_trip_type_change)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-08",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R08: Ticketed booking, Supported (class down, new fare lower) change, Changeable fare, amount < 0 (residual), payment Valid.",
+   "cov": "Executed: GF-POS-07 (BLOCKED)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-09",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R09: Held (not ticketed) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Executed: GF-BIZ-02 (PASS), GF-POS-15 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-10",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R10: Voided booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-11",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R11: Cancelled (CancelHold) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Executed: GF-BIZ-02 (PASS)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-12",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R12: Partly flown (outbound used) booking, Supported (inbound date) change, Changeable fare, amount any, payment Valid.",
+   "cov": "N/A on staging: needs a partly flown booking (R12) or asynchronous ticketing (R13)"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-13",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R13: Booked, tickets not yet issued (async) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "N/A on staging: needs a partly flown booking (R12) or asynchronous ticketing (R13)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-01",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the exchange penalty is returned in the existing rulesAndPenalties text format.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (FAIL), GF-POS-03 (FAIL), GF-POS-04 (FAIL), GF-POS-05 (FAIL), GF-POS-06 (FAIL), GF-POS-07 (FAIL), GF-POS-08 (FAIL), GF-POS-09 (FAIL), GF-POS-10 (FAIL), GF-POS-11 (FAIL), GF-POS-12 (FAIL), GF-POS-15 (FAIL), GF-POS-16 (FAIL), GF-POS-17 (FAIL)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-02",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the penalty amount equals the supplier fare-rule exchange penalty for the booked fare.",
+   "cov": "Executed: GF-BIZ-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-03",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the supplier change fee is included in the reissue total.",
+   "cov": "Executed: GF-BIZ-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-04",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the reissue total reconciles: fare difference + tax difference + change fee + penalty = total, per passenger and overall.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-05",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the change fee and penalty per passenger type (ADT, CHD, INF).",
+   "cov": "Executed: GF-POS-03 (FAIL), GF-POS-05 (FAIL), GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-04 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-06",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify a cabin upgrade produces a positive fare difference.",
+   "cov": "Executed: GF-POS-06 (FAIL)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-07",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the handling of a lower new fare (residual value) on a downgrade.",
+   "cov": "Executed: GF-POS-07 (BLOCKED)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-08",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify taxes are recalculated for a destination change.",
+   "cov": "Executed: GF-POS-08 (FAIL)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-09",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify no discount is applied to the reissue price.",
+   "cov": "N/A: discount business rule not defined (PO decision pending)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-10",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the approved discount business rule is applied to the reissue price.",
+   "cov": "N/A: discount business rule not defined (PO decision pending)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-11",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueCommit]&[Retrieve][Response] Verify the amount charged and the Reissue PNR price equal the Review total.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-12",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify all reissue amounts use the original booking currency with its correct decimal precision.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-16 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-13",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify reissue pricing for a booking made in a different currency.",
+   "cov": "Executed: GF-POS-16 (FAIL)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-POS-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Positive",
+   "title": "[ReissueLookup][Response] Verify Lookup by Reissue PNR returns the reissued booking.",
+   "cov": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-POS-02",
+   "scope": "RI-LOOKUP",
+   "cat": "Positive",
+   "title": "[ReissueLookup][Response] Verify Lookup by the original PNR shows its reissue history.",
+   "cov": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-NEG-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Negative",
+   "title": "[ReissueLookup][Request] Validate Lookup for an unknown or never-reissued PNR returns a not-found error.",
+   "cov": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-VAL-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Validation",
+   "title": "[ReissueLookup][Request] Validate each required Lookup field is rejected when missing, empty or of the wrong type.",
+   "cov": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)"
+  },
+  {
+   "id": "TC-RI-RETRIEVE-INT-01",
+   "scope": "RI-RETRIEVE",
+   "cat": "Integration",
+   "title": "[Retrieve][Response] Verify V2 Retrieve on the Reissue PNR returns the new itinerary, tickets and price.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)"
+  },
+  {
+   "id": "TC-RI-RETRIEVE-INT-02",
+   "scope": "RI-RETRIEVE",
+   "cat": "Integration",
+   "title": "[Retrieve][Response] Verify V2 Retrieve on the original PNR after a whole-PNR reissue shows it as exchanged, not active.",
+   "cov": "Covered: Gulf Air reissues in place (same PNR, no separate Reissue PNR); the post-exchange Retrieve in GF-POS-01..17 shows the new tickets only"
+  },
+  {
+   "id": "TC-RI-VOID-POS-01",
+   "scope": "RI-VOID",
+   "cat": "Positive",
+   "title": "[Void][Response] Verify a reissued ticket can be voided within the void window.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-VOID-BND-01",
+   "scope": "RI-VOID",
+   "cat": "Boundary",
+   "title": "[Void][Request] Validate voiding a reissued ticket after the void window is rejected.",
+   "cov": "Not run: needs the void window (end of day) to pass"
+  },
+  {
+   "id": "TC-RI-VOID-NEG-01",
+   "scope": "RI-VOID",
+   "cat": "Negative",
+   "title": "[Void][Request] Validate the original, already-exchanged ticket cannot be voided after reissue.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-VOID-NEG-02",
+   "scope": "RI-VOID",
+   "cat": "Negative",
+   "title": "[CancelAfterHold][Request] Validate CancelAfterHold on a Reissue PNR is rejected.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEC-01",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects a request with no x-api-key.",
+   "cov": "Executed: GF-SEC-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEC-02",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects an invalid x-api-key.",
+   "cov": "Executed: GF-SEC-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEC-03",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects a missing or invalid Client-Id.",
+   "cov": "Executed: GF-SEC-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEC-04",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueLookup][Response] Verify Lookup under a different credentialsSelector returns no data.",
+   "cov": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)"
+  },
+  {
+   "id": "TC-RI-SEC-05",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate Search, Review and Commit on a PNR booked under another credentialsSelector are rejected.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEC-06",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueCommit][Request] Validate an api-key that becomes invalid mid-flow stops the Commit.",
+   "cov": "Partly: invalid/absent x-api-key on Exchange in GF-SEC-01 (key not changed mid-flow)"
+  },
+  {
+   "id": "TC-RI-SEC-07",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate injection payloads in free-text fields are rejected or stored inertly.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-SEC-08",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueCommit][Response] Verify payment and passenger data are masked in responses and error bodies.",
+   "cov": "Covered by the raw-supplier-payload checks (GF-CAP-02, GF-NEG-01, GF-VAL-01) and the post-run error-body scan"
+  },
+  {
+   "id": "TC-RI-SEC-09",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Response] Verify error bodies do not leak internal type names, stack traces or supplier credentials.",
+   "cov": "Executed: GF-CAP-02 (FAIL), GF-SEC-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-SEC-10",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Response] Verify the same invalid supplier or credentialsSelector gives the same error shape on all Reissue endpoints and Book.",
+   "cov": "Executed: GF-NEG-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-NFR-01",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify response-time baseline for each Reissue endpoint.",
+   "cov": "Covered by the per-endpoint latency table (min/avg/p95/max) in the reports"
+  },
+  {
+   "id": "TC-RI-NFR-02",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify the response when the supplier is unreachable.",
+   "cov": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)"
+  },
+  {
+   "id": "TC-RI-NFR-03",
+   "scope": "RI-NFR",
+   "cat": "Regression",
+   "title": "[Reissue][Response] Verify each Reissue response conforms to the contract schema.",
+   "cov": "Covered by the post-run error-shape scan of all calls (TransactionId, casing, raw supplier payloads) and the response-field checks"
+  },
+  {
+   "id": "TC-RI-NFR-04",
+   "scope": "RI-NFR",
+   "cat": "Validation",
+   "title": "[Reissue][Request] Validate malformed JSON, a wrong Content-Type and unknown fields are handled.",
+   "cov": "Executed: GF-VAL-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-NFR-05",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify every error response carries a TransactionId for tracing.",
+   "cov": "Covered by the post-run error-shape scan of all calls (TransactionId, casing, raw supplier payloads) and the response-field checks"
+  },
+  {
+   "id": "TC-RI-NFR-06",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[ReissueCommit]&[Retrieve][Response] Verify the new state is visible on Retrieve and Lookup immediately after Commit.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "TC-RI-REG-01",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Book]&[Retrieve][Response] Verify V2 Family A booking on Oman Air is unchanged after the Reissue release.",
+   "cov": "Covered: V2 Book + Retrieve run in every case (UAE, KSA; EGY fails, GF-BUG-13)"
+  },
+  {
+   "id": "TC-RI-REG-02",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Hold]&[BookAfterHold][Response] Verify V2 Family D on Oman Air is unchanged after the Reissue release.",
+   "cov": "Executed: GF-POS-15 (FAIL), GF-BIZ-02 (PASS)"
+  },
+  {
+   "id": "TC-RI-REG-03",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Void][Response] Verify V2 Void on a never-reissued ticket is unchanged after the Reissue release.",
+   "cov": "Covered: Void of never-reissued tickets in the probe (QQDVNT, QOIPBO) and GF-COM-02"
+  },
+  {
+   "id": "TC-RI-REG-04",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Search][Response] Verify a new-booking V2 Search does not return reissue-only data.",
+   "cov": "Executed: GF-CAP-01 (PASS)"
+  },
+  {
+   "id": "TC-RI-REG-05",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Reissue][Request] Validate V1 has no Reissue endpoints.",
+   "cov": "Executed: GF-CAP-01 (PASS)"
+  },
+  {
+   "id": "FLOW-V2-RI-01",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify Booked PNR -> Reissue -> Reissue PNR end to end for a date change.",
+   "cov": "Executed: GF-POS-01 (FAIL), GF-POS-13 (BLOCKED), GF-POS-14 (BLOCKED)"
+  },
+  {
+   "id": "FLOW-V2-RI-02",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a BookAfterHold PNR can be reissued end to end.",
+   "cov": "Executed: GF-POS-15 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-03",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a passenger split reissue end to end on a multi-passenger PNR.",
+   "cov": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested"
+  },
+  {
+   "id": "FLOW-V2-RI-04",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a repeat reissue chain end to end.",
+   "cov": "Executed: GF-POS-12 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-05",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify the original ticket state after a reissued ticket is voided.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP1",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Search when the pnr is stale.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP2",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Review when the option id is foreign.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP3",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Commit when the review id is foreign.",
+   "cov": "Executed: GF-NEG-01 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-01",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 01: Date change, 1 ADT, One-way, Whole PNR.",
+   "cov": "Executed: GF-POS-01 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-02",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 02: Date change, 1 ADT + 1 CHD, Round-trip, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-03",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 03: Date change, 1 ADT + 1 INF, One-way, Whole PNR.",
+   "cov": "Executed: GF-POS-04 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-04",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 04: Date change, 2 ADT + 1 CHD + 1 INF, Round-trip, Single passenger (split).",
+   "cov": "Executed: GF-POS-05 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-05",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 05: Origin/Destination change, 1 ADT, Round-trip, Whole PNR.",
+   "cov": "Executed: GF-POS-08 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-06",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 06: Origin/Destination change, 1 ADT + 1 CHD, One-way, Single passenger (split).",
+   "cov": "Executed: GF-POS-03 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-07",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 07: Origin/Destination change, 1 ADT + 1 INF, Round-trip, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-08",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 08: Origin/Destination change, 2 ADT + 1 CHD + 1 INF, One-way, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-09",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 09: Class upgrade (Eco->Bus) change, 1 ADT, One-way, Whole PNR.",
+   "cov": "Executed: GF-POS-06 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-10",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 10: Class upgrade (Eco->Bus) change, 1 ADT + 1 CHD, Round-trip, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-11",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 11: Class upgrade (Eco->Bus) change, 1 ADT + 1 INF, One-way, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-12",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 12: Class upgrade (Eco->Bus) change, 2 ADT + 1 CHD + 1 INF, Round-trip, Single passenger (split).",
+   "cov": "Executed: GF-POS-05 (FAIL)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-13",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 13: Class downgrade (Bus->Eco) change, 1 ADT, Round-trip, Whole PNR.",
+   "cov": "Executed: GF-POS-02 (FAIL), GF-POS-07 (BLOCKED)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-14",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 14: Class downgrade (Bus->Eco) change, 1 ADT + 1 CHD, One-way, Single passenger (split).",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-15",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 15: Class downgrade (Bus->Eco) change, 1 ADT + 1 INF, Round-trip, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-16",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 16: Class downgrade (Bus->Eco) change, 2 ADT + 1 CHD + 1 INF, One-way, Whole PNR.",
+   "cov": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)"
+  }
+ ],
+ "ado": [
+  {
+   "id": 79675,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an infant without its adult is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79575,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange priceDetails reconciles: totalBaseAmount + totalTaxAmount = totalAmount and taxesAndFees add up to totalTaxAmount.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79451,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty searchCriteria array is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79547,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Reshop gets an invalid id.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79642,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the ticket count is the same before and after Exchange.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79443,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a V2 FlightSearch offerId (not from Reshop) is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79463,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a 7-character pnr is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79591,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a reissue of a booking whose flight departs within 24 hours is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79689,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve] Verify after a split the parent PNR keeps the other passenger and the original ticket.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79583,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a connecting booking can be reissued to a direct flight and a direct booking to a connection.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79505,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify priceDetails components add up to the total.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79668,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty paxIds array is handled consistently.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79572,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify every modifyPrice amount is an object with a numeric amount and a currency code.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79640,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Validate after a split each PNR can be read only with its own bookingToken and never shows the other PNR's passengers.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79582,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate moving the outbound leg of a round trip to a date after the return date is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79482,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an invalid passengerTypeCode is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79510,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a Business booking can be reshopped to Economy (downgrade).",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79493,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"supplier\" field is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79473,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate an inactive credentialsSelector for the supplier is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79544,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a combined date and destination change completes end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79692,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Verify a second Exchange of the same split offer is rejected and does not split again.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79659,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Verify a Reshop without paxIds on a split-capable supplier still reissues every passenger on the same PNR.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79533,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Request] Validate Retrieve of a reissued PNR without x-api-key returns 401.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79631,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate the error for an unknown PNR is the same as for a real PNR with wrong credentials (no existence oracle).",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79593,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify abandoning a whole-booking reissue after Reprice leaves the booking unchanged.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79479,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"passengers\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79509,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify an Economy to Business upgrade is reflected in Retrieve.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79501,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the pnr returned by Exchange equals the pnr in Retrieve and in the original booking.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79457,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date beyond the supplier schedule (D+361) is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79627,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate extra client-supplied fields on Reprice are ignored and cannot change the quote.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79691,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a split of two of three passengers moves both to one new PNR.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79655,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify a split-capable supplier returns isSplitSupported = true with isChangeable = true.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79470,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"bookingToken\" field is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79469,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"gdsPNR\" field is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79432,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a passenger type swapped (CHD sent as ADT) is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79634,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate supplier names with changed case, padding or several suppliers are rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79519,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a request without the x-api-key header returns 401.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79585,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a multi-airport city code as destination is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79641,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a reissue covers every passenger of the booking (no split).",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79596,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a retry after a client-side timeout issues one set of tickets only.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79684,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify the split quote on a three-passenger booking is the selected passenger's item only.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79710,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a second split from the same parent creates a second new PNR.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79478,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].date\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79671,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty-string or blank paxId is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79452,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate three searchCriteria entries (multi-city) are rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79578,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the Retrieve price breakdown reconciles after a reissue.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79522,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a request without the x-api-key header returns 401.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79662,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate count smaller than the number of paxIds is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79622,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate the 401 for a wrong key gives no hint of how close the key is.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79483,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a negative passenger count is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79508,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the currency is the same in Reshop, Reprice and Exchange.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79419,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing the first Reshop offer returns a new responseId and the selected offer with priceDetails.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79636,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Validate error bodies of every Reissue endpoint carry no raw supplier request or response.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79504,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice total equals the Reshop offer total for OmanAirV17.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79440,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a bookingToken that belongs to another booking is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79456,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date of tomorrow is accepted.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79693,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Verify two simultaneous Exchange calls for the same split offer produce one split only.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79714,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify one of two adults moves to a new date on a new PNR end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79441,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate an unknown responseId is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79485,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify every offer matches the requested origin, destination and date.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79648,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a second reissue on an already reissued PNR succeeds.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79498,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a credentialsSelector different from the one used in Reprice is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79489,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79646,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate leaving the infant out of an ADT and INF booking is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79436,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate origin equal to destination is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79702,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify splitting one adult from a nine-passenger booking.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79446,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a second Exchange with the same repriced offer is rejected and issues no second ticket set.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79543,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a reissue followed by Void completes and leaves no active ticket.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79716,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify an adult with an infant moves to a new PNR end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79709,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the passengers left on the parent PNR can be reissued after a split.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79490,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"responseId\" field is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79412,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify an origin and destination change together returns offers for the new route.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79579,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify how paid baggage and seat amounts are treated in the reissue price.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79587,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the infant stays linked to the same adult after Exchange.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79415,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 INF is reshopped when passengers lists the same types and counts.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79681,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a split Reshop changes nothing on the parent PNR.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79442,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate an unknown selectedOfferId is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79421,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify committing a repriced date-change offer returns the pnr, selectedOffer and new tickets.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79672,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId with different letter case is handled consistently.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79527,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79590,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify voidCapability after Exchange matches whether Void succeeds.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79426,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate an unknown pnr is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79520,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a request with an invalid x-api-key returns 401.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79643,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify Exchange on an ADT, CHD and INF booking returns a ticket for every passenger.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79620,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate duplicate JSON keys (parameter pollution) never reach another booking.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79584,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a change to another flight on the same route and the same day completes.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79562,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify baseDifference and taxDifference equal the new offer price minus the original booking price.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79411,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify an origin change returns offers from the new origin.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79690,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve] Verify whether Retrieve shows the link between the parent and the new PNR.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79685,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify abandoning a split after Reprice leaves the passengers on the parent PNR.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79602,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a numeric supplier value is rejected and never routes to another supplier.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79433,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a trip-type change (one-way booking reshopped as a round trip) is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79680,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Verify a child split together with one adult leaves the other adult on the parent PNR.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79589,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify baggageDetails and the fare family after Exchange are those of the new offer.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79530,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate repriced ids minted under one selector cannot be exchanged under another.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79560,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice.taxesAndFees lists the original ticket taxes credited as negative amounts.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79614,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate CR/LF header-injection payloads in string fields do not create response headers.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79503,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify every Reshop offer has isRepriceRequired = true.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79687,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange amount equals the split Reprice amount.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79525,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a request without the x-api-key header returns 401.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79448,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify Exchange is rejected when the tickets were voided after Reprice.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79695,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Verify Exchange is rejected without a split when the old segments are no longer live.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79623,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate repeated wrong gdsPNR or bookingToken values are rejected consistently and do not lock the owner out.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79676,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an adult without the infant who travels with them is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79571,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the reissue amount for a 9-passenger booking adds up across all passengers.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79581,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a round-trip booking reshopped for the return leg only keeps the outbound leg unchanged.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79570,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify every reissue amount has at most 2 decimals and the totals have no rounding gap.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79497,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate empty-string responseId and selectedOfferId are rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79664,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId listed under the wrong passenger type is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79500,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify new ticket numbers are unique and differ from the original ticket numbers.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79617,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate deeply nested JSON is rejected without a server error.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79656,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify a supplier without split support returns isSplitSupported = false.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79629,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate altered or swapped responseId and selectedOfferId are rejected and nothing is exchanged.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79667,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate the same paxId listed under two passenger types is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79423,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a held (not ticketed) booking.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79465,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate Exchange after a 30-minute wait following Reprice is handled.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79488,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"supplier\" field is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79494,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79422,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify Retrieve after Exchange shows the reissued itinerary and the tickets returned by Exchange.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79678,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify an adult and the infant who travels with them split together to a new PNR.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79576,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange amount for a multi-passenger booking equals the per-passenger amounts times the count.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79466,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"supplier\" field is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79645,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers with fewer adults than the booking is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79458,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a date without the time part (YYYY-MM-DD) is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79608,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop]&[FlightSearch][Response] Verify Reshop returns the same flights as V2 Search for the same route, date and passengers.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79549,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Exchange gets an invalid id.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79705,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId of a booking made under another credentialsSelector cannot be split.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79524,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79559,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice totals reconcile: baseDifference + taxDifference + penalty = totalPayable.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79417,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 2 ADT is reshopped when passengers lists the same types and counts.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79717,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify a split, a second reissue of the new PNR and a Void complete end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79601,
+   "state": "Design",
+   "title": "[Re-Issue][V1 Retrieve][Response] Verify V1 Retrieve of a booking reissued in V2 shows the new itinerary and tickets.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79649,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the sixth exchange on one PNR is rejected after five auto-exchanges.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79719,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify a whole-booking reissue without paxIds on a split-capable supplier is unchanged by the split feature.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79654,
+   "state": "Design",
+   "title": "[Re-Issue][Split][FlightSearch] Verify the supplier under test returns offers on the run host before any split case.",
+   "ep": "Split (N/A)",
+   "cases": []
+  },
+  {
+   "id": 79660,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a Reshop without paxIds and with fewer passengers than the booking is rejected on a split-capable supplier.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79528,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a pnr booked under another credentialsSelector returns no data.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79492,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate empty-string responseId and selectedOfferId are rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79517,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a request with an invalid x-api-key returns 401.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79698,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a failed split returns the supplier error and changes nothing.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79515,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a reissue on a booking with ancillaries and a seat keeps or drops them consistently.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79437,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an unknown airport code is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79546,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify the Ajet date change completes end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79606,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the response time of each Reissue step is recorded as a build baseline.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79573,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice modifyPrice equals the modifyPrice of the chosen Reshop offer.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79512,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate Reshop works without a prior Eligibility call.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79603,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate passenger count as a string, a decimal or an overflowing integer is rejected with 400.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79416,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 CHD + 1 INF is reshopped when passengers lists the same types and counts.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79425,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a cancelled hold.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79658,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Verify paxIds that cover every passenger are accepted as a whole-booking reissue.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79409,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change on the same route returns a responseId and at least one offer.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79600,
+   "state": "Design",
+   "title": "[Re-Issue][V1 FlightBook]&[Reissue] Verify a booking made through the V1 booking chain can be reissued with the V2 Reissue endpoints.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79595,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a reissue back to the original flight charges only the change penalty.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79552,
+   "state": "Design",
+   "title": "[Re-Issue][FlightBooking Void] Verify Void of a never-reissued ticket is unchanged.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79499,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange selectedOffer equals the Reprice selectedOffer.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79713,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a non-split Exchange on a supplier without split support returns originalPnr null.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79541,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a destination change completes end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79484,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a lowercase airport code is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79477,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].destination\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79435,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a past travel date is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79650,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes for an ADT, CHD and INF booking.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79700,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a supplier without split support accepts paxIds that cover every passenger and returns originalPnr null.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79418,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change and a destination change combined in one Reshop return offers.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79703,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify splitting all but one passenger leaves exactly one passenger on the parent.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79564,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change to an equal fare charges only the change penalty.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79459,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an impossible calendar date (2026-02-30) is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79474,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a malformed JSON body is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79630,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate five simultaneous Exchange calls with the same ids issue one set of tickets only.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79464,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing the same Reshop offer twice returns the same price.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79545,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify the AegeanV21 date change completes end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79453,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty passengers array is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79514,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the bookingStatus and the state of the original tickets after Exchange.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79657,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Verify a split Reshop with paxIds for one of two adults returns offers for one adult.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79569,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty for each fare family the supplier sells.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79612,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate script payloads in responseId and selectedOfferId are not echoed in the error.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79610,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate script payloads in pnr, gdsPNR and bookingToken are not echoed in the error.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79708,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a second reissue of the new PNR without paxIds keeps the new PNR.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79480,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"pnr\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79413,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop offers include a higher cabin for an Economy booking (upgrade).",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79454,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an adult count of 0 is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79696,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a price change found before the split stops the Exchange without splitting.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79539,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes from Book to Retrieve for 1 adult.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79566,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty per passenger type for an ADT, CHD and INF booking.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79639,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Validate sequential passenger ids give no way to find out which ids exist in other bookings.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79532,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify error responses do not expose supplier credentials or raw supplier payloads.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79468,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"pnr\" field is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79553,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve] Verify Retrieve of a never-reissued booking returns the same fields as before the release.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79526,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a request with an invalid x-api-key returns 401.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79467,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79580,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the modifyPrice field set is unchanged between builds.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79487,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a passengers entry repeated for the same type is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79551,
+   "state": "Design",
+   "title": "[Re-Issue][Hold]&[BookAfterHold] Verify Hold and BookAfterHold for the supplier still work.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79682,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify a split Reprice changes nothing on the parent PNR and returns no PNR.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79531,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate injection payloads in origin, destination and pnr are rejected safely.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79404,
+   "state": "Design",
+   "title": "[Re-Issue][OmanAirV17][FlightSearch] Verify the supplier and selector return offers on the run host before any Reissue case.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79455,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date of today (same-day change) is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79669,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate paxIds = null is treated as no ids.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79537,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange]&[Retrieve] Verify Retrieve with the Exchange pnr returns the reissued booking.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79427,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a held booking that has no tickets.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79450,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the error body shape is the same across Eligibility, Reshop, Reprice and Exchange for a missing supplier.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79449,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate repriced ids from an earlier Reshop are handled after a newer Reshop on the same PNR.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79513,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the ticketStatus of the new tickets after Exchange.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79476,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].origin\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79529,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a foreign gdsPNR and bookingToken with the tester's pnr do not expose another booking.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79586,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify passenger names, dates of birth, documents and contacts are unchanged after Exchange.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79563,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop]&[FlightSearch][Response] Verify the Reshop offer priceDetails equals the V2 Search price for the same flight and fare family.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79625,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Validate a cross-origin request gets no permissive CORS answer.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79557,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice response keeps the documented fields between builds.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79619,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate other HTTP methods on the four Reissue routes return 405 and cause no side effect.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79697,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a price change after the split returns 409 naming the new PNR and sends no commit.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79674,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate ids on one passenger type but not on another in the same request.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79511,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a lower new fare is handled (residual value).",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79486,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify offerId values are unique within one Reshop response.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79613,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate script payloads in responseId and selectedOfferId are not echoed in the error.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79688,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve] Verify after a split the new PNR holds only the moved passenger on the new flight.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79718,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify abandoning the split flow after Reshop or after Reprice changes nothing.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79651,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify two reissues in a row on the same PNR complete end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79632,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate the error for an unknown PNR is the same as for a real PNR with a wrong bookingToken.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79438,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a route the supplier does not serve returns no offers without an error.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79567,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify an Economy to Business upgrade offer charges the fare and tax difference.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79475,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79535,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop]&[Reissue Reprice] Verify the Reshop responseId and offerId are accepted by Reprice.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79536,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice]&[Reissue Exchange] Verify the new ids from Reprice are accepted by Exchange.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79683,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify the split quote covers only the selected passenger.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79694,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Verify Exchange is rejected when the selected passenger already left the parent PNR.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79618,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate an XML body, an external-entity payload and other content types are rejected and nothing is expanded.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79704,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a very long or special-character paxId is rejected without a server error.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79665,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId from another booking is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79633,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate odd credentialsSelector values never fall back to another selector.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79491,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"selectedOfferId\" field is rejected.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79556,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the Reshop response keeps the documented fields between builds.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79472,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a numeric pnr (wrong type) is rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79431,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers with an extra type not in the booking is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79554,
+   "state": "Design",
+   "title": "[Re-Issue][Request] Validate the Reissue endpoints do not exist in V1.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79447,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate unknown responseId and selectedOfferId are rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79686,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify a split Exchange returns the new PNR in pnr and the parent PNR in originalPnr.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79574,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the amount charged by Exchange equals the Reprice totalPayable.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79424,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a voided booking.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79615,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate control, bidirectional and oversized characters in identifiers are rejected without a server error.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79661,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate count greater than the number of paxIds is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79604,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate field-name case and null versus missing fields give consistent results.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79481,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"gdsPNR\" field is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79666,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate the same paxId listed twice is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79550,
+   "state": "Design",
+   "title": "[Re-Issue][FlightSearch]&[FareConfirm]&[FlightBook] Verify the V2 booking chain for the supplier is unchanged by the Reissue release.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79434,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a Reshop identical to the booked itinerary (same route and date) is handled.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79462,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a pnr with leading and trailing spaces is handled.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79406,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify a ticketed booked PNR returns HTTP 200 with isChangeable = true.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79445,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate Exchange with Reshop ids (Reprice skipped) is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79626,
+   "state": "Design",
+   "title": "[Re-Issue][Request] Validate a plain-HTTP request is redirected or refused and returns no business data.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79471,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate empty-string pnr, gdsPNR and bookingToken are rejected.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79542,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify an Economy to Business change completes end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79461,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a lowercase pnr is handled.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79561,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice per-passenger amounts multiplied by passengerQuantity add up to the offer totals.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79647,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate reissuing only the infant of an ADT and INF booking is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79701,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify paxIds on a one-passenger booking is a whole-booking reissue.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79548,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Reprice gets an invalid id.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79507,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the exchange penalty text uses the rulesAndPenalties format.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79429,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a cancelled hold.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79577,
+   "state": "Design",
+   "title": "[Re-Issue][Retrieve][Response] Verify the booking price after Exchange equals the new fare of the reissued offer.",
+   "ep": "Retrieve after reissue",
+   "cases": [
+    "GF-POS-01..17"
+   ]
+  },
+  {
+   "id": 79568,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty matches the exchange penalty in the booked fare rules.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79699,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a partial split on a supplier with isSplitSupported = false is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79444,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate an offerId from one Reshop combined with the responseId of another Reshop is handled.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79711,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a split from an already split PNR names that PNR as originalPnr.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79621,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate the API key is accepted only in the x-api-key header and is never echoed.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79518,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79611,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate script payloads in pnr, gdsPNR, bookingToken, supplier and credentialsSelector are not echoed in the error.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79558,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange response keeps the documented fields between builds.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79565,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify no offer has a negative totalPayable or negative penalty.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79502,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a reissue without a split keeps the original PNR.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79597,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate two different repriced offers exchanged at the same time on one PNR give one reissue only.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79599,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify a price change between Reshop and Reprice is shown and Exchange charges the Reprice price.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79637,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Validate malformed bodies and wrong field types return a clean 400 with no stack trace or server detail.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79712,
+   "state": "Design",
+   "title": "[Re-Issue][Void] Verify voiding the reissued ticket on the new PNR leaves the parent PNR untouched.",
+   "ep": "Void",
+   "cases": [
+    "GF-POS-01",
+    "GF-COM-02"
+   ]
+  },
+  {
+   "id": 79408,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify a ticketed booking with ADT, CHD and INF returns isChangeable = true.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79652,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify a passenger split creates a new PNR once the split flag exists.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79644,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify the infant ticket is reissued together with the adult ticket.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79538,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange]&[FlightBooking Void] Verify a reissued ticket can be voided.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79592,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate Reprice after a 30-minute wait following Reshop is handled.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79663,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId that is not a passenger of the order is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79495,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"responseId\" field is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79628,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate client-supplied price, penalty or payment fields on Exchange cannot lower what is charged.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79516,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Request] Validate a request without the x-api-key header returns 401.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79521,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79410,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a destination change returns offers for the new destination.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79605,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Eligibility gets an invalid id.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79635,
+   "state": "Design",
+   "title": "[Re-Issue][Request] Validate Void of one booking with the ticket numbers of another booking is rejected and the other tickets stay valid.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79594,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a date with a time part or a time-zone offset searches the intended local day.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79496,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"selectedOfferId\" field is rejected.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79715,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify two of three passengers move to a new PNR end to end.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79430,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a partly flown booking.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79523,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Request] Validate a request with an invalid x-api-key returns 401.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79588,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange]&[Retrieve] Verify the pre-reissue gdsPNR and bookingToken still work for Retrieve, Eligibility and Void after Exchange.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79653,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify no discount is applied to the reissue amount.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79534,
+   "state": "Design",
+   "title": "[Re-Issue][FlightBook]&[Reissue Eligibility] Verify pnr, gdsPNR and bookingToken from Book are accepted by Eligibility unchanged.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79670,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxIds value that is not an array is rejected with 400.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79598,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange]&[FlightBooking Void][Request] Validate Void and Exchange sent at the same time leave the booking in one consistent state.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79616,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an oversized request body and oversized arrays are rejected without a server error or a hang.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79407,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify a booking ticketed through Hold and BookAfterHold returns isChangeable = true.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79428,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a voided booking.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79540,
+   "state": "Design",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes on a booking ticketed through Hold and BookAfterHold.",
+   "ep": "Flow",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-12",
+    "GF-POS-15"
+   ]
+  },
+  {
+   "id": 79439,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate an invalid supplier value is rejected.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79609,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate script, HTML-attribute and URL-scheme payloads in paxIds are not echoed in the error.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79414,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 CHD is reshopped when passengers lists the same types and counts.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79707,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify the new PNR from a split is eligible for a further reissue.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79679,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Verify whether a child can be split from the adult.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79420,
+   "state": "Design",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing a non-first Reshop offer returns that offer.",
+   "ep": "Reprice",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-NEG-01",
+    "GF-COM-01"
+   ]
+  },
+  {
+   "id": 79460,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Verify a 9-passenger booking (maximum) is reshopped and exchanged for all 9 passengers.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79706,
+   "state": "Design",
+   "title": "[Re-Issue][Exchange][Response] Verify errors after a split name the new PNR and no secrets.",
+   "ep": "Exchange",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-COM-01",
+    "GF-COM-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79638,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Response] Validate the error for a wrong paxId does not reveal the booking's real passenger ids, names or types.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79506,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify the supplier change fee or penalty is returned in the reissue pricing.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79555,
+   "state": "Design",
+   "title": "[Re-Issue][Eligibility][Response] Verify the Eligibility response keeps the documented fields between builds.",
+   "ep": "Eligibility",
+   "cases": [
+    "GF-POS-01",
+    "GF-BIZ-01",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79607,
+   "state": "Design",
+   "title": "[Re-Issue][Response] Verify every Reissue response, success or error, carries a unique correlation id.",
+   "ep": "General (Response/Request)",
+   "cases": [
+    "GF-POS-01",
+    "GF-VAL-01"
+   ]
+  },
+  {
+   "id": 79677,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an infant with the wrong adult is rejected with 409.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79624,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate hostile Client-Id values are rejected and not echoed.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  },
+  {
+   "id": 79673,
+   "state": "Design",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers is still required when paxIds would be used.",
+   "ep": "Reshop",
+   "cases": [
+    "GF-POS-01..17",
+    "GF-VAL-01",
+    "GF-VAL-02",
+    "GF-NEG-01"
+   ]
+  }
+ ]
+}

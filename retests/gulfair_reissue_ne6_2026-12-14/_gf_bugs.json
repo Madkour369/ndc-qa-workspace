@@ -1,0 +1,1132 @@
+{
+ "generated": "2026-12-14T10:19:54.987Z",
+ "bugs": [
+  {
+   "id": "GF-BUG-01",
+   "severity": "High",
+   "endpoint": "Reissue/Reshop, Reprice, Exchange",
+   "title": "Date-change penalty is never applied: modifyPrice.penalty is 0 on every offer although the fare rules list AED 257-588 change fees",
+   "cases": [
+    "GF-BIZ-01",
+    "GF-POS-01",
+    "TC/79506_TC-REISSUE-BIZ-03",
+    "TC/79566_TC-RESHOP-BIZ-12",
+    "TC/79568_TC-RESHOP-BIZ-14",
+    "TC/79569_TC-RESHOP-BIZ-15",
+    "TC/79595_TC-REISSUE-BIZ-13"
+   ],
+   "repro": "1. V2 Search DXB-BAH D+30 (UAE): priceClasses rulesAndPenalties show \"AED 331 Date Changes\" (Economy Light), \"AED 257 Date Changes\" (Economy Smart), \"AED 588 Date Changes\" (Falcon Gold Smart), \"Free Date Changes\" (Flex).\n2. Book an Economy Light fare (QOFMKN) -> Eligibility (isChangeable true) -> Reshop DXB-BAH D+37.\n3. Book an Economy Smart fare (QOPXPO) -> Eligibility -> Reshop D+37 -> Reprice -> Exchange.",
+   "expected": "Reshop/Reprice/Exchange modifyPrice.penalty carries the fare-rule change fee of the booked fare (AED 331 for Light, AED 257 for Smart) and totalPayable includes it; Flex stays 0.",
+   "actual": "penalty = 0 on all 25 Light-booking Reshop offers (Light offers totalPayable 170, Smart 220, Flex 360, Falcon Gold Smart 2995, Flex 3205, all with penalty 0). The Smart booking QOPXPO was exchanged to a new date for totalPayable 0 AED (Exchange 200, new ticket 722137051760). Same in all 17 positive cases: no offer ever had a non-zero penalty.",
+   "cids": [
+    "Search 01326d25-8d81-436c-bcc2-80d916bcc249",
+    "Light Reshop 60593449-1f10-4704-8d9e-4a3adf7a7b99",
+    "Smart Reshop 869290c9-15bd-4f64-8ff6-8aef8a674a4e",
+    "Smart Reprice 42688df1-1853-4690-9705-202df25074e6",
+    "Smart Exchange c1aa244e-52d5-4584-8ced-86a787a1a319"
+   ],
+   "evidence": [
+    "GF-BIZ-01/01_LIGHT_Search_req_res.json",
+    "GF-BIZ-01/07_LIGHT_Reshop_req_res.json",
+    "GF-POS-01/08_Reshop_req_res.json",
+    "GF-POS-01/09_Reprice_req_res.json",
+    "GF-POS-01/10_Exchange_req_res.json",
+    "GF-POS-01/_chain.md"
+   ],
+   "related": "Oman Air pattern #69240 / #78793 (penalty and penalty text).",
+   "notionTitle": "[GF-BUG-01][GulfAir][Reissue][Reissue/Reshop, Reprice, Exchange] – Date-change penalty is never applied: modifyPrice.penalty is 0 on every offer although the fare rules list AED 257-588 change fees",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-01-GulfAir-Reissue-Reissue-Reshop-Reprice-Exchange-Date-change-penalty-is-never-appli-43664d547cab813581fbfe0d5a75b31b",
+   "notionId": "43664d54-7cab-8135-81fb-fe0d5a75b31b",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79506_TC-REISSUE-BIZ-03, 79566_TC-RESHOP-BIZ-12, 79568_TC-RESHOP-BIZ-14, 79569_TC-RESHOP-BIZ-15. Third pass (released on-hold cases): 79595_TC-REISSUE-BIZ-13. Third pass (released on-hold cases): 79595_TC-REISSUE-BIZ-13.",
+   "notionStatus": "Testing",
+   "notionPriority": "High",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-02",
+   "severity": "High",
+   "endpoint": "Reissue/Reshop, Reprice",
+   "title": "taxDifference is always 0: the whole fare difference is reported as baseDifference even when the new fare has higher taxes",
+   "cases": [
+    "GF-POS-06",
+    "GF-POS-08",
+    "TC/79560_TC-RESHOP-BIZ-06"
+   ],
+   "repro": "1. Book DXB-BAH D+30 Economy Smart (QRFJIW): base 560, tax 360, total 920 AED.\n2. Eligibility -> Reshop DXB-BAH D+37 -> choose the Falcon Gold Smart offer -> Reprice -> Exchange.\n3. Compare modifyPrice with the Exchange priceDetails of the new fare.\n(Same on a destination change: BAH-DXB booking QNMQSP base 660 / tax 355 -> Reshop BAH-AUH.)",
+   "expected": "baseDifference = new base - original base and taxDifference = new tax - original tax (upgrade: 2990-560 = 2430 and 705-360 = 345; destination change: 2680-660 = 2020 and 1085-355 = 730).",
+   "actual": "Upgrade: modifyPrice baseDifference 2775, taxDifference 0, totalPayable 2775 while the new fare is base 2990 / tax 705 / total 3695. Destination change: baseDifference 2750, taxDifference 0 while the new fare is base 2680 / tax 1085 (YQ 220 -> 950). Totals are right; the base/tax split is wrong in Reshop, Reprice and Exchange.",
+   "cids": [
+    "Upgrade Reshop c4635417-a8e1-46eb-8f11-49a7787d781c",
+    "Upgrade Reprice b6581674-43c4-4d8b-8bc7-67a1bcdaacd2",
+    "Upgrade Exchange ab262156-6433-4f58-872a-faf9e47d4f74",
+    "Dest-change Reshop 280598e3-50cb-43da-b664-b99a0788b1c5",
+    "Dest-change Exchange 08138c1f-05e0-4d30-be0f-aa70977407c4"
+   ],
+   "evidence": [
+    "GF-POS-06/05_Retrieve_req_res.json",
+    "GF-POS-06/08_Reshop_req_res.json",
+    "GF-POS-06/10_Exchange_req_res.json",
+    "GF-POS-08/05_Retrieve_req_res.json",
+    "GF-POS-08/08_Reshop_req_res.json",
+    "GF-POS-08/10_Exchange_req_res.json"
+   ],
+   "related": "Oman Air pattern #69241 / #68700.",
+   "notionTitle": "[GF-BUG-02][GulfAir][Reissue][Reissue/Reshop, Reprice] – taxDifference is always 0: the whole fare difference is reported as baseDifference even when the new fare has higher taxes",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-02-GulfAir-Reissue-Reissue-Reshop-Reprice-taxDifference-is-always-0-the-whole-fare-di-43664d547cab816a9cd0f89f8dd2f431",
+   "notionId": "43664d54-7cab-816a-9cd0-f89f8dd2f431",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79560_TC-RESHOP-BIZ-06.",
+   "notionStatus": "Open",
+   "notionPriority": "High",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-03",
+   "severity": "High",
+   "endpoint": "Reissue/Exchange, Reprice",
+   "title": "Cross-booking ids accepted: Exchange with booking A's Reprice responseId and booking B's offerId reissues booking B (Reprice A/B mix also 200)",
+   "cases": [
+    "GF-NEG-01",
+    "TC/79441_TC-REPRICE-NEG-01",
+    "TC/79444_TC-REPRICE-NEG-04",
+    "TC/79612_TC-REPRICE-SEC-04",
+    "TC/79613_TC-EXCHANGE-SEC-05",
+    "TC/79629_TC-EXCHANGE-SEC-08"
+   ],
+   "repro": "1. Book A (QOXPBH) and B (QXZZKJ), both DXB-BAH 1 ADT.\n2. Reshop A (D+37) and Reshop B (D+38); Reprice A and Reprice B.\n3. Reprice with responseId of A's Reshop + offerId of B's Reshop.\n4. Exchange with responseId of A's Reprice (3847f4d7-...) + selectedOfferId of B's Reprice.",
+   "expected": "Both calls rejected with 4xx (offer does not belong to the responseId / booking of the flow).",
+   "actual": "Reprice A/B: HTTP 200. Exchange: HTTP 200, response pnr QXZZKJ (booking B) reissued to 2027-01-21, new ticket 722137052118; booking B can no longer be voided (\"403: Void not allowed on exchanged ticket\"). The responseId is not validated against the offer, so a client mixing two flows reissues the other booking.",
+   "cids": [
+    "Reprice A/B mix baae8754-f1b4-43da-a583-644a2e8857d0",
+    "A Reprice 9bb6bafd-4fbe-47b8-b5cf-20d933adca3f",
+    "B Reprice 03e96c35-c142-4141-b40d-3bf9eca36c4c",
+    "Exchange A/B mix 0ea84638-9cde-45aa-85a1-20e25b7f09b6",
+    "Void B 43918ab1-ceaf-4c71-aa88-9e56b6f591da"
+   ],
+   "evidence": [
+    "GF-NEG-01/33_Reprice_ResponseIdA_OfferIdB_req_res.json",
+    "GF-NEG-01/39_B_Reprice_req_res.json",
+    "GF-NEG-01/40_A_Reprice_req_res.json",
+    "GF-NEG-01/41_Exchange_RepriceA_OfferB_req_res.json",
+    "GF-NEG-01/Cleanup_Void_QXZZKJ_req_res.json"
+   ],
+   "related": "AirCairo AC-BUG-09 (Reprice A/B mix, Notion \"Won't fix\"); here the Exchange also goes through.",
+   "notionTitle": "[GF-BUG-03][GulfAir][Reissue][Reissue/Exchange, Reprice] – Cross-booking ids accepted: Exchange with booking A's Reprice responseId and booking B's offerId reissues booking B (Reprice A/B mix also 200)",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-03-GulfAir-Reissue-Reissue-Exchange-Reprice-Cross-booking-ids-accepted-Exchange-with--43664d547cab817792f6eea84b773008",
+   "notionId": "43664d54-7cab-8177-92f6-eea84b773008",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79441_TC-REPRICE-NEG-01, 79444_TC-REPRICE-NEG-04, 79612_TC-REPRICE-SEC-04, 79613_TC-EXCHANGE-SEC-05, 79629_TC-EXCHANGE-SEC-08.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "High",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-04",
+   "severity": "High",
+   "endpoint": "Errors on Book, Void, Retrieve, Eligibility, Reshop, Exchange, CancelAfterHold",
+   "title": "Error responses return the raw supplier SOAP (OriginalSupplierRequest/Response) incl. TPConnects agent, agency name, travel-agent id and internal device IP",
+   "cases": [
+    "GF-CAP-02",
+    "GF-NEG-01",
+    "GF-VAL-01",
+    "GF-POS-01",
+    "TC/79532_TC-REISSUE-SEC-01",
+    "TC/79636_TC-REISSUE-SEC-03"
+   ],
+   "repro": "1. Any call that fails at the supplier, e.g. Eligibility with an unknown PNR, Reshop ZZZ-BAH, Void of a reissued ticket, Book with the EGY selector.\n2. Inspect the 409 body.",
+   "expected": "Error bodies carry only Status/TransactionId/ErrorCode/ErrorMessage/Context; no raw supplier payloads.",
+   "actual": "73 of 138 error responses in this run contain OriginalSupplierRequest/OriginalSupplierResponse (Void 36, Retrieve 22, Reshop 7, Eligibility 4, CancelAfterHold 2, Book 1, Exchange 1). Every one includes the TPConnects SecurityHeader <agent> value, agency Name \"Wonder Travel GF\", AgencyID/IATANumber/TravelAgentID and PointOfSale DeviceCode with an internal IP (::ffff:10.120.16.x); the Book one also has passenger and contact data. apiKey/secretKey are masked by the API. (Evidence has the ids redacted.)",
+   "cids": [
+    "Book EGY a025aab5-f866-4d99-babd-1a723dc2ccb2",
+    "Eligibility unknown PNR a5875cba-6a37-440f-b1b9-2b05d3b0d168",
+    "Reshop ZZZ 0bffa5be-327a-4bca-93b4-8550245cdb47",
+    "Void reissued 805c90cd-9893-44bc-a955-ae2df612b2e2"
+   ],
+   "evidence": [
+    "GF-CAP-02/04_Book_req_res.json",
+    "GF-NEG-01/11_Eligibility_unknown_PNR_req_res.json",
+    "GF-VAL-01/07_Reshop_unknown_origin_ZZZ_req_res.json",
+    "GF-POS-01/16_Void_req_res.json"
+   ],
+   "related": "Oman Air #80784 (Closed); AirCairo AC-BUG-02 (Notion \"Won't fix\").",
+   "notionTitle": "[GF-BUG-04][GulfAir][Reissue][Errors on Book, Void, Retrieve, Eligibility, Reshop, Exchange, CancelAfterHold] – Error responses return the raw supplier SOAP (OriginalSupplierRequest/Response) incl. TPConnects agent, agency name, travel-agent id and internal device IP",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-04-GulfAir-Reissue-Errors-on-Book-Void-Retrieve-Eligibility-Reshop-Exchange-CancelAf-43664d547cab81efbd9cede1a3b9c9b9",
+   "notionId": "43664d54-7cab-81ef-bd9c-ede1a3b9c9b9",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79532_TC-REISSUE-SEC-01, 79636_TC-REISSUE-SEC-03.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "High",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-05",
+   "severity": "Medium",
+   "endpoint": "Reissue/Reshop",
+   "title": "Reshop offers[].priceDetails show the amount due (difference) instead of the new itinerary price; Exchange then shows the full fare",
+   "cases": [
+    "GF-POS-01",
+    "TC/79499_TC-EXCHANGE-VAL-07",
+    "TC/79562_TC-RESHOP-BIZ-08",
+    "TC/79563_TC-RESHOP-BIZ-09",
+    "TC/79577_TC-RETRIEVE-BIZ-03"
+   ],
+   "repro": "1. Book DXB-BAH D+30 Economy Smart (QOPXPO, total 920 AED).\n2. Reshop DXB-BAH D+37 and V2 Search DXB-BAH D+37 for the same flight GF501, RBD S, Economy Smart.",
+   "expected": "offers[].priceDetails = price of the new itinerary (as V2 Search: base 560, tax 360, total 920); the amount due stays in modifyPrice.",
+   "actual": "Reshop priceDetails total 0 AED (base 0, tax 0) = modifyPrice.totalPayable, while Search returns 920 (560 + 360) for the same flight/RBD/family and the Exchange priceDetails return 920. On the upgrade offer priceDetails was 2775 (the difference) against a new fare of 3695.",
+   "cids": [
+    "Reshop 869290c9-15bd-4f64-8ff6-8aef8a674a4e",
+    "Search reference ac534256-6e46-49ea-825b-78f453eed1c3",
+    "Exchange c1aa244e-52d5-4584-8ced-86a787a1a319"
+   ],
+   "evidence": [
+    "GF-POS-01/08_Reshop_req_res.json",
+    "GF-POS-01/12_Search_SameDay_Reference_req_res.json",
+    "GF-POS-01/10_Exchange_req_res.json"
+   ],
+   "related": "Oman Air #68757 (Closed); AirCairo AC-BUG-05.",
+   "notionTitle": "[GF-BUG-05][GulfAir][Reissue][Reissue/Reshop] – Reshop offers[].priceDetails show the amount due (difference) instead of the new itinerary price; Exchange then shows the full fare",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-05-GulfAir-Reissue-Reissue-Reshop-Reshop-offers-priceDetails-show-the-amount-due-dif-43664d547cab81d19e0fd7f152c6956a",
+   "notionId": "43664d54-7cab-81d1-9e0f-d7f152c6956a",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79499_TC-EXCHANGE-VAL-07, 79562_TC-RESHOP-BIZ-08, 79563_TC-RESHOP-BIZ-09, 79577_TC-RETRIEVE-BIZ-03.",
+   "notionStatus": "Open",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-06",
+   "severity": "Medium",
+   "endpoint": "Reissue/Reshop",
+   "title": "Reshop returns no penalty text: priceClasses rulesAndPenalties are empty while V2 Search returns the change/cancel rules",
+   "cases": [
+    "GF-BIZ-01",
+    "GF-POS-01",
+    "TC/79507_TC-RESHOP-BIZ-02"
+   ],
+   "repro": "1. V2 Search DXB-BAH: priceClasses[*].rulesAndPenalties list baggage, \"AED 551 Cancellation\", \"AED 331 Date Changes\", etc.\n2. Book and Reshop the same route.",
+   "expected": "Reshop priceClasses carry the same rulesAndPenalties (exchange penalty text) as Search.",
+   "actual": "Every Reshop priceClasses entry has rulesAndPenalties [] and offers have no penalty/fare-rule field (keys: isRepriceRequired, offerId, offerJourneys, passengerFareBreakdown, priceDetails, modifyPrice); seen on all Reshop calls of the run.",
+   "cids": [
+    "Search 01326d25-8d81-436c-bcc2-80d916bcc249",
+    "Reshop 60593449-1f10-4704-8d9e-4a3adf7a7b99"
+   ],
+   "evidence": [
+    "GF-BIZ-01/01_LIGHT_Search_req_res.json",
+    "GF-BIZ-01/07_LIGHT_Reshop_req_res.json"
+   ],
+   "related": "Oman Air #69240 (Closed); EgyptAir Notion card \"rulesAndPenalties is empty in every price class\".",
+   "notionTitle": "[GF-BUG-06][GulfAir][Reissue][Reissue/Reshop] – Reshop returns no penalty text: priceClasses rulesAndPenalties are empty while V2 Search returns the change/cancel rules",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-06-GulfAir-Reissue-Reissue-Reshop-Reshop-returns-no-penalty-text-priceClasses-rulesAnd-43664d547cab81e2b10ae400e8ed1866",
+   "notionId": "43664d54-7cab-81e2-b10a-e400e8ed1866",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79507_TC-RESHOP-BIZ-02.",
+   "notionStatus": "Open",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-07",
+   "severity": "Medium",
+   "endpoint": "FlightBooking/Void",
+   "title": "Void of a reissued ticket fails with 409 \"Unknown: Error description not available\" (supplier HTTP 500); reissued PNRs cannot be voided the same day",
+   "cases": [
+    "GF-POS-01",
+    "GF-NEG-01",
+    "TC/79538_TC-EXCHANGE-INT-02",
+    "TC/79543_FLOW-V2-RI-07"
+   ],
+   "repro": "1. Book DXB-BAH (QOPXPO) -> Eligibility -> Reshop -> Reprice -> Exchange (new ticket 722137051760).\n2. Retrieve, then Void the new ticket (ticketStatus Booked, carrierCode GF); retry after 20 s.",
+   "expected": "The reissued ticket is voided within the void window (TC-RI-VOID-POS-01), or the API refuses with a clear business error without calling the supplier when voiding is not allowed.",
+   "actual": "Void 409 NDC-INT-UNC-Z9999 \"Unknown: Error description not available\" (twice); OriginalSupplierResponse shows the supplier answered the IATA_OrderCancelRQ with HTTP 500 Internal Server Error. On another reissued PNR the message was \"403: Void not allowed on exchanged ticket. Please contact airline\". 17 reissued PNRs of this run stay active.",
+   "cids": [
+    "Void 805c90cd-9893-44bc-a955-ae2df612b2e2",
+    "Void retry 0e8549b2-f9f0-47ee-a7b1-686b870a7442",
+    "Void (exchanged) 43918ab1-ceaf-4c71-aa88-9e56b6f591da"
+   ],
+   "evidence": [
+    "GF-POS-01/16_Void_req_res.json",
+    "GF-POS-01/Cleanup_Void_QOPXPO_req_res.json",
+    "GF-NEG-01/Cleanup_Void_QXZZKJ_req_res.json"
+   ],
+   "related": "EgyptAir #81044 (Void after exchange 409).",
+   "notionTitle": "[GF-BUG-07][GulfAir][Reissue][FlightBooking/Void] – Void of a reissued ticket fails with 409 \"Unknown: Error description not available\" (supplier HTTP 500); reissued PNRs cannot be voided the same day",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-07-GulfAir-Reissue-FlightBooking-Void-Void-of-a-reissued-ticket-fails-with-409-Unknown-43664d547cab81dd9f9ae1a275fd75dd",
+   "notionId": "43664d54-7cab-81dd-9f9a-e1a275fd75dd",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79538_TC-EXCHANGE-INT-02, 79543_FLOW-V2-RI-07.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-08",
+   "severity": "Medium",
+   "endpoint": "FlightBooking/Retrieve",
+   "title": "voidCapability is \"VoidNotAllowed\" on a freshly ticketed booking that Void then voids successfully",
+   "cases": [
+    "GF-COM-02"
+   ],
+   "repro": "1. Book DXB-BAH (QNIGZX), same day.\n2. Retrieve -> voidCapability.\n3. Void the ticket.",
+   "expected": "voidCapability reflects the real capability (void allowed on the day of issue).",
+   "actual": "Retrieve voidCapability \"VoidNotAllowed\", then Void HTTP 200 voided:true (ticket 722137052059 Voided). Same on every booking of the run (probe QQDVNT/QOIPBO too). Exchange/Retrieve after a reissue also say VoidNotAllowed.",
+   "cids": [
+    "Retrieve a95bce3f-539e-4466-824f-25b5f3a05147",
+    "Void 6fd5254d-c264-4386-b53e-71b6a9dc7676"
+   ],
+   "evidence": [
+    "GF-COM-02/09_Retrieve_BeforeVoid_req_res.json",
+    "GF-COM-02/10_Void_req_res.json"
+   ],
+   "related": "Oman Air #68627 (Closed).",
+   "notionTitle": "[GF-BUG-08][GulfAir][Reissue][FlightBooking/Retrieve] – voidCapability is \"VoidNotAllowed\" on a freshly ticketed booking that Void then voids successfully",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-08-GulfAir-Reissue-FlightBooking-Retrieve-voidCapability-is-VoidNotAllowed-on-a-fresh-43664d547cab817e8848e15f885fd486",
+   "notionId": "43664d54-7cab-817e-8848-e15f885fd486",
+   "notionStatus": "Open",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-09",
+   "severity": "Medium",
+   "endpoint": "Reissue/Reshop",
+   "title": "Passenger types/counts that do not match the booking are accepted and priced (2 ADT or ADT+CHD on a 1-ADT booking)",
+   "cases": [
+    "GF-NEG-01",
+    "TC/79431_TC-RESHOP-NEG-06",
+    "TC/79432_TC-RESHOP-NEG-07",
+    "TC/79645_TC-RESHOP-NEG-05",
+    "TC/79646_TC-RESHOP-NEG-08",
+    "TC/79660_TC-SPLIT-NEG-01"
+   ],
+   "repro": "1. Book 1 ADT DXB-BAH (QOXPBH).\n2. Reshop D+37 with passengers [ADT x2], then [ADT x1, CHD x1].",
+   "expected": "4xx: the passenger mix must equal the booking (INF-without-adult is already rejected with 400).",
+   "actual": "Both Reshop calls HTTP 200 with 20 priced offers.",
+   "cids": [
+    "Reshop 2 ADT adc8da8a-92bd-417a-b1af-189806344dba",
+    "Reshop ADT+CHD eea1bb30-ec11-4d75-9844-f80fc73d2aaa"
+   ],
+   "evidence": [
+    "GF-NEG-01/27_Reshop_pax_2_ADT_on_1_ADT_booking_req_res.json",
+    "GF-NEG-01/28_Reshop_pax_CHD_on_ADT_booking_req_res.json"
+   ],
+   "related": "AirCairo AC-BUG-03 (\"Won't fix\"); TC-RI-SEARCH-NEG-12.",
+   "notionTitle": "[GF-BUG-09][GulfAir][Reissue][Reissue/Reshop] – Passenger types/counts that do not match the booking are accepted and priced (2 ADT or ADT+CHD on a 1-ADT booking)",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-09-GulfAir-Reissue-Reissue-Reshop-Passenger-types-counts-that-do-not-match-the-booking--43664d547cab819fb2cff858a93bcc5c",
+   "notionId": "43664d54-7cab-819f-b2cf-f858a93bcc5c",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79431_TC-RESHOP-NEG-06, 79432_TC-RESHOP-NEG-07. Third pass (released on-hold cases): 79645_TC-RESHOP-NEG-05, 79646_TC-RESHOP-NEG-08, 79660_TC-SPLIT-NEG-01. Third pass (released on-hold cases): 79645_TC-RESHOP-NEG-05, 79646_TC-RESHOP-NEG-08, 79660_TC-SPLIT-NEG-01.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-10",
+   "severity": "Medium",
+   "endpoint": "Reissue/Exchange",
+   "title": "Duplicate Exchange and Exchange with a superseded Reprice return 200 after the booking was already reissued; the superseded call reports totalPayable 0 for an offer that was not applied",
+   "cases": [
+    "GF-COM-01",
+    "TC/79446_TC-EXCHANGE-NEG-02",
+    "TC/79692_TC-SPLIT-NEG-03",
+    "TC/79694_TC-SPLIT-NEG-05"
+   ],
+   "repro": "1. Book DXB-BAH (QOKKBS) -> Reshop D+37.\n2. Reprice_1 = offer 0 (Economy Smart, payable 0); Reprice_2 = offer 1 (Economy Flex, payable 140).\n3. Exchange with Reprice_2 (200), again with the same ids, then with Reprice_1.",
+   "expected": "After a successful exchange, a repeated or superseded Exchange is rejected (4xx, e.g. offer already exchanged).",
+   "actual": "Duplicate: HTTP 200 returning the same ticket 722137052123. Superseded Reprice_1: HTTP 200 with selectedOffer Economy Flex and modifyPrice.totalPayable 0, i.e. a success response for the Smart offer that was never applied. Only one ticket exists (no double issue). Concurrent calls are handled (409 \"Another exchange of this booking is in progress\").",
+   "cids": [
+    "Exchange 1 af047e3d-0d38-498b-8b53-a40d9b029c4a",
+    "Duplicate 1217632b-9e8d-4655-a453-5f4c77daa27a",
+    "Superseded 174d9658-37ed-4dba-97c3-221b14ce3e0c"
+   ],
+   "evidence": [
+    "GF-COM-01/12_Exchange_Concurrent_A_req_res.json",
+    "GF-COM-01/13_Exchange_Duplicate_req_res.json",
+    "GF-COM-01/14_Exchange_SupersededReprice_1_req_res.json"
+   ],
+   "related": "TC-RI-COMMIT-NEG-03 / NEG-06.",
+   "notionTitle": "[GF-BUG-10][GulfAir][Reissue][Reissue/Exchange] – Duplicate Exchange and Exchange with a superseded Reprice return 200 after the booking was already reissued; the superseded call reports totalPayable 0 for an offer that was not applied",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-10-GulfAir-Reissue-Reissue-Exchange-Duplicate-Exchange-and-Exchange-with-a-superseded-R-43664d547cab81a595a2e437442cd82c",
+   "notionId": "43664d54-7cab-81a5-95a2-e437442cd82c",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79446_TC-EXCHANGE-NEG-02. Third pass (released on-hold cases): 79692_TC-SPLIT-NEG-03, 79694_TC-SPLIT-NEG-05. Third pass (released on-hold cases): 79692_TC-SPLIT-NEG-03, 79694_TC-SPLIT-NEG-05.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-11",
+   "severity": "Medium",
+   "endpoint": "Reissue/Eligibility, Reshop",
+   "title": "Unknown PNR or a PNR with another booking's bookingToken returns a supplier 409 (\"603 Access denied\" / \"403 ... does not match\") instead of a 4xx not-found/validation error",
+   "cases": [
+    "GF-NEG-01",
+    "TC/79631_TC-ELIG-SEC-08",
+    "TC/79632_TC-RESHOP-SEC-12"
+   ],
+   "repro": "1. Eligibility and Reshop with pnr ZZZZZZ and a valid bookingToken.\n2. Eligibility and Reshop with PNR A and the bookingToken of booking B.",
+   "expected": "404/400 with a clear not-found / mismatch message, no supplier call.",
+   "actual": "Unknown PNR: 409 NDC-INT-UNC-Z9999 \"603: Access denied: You don't have permission to perform any actions on this booking.\" PNR/token mismatch: 409 \"403: Requested PNR/OrderID does not match with the BookingID\". Both bodies include the raw supplier SOAP.",
+   "cids": [
+    "Eligibility unknown a5875cba-6a37-440f-b1b9-2b05d3b0d168",
+    "Reshop unknown d50427c2-4afc-4382-a135-2e6e0c645d69",
+    "Eligibility A/B token a82b92f0-b5fd-493f-9fa4-7e21a5dbdb5f",
+    "Reshop A/B token 55e46d08-446d-47ea-84df-10c2d2c565e2"
+   ],
+   "evidence": [
+    "GF-NEG-01/11_Eligibility_unknown_PNR_req_res.json",
+    "GF-NEG-01/13_Eligibility_PNR_A_with_bookingToken_of_B_req_res.json",
+    "GF-NEG-01/19_Reshop_unknown_PNR_req_res.json",
+    "GF-NEG-01/21_Reshop_PNR_A_with_bookingToken_of_B_req_res.json"
+   ],
+   "related": "Oman Air #68363 (Closed).",
+   "notionTitle": "[GF-BUG-11][GulfAir][Reissue][Reissue/Eligibility, Reshop] – Unknown PNR or a PNR with another booking's bookingToken returns a supplier 409 (\"603 Access denied\" / \"403 ... does not match\") instead of a 4xx not-found/validation error",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-11-GulfAir-Reissue-Reissue-Eligibility-Reshop-Unknown-PNR-or-a-PNR-with-another-bookin-43664d547cab81f1b9d2f8ba988fe5fb",
+   "notionId": "43664d54-7cab-81f1-b9d2-f8ba988fe5fb",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79631_TC-ELIG-SEC-08, 79632_TC-RESHOP-SEC-12.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-12",
+   "severity": "Medium",
+   "endpoint": "Reissue/Reshop",
+   "title": "Unknown airport (ZZZ/XXX) and dates with no availability return 409 \"201: Offers are not available\" with raw supplier SOAP instead of 400 / empty result",
+   "cases": [
+    "GF-VAL-01",
+    "TC/79438_TC-RESHOP-NEG-15"
+   ],
+   "repro": "1. Book DXB-BAH (TFFPSJ).\n2. Reshop with origin ZZZ, origin XXX, date D+355 and date D+400.",
+   "expected": "Unknown airport: 400 validation error (as for \"D1\"/\"DXBB\"). No availability: 200 with 0 offers (or a clean 409 business error without supplier payload).",
+   "actual": "All four: 409 NDC-INT-UNC-Z9999 \"201: Offers are not available\" with OriginalSupplierRequest/Response in the body.",
+   "cids": [
+    "ZZZ 0bffa5be-327a-4bca-93b4-8550245cdb47",
+    "XXX 063a9018-ad43-4168-9e54-f5e671fd9294",
+    "D+355 68e554f2-c650-4ddb-b3dd-7818ac082dcc",
+    "D+400 9fade2c4-d023-4179-a42a-40fc1f9d5d4e"
+   ],
+   "evidence": [
+    "GF-VAL-01/07_Reshop_unknown_origin_ZZZ_req_res.json",
+    "GF-VAL-01/08_Reshop_unknown_origin_XXX_req_res.json",
+    "GF-VAL-01/16_Reshop_far_date_D+355_req_res.json",
+    "GF-VAL-01/17_Reshop_beyond_schedule_D+400_req_res.json"
+   ],
+   "related": "Oman Air #68621 / #68613 (Closed); EgyptAir/Amadeus ZZZ cards.",
+   "notionTitle": "[GF-BUG-12][GulfAir][Reissue][Reissue/Reshop] – Unknown airport (ZZZ/XXX) and dates with no availability return 409 \"201: Offers are not available\" with raw supplier SOAP instead of 400 / empty result",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-12-GulfAir-Reissue-Reissue-Reshop-Unknown-airport-ZZZ-XXX-and-dates-with-no-availabil-43664d547cab813abf0de3cae7a7c4f1",
+   "notionId": "43664d54-7cab-813a-bf0d-e3cae7a7c4f1",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79438_TC-RESHOP-NEG-15.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-13",
+   "severity": "Medium",
+   "endpoint": "FlightBooking/Book",
+   "title": "EGY credentialsSelector: Search/FareConfirm price Gulf Air in EGP but Book fails with 409 \"Unable to switch to EGP & PaymentInfo\"",
+   "cases": [
+    "GF-CAP-02"
+   ],
+   "repro": "1. Search CAI-BAH D+30 with credentialsSelector EGY (offers in EGP).\n2. FareConfirm -> AddPassengerDetails -> Book.",
+   "expected": "Book succeeds in the priced currency, or Search does not offer a currency that cannot be booked.",
+   "actual": "Book 409 NDC-INT-UNC-Z9999, Context ERR.SP.PROVIDER_ERROR \"Unable to switch to EGP & PaymentInfo: 15129.00 EGP & ACCEPTED\" (also 14206 EGP in the probe). UAE (AED) and KSA (SAR) book fine.",
+   "cids": [
+    "Search 9f25ab8b-37fa-47f4-99b8-297b3a0b2f7c",
+    "FareConfirm 62715e8c-286a-4479-a7ab-dc0ab060ade2",
+    "Book a025aab5-f866-4d99-babd-1a723dc2ccb2",
+    "Probe Book 449a976e-74a6-4844-b7f9-e9a1cebd201e"
+   ],
+   "evidence": [
+    "GF-CAP-02/01_Search_req_res.json",
+    "GF-CAP-02/04_Book_req_res.json"
+   ],
+   "related": "Oman Air #68543 (EGY currency).",
+   "notionTitle": "[GF-BUG-13][GulfAir][Reissue][FlightBooking/Book] – EGY credentialsSelector: Search/FareConfirm price Gulf Air in EGP but Book fails with 409 \"Unable to switch to EGP & PaymentInfo\"",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-13-GulfAir-Reissue-FlightBooking-Book-EGY-credentialsSelector-Search-FareConfirm-price-43664d547cab81d697e3c5705a27bd30",
+   "notionId": "43664d54-7cab-81d6-97e3-c5705a27bd30",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-14",
+   "severity": "Low",
+   "endpoint": "Reissue/Exchange",
+   "title": "Exchange response: tickets carrierCode null and marketingFlightNumber zero-padded (\"0501\") unlike Search/Reshop/Reprice (\"501\")",
+   "cases": [
+    "GF-POS-01",
+    "GF-POS-02"
+   ],
+   "repro": "1. Any successful Exchange (e.g. QOPXPO).\n2. Compare tickets and flightSegments with the Reprice response.",
+   "expected": "tickets[].carrierCode = \"GF\"; flight numbers in the same format as Reshop/Reprice.",
+   "actual": "Exchange tickets {\"PAX1\":{\"ticketStatus\":\"Booked\",\"ticketNumber\":\"722137051760\",\"carrierCode\":null}}; marketingFlightNumber \"0501\" (Reprice \"501\"). Seen on every exchange; a repeated Exchange returns carrierCode \"GF\".",
+   "cids": [
+    "Reprice 42688df1-1853-4690-9705-202df25074e6",
+    "Exchange c1aa244e-52d5-4584-8ced-86a787a1a319"
+   ],
+   "evidence": [
+    "GF-POS-01/09_Reprice_req_res.json",
+    "GF-POS-01/10_Exchange_req_res.json"
+   ],
+   "related": "",
+   "notionTitle": "[GF-BUG-14][GulfAir][Reissue][Reissue/Exchange] – Exchange response: tickets carrierCode null and marketingFlightNumber zero-padded (\"0501\") unlike Search/Reshop/Reprice (\"501\")",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-14-GulfAir-Reissue-Reissue-Exchange-Exchange-response-tickets-carrierCode-null-and-mar-43664d547cab81ed98dbcf075d08d785",
+   "notionId": "43664d54-7cab-81ed-98db-cf075d08d785",
+   "notionStatus": "Open",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-15",
+   "severity": "Low",
+   "endpoint": "Reissue/Exchange",
+   "title": "Exchange response references price classes that are not returned: priceClasses {} and baggageDetailsRefId \"\" when the fare family changes",
+   "cases": [
+    "GF-POS-06",
+    "GF-POS-08",
+    "GF-POS-11"
+   ],
+   "repro": "1. Exchange to a different fare family (Economy Smart -> Falcon Gold Smart, or -> Economy Flex).\n2. Check selectedOffer.passengerFareBreakdown[].segmentDetails against priceClasses/baggageDetails.",
+   "expected": "Every priceClassRefId / baggageDetailsRefId resolves in the same response.",
+   "actual": "segmentDetails priceClassRefId \"FALCON GOLD SMART\" / \"ECONOMY FLEX\" with priceClasses {} and baggageDetails {}; baggageDetailsRefId \"\".",
+   "cids": [
+    "Exchange (upgrade) ab262156-6433-4f58-872a-faf9e47d4f74",
+    "Exchange (Flex) 659a974b-1b31-4a17-a43e-cc5712f1ba07"
+   ],
+   "evidence": [
+    "GF-POS-06/10_Exchange_req_res.json",
+    "GF-POS-11/10_Exchange_req_res.json"
+   ],
+   "related": "Oman Air #68545 (Closed).",
+   "notionTitle": "[GF-BUG-15][GulfAir][Reissue][Reissue/Exchange] – Exchange response references price classes that are not returned: priceClasses {} and baggageDetailsRefId \"\" when the fare family changes",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-15-GulfAir-Reissue-Reissue-Exchange-Exchange-response-references-price-classes-that-are-43664d547cab8162ab85d4344fbe091b",
+   "notionId": "43664d54-7cab-8162-ab85-d4344fbe091b",
+   "notionStatus": "Open",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-16",
+   "severity": "Low",
+   "endpoint": "Reissue/Eligibility, Reshop",
+   "title": "gdsPNR is not validated: a wrong gdsPNR is accepted (200) by Eligibility and Reshop",
+   "cases": [
+    "GF-NEG-01",
+    "TC/79469_TC-ELIG-VAL-04",
+    "TC/79471_TC-ELIG-VAL-06",
+    "TC/79481_TC-RESHOP-VAL-07",
+    "TC/79623_TC-ELIG-SEC-12"
+   ],
+   "repro": "1. Book DXB-BAH (QOXPBH; Book returns gdsPNR \"\").\n2. Eligibility and Reshop with gdsPNR \"XXXXXX\".",
+   "expected": "400 when gdsPNR does not belong to the booking (or gdsPNR documented as ignored for Gulf Air).",
+   "actual": "Eligibility 200 {\"isChangeable\":true}; Reshop 200 with offers.",
+   "cids": [
+    "Eligibility 2654e655-33e7-4856-8d33-d9dc9240323f",
+    "Reshop 35ac2c72-d174-4d12-a500-b3a26894f012"
+   ],
+   "evidence": [
+    "GF-NEG-01/15_Eligibility_wrong_gdsPNR_req_res.json",
+    "GF-NEG-01/23_Reshop_wrong_gdsPNR_req_res.json"
+   ],
+   "related": "AirCairo AC-BUG-12 (\"Won't fix\").",
+   "notionTitle": "[GF-BUG-16][GulfAir][Reissue][Reissue/Eligibility, Reshop] – gdsPNR is not validated: a wrong gdsPNR is accepted (200) by Eligibility and Reshop",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-16-GulfAir-Reissue-Reissue-Eligibility-Reshop-gdsPNR-is-not-validated-a-wrong-gdsPNR--43664d547cab8147ac65cc91360cdc02",
+   "notionId": "43664d54-7cab-8147-ac65-cc91360cdc02",
+   "tcRepro": "Also reproduced by the standalone #66441 test cases on 2026-12-14: 79469_TC-ELIG-VAL-04, 79471_TC-ELIG-VAL-06, 79481_TC-RESHOP-VAL-07, 79623_TC-ELIG-SEC-12.",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-17",
+   "severity": "Low",
+   "endpoint": "FlightBooking/Retrieve",
+   "title": "Retrieve of a voided booking returns 409 \"RESERVATION PREVIOUSLY CANCELLED -1\" with raw supplier SOAP instead of the booking in a cancelled state",
+   "cases": [
+    "GF-COM-02"
+   ],
+   "repro": "1. Book DXB-BAH (QNIGZX) -> Void (200).\n2. Retrieve.",
+   "expected": "200 with bookingStatus Cancelled/Voided and the voided tickets.",
+   "actual": "409 NDC-INT-UNC-Z9999, Context \"OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1\", body includes OriginalSupplierRequest/Response.",
+   "cids": [
+    "Void 6fd5254d-c264-4386-b53e-71b6a9dc7676",
+    "Retrieve 8df919cd-874c-470a-b34f-83e9477e79ec"
+   ],
+   "evidence": [
+    "GF-COM-02/10_Void_req_res.json",
+    "GF-COM-02/11_Retrieve_AfterVoid_req_res.json"
+   ],
+   "related": "TC-RI-DT-BIZ-10 / FLOW-V2-RI-05.",
+   "notionTitle": "[GF-BUG-17][GulfAir][Reissue][FlightBooking/Retrieve] – Retrieve of a voided booking returns 409 \"RESERVATION PREVIOUSLY CANCELLED -1\" with raw supplier SOAP instead of the booking in a cancelled state",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-17-GulfAir-Reissue-FlightBooking-Retrieve-Retrieve-of-a-voided-booking-returns-409-RES-43664d547cab81628c56ca5641ad333f",
+   "notionId": "43664d54-7cab-8162-8c56-ca5641ad333f",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-18",
+   "severity": "Medium",
+   "endpoint": "FlightBooking/Retrieve (after Exchange)",
+   "title": "Retrieve after Exchange drops booking data: infant parentPaxRefId and residentCountry become null, baggageDetails null and priceClasses empty",
+   "cases": [
+    "TC/79587_TC-RETRIEVE-BIZ-06",
+    "TC/79589_TC-RETRIEVE-BIZ-07",
+    "TC/79644_TC-EXCHANGE-BIZ-01"
+   ],
+   "repro": "1. Book DXB-BAH D+30 1 ADT + 1 INF, ECONOMY SMART, UAE (PNR OYNLEO, 79587); Retrieve: PAX2 (INF) parentPaxRefId \"PAX1\", residentCountry \"EG\".\n2. Reshop D+37 -> Reprice -> Exchange (HTTP 200).\n3. Retrieve again.\n4. Repeat with 1 ADT, exchange to ECONOMY FLEX (PNR OYUZAG, 79589); Retrieve before shows baggageDetails {\"35KG,6KG\": 35 KG check-in / 6 KG carry-on} and priceClasses ECONOMY SMART.",
+   "expected": "The post-exchange Retrieve keeps the passenger data (infant linked to its adult, residentCountry) and shows the baggage allowance and fare family of the new offer.",
+   "actual": "79587: after Exchange PAX2.parentPaxRefId = null (before \"PAX1\") and residentCountry = null for both passengers (before \"EG\"). 79589: after Exchange baggageDetails = null and priceClasses = {} (before: 35 KG / 6 KG and ECONOMY SMART); Reshop and Reprice also return baggageDetails {}.",
+   "cids": [
+    "79587 Retrieve before 01680df0-4eb2-4acd-ae44-b56beeb701f9",
+    "79587 Exchange b1313685-d922-49d0-aaaf-e640ae519a42",
+    "79587 Retrieve after 7ccef1fc-345e-41c9-8c6a-8334d361df35",
+    "79589 Retrieve before 9fd52cb8-c066-4316-b625-d90be51862c2",
+    "79589 Exchange a753beeb-53de-412a-8de7-c7353a837ff2",
+    "79589 Retrieve after c7f06fe0-ea33-4d3a-a123-dad9ff04ed36"
+   ],
+   "evidence": [
+    "TC/79587_TC-RETRIEVE-BIZ-06/06_Retrieve_BeforeReissue_req_res.json",
+    "TC/79587_TC-RETRIEVE-BIZ-06/10_Retrieve_AfterExchange_req_res.json",
+    "TC/79589_TC-RETRIEVE-BIZ-07/06_Retrieve_BeforeReissue_req_res.json",
+    "TC/79589_TC-RETRIEVE-BIZ-07/10_Retrieve_AfterExchange_req_res.json"
+   ],
+   "related": "GF-BUG-15 (Exchange response priceClasses {} / baggageDetailsRefId \"\"). PNRs stay active: reissued tickets cannot be voided (GF-BUG-07).",
+   "notionTitle": "[GF-BUG-18][GulfAir][Reissue][FlightBooking/Retrieve (after Exchange)] – Retrieve after Exchange drops booking data: infant parentPaxRefId and residentCountry become null, baggageDetails null and priceClasses empty",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-18-GulfAir-Reissue-FlightBooking-Retrieve-after-Exchange-Retrieve-after-Exchange-drop-43664d547cab81adb0a7fb250210517b",
+   "notionId": "43664d54-7cab-81ad-b0a7-fb250210517b",
+   "tcRepro": " Third pass (released on-hold cases): 79644_TC-EXCHANGE-BIZ-01. Third pass (released on-hold cases): 79644_TC-EXCHANGE-BIZ-01.",
+   "notionStatus": "Open",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-19",
+   "severity": "Low",
+   "endpoint": "Reissue/Reshop",
+   "title": "Reshop date with a time-zone offset searches the previous day: \"2027-01-10T00:00:00+04:00\" returns 2027-01-09 flights",
+   "cases": [
+    "TC/79594_TC-RESHOP-VAL-16"
+   ],
+   "repro": "1. Book DXB-BAH D+20 (PNR OYTLZC).\n2. Reshop searchCriteria date \"2027-01-10T23:30:00\" -> flights on 2027-01-10 (OK).\n3. Reshop searchCriteria date \"2027-01-10T00:00:00+04:00\" (Dubai local midnight).",
+   "expected": "Offers for the local day 2027-01-10 (the offset is the origin's own offset), or a 400 if offsets are not accepted.",
+   "actual": "HTTP 200; every offer departs on 2027-01-09 (07:45, 12:50, 19:00, 21:20): the value is converted to UTC (2027-01-09T20:00Z) and the UTC date is searched.",
+   "cids": [
+    "Reshop time 23:30 39b1ffcb-d05b-43fc-93b7-3f8fab2588d3",
+    "Reshop +04:00 b14fb470-8420-4c5e-a7d3-b330d071c118"
+   ],
+   "evidence": [
+    "TC/79594_TC-RESHOP-VAL-16/06_Reshop_time_2330_req_res.json",
+    "TC/79594_TC-RESHOP-VAL-16/07_Reshop_offset_plus4_req_res.json"
+   ],
+   "notionTitle": "[GF-BUG-19][GulfAir][Reissue][Reissue/Reshop] – Reshop date with a time-zone offset searches the previous day: \"2027-01-10T00:00:00+04:00\" returns 2027-01-09 flights",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-19-GulfAir-Reissue-Reissue-Reshop-Reshop-date-with-a-time-zone-offset-searches-the-prev-43664d547cab8168a982ebdab6b6d173",
+   "notionId": "43664d54-7cab-8168-a982-ebdab6b6d173",
+   "notionStatus": "Open",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-20",
+   "severity": "Medium",
+   "endpoint": "Reissue (request binding)",
+   "title": "Lenient request binding: a numeric supplier is mapped by enum index (supplier 1 -> SabreNdc), supplier is matched case-insensitively and with spaces, and count accepts a string",
+   "cases": [
+    "TC/79602_TC-RESHOP-VAL-17",
+    "TC/79634_TC-ELIG-SEC-09",
+    "TC/79603_TC-RESHOP-VAL-18"
+   ],
+   "repro": "1. Book DXB-BAH (PNRs OYZMYK, OPGRAC, OONKBX).\n2. Reshop with \"supplier\": 1 (number).\n3. Eligibility with supplier \"gulfair\", \"GULFAIR\" and \" GulfAir \".\n4. Reshop with passengers[0].count \"1\" (string).",
+   "expected": "400 validation error for a non-string or non-exact supplier value (never routed to another supplier), and 400 for a string count.",
+   "actual": "supplier 1 -> 409 OperationNotSupported \"SabreNdc does not exists\" (the number was bound to another supplier's enum value); \"gulfair\", \"GULFAIR\" and \" GulfAir \" -> 200 {\"isChangeable\":true}; count \"1\" -> 200 with offers (decimal and overflow counts are rejected with 400).",
+   "cids": [
+    "Reshop supplier=1 44a7a3e0-a956-49b8-8eac-72d9852db0be",
+    "Eligibility \"gulfair\" 126f4a85-efd5-48b3-8e12-987331ddc318",
+    "Eligibility \"GULFAIR\" 27d34004-d57b-4517-a3ca-274b87e138b8",
+    "Eligibility \" GulfAir \" 5785ef61-409d-45df-8de7-c453f7cca66b",
+    "Reshop count \"1\" 5622d99e-21ed-4b29-9967-d0ce441d449c"
+   ],
+   "evidence": [
+    "TC/79602_TC-RESHOP-VAL-17/06_Reshop_VAL-17_req_res.json",
+    "TC/79634_TC-ELIG-SEC-09/06_Eligibility_supplier_gulfair_req_res.json",
+    "TC/79634_TC-ELIG-SEC-09/07_Eligibility_supplier_GULFAIR_req_res.json",
+    "TC/79634_TC-ELIG-SEC-09/08_Eligibility_supplier_GulfAir_req_res.json",
+    "TC/79603_TC-RESHOP-VAL-18/06_Reshop_count_string_req_res.json"
+   ],
+   "notionTitle": "[GF-BUG-20][GulfAir][Reissue][Reissue (request binding)] – Lenient request binding: a numeric supplier is mapped by enum index (supplier 1 -> SabreNdc), supplier is matched case-insensitively and with spaces, and count accepts a string",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-20-GulfAir-Reissue-Reissue-request-binding-Lenient-request-binding-a-numeric-supplie-43664d547cab815bbde1c572425e2240",
+   "notionId": "43664d54-7cab-815b-bde1-c572425e2240",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-21",
+   "severity": "Medium",
+   "endpoint": "FlightBooking/Void",
+   "title": "Void ignores voidTickets: Void of booking A with booking B's ticket number returns 200 and voids A's own ticket",
+   "cases": [
+    "TC/79635_TC-REISSUE-SEC-02"
+   ],
+   "repro": "1. Book A (SLOGHC, ticket 722137052715) and B (OYOHCL, ticket 722137052716), DXB-BAH, UAE.\n2. Void with A's pnr/bookingToken and voidTickets [{ticketNumber \"722137052716\" (B's)}].\n3. Retrieve B.",
+   "expected": "400/409: the ticket number does not belong to booking A; nothing voided.",
+   "actual": "HTTP 200 {\"voided\":true,\"voidedTickets\":[{\"ticketNumber\":\"722137052715\",\"ticketStatus\":\"Voided\"}]}: A's own ticket was voided although the request named B's ticket. B stays Booked (722137052716), so there is no cross-booking void, but the ticket list in the request is ignored.",
+   "cids": [
+    "Void A with B tickets 71623f2b-da69-4e56-9fbb-e6678caa45fb",
+    "B Retrieve after 18c79c70-1258-4d46-a943-8247613b0898"
+   ],
+   "evidence": [
+    "TC/79635_TC-REISSUE-SEC-02/12_Void_A_with_B_tickets_req_res.json",
+    "TC/79635_TC-REISSUE-SEC-02/13_B_Retrieve_After_req_res.json"
+   ],
+   "related": "Booking-flow endpoint; found by #66441 TC-REISSUE-SEC-02 (ADO 79635).",
+   "notionTitle": "[GF-BUG-21][GulfAir][Reissue][FlightBooking/Void] – Void ignores voidTickets: Void of booking A with booking B's ticket number returns 200 and voids A's own ticket",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-21-GulfAir-Reissue-FlightBooking-Void-Void-ignores-voidTickets-Void-of-booking-A-with--43664d547cab811b9f3ccc5d991e28de",
+   "notionId": "43664d54-7cab-811b-9f3c-cc5d991e28de",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-22",
+   "severity": "High",
+   "endpoint": "Reissue/Reshop, Exchange",
+   "title": "passengers[].paxIds is ignored: a one-passenger selection is priced and exchanged for the whole PNR (passengers who were not selected get new tickets); invalid paxIds are accepted; Eligibility has no isSplitSupported",
+   "cases": [
+    "TC/79638_TC-SPLIT-SEC-03",
+    "TC/79639_TC-SPLIT-SEC-04",
+    "TC/79656_TC-SPLIT-REG-01",
+    "TC/79657_TC-SPLIT-POS-02",
+    "TC/79660_TC-SPLIT-NEG-01",
+    "TC/79661_TC-SPLIT-VAL-01",
+    "TC/79662_TC-SPLIT-VAL-02",
+    "TC/79663_TC-SPLIT-VAL-03",
+    "TC/79664_TC-SPLIT-VAL-04",
+    "TC/79665_TC-SPLIT-VAL-05",
+    "TC/79666_TC-SPLIT-VAL-06",
+    "TC/79667_TC-SPLIT-VAL-07",
+    "TC/79668_TC-SPLIT-VAL-08",
+    "TC/79670_TC-SPLIT-VAL-10",
+    "TC/79671_TC-SPLIT-VAL-11",
+    "TC/79672_TC-SPLIT-VAL-12",
+    "TC/79678_TC-SPLIT-BIZ-04",
+    "TC/79679_TC-SPLIT-BIZ-05",
+    "TC/79680_TC-SPLIT-BIZ-06",
+    "TC/79681_TC-SPLIT-BIZ-07",
+    "TC/79682_TC-SPLIT-BIZ-08",
+    "TC/79683_TC-SPLIT-BIZ-09",
+    "TC/79684_TC-SPLIT-BIZ-10",
+    "TC/79685_TC-SPLIT-NEG-02",
+    "TC/79686_TC-SPLIT-POS-04",
+    "TC/79687_TC-SPLIT-BIZ-11",
+    "TC/79688_TC-SPLIT-INT-01",
+    "TC/79689_TC-SPLIT-INT-02",
+    "TC/79690_TC-SPLIT-INT-03",
+    "TC/79691_TC-SPLIT-BIZ-12",
+    "TC/79692_TC-SPLIT-NEG-03",
+    "TC/79693_TC-SPLIT-NEG-04",
+    "TC/79694_TC-SPLIT-NEG-05",
+    "TC/79695_TC-SPLIT-NEG-06",
+    "TC/79696_TC-SPLIT-NEG-07",
+    "TC/79697_TC-SPLIT-NEG-08",
+    "TC/79698_TC-SPLIT-NEG-09",
+    "TC/79699_TC-SPLIT-NEG-10",
+    "TC/79702_TC-SPLIT-BND-02",
+    "TC/79703_TC-SPLIT-BND-03",
+    "TC/79704_TC-SPLIT-BND-04",
+    "TC/79705_TC-SPLIT-SEC-01",
+    "TC/79706_TC-SPLIT-SEC-02",
+    "TC/79707_TC-SPLIT-INT-04",
+    "TC/79708_TC-SPLIT-INT-05",
+    "TC/79709_TC-SPLIT-INT-06",
+    "TC/79710_TC-SPLIT-INT-07",
+    "TC/79711_TC-SPLIT-INT-08",
+    "TC/79712_TC-SPLIT-INT-09",
+    "TC/79714_FLOW-V2-RI-SPLIT-01",
+    "TC/79715_FLOW-V2-RI-SPLIT-02",
+    "TC/79716_FLOW-V2-RI-SPLIT-03",
+    "TC/79717_FLOW-V2-RI-SPLIT-04",
+    "TC/79718_FLOW-V2-RI-SPLIT-05",
+    "TC/79674_TC-SPLIT-VAL-14",
+    "TC/79675_TC-SPLIT-BIZ-01",
+    "TC/79676_TC-SPLIT-BIZ-02",
+    "TC/79677_TC-SPLIT-BIZ-03"
+   ],
+   "repro": "1. Book DXB-BAH 2 ADT (OYSZXS; Retrieve passenger ids PAX1, PAX2).\n2. Reshop with passengers [{ADT, count 1, paxIds [\"ZZ99\"]}].\n3. Book again 2 ADT (SMIDDB); Reshop with paxIds [\"PAX3\"], then [\"QQ77\"].\n--- Update 2026-12-14 (on-hold split cases released) ---\n1. Book DXB-BAH D+30, 2 ADT, UAE (OXXUUP, 79686; Retrieve ids PAX1, PAX2, tickets 722137052646 / 722137052647).\n2. Reshop D+37 with passengers [{ADT, count 1, paxIds [\"PAX2\"]}] -> Reprice offers[0] -> Exchange -> Retrieve.\n3. Same with 2 ADT + 1 INF selecting the adult and the infant (OZSODZ, 79716), and with 3 ADT selecting one or two adults (79691, 79703, 79709-79711, 79715).\n--- Update 2026-12-14 (on-hold split cases released) ---\n1. Book DXB-BAH D+30, 2 ADT, UAE (OXXUUP, 79686; Retrieve ids PAX1, PAX2, tickets 722137052646 / 722137052647).\n2. Reshop D+37 with passengers [{ADT, count 1, paxIds [\"PAX2\"]}] -> Reprice offers[0] -> Exchange -> Retrieve.\n3. Same with 2 ADT + 1 INF selecting the adult and the infant (OZSODZ, 79716), and with 3 ADT selecting one or two adults (79691, 79703, 79709-79711, 79715).",
+   "expected": "Gulf Air has no split support (Eligibility returns only isChangeable), so a partial paxIds selection must be rejected with 409 (TC-SPLIT-NEG-10) and nothing changes on the PNR; invalid paxIds (unknown, duplicated, wrong type, non-array, blank, 5000 characters) are rejected; Eligibility returns isSplitSupported = false (TC-SPLIT-REG-01).",
+   "actual": "All three return HTTP 200 with 20 offers priced as a whole-booking change (no error). The selection is silently ignored, so a client that asks to reissue one passenger gets offers for the whole PNR. Update 2026-12-14: the one-passenger selection is priced for the whole booking (Reshop/Reprice \"ADT x2\") and Exchange returns 200 and reissues EVERY passenger on the same PNR: 79686 PAX1 722137052646 -> 722137052648 although only PAX2 was selected (PAX2 722137052647 -> 722137052649). Reproduced in 23 Exchange cases (79678, 79686, 79687, 79688, 79689, 79690, 79691, 79692, 79693, 79694, 79702, 79703, 79706, 79707, 79708, 79709, 79710, 79711, 79712, 79714, 79715, 79716, 79717). Every paxIds validation case returns 200 (unknown id, id under the wrong type, id listed twice, count != number of ids, paxIds as a string, blank, 5000 characters, SQL-like text, upper/lower case); Eligibility returns {\"isChangeable\":true} with no isSplitSupported (79655/79656). Update 2026-12-14: the one-passenger selection is priced for the whole booking (Reshop/Reprice \"ADT x2\") and Exchange returns 200 and reissues EVERY passenger on the same PNR: 79686 PAX1 722137052646 -> 722137052648 although only PAX2 was selected (PAX2 722137052647 -> 722137052649). Reproduced in 23 Exchange cases (79678, 79686, 79687, 79688, 79689, 79690, 79691, 79692, 79693, 79694, 79702, 79703, 79706, 79707, 79708, 79709, 79710, 79711, 79712, 79714, 79715, 79716, 79717). Every paxIds validation case returns 200 (unknown id, id under the wrong type, id listed twice, count != number of ids, paxIds as a string, blank, 5000 characters, SQL-like text, upper/lower case); Eligibility returns {\"isChangeable\":true} with no isSplitSupported (79655/79656). Also linked (2026-12-14): 79676 TC-SPLIT-BIZ-02 (one adult selected without the infant travelling with them) and 79677 TC-SPLIT-BIZ-03 (infant paired with the wrong adult) return 200 and price \"ADT x2, INF x1\"; 79674 TC-SPLIT-VAL-14 (paxIds on ADT only, CHD without ids) returns 200 priced \"ADT x2, CHD x1\"; 79675 TC-SPLIT-BIZ-01 (infant alone, paxIds [\"PAX3\"]) is refused only by the count rule: 400 NDC-INT-TEC-A0001 \"PredicateValidator: INF count must be less than or equal to ADT count.\" (expected 409: infant cannot be split from its adult). The paxIds are not checked against parentPaxRefId in any of these cases.",
+   "cids": [
+    "Reshop ZZ99 175fea0c-0a07-4481-a63a-e40bdf01063b",
+    "Reshop PAX3 b2e95e21-a9fe-4c8f-a4bd-21c357c77e8e",
+    "Reshop QQ77 7858cb81-235a-4ac8-bb78-9812729fe4d8",
+    "79686 Reshop PAX2 only e4052e39-d709-429d-8a85-2b89780c3116",
+    "79686 Reprice b9c96b8e-4e00-4256-ab1d-fd2fc3528197",
+    "79686 Exchange fbe83a15-a5ef-4344-b1f1-63b835d83d51",
+    "79686 Retrieve after c5b9f688-903e-45cf-af47-87a3943db7dc",
+    "79716 Exchange (ADT+INF selected) 5fdcb263-d16d-4879-b4c3-12e0fb1fd7c6",
+    "79699 Reshop partial on non-split supplier 8404d266-eff8-4e03-8fb8-4fb110847d1d",
+    "79686 Reshop PAX2 only e4052e39-d709-429d-8a85-2b89780c3116",
+    "79686 Reprice b9c96b8e-4e00-4256-ab1d-fd2fc3528197",
+    "79686 Exchange fbe83a15-a5ef-4344-b1f1-63b835d83d51",
+    "79686 Retrieve after c5b9f688-903e-45cf-af47-87a3943db7dc",
+    "79716 Exchange (ADT+INF selected) 5fdcb263-d16d-4879-b4c3-12e0fb1fd7c6",
+    "79699 Reshop partial on non-split supplier 8404d266-eff8-4e03-8fb8-4fb110847d1d"
+   ],
+   "evidence": [
+    "TC/79638_TC-SPLIT-SEC-03/06_Reshop_WrongPaxId_req_res.json",
+    "TC/79639_TC-SPLIT-SEC-04/06_Reshop_PaxId_PAX3_req_res.json",
+    "TC/79639_TC-SPLIT-SEC-04/07_Reshop_PaxId_QQ77_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/06_Retrieve_BeforeSplit_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/07_Reshop_Split_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/09_Exchange_Split_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/10_Retrieve_AfterSplit_req_res.json",
+    "TC/79716_FLOW-V2-RI-SPLIT-03/10_Exchange_Split_req_res.json",
+    "TC/79699_TC-SPLIT-NEG-10/06_Reshop_NEG-10_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/06_Retrieve_BeforeSplit_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/07_Reshop_Split_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/09_Exchange_Split_req_res.json",
+    "TC/79686_TC-SPLIT-POS-04/10_Retrieve_AfterSplit_req_res.json",
+    "TC/79716_FLOW-V2-RI-SPLIT-03/10_Exchange_Split_req_res.json",
+    "TC/79699_TC-SPLIT-NEG-10/06_Reshop_NEG-10_req_res.json"
+   ],
+   "related": "Root cause shared with GF-BUG-09 (passenger types/counts not validated). Active PNRs: every Exchange case left a reissued PNR that Void refuses (GF-BUG-07).",
+   "notionTitle": "[GF-BUG-22][GulfAir][Reissue][Reissue/Reshop, Exchange] – passengers[].paxIds is ignored: a one-passenger selection is priced and exchanged for the whole PNR (passengers who were not selected get new tickets); invalid paxIds are accepted; Eligibility has no isSplitSupported",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-22-GulfAir-Reissue-Reissue-Reshop-Reshop-ignores-passengers-paxIds-ids-that-are-not--43664d547cab8183a8a4fe733d2c6554",
+   "notionId": "43664d54-7cab-8183-a8a4-fe733d2c6554",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "High",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-23",
+   "severity": "Medium",
+   "endpoint": "Reissue/Reshop",
+   "title": "Passenger age is not re-checked for the new date: an infant who is 2 (and a child who is 12) on the new travel date is still priced as INF (CHD)",
+   "cases": [
+    "TC/TC-RI-SEARCH-BND-03",
+    "TC/TC-RI-SEARCH-BND-04"
+   ],
+   "repro": "1. Book DXB-BAH 2027-01-13: 1 ADT + 1 INF born 2025-01-16 (OXXXWE; the infant turns 2 on 2027-01-16).\n2. Reshop to 2027-01-20 with passengers ADT 1, INF 1.\n3. Repeat with 1 ADT + 1 CHD born 2015-01-16 (OYNWHG; turns 12 on 2027-01-16).",
+   "expected": "Reshop rejects the change (the passenger type no longer matches the age on the new date) or prices the passenger as CHD / ADT.",
+   "actual": "HTTP 200; offers priced with passenger types ADT, INF (and ADT, CHD for the 12-year-old). The control case (birthdays the day after the new date) is correctly priced ADT/CHD/INF.",
+   "cids": [
+    "BND-03 Reshop 51c32929-eb51-40e2-8e2c-062089e5528a",
+    "BND-04 Reshop 445de579-8eca-46f2-9321-af617475161c"
+   ],
+   "evidence": [
+    "TC/TC-RI-SEARCH-BND-03/06_Reshop_req_res.json",
+    "TC/TC-RI-SEARCH-BND-04/06_Reshop_req_res.json"
+   ],
+   "notionTitle": "[GF-BUG-23][GulfAir][Reissue][Reissue/Reshop] – Passenger age is not re-checked for the new date: an infant who is 2 (and a child who is 12) on the new travel date is still priced as INF (CHD)",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-23-GulfAir-Reissue-Reissue-Reshop-Passenger-age-is-not-re-checked-for-the-new-date-an--43664d547cab81539aafc6e9808d5c8b",
+   "notionId": "43664d54-7cab-8153-9aaf-c6e9808d5c8b",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Medium",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-24",
+   "severity": "Low",
+   "endpoint": "Reissue/Reshop",
+   "title": "[Needs PO/supplier confirmation] Reshop of a Business booking returns only Business offers (no Economy downgrade), while an Economy booking gets Business upgrade offers",
+   "cases": [
+    "TC/79510_TC-RESHOP-BIZ-03",
+    "TC/FLOW-V2-RI-PW-13",
+    "TC/FLOW-V2-RI-PW-15",
+    "TC/FLOW-V2-RI-PW-16"
+   ],
+   "repro": "1. Book DXB-BAH D+30 BUSINESS FALCON GOLD SMART, UAE (OYIYTH).\n2. Reshop D+37 with no cabin filter (searchCriteria origin/destination/date only).",
+   "expected": "Economy offers are returned so the booking can be downgraded (TC-RESHOP-BIZ-03), or a documented rule that Gulf Air does not allow cabin downgrade on reissue.",
+   "actual": "HTTP 200 with 10 offers, all BUSINESS (0 Economy). Reshop of an Economy booking returns both Economy and Business offers (79413 PASS). Also blocks FLOW-V2-RI-PW-13/15/16 (Business -> Economy).",
+   "cids": [
+    "79510 Reshop ae5fb33f-351b-43a8-9600-79c7be23ea73",
+    "PW-13 Reshop 0fd8e7be-11c8-48c3-b3cd-d44b934658bf",
+    "PW-15 Reshop 96d304c8-0c4d-4d88-81c2-a5bf340636ef",
+    "PW-16 Reshop 42a214c1-10a9-456d-880f-689c6233e31a"
+   ],
+   "evidence": [
+    "TC/79510_TC-RESHOP-BIZ-03/06_Reshop_req_res.json",
+    "TC/FLOW-V2-RI-PW-13/08_Reshop_req_res.json"
+   ],
+   "related": "First pass GF-POS-07 was BLOCKED for the same reason.",
+   "notionTitle": "[GF-BUG-24][GulfAir][Reissue][Reissue/Reshop] – [Needs PO/supplier confirmation] Reshop of a Business booking returns only Business offers (no Economy downgrade), while an Economy booking gets Business upgrade offers",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-24-GulfAir-Reissue-Reissue-Reshop-Needs-PO-supplier-confirmation-Reshop-of-a-Business-43664d547cab812fbac7c95a287b62c5",
+   "notionId": "43664d54-7cab-812f-bac7-c95a287b62c5",
+   "notionStatus": "Open",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  },
+  {
+   "id": "GF-BUG-25",
+   "severity": "Low",
+   "endpoint": "Reissue/Reshop",
+   "title": "No request-size limit: a 5 MB Reshop body is accepted and processed (HTTP 200 after 16.8 s)",
+   "cases": [
+    "TC/79616_TC-RESHOP-SEC-09"
+   ],
+   "repro": "1. Book DXB-BAH (OPZXJU).\n2. Reshop with a valid body plus a 5 MB string field.",
+   "expected": "413/400 rejected quickly (a documented maximum request size).",
+   "actual": "HTTP 200 with offers after 16 827 ms. (A 5000-entry searchCriteria is rejected with 409 BUSINESS_CONFLICT.)",
+   "cids": [
+    "Reshop 5 MB 2d47c83f-38a2-4f07-8a2f-120ea3e82bfb"
+   ],
+   "evidence": [
+    "TC/79616_TC-RESHOP-SEC-09/06_Reshop_5MB_body_req_res.json"
+   ],
+   "notionTitle": "[GF-BUG-25][GulfAir][Reissue][Reissue/Reshop] – No request-size limit: a 5 MB Reshop body is accepted and processed (HTTP 200 after 16.8 s)",
+   "notionUrl": "https://app.notion.com/p/GF-BUG-25-GulfAir-Reissue-Reissue-Reshop-No-request-size-limit-a-5-MB-Reshop-body-is-accepted-43664d547cab81ef80c2e5dc4833b3f5",
+   "notionId": "43664d54-7cab-81ef-80c2-e5dc4833b3f5",
+   "notionStatus": "Won’t fix",
+   "notionPriority": "Low",
+   "notionCheckedAt": "2026-12-14T14:51:26.293Z"
+  }
+ ],
+ "notReproduced": [
+  {
+   "bug": "#68830",
+   "title": "New ticket numbers null in Exchange",
+   "note": "Gulf Air returns new ticket numbers different from the original on every exchange."
+  },
+  {
+   "bug": "#68540 / #68542",
+   "title": "voidCapability / creationDate / ticketingDate missing in Exchange",
+   "note": "Present on every Gulf Air Exchange (values: VoidNotAllowed, dates at 00:00:00)."
+  },
+  {
+   "bug": "#69242 / #79402",
+   "title": "Exchange priceDetails do not reconcile",
+   "note": "base + tax = total and passenger totals add up on every Gulf Air Exchange."
+  },
+  {
+   "bug": "#78792 / #68628",
+   "title": "modifyPrice totals do not reconcile",
+   "note": "baseDifference + taxDifference + penalty = totalPayable on every offer (but see GF-BUG-02 for the wrong base/tax split)."
+  },
+  {
+   "bug": "#78794",
+   "title": "Amounts with more than 2 decimals",
+   "note": "No amount with more than 2 decimals in any Reshop offer."
+  },
+  {
+   "bug": "#68865",
+   "title": "Reshop offers off the requested route/date",
+   "note": "Every offer has a journey on the requested leg and date (incl. partial round-trip changes)."
+  },
+  {
+   "bug": "#80983",
+   "title": "Exchange selectedOffer differs from the repriced offer",
+   "note": "Same flights and payable (only the flight-number format differs, GF-BUG-14)."
+  },
+  {
+   "bug": "#68543 (UAE/KSA)",
+   "title": "Currency mismatch Book vs Exchange",
+   "note": "AED and SAR bookings keep their currency through Exchange."
+  },
+  {
+   "bug": "#68863",
+   "title": "Retrieve after reissue time-zone format",
+   "note": "Date-time format unchanged by the reissue."
+  }
+ ],
+ "extraPnrs": [
+  {
+   "pnr": "QQDVNT",
+   "case": "probe",
+   "sel": "UAE",
+   "voided": true
+  },
+  {
+   "pnr": "QOIPBO",
+   "case": "probe",
+   "sel": "KSA",
+   "voided": true
+  },
+  {
+   "pnr": "QVKWGD",
+   "case": "_smoke_GF-POS-01",
+   "sel": "UAE",
+   "voided": false,
+   "exchanged": true
+  },
+  {
+   "pnr": "OYQFER",
+   "case": "smoke 79421 (_smoke_tc/)",
+   "sel": "UAE",
+   "voided": false,
+   "exchanged": true
+  }
+ ],
+ "observations": [
+  "Business booking: Reshop returns only Business offers (no Economy downgrade) - GF-POS-07, needs product confirmation.",
+  "PnrReprice not supported for GulfAir (409 OperationNotSupported \"GulfAir does not exists\").",
+  "Bookings with a seat or paid bag cannot be exchanged (by design, BUSINESS_CONFLICT).",
+  "Issued tickets are reported with ticketStatus \"Booked\".",
+  "Retrieve field name typo \"journyesSelectedAncillaries\".",
+  "Error body casing differs: PascalCase (117 errors) vs camelCase (20 validation errors)."
+ ],
+ "secretScan": "Credential scan (gf/secret_scan.mjs: known staging key, ADO PAT, Notion token + x-api-key/bookingToken/Bearer/JWT/agency-id/security-header patterns), 2026-12-14 final: 4,418 files (all case folders, TC/, _tc_superseded/, _smoke_tc/, every run log, coverage, bugs, Notion check, sweep, SUMMARY, the 3 reports and the gf harness), 0 findings. story_66441_attachments/ (copies of files attached to ADO #66441 by others) is not evidence of this run and is not scanned.",
+ "secondPass": {
+  "at": "2026-12-14T12:23:30.901Z",
+  "linked": {
+   "GF-BUG-01": [
+    "79506",
+    "79566",
+    "79568",
+    "79569"
+   ],
+   "GF-BUG-02": [
+    "79560"
+   ],
+   "GF-BUG-03": [
+    "79441",
+    "79444",
+    "79612",
+    "79613",
+    "79629"
+   ],
+   "GF-BUG-04": [
+    "79532",
+    "79636"
+   ],
+   "GF-BUG-05": [
+    "79499",
+    "79562",
+    "79563",
+    "79577"
+   ],
+   "GF-BUG-06": [
+    "79507"
+   ],
+   "GF-BUG-07": [
+    "79538",
+    "79543"
+   ],
+   "GF-BUG-09": [
+    "79431",
+    "79432"
+   ],
+   "GF-BUG-10": [
+    "79446"
+   ],
+   "GF-BUG-11": [
+    "79631",
+    "79632"
+   ],
+   "GF-BUG-12": [
+    "79438"
+   ],
+   "GF-BUG-16": [
+    "79469",
+    "79471",
+    "79481",
+    "79623"
+   ]
+  },
+  "newBugs": [
+   "GF-BUG-18",
+   "GF-BUG-19",
+   "GF-BUG-20",
+   "GF-BUG-21",
+   "GF-BUG-22",
+   "GF-BUG-23",
+   "GF-BUG-24",
+   "GF-BUG-25"
+  ]
+ },
+ "thirdPass": {
+  "at": "2026-12-14T14:11:24.732Z",
+  "splitFails": [
+   "79656",
+   "79657",
+   "79660",
+   "79661",
+   "79662",
+   "79663",
+   "79664",
+   "79665",
+   "79666",
+   "79667",
+   "79668",
+   "79670",
+   "79671",
+   "79672",
+   "79674",
+   "79675",
+   "79676",
+   "79677",
+   "79678",
+   "79679",
+   "79680",
+   "79681",
+   "79682",
+   "79683",
+   "79684",
+   "79685",
+   "79686",
+   "79687",
+   "79688",
+   "79689",
+   "79690",
+   "79691",
+   "79692",
+   "79693",
+   "79694",
+   "79695",
+   "79696",
+   "79697",
+   "79698",
+   "79699",
+   "79702",
+   "79703",
+   "79704",
+   "79705",
+   "79706",
+   "79707",
+   "79708",
+   "79709",
+   "79710",
+   "79711",
+   "79712",
+   "79714",
+   "79715",
+   "79716",
+   "79717",
+   "79718"
+  ],
+  "exReissued": [
+   "79678",
+   "79686",
+   "79687",
+   "79688",
+   "79689",
+   "79690",
+   "79691",
+   "79692",
+   "79693",
+   "79694",
+   "79702",
+   "79703",
+   "79706",
+   "79707",
+   "79708",
+   "79709",
+   "79710",
+   "79711",
+   "79712",
+   "79714",
+   "79715",
+   "79716",
+   "79717"
+  ],
+  "linked": {
+   "GF-BUG-01": [
+    "79595"
+   ],
+   "GF-BUG-09": [
+    "79645",
+    "79646",
+    "79660"
+   ],
+   "GF-BUG-10": [
+    "79692",
+    "79694"
+   ],
+   "GF-BUG-18": [
+    "79644"
+   ]
+  }
+ }
+}

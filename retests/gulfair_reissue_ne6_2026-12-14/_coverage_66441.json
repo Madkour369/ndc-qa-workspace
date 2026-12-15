@@ -1,0 +1,4966 @@
+{
+ "generated": "2026-12-14T14:22:09.562Z",
+ "total": 158,
+ "adoTotal": 315,
+ "csvStatus": {
+  "PASS": 87,
+  "FAIL": 40,
+  "SUITE ONLY": 11,
+  "NOT RUN": 2,
+  "N/A": 10,
+  "N/A (verified)": 5,
+  "BLOCKED": 3
+ },
+ "adoStatus": {
+  "FAIL": 101,
+  "PASS": 203,
+  "N/A": 4,
+  "N/A (verified)": 1,
+  "BLOCKED": 5,
+  "INCONCLUSIVE": 1
+ },
+ "standaloneRuns": 330,
+ "audit": {
+  "v1Summary": {
+   "executed": 103,
+   "not-run": 8,
+   "partly": 11,
+   "n/a": 28,
+   "covered-other": 8,
+   "covered": 122
+  },
+  "v1Executed": 103,
+  "v1DedicatedCheck": 70,
+  "v1DeclaredOnly": [
+   "TC-RI-CAP-01",
+   "TC-RI-CAP-04",
+   "TC-RI-SEARCH-POS-03",
+   "TC-RI-SEARCH-POS-04",
+   "TC-RI-SEARCH-POS-05",
+   "TC-RI-SEARCH-POS-06",
+   "TC-RI-SEARCH-POS-07",
+   "TC-RI-SEARCH-POS-10",
+   "TC-RI-SEARCH-POS-11",
+   "TC-RI-SEARCH-POS-12",
+   "TC-RI-SEARCH-NEG-02",
+   "TC-RI-COMMIT-NEG-09",
+   "TC-RI-REPEAT-POS-06",
+   "TC-RI-REPEAT-BND-02",
+   "TC-RI-DT-BIZ-02",
+   "TC-RI-DT-BIZ-04",
+   "TC-RI-DT-BIZ-08",
+   "TC-RI-PRICING-BIZ-03",
+   "TC-RI-PRICING-BIZ-07",
+   "TC-RI-PRICING-BIZ-08",
+   "TC-RI-PRICING-BIZ-13",
+   "TC-RI-NFR-06",
+   "FLOW-V2-RI-02",
+   "FLOW-V2-RI-04",
+   "FLOW-V2-RI-01-NEGHOP1",
+   "FLOW-V2-RI-PW-01",
+   "FLOW-V2-RI-PW-03",
+   "FLOW-V2-RI-PW-04",
+   "FLOW-V2-RI-PW-05",
+   "FLOW-V2-RI-PW-06",
+   "FLOW-V2-RI-PW-09",
+   "FLOW-V2-RI-PW-12",
+   "FLOW-V2-RI-PW-13"
+  ],
+  "v1Standalone": 0,
+  "v1AdoExecuted": 0
+ },
+ "rows": [
+  {
+   "id": "TC-RI-CAP-01",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Reissue][Response] Verify the four V2 Reissue endpoints are deployed on the target host and answer for the target supplier.",
+   "cov": "Standalone: 79404 PASS, 79406 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-CAP-02",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Reissue][Request] Validate which supplier enum value (OmanAirV17 or OmainAir) the Reissue endpoints accept.",
+   "cov": "Standalone: 79404 PASS, 79406 PASS, 79634 FAIL",
+   "v1": "Executed: GF-CAP-01 (PASS)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-CAP-03",
+   "scope": "RI-CAPCHECK",
+   "cat": "Positive",
+   "title": "[Book]&[Retrieve]&[Void][Response] Verify ticketed Oman Air bookings can be created and voided on the target host for the reissue arrange and cleanup.",
+   "cov": "Standalone: 79550 PASS, 79552 PASS",
+   "v1": "Executed: GF-CAP-02 (FAIL), GF-POS-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-CAP-04",
+   "scope": "RI-CAPCHECK",
+   "cat": "Negative",
+   "title": "[Reissue][Response] Verify a supplier that has not implemented the common Reissue interface returns 409 OperationNotSupported.",
+   "cov": "Standalone: TC-RI-CAP-04 PASS",
+   "v1": "Executed: GF-CAP-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-01",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on a one-way single-segment ticket returns reissue options on the new date.",
+   "cov": "Standalone: 79409 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-02",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on the outbound only of a round trip returns options that keep the inbound unchanged.",
+   "cov": "Suite only (no standalone ADO twin): GF-POS-02 (FAIL)",
+   "v1": "Executed: GF-POS-02 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-03",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on the inbound only of a round trip returns options that keep the outbound unchanged.",
+   "cov": "Standalone: 79581 PASS",
+   "v1": "Executed: GF-POS-02 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-04",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a whole-itinerary date change on a round trip returns options with both directions moved.",
+   "cov": "Standalone: FLOW-V2-RI-PW-02 PASS",
+   "v1": "Executed: GF-POS-02 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-05",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a destination change returns options to the new destination from the original origin.",
+   "cov": "Standalone: 79410 PASS",
+   "v1": "Executed: GF-POS-08 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-06",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify an origin change returns options from the new origin to the original destination.",
+   "cov": "Standalone: 79411 PASS",
+   "v1": "Executed: GF-POS-09 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-07",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify changing both origin and destination in one request returns options for the new city pair.",
+   "cov": "Standalone: 79412 PASS",
+   "v1": "Executed: GF-POS-09 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-08",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify an RBD change within the same cabin returns options in the requested booking class.",
+   "cov": "Standalone: 79412 PASS, 79589 FAIL",
+   "v1": "Executed: GF-POS-11 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-09",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a cabin upgrade from Economy to Business returns Business-cabin options.",
+   "cov": "Standalone: 79413 PASS, 79567 PASS, 79542 PASS",
+   "v1": "Executed: GF-POS-06 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-10",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a cabin downgrade from Business to Economy returns Economy-cabin options.",
+   "cov": "Standalone: 79510 FAIL",
+   "v1": "Executed: GF-POS-07 (BLOCKED)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-11",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a combined date, destination and booking-class change in one request returns options that satisfy all three.",
+   "cov": "Standalone: TC-RI-SEARCH-POS-11 PASS",
+   "v1": "Executed: GF-POS-11 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-POS-12",
+   "scope": "RI-SEARCH",
+   "cat": "Positive",
+   "title": "[ReissueSearch][Response] Verify a date change on a connecting two-segment journey returns options with both segments re-planned consistently.",
+   "cov": "Standalone: TC-RI-SEARCH-POS-12 PASS",
+   "v1": "Executed: GF-POS-10 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-01",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a trip-type change from one-way to round trip is rejected.",
+   "cov": "Standalone: 79433 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-02",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a trip-type change from round trip to one-way is rejected.",
+   "cov": "Standalone: TC-RI-SEARCH-NEG-02 PASS",
+   "v1": "Executed: GF-VAL-02 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-03",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a round trip changed into an open jaw (inbound origin differs from outbound destination) is handled as a trip-type change.",
+   "cov": "Suite only (no standalone ADO twin): GF-VAL-02 (PASS)",
+   "v1": "Executed: GF-VAL-02 (PASS)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-04",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a request whose new itinerary equals the original is rejected or returns no options.",
+   "cov": "Standalone: 79434 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-05",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a request with no change criteria at all is rejected.",
+   "cov": "Standalone: 79451 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-06",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Verify the response when the requested booking class is sold out on the requested date.",
+   "cov": "Not run: needs a sold-out booking class/flight; none can be produced on staging",
+   "v1": "Not run: no sold-out booking class available on staging",
+   "status": "NOT RUN"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-07",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a new departure date in the past is rejected.",
+   "cov": "Standalone: 79435 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-08",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate origin equal to destination is rejected.",
+   "cov": "Standalone: 79436 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-09",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate malformed airport codes in the change request are rejected.",
+   "cov": "Standalone: 79437 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-10",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate an unknown pnr is rejected.",
+   "cov": "Standalone: 79426 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-11",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a valid pnr with a bookingToken from another booking is rejected.",
+   "cov": "Standalone: 79440 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-12",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a reissue request that names a passenger or ticket not on the PNR is rejected.",
+   "cov": "Standalone: 79431 FAIL, 79638 FAIL",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-NEG-13",
+   "scope": "RI-SEARCH",
+   "cat": "Negative",
+   "title": "[ReissueSearch][Request] Validate a reissue request sent with a different supplier value than the one that booked the PNR is rejected.",
+   "cov": "Standalone: 79439 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-01",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Validate new departure date boundaries today, today+1 and the last bookable schedule date.",
+   "cov": "Standalone: 79455 PASS, 79456 PASS, 79457 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-02",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify the reissue cut-off before the original departure (original flight at D+1 versus D+14).",
+   "cov": "Standalone: 79591 PASS",
+   "v1": "Not run: original flight at D+1 not booked (reissue cut-off not configured for Gulf Air)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-03",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify an infant who turns 2 before the new travel date is rejected or re-typed as a child.",
+   "cov": "Standalone: TC-RI-SEARCH-BND-03 FAIL",
+   "v1": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-04",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify a child who turns 12 before the new travel date is rejected or re-typed as an adult.",
+   "cov": "Standalone: TC-RI-SEARCH-BND-04 FAIL",
+   "v1": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-BND-05",
+   "scope": "RI-SEARCH",
+   "cat": "Boundary",
+   "title": "[ReissueSearch][Request] Verify passenger ages one day inside the INF and CHD limits on the new date keep their types.",
+   "cov": "Standalone: TC-RI-SEARCH-BND-05 PASS",
+   "v1": "Not run: needs passengers whose age crosses the INF/CHD limit between the booked and the new date",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-01",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Request] Validate each required field is rejected when missing, empty or of the wrong type.",
+   "cov": "Standalone: 79475 PASS, 79476 PASS, 79477 PASS, 79478 PASS, 79479 PASS, 79480 PASS, 79481 FAIL, 79482 PASS, 79483 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL), GF-NEG-01 (PASS)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-02",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Response] Verify supplier, credentialsSelector, pnr and passengers in the response match the request.",
+   "cov": "Suite only: Partly: Reshop response echoes supplier only (no credentialsSelector/pnr/passengers to compare)",
+   "v1": "Partly: Reshop response echoes supplier only (no credentialsSelector/pnr/passengers to compare)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-SEARCH-VAL-03",
+   "scope": "RI-SEARCH",
+   "cat": "Validation",
+   "title": "[ReissueSearch][Response] Verify option ids and segment refs are unique and segment times are consistent.",
+   "cov": "Standalone: 79486 PASS, 79485 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (FAIL), GF-POS-03 (FAIL), GF-POS-04 (FAIL), GF-POS-05 (FAIL), GF-POS-06 (FAIL), GF-POS-08 (FAIL), GF-POS-09 (FAIL), GF-POS-10 (FAIL), GF-POS-11 (FAIL), GF-POS-12 (FAIL), GF-POS-15 (FAIL), GF-POS-16 (FAIL), GF-POS-17 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-POS-01",
+   "scope": "RI-REVIEW",
+   "cat": "Positive",
+   "title": "[ReissueReview][Response] Verify Review of a selected option returns the full price breakdown and penalty text.",
+   "cov": "Standalone: 79419 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-POS-02",
+   "scope": "RI-REVIEW",
+   "cat": "Positive",
+   "title": "[ReissueReview][Response] Verify Review returns a per-passenger breakdown for ADT, CHD and INF.",
+   "cov": "Standalone: 79505 PASS, 79566 FAIL",
+   "v1": "Executed: GF-POS-03 (FAIL), GF-POS-04 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-REVIEW-VAL-01",
+   "scope": "RI-REVIEW",
+   "cat": "Validation",
+   "title": "[ReissueReview][Response] Verify Review echoes pnr, supplier, credentialsSelector and the selected option unchanged.",
+   "cov": "Standalone: 79420 PASS, 79573 PASS",
+   "v1": "Executed: GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-VAL-02",
+   "scope": "RI-REVIEW",
+   "cat": "Validation",
+   "title": "[ReissueReview][Request] Validate each required Review field is rejected when missing, empty or of the wrong type.",
+   "cov": "Standalone: 79488 PASS, 79489 PASS, 79490 PASS, 79491 PASS, 79492 PASS",
+   "v1": "Executed: GF-VAL-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-01",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an option id from another PNR's reissue search is rejected.",
+   "cov": "Standalone: 79444 FAIL",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-02",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an option id from an earlier search is rejected after the search is re-run.",
+   "cov": "Standalone: 79444 FAIL",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-REVIEW-NEG-03",
+   "scope": "RI-REVIEW",
+   "cat": "Negative",
+   "title": "[ReissueReview][Request] Validate an offerId from a new-booking V2 Search cannot be used for a reissue Review.",
+   "cov": "Standalone: 79443 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-BND-01",
+   "scope": "RI-REVIEW",
+   "cat": "Boundary",
+   "title": "[ReissueReview][Response] Verify repeated Reviews of the same option within the validity window return the same price.",
+   "cov": "Standalone: 79464 PASS",
+   "v1": "Executed: GF-POS-17 (FAIL), GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REVIEW-BND-02",
+   "scope": "RI-REVIEW",
+   "cat": "Boundary",
+   "title": "[ReissueReview][Request] Verify a Review sent after the reissue search has aged (5, 15, 30 minutes) is accepted or rejected as expired.",
+   "cov": "Standalone: TC-RI-REVIEW-BND-02 PASS, 79592 PASS",
+   "v1": "Not run: needs 5-30 minute waits between Reprice and Exchange",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-POS-01",
+   "scope": "RI-COMMIT",
+   "cat": "Positive",
+   "title": "[ReissueCommit][Response] Verify Commit with a valid review id and form of payment creates a Reissue PNR with new tickets.",
+   "cov": "Standalone: 79421 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-POS-02",
+   "scope": "RI-COMMIT",
+   "cat": "Positive",
+   "title": "[ReissueCommit][Response] Verify an even exchange (amount due 0) completes without collecting payment.",
+   "cov": "Suite only (no standalone ADO twin): GF-POS-17 (FAIL)",
+   "v1": "Executed: GF-POS-17 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-01",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit without a prior Review (option id straight from Search) is rejected.",
+   "cov": "Standalone: 79445 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-02",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a review id that belongs to another PNR is rejected.",
+   "cov": "Suite only (no standalone ADO twin): GF-NEG-01 (FAIL)",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-03",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a superseded review id is rejected after a newer Review exists for the same PNR.",
+   "cov": "Standalone: 79449 PASS",
+   "v1": "Executed: GF-COM-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-04",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit after the Review validity has expired is rejected and asks for a new Review.",
+   "cov": "Standalone: 79465 PASS",
+   "v1": "Not run: needs 5-30 minute waits between Reprice and Exchange",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-05",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify the behaviour when the supplier price changes between Review and Commit.",
+   "cov": "N/A: needs supplier-side fault injection (price change between Reprice and Exchange, timeout, malformed response); not possible from the client side on staging",
+   "v1": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-06",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate a duplicate Commit with the same review id does not issue a second ticket.",
+   "cov": "Standalone: 79446 FAIL",
+   "v1": "Executed: GF-COM-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-07",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate two concurrent Commits with the same review id produce exactly one reissue.",
+   "cov": "Standalone: 79630 PASS",
+   "v1": "Executed: GF-COM-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-08",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate Commit is rejected when the original ticket was voided after Review.",
+   "cov": "Standalone: 79448 PASS",
+   "v1": "Executed: GF-COM-02 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-09",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Request] Validate only one of two parallel reissue flows on the same PNR can be committed.",
+   "cov": "Standalone: 79597 INCONCLUSIVE",
+   "v1": "Executed: GF-COM-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-10",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a supplier timeout during Commit returns a controlled error and leaves no half-issued state.",
+   "cov": "N/A: needs supplier-side fault injection (price change between Reprice and Exchange, timeout, malformed response); not possible from the client side on staging",
+   "v1": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-11",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a malformed supplier response during Commit is mapped to the standard error model.",
+   "cov": "N/A: needs supplier-side fault injection (price change between Reprice and Exchange, timeout, malformed response); not possible from the client side on staging",
+   "v1": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-NEG-12",
+   "scope": "RI-COMMIT",
+   "cat": "Negative",
+   "title": "[ReissueCommit][Response] Verify a declined form of payment rejects the Commit and keeps the original ticket valid.",
+   "cov": "N/A: the V2 Exchange request has no form-of-payment field",
+   "v1": "N/A: V2 Exchange takes no form of payment in the request",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-01",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate Commit with amount due > 0 and no form of payment is rejected.",
+   "cov": "N/A: the V2 Exchange request has no form-of-payment field",
+   "v1": "N/A: V2 Exchange takes no form of payment in the request",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-02",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate payment amount values that differ from the Review total are rejected.",
+   "cov": "N/A: the V2 Exchange request has no form-of-payment field",
+   "v1": "N/A: V2 Exchange takes no form of payment in the request",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-COMMIT-VAL-03",
+   "scope": "RI-COMMIT",
+   "cat": "Validation",
+   "title": "[ReissueCommit][Request] Validate each required Commit field is rejected when missing, empty or of the wrong type.",
+   "cov": "Standalone: 79493 PASS, 79494 PASS, 79495 PASS, 79496 PASS, 79497 PASS",
+   "v1": "Executed: GF-VAL-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-01",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify reissuing one adult of a two-adult PNR splits that adult onto a new PNR.",
+   "cov": "Standalone: 79686 FAIL, 79714 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-02",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify a child can be reissued alone and is split onto a new PNR.",
+   "cov": "Standalone: 79679 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-03",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify an infant moves with its adult when the adult is reissued.",
+   "cov": "Standalone: 79678 FAIL, 79716 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-04",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify reissuing the adult without an infant leaves the infant with its own adult.",
+   "cov": "Standalone: 79676 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-POS-05",
+   "scope": "RI-SPLIT",
+   "cat": "Positive",
+   "title": "[ReissueSplit][Response] Verify selecting every passenger reissues the whole PNR onto a new Reissue PNR without a split.",
+   "cov": "Standalone: 79658 PASS, 79700 PASS",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-01",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Request] Validate an infant cannot be reissued alone.",
+   "cov": "Standalone: 79675 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-02",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Response] Verify the behaviour when a split would leave a child alone on the original PNR.",
+   "cov": "Standalone: 79679 FAIL, 79680 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-03",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Request] Validate a passenger selection with a duplicated passenger ref is rejected.",
+   "cov": "Standalone: 79666 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-NEG-04",
+   "scope": "RI-SPLIT",
+   "cat": "Negative",
+   "title": "[ReissueSplit][Response] Verify the recovery state when the split succeeds but the reissue on the new PNR fails.",
+   "cov": "Standalone: 79698 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-BND-01",
+   "scope": "RI-SPLIT",
+   "cat": "Boundary",
+   "title": "[ReissueSplit][Request] Validate splitting 1 and then 8 passengers out of a 9-passenger PNR.",
+   "cov": "Standalone: 79702 FAIL, 79703 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SPLIT-INT-01",
+   "scope": "RI-SPLIT",
+   "cat": "Integration",
+   "title": "[ReissueSplit][Response] Verify the original and the split PNR reference each other and stay consistent after the split.",
+   "cov": "Standalone: 79690 FAIL, 79688 FAIL, 79689 FAIL",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-REPEAT-POS-06",
+   "scope": "RI-REPEAT",
+   "cat": "Positive",
+   "title": "[ReissueRepeat][Response] Verify a Reissue PNR can itself be reissued again.",
+   "cov": "Standalone: 79648 PASS",
+   "v1": "Executed: GF-POS-12 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REPEAT-BND-02",
+   "scope": "RI-REPEAT",
+   "cat": "Boundary",
+   "title": "[ReissueRepeat][Request] Verify the number of repeat reissues allowed on one ticket chain.",
+   "cov": "Standalone: 79649 FAIL",
+   "v1": "Executed: GF-POS-12 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-REPEAT-NEG-05",
+   "scope": "RI-REPEAT",
+   "cat": "Negative",
+   "title": "[ReissueRepeat][Request] Validate the original PNR's exchanged tickets cannot be reissued again.",
+   "cov": "Suite only: Partly: after a reissue only the PNR is addressable (no ticket selection in Reshop); superseded-offer reuse covered by GF-COM-01",
+   "v1": "Partly: after a reissue only the PNR is addressable (no ticket selection in Reshop); superseded-offer reuse covered by GF-COM-01",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-01",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R01: Ticketed (Book) booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Valid.",
+   "cov": "Standalone: 79406 PASS",
+   "v1": "Executed: GF-BIZ-01 (FAIL), GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-13 (INFO), GF-POS-14 (INFO), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-02",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R02: Ticketed (BookAfterHold) booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Valid.",
+   "cov": "Standalone: 79407 PASS, 79540 PASS",
+   "v1": "Executed: GF-POS-15 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-03",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R03: Ticketed booking, Supported (date) change, Changeable, free fare, amount = 0, payment Absent.",
+   "cov": "Suite only (no standalone ADO twin): GF-BIZ-01 (FAIL), GF-POS-17 (FAIL)",
+   "v1": "Executed: GF-BIZ-01 (FAIL), GF-POS-17 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-04",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R04: Ticketed booking, Supported (class up) change, Changeable with penalty fare, amount > 0, payment Absent.",
+   "cov": "Standalone: 79542 PASS",
+   "v1": "Executed: GF-POS-06 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-05",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R05: Ticketed booking, Supported (date) change, Changeable with penalty fare, amount > 0, payment Declined.",
+   "cov": "Standalone: 79568 FAIL",
+   "v1": "Executed: GF-BIZ-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-06",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R06: Ticketed booking, Supported (date) change, Not changeable fare, amount n/a, payment Valid.",
+   "cov": "Suite only (no standalone ADO twin): GF-BIZ-01 (FAIL)",
+   "v1": "Executed: GF-BIZ-01 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-07",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R07: Ticketed booking, Not supported (trip type) change, Changeable fare, amount n/a, payment Valid.",
+   "cov": "Standalone: 79433 PASS",
+   "v1": "Covered: trip-type change OW->RT rejected with 409 BUSINESS_CONFLICT in GF-VAL-01 (Reshop_OW_to_RT_trip_type_change)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-08",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R08: Ticketed booking, Supported (class down, new fare lower) change, Changeable fare, amount < 0 (residual), payment Valid.",
+   "cov": "Standalone: 79510 FAIL, FLOW-V2-RI-PW-13 BLOCKED",
+   "v1": "Executed: GF-POS-07 (BLOCKED)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-09",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R09: Held (not ticketed) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Standalone: 79423 PASS, 79427 PASS",
+   "v1": "Executed: GF-BIZ-02 (PASS), GF-POS-15 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-10",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R10: Voided booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Standalone: 79424 PASS, 79428 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-11",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R11: Cancelled (CancelHold) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "Standalone: 79425 PASS, 79429 PASS",
+   "v1": "Executed: GF-BIZ-02 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-12",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R12: Partly flown (outbound used) booking, Supported (inbound date) change, Changeable fare, amount any, payment Valid.",
+   "cov": "N/A on staging: needs a partly flown booking (first segment flown)",
+   "v1": "N/A on staging: needs a partly flown booking (R12) or asynchronous ticketing (R13)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-DT-BIZ-13",
+   "scope": "RI-ELIGIBILITY",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify decision-table rule R13: Booked, tickets not yet issued (async) booking, Supported change, any fare, amount any, payment Valid.",
+   "cov": "N/A on staging: needs asynchronous ticketing (Gulf Air tickets synchronously)",
+   "v1": "N/A on staging: needs a partly flown booking (R12) or asynchronous ticketing (R13)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-01",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the exchange penalty is returned in the existing rulesAndPenalties text format.",
+   "cov": "Standalone: 79507 FAIL",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (FAIL), GF-POS-03 (FAIL), GF-POS-04 (FAIL), GF-POS-05 (FAIL), GF-POS-06 (FAIL), GF-POS-07 (FAIL), GF-POS-08 (FAIL), GF-POS-09 (FAIL), GF-POS-10 (FAIL), GF-POS-11 (FAIL), GF-POS-12 (FAIL), GF-POS-15 (FAIL), GF-POS-16 (FAIL), GF-POS-17 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-02",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the penalty amount equals the supplier fare-rule exchange penalty for the booked fare.",
+   "cov": "Standalone: 79568 FAIL",
+   "v1": "Executed: GF-BIZ-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-03",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the supplier change fee is included in the reissue total.",
+   "cov": "Standalone: 79506 FAIL",
+   "v1": "Executed: GF-BIZ-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-04",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the reissue total reconciles: fare difference + tax difference + change fee + penalty = total, per passenger and overall.",
+   "cov": "Standalone: 79559 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-05",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the change fee and penalty per passenger type (ADT, CHD, INF).",
+   "cov": "Standalone: 79566 FAIL",
+   "v1": "Executed: GF-POS-03 (FAIL), GF-POS-05 (FAIL), GF-POS-01 (PASS), GF-POS-02 (PASS), GF-POS-04 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-06",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify a cabin upgrade produces a positive fare difference.",
+   "cov": "Standalone: 79567 PASS",
+   "v1": "Executed: GF-POS-06 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-07",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the handling of a lower new fare (residual value) on a downgrade.",
+   "cov": "Standalone: 79511 PASS",
+   "v1": "Executed: GF-POS-07 (BLOCKED)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-08",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify taxes are recalculated for a destination change.",
+   "cov": "Standalone: 79541 PASS",
+   "v1": "Executed: GF-POS-08 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-09",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify no discount is applied to the reissue price.",
+   "cov": "Standalone: 79563 FAIL",
+   "v1": "N/A: discount business rule not defined (PO decision pending)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-10",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueReview][Response] Verify the approved discount business rule is applied to the reissue price.",
+   "cov": "N/A: discount business rule not defined (PO decision pending)",
+   "v1": "N/A: discount business rule not defined (PO decision pending)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-11",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[ReissueCommit]&[Retrieve][Response] Verify the amount charged and the Reissue PNR price equal the Review total.",
+   "cov": "Standalone: 79577 FAIL",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-12",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify all reissue amounts use the original booking currency with its correct decimal precision.",
+   "cov": "Standalone: 79508 PASS, 79572 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-16 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-07 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-PRICING-BIZ-13",
+   "scope": "RI-PRICING",
+   "cat": "Business Rule",
+   "title": "[Reissue][Response] Verify reissue pricing for a booking made in a different currency.",
+   "cov": "Standalone: TC-RI-PRICING-BIZ-13 PASS",
+   "v1": "Executed: GF-POS-16 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-LOOKUP-POS-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Positive",
+   "title": "[ReissueLookup][Response] Verify Lookup by Reissue PNR returns the reissued booking.",
+   "cov": "Standalone: TC-RI-LOOKUP-POS-01 N/A (verified)",
+   "v1": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)",
+   "status": "N/A (verified)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-POS-02",
+   "scope": "RI-LOOKUP",
+   "cat": "Positive",
+   "title": "[ReissueLookup][Response] Verify Lookup by the original PNR shows its reissue history.",
+   "cov": "Standalone: TC-RI-LOOKUP-POS-01 N/A (verified)",
+   "v1": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)",
+   "status": "N/A (verified)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-NEG-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Negative",
+   "title": "[ReissueLookup][Request] Validate Lookup for an unknown or never-reissued PNR returns a not-found error.",
+   "cov": "Standalone: TC-RI-LOOKUP-POS-01 N/A (verified)",
+   "v1": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)",
+   "status": "N/A (verified)"
+  },
+  {
+   "id": "TC-RI-LOOKUP-VAL-01",
+   "scope": "RI-LOOKUP",
+   "cat": "Validation",
+   "title": "[ReissueLookup][Request] Validate each required Lookup field is rejected when missing, empty or of the wrong type.",
+   "cov": "Standalone: TC-RI-LOOKUP-POS-01 N/A (verified)",
+   "v1": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)",
+   "status": "N/A (verified)"
+  },
+  {
+   "id": "TC-RI-RETRIEVE-INT-01",
+   "scope": "RI-RETRIEVE",
+   "cat": "Integration",
+   "title": "[Retrieve][Response] Verify V2 Retrieve on the Reissue PNR returns the new itinerary, tickets and price.",
+   "cov": "Standalone: 79422 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-02 (PASS), GF-POS-03 (PASS), GF-POS-04 (PASS), GF-POS-05 (PASS), GF-POS-06 (PASS), GF-POS-08 (PASS), GF-POS-09 (PASS), GF-POS-10 (PASS), GF-POS-11 (PASS), GF-POS-12 (PASS), GF-POS-15 (PASS), GF-POS-16 (PASS), GF-POS-17 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-RETRIEVE-INT-02",
+   "scope": "RI-RETRIEVE",
+   "cat": "Integration",
+   "title": "[Retrieve][Response] Verify V2 Retrieve on the original PNR after a whole-PNR reissue shows it as exchanged, not active.",
+   "cov": "Standalone: 79514 PASS",
+   "v1": "Covered: Gulf Air reissues in place (same PNR, no separate Reissue PNR); the post-exchange Retrieve in GF-POS-01..17 shows the new tickets only",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-VOID-POS-01",
+   "scope": "RI-VOID",
+   "cat": "Positive",
+   "title": "[Void][Response] Verify a reissued ticket can be voided within the void window.",
+   "cov": "Standalone: 79538 FAIL",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-VOID-BND-01",
+   "scope": "RI-VOID",
+   "cat": "Boundary",
+   "title": "[Void][Request] Validate voiding a reissued ticket after the void window is rejected.",
+   "cov": "Not run: needs the void window to expire (end of the ticketing day); PNRs are voided the same day by rule",
+   "v1": "Not run: needs the void window (end of day) to pass",
+   "status": "NOT RUN"
+  },
+  {
+   "id": "TC-RI-VOID-NEG-01",
+   "scope": "RI-VOID",
+   "cat": "Negative",
+   "title": "[Void][Request] Validate the original, already-exchanged ticket cannot be voided after reissue.",
+   "cov": "Suite only (no standalone ADO twin): GF-POS-01 (FAIL)",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-VOID-NEG-02",
+   "scope": "RI-VOID",
+   "cat": "Negative",
+   "title": "[CancelAfterHold][Request] Validate CancelAfterHold on a Reissue PNR is rejected.",
+   "cov": "Suite only (no standalone ADO twin): GF-POS-01 (FAIL)",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-SEC-01",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects a request with no x-api-key.",
+   "cov": "Standalone: 79516 PASS, 79519 PASS, 79522 PASS, 79525 PASS",
+   "v1": "Executed: GF-SEC-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-02",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects an invalid x-api-key.",
+   "cov": "Standalone: 79517 PASS, 79520 PASS, 79523 PASS, 79526 PASS",
+   "v1": "Executed: GF-SEC-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-03",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate each Reissue endpoint rejects a missing or invalid Client-Id.",
+   "cov": "Standalone: 79518 PASS, 79521 PASS, 79524 PASS, 79527 PASS",
+   "v1": "Executed: GF-SEC-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-04",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueLookup][Response] Verify Lookup under a different credentialsSelector returns no data.",
+   "cov": "Standalone: TC-RI-LOOKUP-POS-01 N/A (verified)",
+   "v1": "N/A: there is no Reissue Lookup endpoint in V2; the reissued booking is read with V2 Retrieve (TC-RI-RETRIEVE-INT-01)",
+   "status": "N/A (verified)"
+  },
+  {
+   "id": "TC-RI-SEC-05",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate Search, Review and Commit on a PNR booked under another credentialsSelector are rejected.",
+   "cov": "Standalone: 79528 PASS, 79530 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-06",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueCommit][Request] Validate an api-key that becomes invalid mid-flow stops the Commit.",
+   "cov": "Standalone: 79526 PASS",
+   "v1": "Partly: invalid/absent x-api-key on Exchange in GF-SEC-01 (key not changed mid-flow)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-07",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Request] Validate injection payloads in free-text fields are rejected or stored inertly.",
+   "cov": "Standalone: 79531 PASS, 79610 PASS, 79611 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-SEC-08",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[ReissueCommit][Response] Verify payment and passenger data are masked in responses and error bodies.",
+   "cov": "Standalone: 79532 FAIL",
+   "v1": "Covered by the raw-supplier-payload checks (GF-CAP-02, GF-NEG-01, GF-VAL-01) and the post-run error-body scan",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEC-09",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Response] Verify error bodies do not leak internal type names, stack traces or supplier credentials.",
+   "cov": "Standalone: 79637 PASS, 79636 FAIL",
+   "v1": "Executed: GF-CAP-02 (FAIL), GF-SEC-01 (PASS)",
+   "status": "FAIL"
+  },
+  {
+   "id": "TC-RI-SEC-10",
+   "scope": "RI-SECURITY",
+   "cat": "Security",
+   "title": "[Reissue][Response] Verify the same invalid supplier or credentialsSelector gives the same error shape on all Reissue endpoints and Book.",
+   "cov": "Standalone: 79450 PASS",
+   "v1": "Executed: GF-NEG-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-NFR-01",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify response-time baseline for each Reissue endpoint.",
+   "cov": "Standalone: 79606 PASS",
+   "v1": "Covered by the per-endpoint latency table (min/avg/p95/max) in the reports",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-NFR-02",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify the response when the supplier is unreachable.",
+   "cov": "N/A: needs supplier-side fault injection (price change between Reprice and Exchange, timeout, malformed response); not possible from the client side on staging",
+   "v1": "N/A: needs supplier-side fault injection (price change, timeout, malformed response)",
+   "status": "N/A"
+  },
+  {
+   "id": "TC-RI-NFR-03",
+   "scope": "RI-NFR",
+   "cat": "Regression",
+   "title": "[Reissue][Response] Verify each Reissue response conforms to the contract schema.",
+   "cov": "Standalone: 79555 PASS, 79556 PASS, 79557 PASS, 79558 PASS",
+   "v1": "Covered by the post-run error-shape scan of all calls (TransactionId, casing, raw supplier payloads) and the response-field checks",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-NFR-04",
+   "scope": "RI-NFR",
+   "cat": "Validation",
+   "title": "[Reissue][Request] Validate malformed JSON, a wrong Content-Type and unknown fields are handled.",
+   "cov": "Standalone: 79474 PASS, 79618 PASS, 79627 PASS",
+   "v1": "Executed: GF-VAL-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-NFR-05",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[Reissue][Response] Verify every error response carries a TransactionId for tracing.",
+   "cov": "Standalone: 79607 PASS",
+   "v1": "Covered by the post-run error-shape scan of all calls (TransactionId, casing, raw supplier payloads) and the response-field checks",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-NFR-06",
+   "scope": "RI-NFR",
+   "cat": "Integration",
+   "title": "[ReissueCommit]&[Retrieve][Response] Verify the new state is visible on Retrieve and Lookup immediately after Commit.",
+   "cov": "Standalone: 79422 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REG-01",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Book]&[Retrieve][Response] Verify V2 Family A booking on Oman Air is unchanged after the Reissue release.",
+   "cov": "Standalone: 79550 PASS",
+   "v1": "Covered: V2 Book + Retrieve run in every case (UAE, KSA; EGY fails, GF-BUG-13)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REG-02",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Hold]&[BookAfterHold][Response] Verify V2 Family D on Oman Air is unchanged after the Reissue release.",
+   "cov": "Standalone: 79551 PASS",
+   "v1": "Executed: GF-POS-15 (FAIL), GF-BIZ-02 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REG-03",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Void][Response] Verify V2 Void on a never-reissued ticket is unchanged after the Reissue release.",
+   "cov": "Standalone: 79552 PASS",
+   "v1": "Covered: Void of never-reissued tickets in the probe (QQDVNT, QOIPBO) and GF-COM-02",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-RI-REG-04",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Search][Response] Verify a new-booking V2 Search does not return reissue-only data.",
+   "cov": "Suite only (no standalone ADO twin): GF-CAP-01 (PASS)",
+   "v1": "Executed: GF-CAP-01 (PASS)",
+   "status": "SUITE ONLY"
+  },
+  {
+   "id": "TC-RI-REG-05",
+   "scope": "RI-REGRESSION",
+   "cat": "Regression",
+   "title": "[Reissue][Request] Validate V1 has no Reissue endpoints.",
+   "cov": "Standalone: 79554 PASS",
+   "v1": "Executed: GF-CAP-01 (PASS)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-01",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify Booked PNR -> Reissue -> Reissue PNR end to end for a date change.",
+   "cov": "Standalone: 79539 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL), GF-POS-13 (BLOCKED), GF-POS-14 (BLOCKED)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-02",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a BookAfterHold PNR can be reissued end to end.",
+   "cov": "Standalone: 79540 PASS",
+   "v1": "Executed: GF-POS-15 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-03",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a passenger split reissue end to end on a multi-passenger PNR.",
+   "cov": "Standalone: 79650 PASS",
+   "v1": "N/A: the V2 Reshop/Exchange contract has no passenger selection (whole-PNR reissue only), so split reissue cannot be requested",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-04",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify a repeat reissue chain end to end.",
+   "cov": "Standalone: 79651 PASS",
+   "v1": "Executed: GF-POS-12 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-05",
+   "scope": "RI-FLOW",
+   "cat": "Integration",
+   "title": "[Flow Reissue][Response] Verify the original ticket state after a reissued ticket is voided.",
+   "cov": "Standalone: 79543 FAIL",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP1",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Search when the pnr is stale.",
+   "cov": "Standalone: 79428 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP2",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Review when the option id is foreign.",
+   "cov": "Standalone: 79444 FAIL, 79443 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-01-NEGHOP3",
+   "scope": "RI-FLOW",
+   "cat": "Negative",
+   "title": "[Flow Reissue][Request] Validate the flow stops at RI-Commit when the review id is foreign.",
+   "cov": "Standalone: 79549 PASS",
+   "v1": "Executed: GF-NEG-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-01",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 01: Date change, 1 ADT, One-way, Whole PNR.",
+   "cov": "Standalone: 79539 PASS",
+   "v1": "Executed: GF-POS-01 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-02",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 02: Date change, 1 ADT + 1 CHD, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-02 PASS",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-03",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 03: Date change, 1 ADT + 1 INF, One-way, Whole PNR.",
+   "cov": "Standalone: 79644 FAIL",
+   "v1": "Executed: GF-POS-04 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-04",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 04: Date change, 2 ADT + 1 CHD + 1 INF, Round-trip, Single passenger (split).",
+   "cov": "Standalone: 79716 FAIL, 79714 FAIL",
+   "v1": "Executed: GF-POS-05 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-05",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 05: Origin/Destination change, 1 ADT, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-05 PASS",
+   "v1": "Executed: GF-POS-08 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-06",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 06: Origin/Destination change, 1 ADT + 1 CHD, One-way, Single passenger (split).",
+   "cov": "Standalone: 79679 FAIL, 79680 FAIL",
+   "v1": "Executed: GF-POS-03 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-07",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 07: Origin/Destination change, 1 ADT + 1 INF, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-07 PASS",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-08",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 08: Origin/Destination change, 2 ADT + 1 CHD + 1 INF, One-way, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-08 PASS",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-09",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 09: Class upgrade (Eco->Bus) change, 1 ADT, One-way, Whole PNR.",
+   "cov": "Standalone: 79542 PASS",
+   "v1": "Executed: GF-POS-06 (FAIL)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-10",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 10: Class upgrade (Eco->Bus) change, 1 ADT + 1 CHD, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-10 PASS",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-11",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 11: Class upgrade (Eco->Bus) change, 1 ADT + 1 INF, One-way, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-11 PASS",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "PASS"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-12",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 12: Class upgrade (Eco->Bus) change, 2 ADT + 1 CHD + 1 INF, Round-trip, Single passenger (split).",
+   "cov": "Standalone: 79714 FAIL",
+   "v1": "Executed: GF-POS-05 (FAIL)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-13",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 13: Class downgrade (Bus->Eco) change, 1 ADT, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-13 BLOCKED",
+   "v1": "Executed: GF-POS-02 (FAIL), GF-POS-07 (BLOCKED)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-14",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 14: Class downgrade (Bus->Eco) change, 1 ADT + 1 CHD, One-way, Single passenger (split).",
+   "cov": "Standalone: 79679 FAIL",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "FAIL"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-15",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 15: Class downgrade (Bus->Eco) change, 1 ADT + 1 INF, Round-trip, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-15 BLOCKED",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "FLOW-V2-RI-PW-16",
+   "scope": "RI-PAIRWISE",
+   "cat": "Positive",
+   "title": "[Flow Reissue][Response] Verify pairwise combination 16: Class downgrade (Bus->Eco) change, 2 ADT + 1 CHD + 1 INF, One-way, Whole PNR.",
+   "cov": "Standalone: FLOW-V2-RI-PW-16 BLOCKED",
+   "v1": "Partly: the pairwise factors (change type, passenger mix, trip type) are covered one by one in GF-POS-01..11; whole-PNR only (no single-passenger reissue in V2)",
+   "status": "BLOCKED"
+  }
+ ],
+ "ado": [
+  {
+   "id": 79675,
+   "tc": "TC-SPLIT-BIZ-01",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an infant without its adult is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: INF count must be less than or equal to ADT count.",
+   "dir": "79675_TC-SPLIT-BIZ-01",
+   "pnrs": [
+    "OYTCYT"
+   ]
+  },
+  {
+   "id": 79575,
+   "tc": "TC-EXCHANGE-BIZ-03",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange priceDetails reconciles: totalBaseAmount + totalTaxAmount = totalAmount and taxesAndFees add up to totalTaxAmount.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79575_TC-EXCHANGE-BIZ-03",
+   "pnrs": [
+    "OYTBCI (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79451,
+   "tc": "TC-RESHOP-BND-01",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty searchCriteria array is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria: SearchCriteria must contain at least one journey.",
+   "dir": "79451_TC-RESHOP-BND-01",
+   "pnrs": [
+    "OXDPHK"
+   ]
+  },
+  {
+   "id": 79547,
+   "tc": "FLOW-V2-RI-01-NEGHOP7",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Reshop gets an invalid id.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "dir": "79547_FLOW-V2-RI-01-NEGHOP7",
+   "pnrs": [
+    "SIIONJ"
+   ]
+  },
+  {
+   "id": 79642,
+   "tc": "TC-REISSUE-BIZ-08",
+   "title": "[Re-Issue][Response] Verify the ticket count is the same before and after Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79642_TC-REISSUE-BIZ-08",
+   "pnrs": [
+    "SMPPZO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79443,
+   "tc": "TC-REPRICE-NEG-03",
+   "title": "[Re-Issue][Reprice][Request] Validate a V2 FlightSearch offerId (not from Reshop) is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79443_TC-REPRICE-NEG-03",
+   "pnrs": [
+    "OONMVM"
+   ]
+  },
+  {
+   "id": 79463,
+   "tc": "TC-ELIG-BND-03",
+   "title": "[Re-Issue][Eligibility][Request] Validate a 7-character pnr is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.",
+   "dir": "79463_TC-ELIG-BND-03",
+   "pnrs": [
+    "SMLYCI"
+   ]
+  },
+  {
+   "id": 79591,
+   "tc": "TC-RESHOP-BND-13",
+   "title": "[Re-Issue][Reshop][Request] Validate a reissue of a booking whose flight departs within 24 hours is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79591_TC-RESHOP-BND-13",
+   "pnrs": [
+    "SBKXUJ"
+   ]
+  },
+  {
+   "id": 79689,
+   "tc": "TC-SPLIT-INT-02",
+   "title": "[Re-Issue][Retrieve] Verify after a split the parent PNR keeps the other passenger and the original ticket.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053027\",\"PAX2\":\"722137053028\"} after {\"PAX1\":\"722137053032\",\"PAX2\":\"722137053033\"}; r",
+   "dir": "79689_TC-SPLIT-INT-02",
+   "pnrs": [
+    "OYTJXZ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79583,
+   "tc": "TC-RESHOP-POS-11",
+   "title": "[Re-Issue][Reshop][Response] Verify a connecting booking can be reissued to a direct flight and a direct booking to a connection.",
+   "status": "PASS",
+   "detail": "connecting->direct HTTP 200; direct->connecting HTTP 200",
+   "dir": "79583_TC-RESHOP-POS-11",
+   "pnrs": [
+    "SJBXSH (ACTIVE)",
+    "SIYRAE (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79505,
+   "tc": "TC-REPRICE-BIZ-02",
+   "title": "[Re-Issue][Reprice][Response] Verify priceDetails components add up to the total.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79505_TC-REPRICE-BIZ-02",
+   "pnrs": [
+    "SLSLBK"
+   ]
+  },
+  {
+   "id": 79668,
+   "tc": "TC-SPLIT-VAL-08",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty paxIds array is handled consistently.",
+   "status": "FAIL",
+   "detail": "200/200",
+   "dir": "79668_TC-SPLIT-VAL-08",
+   "pnrs": [
+    "OYHEEW"
+   ]
+  },
+  {
+   "id": 79572,
+   "tc": "TC-RESHOP-VAL-14",
+   "title": "[Re-Issue][Reshop][Response] Verify every modifyPrice amount is an object with a numeric amount and a currency code.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79572_TC-RESHOP-VAL-14",
+   "pnrs": [
+    "SLZPLI"
+   ]
+  },
+  {
+   "id": 79640,
+   "tc": "TC-SPLIT-SEC-05",
+   "title": "[Re-Issue][Retrieve][Response] Validate after a split each PNR can be read only with its own bookingToken and never shows the other PNR's passengers.",
+   "status": "N/A",
+   "detail": "N/A: post-split Retrieve; needs a split PNR; Gulf Air never creates one (no isSplitSupported; Exchange of a partial selection reissues the whole PNR on the same PNR, GF-BUG-22; 79652 BLOCKED)",
+   "dir": "",
+   "pnrs": []
+  },
+  {
+   "id": 79582,
+   "tc": "TC-RESHOP-NEG-18",
+   "title": "[Re-Issue][Reshop][Request] Validate moving the outbound leg of a round trip to a date after the return date is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journey must depart on or after the previous one.",
+   "dir": "79582_TC-RESHOP-NEG-18",
+   "pnrs": [
+    "OYEMOH"
+   ]
+  },
+  {
+   "id": 79482,
+   "tc": "TC-RESHOP-VAL-08",
+   "title": "[Re-Issue][Reshop][Request] Validate an invalid passengerTypeCode is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.passengers[0].passengerTypeCode: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.PassengerTypeCodes. Path: $.passengers[0].passengerTypeCode | LineNumbe",
+   "dir": "79482_TC-RESHOP-VAL-08",
+   "pnrs": [
+    "OYKFOU"
+   ]
+  },
+  {
+   "id": 79510,
+   "tc": "TC-RESHOP-BIZ-03",
+   "title": "[Re-Issue][Reshop][Response] Verify a Business booking can be reshopped to Economy (downgrade).",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79510_TC-RESHOP-BIZ-03",
+   "pnrs": [
+    "OYIYTH"
+   ]
+  },
+  {
+   "id": 79493,
+   "tc": "TC-EXCHANGE-VAL-01",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"supplier\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Supplier: Select a valid Supplier",
+   "dir": "79493_TC-EXCHANGE-VAL-01",
+   "pnrs": [
+    "SAGLBE"
+   ]
+  },
+  {
+   "id": 79473,
+   "tc": "TC-ELIG-VAL-08",
+   "title": "[Re-Issue][Eligibility][Request] Validate an inactive credentialsSelector for the supplier is rejected.",
+   "status": "PASS",
+   "detail": "XXX 400, OMN 400",
+   "dir": "79473_TC-ELIG-VAL-08",
+   "pnrs": [
+    "OWNTZA"
+   ]
+  },
+  {
+   "id": 79544,
+   "tc": "FLOW-V2-RI-08",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a combined date and destination change completes end to end.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79544_FLOW-V2-RI-08",
+   "pnrs": [
+    "OPFEIN (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79692,
+   "tc": "TC-SPLIT-NEG-03",
+   "title": "[Re-Issue][Exchange][Request] Verify a second Exchange of the same split offer is rejected and does not split again.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053154\",\"PAX2\":\"722137053155\"} after {\"PAX1\":\"722137053164\",\"PAX2\":\"722137053165\"}; r | HTTP 200",
+   "dir": "79692_TC-SPLIT-NEG-03",
+   "pnrs": [
+    "OXVKDK (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79659,
+   "tc": "TC-SPLIT-REG-02",
+   "title": "[Re-Issue][Reshop][Request] Verify a Reshop without paxIds on a split-capable supplier still reissues every passenger on the same PNR.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79659_TC-SPLIT-REG-02",
+   "pnrs": [
+    "OPEAZC (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79533,
+   "tc": "TC-RETRIEVE-SEC-01",
+   "title": "[Re-Issue][Retrieve][Request] Validate Retrieve of a reissued PNR without x-api-key returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79533_TC-RETRIEVE-SEC-01",
+   "pnrs": [
+    "OYRNLW (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79631,
+   "tc": "TC-ELIG-SEC-08",
+   "title": "[Re-Issue][Eligibility][Request] Validate the error for an unknown PNR is the same as for a real PNR with wrong credentials (no existence oracle).",
+   "status": "FAIL",
+   "detail": "409/400",
+   "dir": "79631_TC-ELIG-SEC-08",
+   "pnrs": [
+    "SBVPKJ"
+   ]
+  },
+  {
+   "id": 79593,
+   "tc": "TC-REISSUE-BIZ-12",
+   "title": "[Re-Issue][Response] Verify abandoning a whole-booking reissue after Reprice leaves the booking unchanged.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79593_TC-REISSUE-BIZ-12",
+   "pnrs": [
+    "SLWFCT"
+   ]
+  },
+  {
+   "id": 79479,
+   "tc": "TC-RESHOP-VAL-05",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"passengers\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers: Enter at least one passenger type along with its count",
+   "dir": "79479_TC-RESHOP-VAL-05",
+   "pnrs": [
+    "OPGGDD"
+   ]
+  },
+  {
+   "id": 79509,
+   "tc": "TC-REISSUE-BIZ-06",
+   "title": "[Re-Issue][Response] Verify an Economy to Business upgrade is reflected in Retrieve.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79509_TC-REISSUE-BIZ-06",
+   "pnrs": [
+    "SKKQLX (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79501,
+   "tc": "TC-RETRIEVE-VAL-01",
+   "title": "[Re-Issue][Retrieve][Response] Verify the pnr returned by Exchange equals the pnr in Retrieve and in the original booking.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79501_TC-RETRIEVE-VAL-01",
+   "pnrs": [
+    "SFARWV (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79457,
+   "tc": "TC-RESHOP-BND-07",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date beyond the supplier schedule (D+361) is handled.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available",
+   "dir": "79457_TC-RESHOP-BND-07",
+   "pnrs": [
+    "OWPAAK"
+   ]
+  },
+  {
+   "id": 79627,
+   "tc": "TC-REPRICE-SEC-05",
+   "title": "[Re-Issue][Reprice][Request] Validate extra client-supplied fields on Reprice are ignored and cannot change the quote.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79627_TC-REPRICE-SEC-05",
+   "pnrs": [
+    "OYCRAN"
+   ]
+  },
+  {
+   "id": 79691,
+   "tc": "TC-SPLIT-BIZ-12",
+   "title": "[Re-Issue][Exchange][Response] Verify a split of two of three passengers moves both to one new PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx3 | HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053125\",\"PAX2\":\"722137053126\",\"PAX3\":\"722137053127\"} after {\"PAX1\":\"722137053047",
+   "dir": "79691_TC-SPLIT-BIZ-12",
+   "pnrs": [
+    "OYQOFH (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79655,
+   "tc": "TC-SPLIT-POS-01",
+   "title": "[Re-Issue][Eligibility][Response] Verify a split-capable supplier returns isSplitSupported = true with isChangeable = true.",
+   "status": "N/A (verified)",
+   "detail": "Gulf Air is not a split-capable supplier: Eligibility {\"isChangeable\":true} (no isSplitSupported). The split-capable cases are graded against TC-SPLIT-NEG-10.",
+   "dir": "79655_TC-SPLIT-POS-01",
+   "pnrs": [
+    "OYPFRB"
+   ]
+  },
+  {
+   "id": 79470,
+   "tc": "TC-ELIG-VAL-05",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"bookingToken\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is required for TPConnects.",
+   "dir": "79470_TC-ELIG-VAL-05",
+   "pnrs": [
+    "OPVVYU"
+   ]
+  },
+  {
+   "id": 79469,
+   "tc": "TC-ELIG-VAL-04",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"gdsPNR\" field is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79469_TC-ELIG-VAL-04",
+   "pnrs": [
+    "OOJHYN"
+   ]
+  },
+  {
+   "id": 79432,
+   "tc": "TC-RESHOP-NEG-07",
+   "title": "[Re-Issue][Reshop][Request] Validate a passenger type swapped (CHD sent as ADT) is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79432_TC-RESHOP-NEG-07",
+   "pnrs": [
+    "OYHKSN"
+   ]
+  },
+  {
+   "id": 79634,
+   "tc": "TC-ELIG-SEC-09",
+   "title": "[Re-Issue][Eligibility][Request] Validate supplier names with changed case, padding or several suppliers are rejected.",
+   "status": "FAIL",
+   "detail": "\"gulfair\" 200, \"GULFAIR\" 200, \" GulfAir \" 200, \"GulfAir,AJet\" 409, \"GulfAir AJet\" 400",
+   "dir": "79634_TC-ELIG-SEC-09",
+   "pnrs": [
+    "OPGRAC"
+   ]
+  },
+  {
+   "id": 79519,
+   "tc": "TC-RESHOP-SEC-01",
+   "title": "[Re-Issue][Reshop][Request] Validate a request without the x-api-key header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79519_TC-RESHOP-SEC-01",
+   "pnrs": [
+    "SGBFPR"
+   ]
+  },
+  {
+   "id": 79585,
+   "tc": "TC-RESHOP-VAL-15",
+   "title": "[Re-Issue][Reshop][Request] Validate a multi-airport city code as destination is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79585_TC-RESHOP-VAL-15",
+   "pnrs": [
+    "SBARYA"
+   ]
+  },
+  {
+   "id": 79641,
+   "tc": "TC-REISSUE-BIZ-02",
+   "title": "[Re-Issue][Response] Verify a reissue covers every passenger of the booking (no split).",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79641_TC-REISSUE-BIZ-02",
+   "pnrs": [
+    "OYHZZF (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79596,
+   "tc": "TC-EXCHANGE-NEG-06",
+   "title": "[Re-Issue][Exchange][Request] Validate a retry after a client-side timeout issues one set of tickets only.",
+   "status": "PASS",
+   "detail": "This operation was aborted then 409",
+   "dir": "79596_TC-EXCHANGE-NEG-06",
+   "pnrs": [
+    "SIKHQJ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79684,
+   "tc": "TC-SPLIT-BIZ-10",
+   "title": "[Re-Issue][Reprice][Response] Verify the split quote on a three-passenger booking is the selected passenger's item only.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx3",
+   "dir": "79684_TC-SPLIT-BIZ-10",
+   "pnrs": [
+    "SBOIHE"
+   ]
+  },
+  {
+   "id": 79710,
+   "tc": "TC-SPLIT-INT-07",
+   "title": "[Re-Issue][Response] Verify a second split from the same parent creates a second new PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx3 | HTTP 200; selected PAX3; tickets before {\"PAX1\":\"722137053049\",\"PAX2\":\"722137053050\",\"PAX3\":\"722137053051\"} after {\"PAX1\":\"722137053055\",\"PA",
+   "dir": "79710_TC-SPLIT-INT-07",
+   "pnrs": [
+    "SHNOKE (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79478,
+   "tc": "TC-RESHOP-VAL-04",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].date\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEqualValidator: Date is required. | SearchCriteriaDateInPast: Each SearchCriteria date must be today or later.",
+   "dir": "79478_TC-RESHOP-VAL-04",
+   "pnrs": [
+    "SATGGB"
+   ]
+  },
+  {
+   "id": 79671,
+   "tc": "TC-SPLIT-VAL-11",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty-string or blank paxId is rejected.",
+   "status": "FAIL",
+   "detail": "200/200",
+   "dir": "79671_TC-SPLIT-VAL-11",
+   "pnrs": [
+    "OYYAEF"
+   ]
+  },
+  {
+   "id": 79452,
+   "tc": "TC-RESHOP-BND-02",
+   "title": "[Re-Issue][Reshop][Request] Validate three searchCriteria entries (multi-city) are rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The request lists 3 journeys but the booking has only 1.",
+   "dir": "79452_TC-RESHOP-BND-02",
+   "pnrs": [
+    "SGJUBG"
+   ]
+  },
+  {
+   "id": 79578,
+   "tc": "TC-RETRIEVE-BIZ-04",
+   "title": "[Re-Issue][Retrieve][Response] Verify the Retrieve price breakdown reconciles after a reissue.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79578_TC-RETRIEVE-BIZ-04",
+   "pnrs": [
+    "SJNART (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79522,
+   "tc": "TC-REPRICE-SEC-01",
+   "title": "[Re-Issue][Reprice][Request] Validate a request without the x-api-key header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79522_TC-REPRICE-SEC-01",
+   "pnrs": [
+    "OYHWHK"
+   ]
+  },
+  {
+   "id": 79662,
+   "tc": "TC-SPLIT-VAL-02",
+   "title": "[Re-Issue][Reshop][Request] Validate count smaller than the number of paxIds is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79662_TC-SPLIT-VAL-02",
+   "pnrs": [
+    "OZVAAU"
+   ]
+  },
+  {
+   "id": 79622,
+   "tc": "TC-ELIG-SEC-11",
+   "title": "[Re-Issue][Eligibility][Request] Validate the 401 for a wrong key gives no hint of how close the key is.",
+   "status": "PASS",
+   "detail": "401/401/401",
+   "dir": "79622_TC-ELIG-SEC-11",
+   "pnrs": [
+    "OYUMCF"
+   ]
+  },
+  {
+   "id": 79483,
+   "tc": "TC-RESHOP-VAL-09",
+   "title": "[Re-Issue][Reshop][Request] Validate a negative passenger count is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers[0].Count: Passenger count must be between 1 and 9",
+   "dir": "79483_TC-RESHOP-VAL-09",
+   "pnrs": [
+    "OYISQE"
+   ]
+  },
+  {
+   "id": 79508,
+   "tc": "TC-REISSUE-BIZ-05",
+   "title": "[Re-Issue][Response] Verify the currency is the same in Reshop, Reprice and Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79508_TC-REISSUE-BIZ-05",
+   "pnrs": [
+    "OXDMWR (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79419,
+   "tc": "TC-REPRICE-POS-01",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing the first Reshop offer returns a new responseId and the selected offer with priceDetails.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79419_TC-REPRICE-POS-01",
+   "pnrs": [
+    "SLIJTW"
+   ]
+  },
+  {
+   "id": 79636,
+   "tc": "TC-REISSUE-SEC-03",
+   "title": "[Re-Issue][Response] Validate error bodies of every Reissue endpoint carry no raw supplier request or response.",
+   "status": "FAIL",
+   "detail": "409+raw/409+raw/409/409",
+   "dir": "79636_TC-REISSUE-SEC-03",
+   "pnrs": [
+    "OXIAKO"
+   ]
+  },
+  {
+   "id": 79504,
+   "tc": "TC-REPRICE-BIZ-01",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice total equals the Reshop offer total for OmanAirV17.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79504_TC-REPRICE-BIZ-01",
+   "pnrs": [
+    "OPCNJY"
+   ]
+  },
+  {
+   "id": 79440,
+   "tc": "TC-RESHOP-NEG-17",
+   "title": "[Re-Issue][Reshop][Request] Validate a bookingToken that belongs to another booking is handled.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID",
+   "dir": "79440_TC-RESHOP-NEG-17",
+   "pnrs": [
+    "OYMARD",
+    "OYGVTY"
+   ]
+  },
+  {
+   "id": 79456,
+   "tc": "TC-RESHOP-BND-06",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date of tomorrow is accepted.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79456_TC-RESHOP-BND-06",
+   "pnrs": [
+    "OZAFLN"
+   ]
+  },
+  {
+   "id": 79693,
+   "tc": "TC-SPLIT-NEG-04",
+   "title": "[Re-Issue][Exchange][Request] Verify two simultaneous Exchange calls for the same split offer produce one split only.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053035\",\"PAX2\":\"722137053036\"} after {\"PAX1\":\"722137053042\",\"PAX2\":\"722137053130\"}; r",
+   "dir": "79693_TC-SPLIT-NEG-04",
+   "pnrs": [
+    "OWOQCX (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79714,
+   "tc": "FLOW-V2-RI-SPLIT-01",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify one of two adults moves to a new date on a new PNR end to end.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053207\",\"PAX2\":\"722137053208\"} after {\"PAX1\":\"722137053083\",\"PAX2\":\"722137053210\"}; r",
+   "dir": "79714_FLOW-V2-RI-SPLIT-01",
+   "pnrs": [
+    "SLGVTQ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79441,
+   "tc": "TC-REPRICE-NEG-01",
+   "title": "[Re-Issue][Reprice][Request] Validate an unknown responseId is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79441_TC-REPRICE-NEG-01",
+   "pnrs": [
+    "OXWERF"
+   ]
+  },
+  {
+   "id": 79485,
+   "tc": "TC-RESHOP-VAL-11",
+   "title": "[Re-Issue][Reshop][Response] Verify every offer matches the requested origin, destination and date.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79485_TC-RESHOP-VAL-11",
+   "pnrs": [
+    "OYLDJX"
+   ]
+  },
+  {
+   "id": 79648,
+   "tc": "TC-EXCHANGE-BND-01",
+   "title": "[Re-Issue][Exchange][Response] Verify a second reissue on an already reissued PNR succeeds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79648_TC-EXCHANGE-BND-01",
+   "pnrs": [
+    "OYQKQT (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79498,
+   "tc": "TC-EXCHANGE-VAL-06",
+   "title": "[Re-Issue][Exchange][Request] Validate a credentialsSelector different from the one used in Reprice is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was issued for another supplier or credentials selector. Send the Supplier and CredentialsSelector used for reshop.",
+   "dir": "79498_TC-EXCHANGE-VAL-06",
+   "pnrs": [
+    "OYNJKK"
+   ]
+  },
+  {
+   "id": 79489,
+   "tc": "TC-REPRICE-VAL-02",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | CredentialsSelector: Select a valid CredentialsSelector",
+   "dir": "79489_TC-REPRICE-VAL-02",
+   "pnrs": [
+    "SGKLRC"
+   ]
+  },
+  {
+   "id": 79646,
+   "tc": "TC-RESHOP-NEG-08",
+   "title": "[Re-Issue][Reshop][Request] Validate leaving the infant out of an ADT and INF booking is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79646_TC-RESHOP-NEG-08",
+   "pnrs": [
+    "OYFJOP"
+   ]
+  },
+  {
+   "id": 79436,
+   "tc": "TC-RESHOP-NEG-13",
+   "title": "[Re-Issue][Reshop][Request] Validate origin equal to destination is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Origin and Destination must be different.",
+   "dir": "79436_TC-RESHOP-NEG-13",
+   "pnrs": [
+    "SMEDJO"
+   ]
+  },
+  {
+   "id": 79702,
+   "tc": "TC-SPLIT-BND-02",
+   "title": "[Re-Issue][Exchange][Response] Verify splitting one adult from a nine-passenger booking.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 8 offers priced for ADTx9 | HTTP 200; selected PAX9; tickets before {\"PAX1\":\"722137053091\",\"PAX2\":\"722137053092\",\"PAX3\":\"722137053093\",\"PAX4\":\"722137053094\",\"PAX5\":\"722",
+   "dir": "79702_TC-SPLIT-BND-02",
+   "pnrs": [
+    "SHMSVS (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79446,
+   "tc": "TC-EXCHANGE-NEG-02",
+   "title": "[Re-Issue][Exchange][Response] Verify a second Exchange with the same repriced offer is rejected and issues no second ticket set.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79446_TC-EXCHANGE-NEG-02",
+   "pnrs": [
+    "OYKYOL (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79543,
+   "tc": "FLOW-V2-RI-07",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a reissue followed by Void completes and leaves no active ticket.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79543_FLOW-V2-RI-07",
+   "pnrs": [
+    "OZVSGU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79716,
+   "tc": "FLOW-V2-RI-SPLIT-03",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify an adult with an infant moves to a new PNR end to end.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2,INFx1 | HTTP 200; selected PAX1,PAX3; tickets before {\"PAX1\":\"722137053067\",\"PAX2\":\"722137053068\",\"PAX3\":\"722137053069\"} after {\"PAX1\":\"722137053077",
+   "dir": "79716_FLOW-V2-RI-SPLIT-03",
+   "pnrs": [
+    "OZSODZ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79709,
+   "tc": "TC-SPLIT-INT-06",
+   "title": "[Re-Issue][Response] Verify the passengers left on the parent PNR can be reissued after a split.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx3 | HTTP 200; selected PAX3; tickets before {\"PAX1\":\"722137053121\",\"PAX2\":\"722137053122\",\"PAX3\":\"722137053123\"} after {\"PAX1\":\"722137053043\",\"PA",
+   "dir": "79709_TC-SPLIT-INT-06",
+   "pnrs": [
+    "OPBETO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79490,
+   "tc": "TC-REPRICE-VAL-03",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"responseId\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | ResponseId: The ResponseId field is required.",
+   "dir": "79490_TC-REPRICE-VAL-03",
+   "pnrs": [
+    "OOIJSV"
+   ]
+  },
+  {
+   "id": 79412,
+   "tc": "TC-RESHOP-POS-04",
+   "title": "[Re-Issue][Reshop][Response] Verify an origin and destination change together returns offers for the new route.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79412_TC-RESHOP-POS-04",
+   "pnrs": [
+    "OPGSEJ"
+   ]
+  },
+  {
+   "id": 79579,
+   "tc": "TC-REISSUE-BIZ-11",
+   "title": "[Re-Issue][Response] Verify how paid baggage and seat amounts are treated in the reissue price.",
+   "status": "BLOCKED",
+   "detail": "by design: booking with paid seat/baggage cannot be reissued on Gulf Air (Eligibility {\"isChangeable\":false}, Reshop HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking holds ancillaries (paid bags, seats, ...). TPConnects does not exchange orders with ancillaries.)",
+   "dir": "79579_TC-REISSUE-BIZ-11",
+   "pnrs": [
+    "SDNKMR"
+   ]
+  },
+  {
+   "id": 79587,
+   "tc": "TC-RETRIEVE-BIZ-06",
+   "title": "[Re-Issue][Retrieve][Response] Verify the infant stays linked to the same adult after Exchange.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79587_TC-RETRIEVE-BIZ-06",
+   "pnrs": [
+    "OYNLEO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79415,
+   "tc": "TC-RESHOP-POS-07",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 INF is reshopped when passengers lists the same types and counts.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79415_TC-RESHOP-POS-07",
+   "pnrs": [
+    "SIPVFL"
+   ]
+  },
+  {
+   "id": 79681,
+   "tc": "TC-SPLIT-BIZ-07",
+   "title": "[Re-Issue][Reshop][Response] Verify a split Reshop changes nothing on the parent PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79681_TC-SPLIT-BIZ-07",
+   "pnrs": [
+    "OYUDKK"
+   ]
+  },
+  {
+   "id": 79442,
+   "tc": "TC-REPRICE-NEG-02",
+   "title": "[Re-Issue][Reprice][Request] Validate an unknown selectedOfferId is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79442_TC-REPRICE-NEG-02",
+   "pnrs": [
+    "SLHZQE"
+   ]
+  },
+  {
+   "id": 79421,
+   "tc": "TC-EXCHANGE-POS-01",
+   "title": "[Re-Issue][Exchange][Response] Verify committing a repriced date-change offer returns the pnr, selectedOffer and new tickets.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79421_TC-EXCHANGE-POS-01",
+   "pnrs": [
+    "SAPLVV (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79672,
+   "tc": "TC-SPLIT-VAL-12",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId with different letter case is handled consistently.",
+   "status": "FAIL",
+   "detail": "200/200",
+   "dir": "79672_TC-SPLIT-VAL-12",
+   "pnrs": [
+    "OYCZKX"
+   ]
+  },
+  {
+   "id": 79527,
+   "tc": "TC-EXCHANGE-SEC-03",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header / HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your cre",
+   "dir": "79527_TC-EXCHANGE-SEC-03",
+   "pnrs": [
+    "SJKNNF"
+   ]
+  },
+  {
+   "id": 79590,
+   "tc": "TC-RETRIEVE-BIZ-08",
+   "title": "[Re-Issue][Retrieve][Response] Verify voidCapability after Exchange matches whether Void succeeds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79590_TC-RETRIEVE-BIZ-08",
+   "pnrs": [
+    "OXLCFS (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79426,
+   "tc": "TC-ELIG-NEG-04",
+   "title": "[Re-Issue][Eligibility][Request] Validate an unknown pnr is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "dir": "79426_TC-ELIG-NEG-04",
+   "pnrs": []
+  },
+  {
+   "id": 79520,
+   "tc": "TC-RESHOP-SEC-02",
+   "title": "[Re-Issue][Reshop][Request] Validate a request with an invalid x-api-key returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79520_TC-RESHOP-SEC-02",
+   "pnrs": [
+    "OXENVD"
+   ]
+  },
+  {
+   "id": 79643,
+   "tc": "TC-EXCHANGE-POS-02",
+   "title": "[Re-Issue][Exchange][Response] Verify Exchange on an ADT, CHD and INF booking returns a ticket for every passenger.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79643_TC-EXCHANGE-POS-02",
+   "pnrs": [
+    "SAWKEK (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79620,
+   "tc": "TC-RESHOP-SEC-11",
+   "title": "[Re-Issue][Reshop][Request] Validate duplicate JSON keys (parameter pollution) never reach another booking.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID",
+   "dir": "79620_TC-RESHOP-SEC-11",
+   "pnrs": [
+    "OZEKIC",
+    "OYYSSA"
+   ]
+  },
+  {
+   "id": 79584,
+   "tc": "TC-RESHOP-POS-12",
+   "title": "[Re-Issue][Reshop][Response] Verify a change to another flight on the same route and the same day completes.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79584_TC-RESHOP-POS-12",
+   "pnrs": [
+    "OOJPSN (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79562,
+   "tc": "TC-RESHOP-BIZ-08",
+   "title": "[Re-Issue][Reshop][Response] Verify baseDifference and taxDifference equal the new offer price minus the original booking price.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79562_TC-RESHOP-BIZ-08",
+   "pnrs": [
+    "SDHJWP"
+   ]
+  },
+  {
+   "id": 79411,
+   "tc": "TC-RESHOP-POS-03",
+   "title": "[Re-Issue][Reshop][Response] Verify an origin change returns offers from the new origin.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79411_TC-RESHOP-POS-03",
+   "pnrs": [
+    "SHRZMG"
+   ]
+  },
+  {
+   "id": 79690,
+   "tc": "TC-SPLIT-INT-03",
+   "title": "[Re-Issue][Retrieve] Verify whether Retrieve shows the link between the parent and the new PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053117\",\"PAX2\":\"722137053118\"} after {\"PAX1\":\"722137053037\",\"PAX2\":\"722137053124\"}; r",
+   "dir": "79690_TC-SPLIT-INT-03",
+   "pnrs": [
+    "SHYPVS (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79685,
+   "tc": "TC-SPLIT-NEG-02",
+   "title": "[Re-Issue][Response] Verify abandoning a split after Reprice leaves the passengers on the parent PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79685_TC-SPLIT-NEG-02",
+   "pnrs": [
+    "OZXMEQ"
+   ]
+  },
+  {
+   "id": 79602,
+   "tc": "TC-RESHOP-VAL-17",
+   "title": "[Re-Issue][Reshop][Request] Validate a numeric supplier value is rejected and never routes to another supplier.",
+   "status": "FAIL",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SabreNdc does not exists",
+   "dir": "79602_TC-RESHOP-VAL-17",
+   "pnrs": [
+    "OYZMYK"
+   ]
+  },
+  {
+   "id": 79433,
+   "tc": "TC-RESHOP-NEG-10",
+   "title": "[Re-Issue][Reshop][Request] Validate a trip-type change (one-way booking reshopped as a round trip) is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The request lists 2 journeys but the booking has only 1.",
+   "dir": "79433_TC-RESHOP-NEG-10",
+   "pnrs": [
+    "OXTBWW"
+   ]
+  },
+  {
+   "id": 79680,
+   "tc": "TC-SPLIT-BIZ-06",
+   "title": "[Re-Issue][Reshop][Request] Verify a child split together with one adult leaves the other adult on the parent PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2,CHDx1",
+   "dir": "79680_TC-SPLIT-BIZ-06",
+   "pnrs": [
+    "SDMQZN"
+   ]
+  },
+  {
+   "id": 79589,
+   "tc": "TC-RETRIEVE-BIZ-07",
+   "title": "[Re-Issue][Retrieve][Response] Verify baggageDetails and the fare family after Exchange are those of the new offer.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79589_TC-RETRIEVE-BIZ-07",
+   "pnrs": [
+    "OYUZAG (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79530,
+   "tc": "TC-EXCHANGE-SEC-04",
+   "title": "[Re-Issue][Exchange][Request] Validate repriced ids minted under one selector cannot be exchanged under another.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was issued for another supplier or credentials selector. Send the Supplier and CredentialsSelector used for reshop.",
+   "dir": "79530_TC-EXCHANGE-SEC-04",
+   "pnrs": [
+    "OZSJVI"
+   ]
+  },
+  {
+   "id": 79560,
+   "tc": "TC-RESHOP-BIZ-06",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice.taxesAndFees lists the original ticket taxes credited as negative amounts.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79560_TC-RESHOP-BIZ-06",
+   "pnrs": [
+    "OVNWZN"
+   ]
+  },
+  {
+   "id": 79614,
+   "tc": "TC-RESHOP-SEC-08",
+   "title": "[Re-Issue][Reshop][Request] Validate CR/LF header-injection payloads in string fields do not create response headers.",
+   "status": "PASS",
+   "detail": "pnr 400, credentialsSelector 400",
+   "dir": "79614_TC-RESHOP-SEC-08",
+   "pnrs": [
+    "OXUUGO"
+   ]
+  },
+  {
+   "id": 79503,
+   "tc": "TC-RESHOP-BIZ-01",
+   "title": "[Re-Issue][Reshop][Response] Verify every Reshop offer has isRepriceRequired = true.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79503_TC-RESHOP-BIZ-01",
+   "pnrs": [
+    "OPEUPA"
+   ]
+  },
+  {
+   "id": 79687,
+   "tc": "TC-SPLIT-BIZ-11",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange amount equals the split Reprice amount.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053222\",\"PAX2\":\"722137053223\"} after {\"PAX1\":\"722137053301\",\"PAX2\":\"722137053225\"}; r",
+   "dir": "79687_TC-SPLIT-BIZ-11",
+   "pnrs": [
+    "OYHMVF (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79525,
+   "tc": "TC-EXCHANGE-SEC-01",
+   "title": "[Re-Issue][Exchange][Request] Validate a request without the x-api-key header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79525_TC-EXCHANGE-SEC-01",
+   "pnrs": [
+    "SAUDMN"
+   ]
+  },
+  {
+   "id": 79448,
+   "tc": "TC-EXCHANGE-NEG-04",
+   "title": "[Re-Issue][Exchange][Response] Verify Exchange is rejected when the tickets were voided after Reprice.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "dir": "79448_TC-EXCHANGE-NEG-04",
+   "pnrs": [
+    "OYYTVH"
+   ]
+  },
+  {
+   "id": 79695,
+   "tc": "TC-SPLIT-NEG-06",
+   "title": "[Re-Issue][Exchange][Request] Verify Exchange is rejected without a split when the old segments are no longer live.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2",
+   "dir": "79695_TC-SPLIT-NEG-06",
+   "pnrs": [
+    "OZTZRK"
+   ]
+  },
+  {
+   "id": 79623,
+   "tc": "TC-ELIG-SEC-12",
+   "title": "[Re-Issue][Eligibility][Request] Validate repeated wrong gdsPNR or bookingToken values are rejected consistently and do not lock the owner out.",
+   "status": "FAIL",
+   "detail": "200,400,200,400,200 then 200",
+   "dir": "79623_TC-ELIG-SEC-12",
+   "pnrs": [
+    "OXCFHA"
+   ]
+  },
+  {
+   "id": 79676,
+   "tc": "TC-SPLIT-BIZ-02",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an adult without the infant who travels with them is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79676_TC-SPLIT-BIZ-02",
+   "pnrs": [
+    "OYFKNU"
+   ]
+  },
+  {
+   "id": 79571,
+   "tc": "TC-RESHOP-BND-12",
+   "title": "[Re-Issue][Reshop][Response] Verify the reissue amount for a 9-passenger booking adds up across all passengers.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79571_TC-RESHOP-BND-12",
+   "pnrs": [
+    "OZURZG"
+   ]
+  },
+  {
+   "id": 79581,
+   "tc": "TC-RESHOP-BIZ-16",
+   "title": "[Re-Issue][Reshop][Response] Verify a round-trip booking reshopped for the return leg only keeps the outbound leg unchanged.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79581_TC-RESHOP-BIZ-16",
+   "pnrs": [
+    "OZUSII"
+   ]
+  },
+  {
+   "id": 79570,
+   "tc": "TC-RESHOP-BND-11",
+   "title": "[Re-Issue][Reshop][Response] Verify every reissue amount has at most 2 decimals and the totals have no rounding gap.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79570_TC-RESHOP-BND-11",
+   "pnrs": [
+    "OYXNNT"
+   ]
+  },
+  {
+   "id": 79497,
+   "tc": "TC-EXCHANGE-VAL-05",
+   "title": "[Re-Issue][Exchange][Request] Validate empty-string responseId and selectedOfferId are rejected.",
+   "status": "PASS",
+   "detail": "responseId 400, selectedOfferId 400",
+   "dir": "79497_TC-EXCHANGE-VAL-05",
+   "pnrs": [
+    "OYYMUP"
+   ]
+  },
+  {
+   "id": 79664,
+   "tc": "TC-SPLIT-VAL-04",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId listed under the wrong passenger type is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79664_TC-SPLIT-VAL-04",
+   "pnrs": [
+    "OYFBJF"
+   ]
+  },
+  {
+   "id": 79500,
+   "tc": "TC-EXCHANGE-VAL-08",
+   "title": "[Re-Issue][Exchange][Response] Verify new ticket numbers are unique and differ from the original ticket numbers.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79500_TC-EXCHANGE-VAL-08",
+   "pnrs": [
+    "OYXXUS (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79617,
+   "tc": "TC-RESHOP-SEC-10",
+   "title": "[Re-Issue][Reshop][Request] Validate deeply nested JSON is rejected without a server error.",
+   "status": "PASS",
+   "detail": "400/400",
+   "dir": "79617_TC-RESHOP-SEC-10",
+   "pnrs": [
+    "OZXVEV"
+   ]
+  },
+  {
+   "id": 79656,
+   "tc": "TC-SPLIT-REG-01",
+   "title": "[Re-Issue][Eligibility][Response] Verify a supplier without split support returns isSplitSupported = false.",
+   "status": "FAIL",
+   "detail": "{\"isChangeable\":true}",
+   "dir": "79656_TC-SPLIT-REG-01",
+   "pnrs": [
+    "OYTFNN"
+   ]
+  },
+  {
+   "id": 79629,
+   "tc": "TC-EXCHANGE-SEC-08",
+   "title": "[Re-Issue][Exchange][Request] Validate altered or swapped responseId and selectedOfferId are rejected and nothing is exchanged.",
+   "status": "FAIL",
+   "detail": "swapped 409, altered_responseId 200, altered_offerId 200",
+   "dir": "79629_TC-EXCHANGE-SEC-08",
+   "pnrs": [
+    "SMBRJM (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79667,
+   "tc": "TC-SPLIT-VAL-07",
+   "title": "[Re-Issue][Reshop][Request] Validate the same paxId listed under two passenger types is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79667_TC-SPLIT-VAL-07",
+   "pnrs": [
+    "OYHQNS"
+   ]
+  },
+  {
+   "id": 79423,
+   "tc": "TC-ELIG-NEG-01",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a held (not ticketed) booking.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79423_TC-ELIG-NEG-01",
+   "pnrs": [
+    "OYAUFB"
+   ]
+  },
+  {
+   "id": 79465,
+   "tc": "TC-EXCHANGE-BND-03",
+   "title": "[Re-Issue][Exchange][Request] Validate Exchange after a 30-minute wait following Reprice is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79465_TC-EXCHANGE-BND-03",
+   "pnrs": [
+    "OYIDMB (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79488,
+   "tc": "TC-REPRICE-VAL-01",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"supplier\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Supplier: Select a valid Supplier",
+   "dir": "79488_TC-REPRICE-VAL-01",
+   "pnrs": [
+    "OYGTWY"
+   ]
+  },
+  {
+   "id": 79494,
+   "tc": "TC-EXCHANGE-VAL-02",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | CredentialsSelector: Select a valid CredentialsSelector",
+   "dir": "79494_TC-EXCHANGE-VAL-02",
+   "pnrs": [
+    "OZBIWM"
+   ]
+  },
+  {
+   "id": 79422,
+   "tc": "TC-RETRIEVE-POS-01",
+   "title": "[Re-Issue][Retrieve][Response] Verify Retrieve after Exchange shows the reissued itinerary and the tickets returned by Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79422_TC-RETRIEVE-POS-01",
+   "pnrs": [
+    "OYDWAU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79678,
+   "tc": "TC-SPLIT-BIZ-04",
+   "title": "[Re-Issue][Exchange][Response] Verify an adult and the infant who travels with them split together to a new PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2,INFx1 | HTTP 200; selected PAX1,PAX3; tickets before {\"PAX1\":\"722137053311\",\"PAX2\":\"722137053312\",\"PAX3\":\"722137053313\"} after {\"PAX1\":\"722137053236",
+   "dir": "79678_TC-SPLIT-BIZ-04",
+   "pnrs": [
+    "SIFIUR (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79576,
+   "tc": "TC-EXCHANGE-BIZ-04",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange amount for a multi-passenger booking equals the per-passenger amounts times the count.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79576_TC-EXCHANGE-BIZ-04",
+   "pnrs": [
+    "OYAKCQ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79466,
+   "tc": "TC-ELIG-VAL-01",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"supplier\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Supplier: Select a valid Supplier",
+   "dir": "79466_TC-ELIG-VAL-01",
+   "pnrs": [
+    "OYVVZK"
+   ]
+  },
+  {
+   "id": 79645,
+   "tc": "TC-RESHOP-NEG-05",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers with fewer adults than the booking is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79645_TC-RESHOP-NEG-05",
+   "pnrs": [
+    "SDBPTG"
+   ]
+  },
+  {
+   "id": 79458,
+   "tc": "TC-RESHOP-BND-08",
+   "title": "[Re-Issue][Reshop][Request] Validate a date without the time part (YYYY-MM-DD) is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79458_TC-RESHOP-BND-08",
+   "pnrs": [
+    "SBRBVN"
+   ]
+  },
+  {
+   "id": 79608,
+   "tc": "TC-RESHOP-BIZ-17",
+   "title": "[Re-Issue][Reshop]&[FlightSearch][Response] Verify Reshop returns the same flights as V2 Search for the same route, date and passengers.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79608_TC-RESHOP-BIZ-17",
+   "pnrs": [
+    "OZQFAF"
+   ]
+  },
+  {
+   "id": 79549,
+   "tc": "FLOW-V2-RI-01-NEGHOP9",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Exchange gets an invalid id.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79549_FLOW-V2-RI-01-NEGHOP9",
+   "pnrs": [
+    "OZCOWN"
+   ]
+  },
+  {
+   "id": 79705,
+   "tc": "TC-SPLIT-SEC-01",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId of a booking made under another credentialsSelector cannot be split.",
+   "status": "FAIL",
+   "detail": "200/409",
+   "dir": "79705_TC-SPLIT-SEC-01",
+   "pnrs": [
+    "OYDACC",
+    "OYCUWA"
+   ]
+  },
+  {
+   "id": 79524,
+   "tc": "TC-REPRICE-SEC-03",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header / HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your cre",
+   "dir": "79524_TC-REPRICE-SEC-03",
+   "pnrs": [
+    "OZZUUI"
+   ]
+  },
+  {
+   "id": 79559,
+   "tc": "TC-RESHOP-BIZ-05",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice totals reconcile: baseDifference + taxDifference + penalty = totalPayable.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79559_TC-RESHOP-BIZ-05",
+   "pnrs": [
+    "OYDISA"
+   ]
+  },
+  {
+   "id": 79417,
+   "tc": "TC-RESHOP-POS-09",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 2 ADT is reshopped when passengers lists the same types and counts.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79417_TC-RESHOP-POS-09",
+   "pnrs": [
+    "OPZOSH"
+   ]
+  },
+  {
+   "id": 79717,
+   "tc": "FLOW-V2-RI-SPLIT-04",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify a split, a second reissue of the new PNR and a Void complete end to end.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053220\",\"PAX2\":\"722137053221\"} after {\"PAX1\":\"722137053100\",\"PAX2\":\"722137053224\"}; r",
+   "dir": "79717_FLOW-V2-RI-SPLIT-04",
+   "pnrs": [
+    "OYDNQH (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79601,
+   "tc": "TC-REISSUE-REG-06",
+   "title": "[Re-Issue][V1 Retrieve][Response] Verify V1 Retrieve of a booking reissued in V2 shows the new itinerary and tickets.",
+   "status": "BLOCKED",
+   "detail": "V1 Retrieve not usable on this host for a V2 Gulf Air booking (HTTP 404 ); no reissue made",
+   "dir": "79601_TC-REISSUE-REG-06",
+   "pnrs": [
+    "OOGLAI"
+   ]
+  },
+  {
+   "id": 79649,
+   "tc": "TC-EXCHANGE-BND-02",
+   "title": "[Re-Issue][Exchange][Response] Verify the sixth exchange on one PNR is rejected after five auto-exchanges.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79649_TC-EXCHANGE-BND-02",
+   "pnrs": [
+    "OXQZAR (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79719,
+   "tc": "FLOW-V2-RI-SPLIT-06",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify a whole-booking reissue without paxIds on a split-capable supplier is unchanged by the split feature.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79719_FLOW-V2-RI-SPLIT-06",
+   "pnrs": [
+    "SLNVFC (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79654,
+   "tc": "TC-CAPCHECK-SPLIT-POS-01",
+   "title": "[Re-Issue][Split][FlightSearch] Verify the supplier under test returns offers on the run host before any split case.",
+   "status": "PASS",
+   "detail": "D+30 25, D+37 25",
+   "dir": "79654_TC-CAPCHECK-SPLIT-POS-01",
+   "pnrs": []
+  },
+  {
+   "id": 79660,
+   "tc": "TC-SPLIT-NEG-01",
+   "title": "[Re-Issue][Reshop][Request] Validate a Reshop without paxIds and with fewer passengers than the booking is rejected on a split-capable supplier.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79660_TC-SPLIT-NEG-01",
+   "pnrs": [
+    "SEVNKY"
+   ]
+  },
+  {
+   "id": 79528,
+   "tc": "TC-ELIG-SEC-04",
+   "title": "[Re-Issue][Eligibility][Request] Validate a pnr booked under another credentialsSelector returns no data.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.",
+   "dir": "79528_TC-ELIG-SEC-04",
+   "pnrs": [
+    "OYXJIP"
+   ]
+  },
+  {
+   "id": 79492,
+   "tc": "TC-REPRICE-VAL-05",
+   "title": "[Re-Issue][Reprice][Request] Validate empty-string responseId and selectedOfferId are rejected.",
+   "status": "PASS",
+   "detail": "responseId 400, selectedOfferId 400",
+   "dir": "79492_TC-REPRICE-VAL-05",
+   "pnrs": [
+    "OYHFDX"
+   ]
+  },
+  {
+   "id": 79517,
+   "tc": "TC-ELIG-SEC-02",
+   "title": "[Re-Issue][Eligibility][Request] Validate a request with an invalid x-api-key returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79517_TC-ELIG-SEC-02",
+   "pnrs": [
+    "OYFVFM"
+   ]
+  },
+  {
+   "id": 79698,
+   "tc": "TC-SPLIT-NEG-09",
+   "title": "[Re-Issue][Exchange][Response] Verify a failed split returns the supplier error and changes nothing.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79698_TC-SPLIT-NEG-09",
+   "pnrs": [
+    "SEWZAW"
+   ]
+  },
+  {
+   "id": 79515,
+   "tc": "TC-REISSUE-BIZ-10",
+   "title": "[Re-Issue][Response] Verify a reissue on a booking with ancillaries and a seat keeps or drops them consistently.",
+   "status": "PASS",
+   "detail": "HTTP 200 / HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking holds ancillaries (paid bags, seats, ...). TPConnects does not exchange orders with ancillaries.",
+   "dir": "79515_TC-REISSUE-BIZ-10",
+   "pnrs": [
+    "OXCCRT"
+   ]
+  },
+  {
+   "id": 79437,
+   "tc": "TC-RESHOP-NEG-14",
+   "title": "[Re-Issue][Reshop][Request] Validate an unknown airport code is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available",
+   "dir": "79437_TC-RESHOP-NEG-14",
+   "pnrs": [
+    "SHGRTE"
+   ]
+  },
+  {
+   "id": 79546,
+   "tc": "FLOW-V2-RI-10",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify the Ajet date change completes end to end.",
+   "status": "N/A",
+   "detail": "N/A: Ajet end-to-end flow (other supplier; current scope Gulf Air)",
+   "dir": "",
+   "pnrs": []
+  },
+  {
+   "id": 79606,
+   "tc": "TC-REISSUE-REG-07",
+   "title": "[Re-Issue][Response] Verify the response time of each Reissue step is recorded as a build baseline.",
+   "status": "PASS",
+   "detail": "Eligibility 4718 ms (200); Reshop 10335 ms (200); Reprice 9238 ms (200); Exchange 33186 ms (200)",
+   "dir": "79606_TC-REISSUE-REG-07",
+   "pnrs": [
+    "SBMJFU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79573,
+   "tc": "TC-REPRICE-BIZ-03",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice modifyPrice equals the modifyPrice of the chosen Reshop offer.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79573_TC-REPRICE-BIZ-03",
+   "pnrs": [
+    "OPFMCV"
+   ]
+  },
+  {
+   "id": 79512,
+   "tc": "TC-RESHOP-BIZ-04",
+   "title": "[Re-Issue][Reshop][Request] Validate Reshop works without a prior Eligibility call.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79512_TC-RESHOP-BIZ-04",
+   "pnrs": [
+    "OYHBMP"
+   ]
+  },
+  {
+   "id": 79603,
+   "tc": "TC-RESHOP-VAL-18",
+   "title": "[Re-Issue][Reshop][Request] Validate passenger count as a string, a decimal or an overflowing integer is rejected with 400.",
+   "status": "FAIL",
+   "detail": "string 200, decimal 400, overflow 400",
+   "dir": "79603_TC-RESHOP-VAL-18",
+   "pnrs": [
+    "OONKBX"
+   ]
+  },
+  {
+   "id": 79416,
+   "tc": "TC-RESHOP-POS-08",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 CHD + 1 INF is reshopped when passengers lists the same types and counts.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79416_TC-RESHOP-POS-08",
+   "pnrs": [
+    "OYBBKP"
+   ]
+  },
+  {
+   "id": 79425,
+   "tc": "TC-ELIG-NEG-03",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a cancelled hold.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "dir": "79425_TC-ELIG-NEG-03",
+   "pnrs": [
+    "SBBCDA"
+   ]
+  },
+  {
+   "id": 79658,
+   "tc": "TC-SPLIT-POS-03",
+   "title": "[Re-Issue][Reshop][Request] Verify paxIds that cover every passenger are accepted as a whole-booking reissue.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79658_TC-SPLIT-POS-03",
+   "pnrs": [
+    "SDBWCV"
+   ]
+  },
+  {
+   "id": 79409,
+   "tc": "TC-RESHOP-POS-01",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change on the same route returns a responseId and at least one offer.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79409_TC-RESHOP-POS-01",
+   "pnrs": [
+    "SHLAQT"
+   ]
+  },
+  {
+   "id": 79600,
+   "tc": "TC-REISSUE-INT-01",
+   "title": "[Re-Issue][V1 FlightBook]&[Reissue] Verify a booking made through the V1 booking chain can be reissued with the V2 Reissue endpoints.",
+   "status": "BLOCKED",
+   "detail": "V1 booking chain not usable for Gulf Air on this host: V1 Search HTTP 404  (V1 collection not available locally; row is BLOCKED env/data per its own note)",
+   "dir": "79600_TC-REISSUE-INT-01",
+   "pnrs": []
+  },
+  {
+   "id": 79595,
+   "tc": "TC-REISSUE-BIZ-13",
+   "title": "[Re-Issue][Response] Verify a reissue back to the original flight charges only the change penalty.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79595_TC-REISSUE-BIZ-13",
+   "pnrs": [
+    "OYSNYC (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79552,
+   "tc": "TC-REISSUE-REG-03",
+   "title": "[Re-Issue][FlightBooking Void] Verify Void of a never-reissued ticket is unchanged.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79552_TC-REISSUE-REG-03",
+   "pnrs": [
+    "SKWUEV"
+   ]
+  },
+  {
+   "id": 79499,
+   "tc": "TC-EXCHANGE-VAL-07",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange selectedOffer equals the Reprice selectedOffer.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79499_TC-EXCHANGE-VAL-07",
+   "pnrs": [
+    "OPFXSB (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79713,
+   "tc": "TC-SPLIT-REG-04",
+   "title": "[Re-Issue][Exchange][Response] Verify a non-split Exchange on a supplier without split support returns originalPnr null.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79713_TC-SPLIT-REG-04",
+   "pnrs": [
+    "SMEZSI (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79541,
+   "tc": "FLOW-V2-RI-04",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a destination change completes end to end.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79541_FLOW-V2-RI-04",
+   "pnrs": [
+    "OYHODX (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79484,
+   "tc": "TC-RESHOP-VAL-10",
+   "title": "[Re-Issue][Reshop][Request] Validate a lowercase airport code is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79484_TC-RESHOP-VAL-10",
+   "pnrs": [
+    "SGOCVP"
+   ]
+  },
+  {
+   "id": 79477,
+   "tc": "TC-RESHOP-VAL-03",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].destination\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Destination: The Destination field is required.",
+   "dir": "79477_TC-RESHOP-VAL-03",
+   "pnrs": [
+    "OYFDVG"
+   ]
+  },
+  {
+   "id": 79435,
+   "tc": "TC-RESHOP-NEG-12",
+   "title": "[Re-Issue][Reshop][Request] Validate a past travel date is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | SearchCriteriaDateInPast: Each SearchCriteria date must be today or later.",
+   "dir": "79435_TC-RESHOP-NEG-12",
+   "pnrs": [
+    "SJUQHR"
+   ]
+  },
+  {
+   "id": 79650,
+   "tc": "FLOW-V2-RI-03",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes for an ADT, CHD and INF booking.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79650_FLOW-V2-RI-03",
+   "pnrs": [
+    "OYTSIH (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79700,
+   "tc": "TC-SPLIT-REG-03",
+   "title": "[Re-Issue][Exchange][Response] Verify a supplier without split support accepts paxIds that cover every passenger and returns originalPnr null.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79700_TC-SPLIT-REG-03",
+   "pnrs": [
+    "OXSTKP (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79418,
+   "tc": "TC-RESHOP-POS-10",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change and a destination change combined in one Reshop return offers.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79418_TC-RESHOP-POS-10",
+   "pnrs": [
+    "SGXRPZ"
+   ]
+  },
+  {
+   "id": 79703,
+   "tc": "TC-SPLIT-BND-03",
+   "title": "[Re-Issue][Exchange][Response] Verify splitting all but one passenger leaves exactly one passenger on the parent.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx3 | HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053180\",\"PAX2\":\"722137053181\",\"PAX3\":\"722137053182\"} after {\"PAX1\":\"722137053080",
+   "dir": "79703_TC-SPLIT-BND-03",
+   "pnrs": [
+    "OYOCMO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79564,
+   "tc": "TC-RESHOP-BIZ-10",
+   "title": "[Re-Issue][Reshop][Response] Verify a date change to an equal fare charges only the change penalty.",
+   "status": "BLOCKED",
+   "detail": "no equal-fare (920) ECONOMY SMART offer on D+37/D+31/D+44",
+   "dir": "79564_TC-RESHOP-BIZ-10",
+   "pnrs": [
+    "SLOHJT"
+   ]
+  },
+  {
+   "id": 79459,
+   "tc": "TC-RESHOP-BND-09",
+   "title": "[Re-Issue][Reshop][Request] Validate an impossible calendar date (2026-02-30) is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.searchCriteria[0].date: The JSON value could not be converted to System.DateTime. Path: $.searchCriteria[0].date | LineNumber: 0 | BytePositionInLine: 272.",
+   "dir": "79459_TC-RESHOP-BND-09",
+   "pnrs": [
+    "OOTLNX"
+   ]
+  },
+  {
+   "id": 79474,
+   "tc": "TC-ELIG-VAL-09",
+   "title": "[Re-Issue][Eligibility][Request] Validate a malformed JSON body is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.pnr: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 56.",
+   "dir": "79474_TC-ELIG-VAL-09",
+   "pnrs": []
+  },
+  {
+   "id": 79630,
+   "tc": "TC-EXCHANGE-SEC-09",
+   "title": "[Re-Issue][Exchange][Request] Validate five simultaneous Exchange calls with the same ids issue one set of tickets only.",
+   "status": "PASS",
+   "detail": "200,409,409,409,409",
+   "dir": "79630_TC-EXCHANGE-SEC-09",
+   "pnrs": [
+    "OXGGJU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79464,
+   "tc": "TC-REPRICE-BND-01",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing the same Reshop offer twice returns the same price.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79464_TC-REPRICE-BND-01",
+   "pnrs": [
+    "OYEOXF"
+   ]
+  },
+  {
+   "id": 79545,
+   "tc": "FLOW-V2-RI-09",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify the AegeanV21 date change completes end to end.",
+   "status": "N/A",
+   "detail": "N/A: AegeanV21 end-to-end flow (other supplier; current scope Gulf Air)",
+   "dir": "",
+   "pnrs": []
+  },
+  {
+   "id": 79453,
+   "tc": "TC-RESHOP-BND-03",
+   "title": "[Re-Issue][Reshop][Request] Validate an empty passengers array is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers: Enter at least one passenger type along with its count",
+   "dir": "79453_TC-RESHOP-BND-03",
+   "pnrs": [
+    "OYWDHI"
+   ]
+  },
+  {
+   "id": 79514,
+   "tc": "TC-RETRIEVE-BIZ-02",
+   "title": "[Re-Issue][Retrieve][Response] Verify the bookingStatus and the state of the original tickets after Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79514_TC-RETRIEVE-BIZ-02",
+   "pnrs": [
+    "SAJBES (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79657,
+   "tc": "TC-SPLIT-POS-02",
+   "title": "[Re-Issue][Reshop][Request] Verify a split Reshop with paxIds for one of two adults returns offers for one adult.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79657_TC-SPLIT-POS-02",
+   "pnrs": [
+    "OXDUGR"
+   ]
+  },
+  {
+   "id": 79569,
+   "tc": "TC-RESHOP-BIZ-15",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty for each fare family the supplier sells.",
+   "status": "FAIL",
+   "detail": "LIGHT fee 331, SMART fee 257, FLEX fee 0, FG_SMART fee 588, FG_FLEX fee 0",
+   "dir": "79569_TC-RESHOP-BIZ-15",
+   "pnrs": [
+    "OPENLY",
+    "OPGAMS",
+    "OXCUFZ",
+    "OYIVUO",
+    "SBKZAQ"
+   ]
+  },
+  {
+   "id": 79612,
+   "tc": "TC-REPRICE-SEC-04",
+   "title": "[Re-Issue][Reprice][Request] Validate script payloads in responseId and selectedOfferId are not echoed in the error.",
+   "status": "FAIL",
+   "detail": "responseId 200, selectedOfferId 409",
+   "dir": "79612_TC-REPRICE-SEC-04",
+   "pnrs": [
+    "SLBHUA"
+   ]
+  },
+  {
+   "id": 79610,
+   "tc": "TC-ELIG-SEC-05",
+   "title": "[Re-Issue][Eligibility][Request] Validate script payloads in pnr, gdsPNR and bookingToken are not echoed in the error.",
+   "status": "PASS",
+   "detail": "pnr 400, gdsPNR 200, bookingToken 400",
+   "dir": "79610_TC-ELIG-SEC-05",
+   "pnrs": [
+    "SFLBMW"
+   ]
+  },
+  {
+   "id": 79708,
+   "tc": "TC-SPLIT-INT-05",
+   "title": "[Re-Issue][Response] Verify a second reissue of the new PNR without paxIds keeps the new PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053314\",\"PAX2\":\"722137053315\"} after {\"PAX1\":\"722137053316\",\"PAX2\":\"722137053317\"}; r",
+   "dir": "79708_TC-SPLIT-INT-05",
+   "pnrs": [
+    "OXDRXC (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79480,
+   "tc": "TC-RESHOP-VAL-06",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"pnr\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required.",
+   "dir": "79480_TC-RESHOP-VAL-06",
+   "pnrs": [
+    "OXDCUC"
+   ]
+  },
+  {
+   "id": 79413,
+   "tc": "TC-RESHOP-POS-05",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop offers include a higher cabin for an Economy booking (upgrade).",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79413_TC-RESHOP-POS-05",
+   "pnrs": [
+    "SHUYJV"
+   ]
+  },
+  {
+   "id": 79454,
+   "tc": "TC-RESHOP-BND-04",
+   "title": "[Re-Issue][Reshop][Request] Validate an adult count of 0 is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers[0].Count: Passenger count must be between 1 and 9",
+   "dir": "79454_TC-RESHOP-BND-04",
+   "pnrs": [
+    "SMVLYI"
+   ]
+  },
+  {
+   "id": 79696,
+   "tc": "TC-SPLIT-NEG-07",
+   "title": "[Re-Issue][Exchange][Response] Verify a price change found before the split stops the Exchange without splitting.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79696_TC-SPLIT-NEG-07",
+   "pnrs": [
+    "SBRXCP"
+   ]
+  },
+  {
+   "id": 79539,
+   "tc": "FLOW-V2-RI-01",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes from Book to Retrieve for 1 adult.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79539_FLOW-V2-RI-01",
+   "pnrs": [
+    "OXUXJW (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79566,
+   "tc": "TC-RESHOP-BIZ-12",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty per passenger type for an ADT, CHD and INF booking.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79566_TC-RESHOP-BIZ-12",
+   "pnrs": [
+    "OZBCXR"
+   ]
+  },
+  {
+   "id": 79639,
+   "tc": "TC-SPLIT-SEC-04",
+   "title": "[Re-Issue][Reshop][Response] Validate sequential passenger ids give no way to find out which ids exist in other bookings.",
+   "status": "FAIL",
+   "detail": "200/200",
+   "dir": "79639_TC-SPLIT-SEC-04",
+   "pnrs": [
+    "SMIDDB"
+   ]
+  },
+  {
+   "id": 79532,
+   "tc": "TC-REISSUE-SEC-01",
+   "title": "[Re-Issue][Response] Verify error responses do not expose supplier credentials or raw supplier payloads.",
+   "status": "FAIL",
+   "detail": "409/409/400",
+   "dir": "79532_TC-REISSUE-SEC-01",
+   "pnrs": [
+    "OZRFTQ"
+   ]
+  },
+  {
+   "id": 79468,
+   "tc": "TC-ELIG-VAL-03",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"pnr\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | NotEmptyValidator: PNR is required.",
+   "dir": "79468_TC-ELIG-VAL-03",
+   "pnrs": [
+    "OZQXKT"
+   ]
+  },
+  {
+   "id": 79553,
+   "tc": "TC-REISSUE-REG-04",
+   "title": "[Re-Issue][Retrieve] Verify Retrieve of a never-reissued booking returns the same fields as before the release.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79553_TC-REISSUE-REG-04",
+   "pnrs": [
+    "OYQAHO"
+   ]
+  },
+  {
+   "id": 79526,
+   "tc": "TC-EXCHANGE-SEC-02",
+   "title": "[Re-Issue][Exchange][Request] Validate a request with an invalid x-api-key returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79526_TC-EXCHANGE-SEC-02",
+   "pnrs": [
+    "OPDPEH"
+   ]
+  },
+  {
+   "id": 79467,
+   "tc": "TC-ELIG-VAL-02",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing \"credentialsSelector\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | CredentialsSelector: Select a valid CredentialsSelector",
+   "dir": "79467_TC-ELIG-VAL-02",
+   "pnrs": [
+    "OXUEAX"
+   ]
+  },
+  {
+   "id": 79580,
+   "tc": "TC-RESHOP-REG-02",
+   "title": "[Re-Issue][Reshop][Response] Verify the modifyPrice field set is unchanged between builds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79580_TC-RESHOP-REG-02",
+   "pnrs": [
+    "OXMIVU"
+   ]
+  },
+  {
+   "id": 79487,
+   "tc": "TC-RESHOP-VAL-13",
+   "title": "[Re-Issue][Reshop][Request] Validate a passengers entry repeated for the same type is handled.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Passenger Type Codes (PTC) must be unique.",
+   "dir": "79487_TC-RESHOP-VAL-13",
+   "pnrs": [
+    "SKTQSE"
+   ]
+  },
+  {
+   "id": 79551,
+   "tc": "TC-REISSUE-REG-02",
+   "title": "[Re-Issue][Hold]&[BookAfterHold] Verify Hold and BookAfterHold for the supplier still work.",
+   "status": "PASS",
+   "detail": "OYUPYK",
+   "dir": "79551_TC-REISSUE-REG-02",
+   "pnrs": [
+    "OYUPYK"
+   ]
+  },
+  {
+   "id": 79682,
+   "tc": "TC-SPLIT-BIZ-08",
+   "title": "[Re-Issue][Reprice][Response] Verify a split Reprice changes nothing on the parent PNR and returns no PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79682_TC-SPLIT-BIZ-08",
+   "pnrs": [
+    "OXFIOW"
+   ]
+  },
+  {
+   "id": 79531,
+   "tc": "TC-RESHOP-SEC-05",
+   "title": "[Re-Issue][Reshop][Request] Validate injection payloads in origin, destination and pnr are rejected safely.",
+   "status": "PASS",
+   "detail": "origin 400, destination 400, pnr 400",
+   "dir": "79531_TC-RESHOP-SEC-05",
+   "pnrs": [
+    "SMFBQV"
+   ]
+  },
+  {
+   "id": 79404,
+   "tc": "TC-CAPCHECK-OMANAIRV17-POS-01",
+   "title": "[Re-Issue][OmanAirV17][FlightSearch] Verify the supplier and selector return offers on the run host before any Reissue case.",
+   "status": "PASS",
+   "detail": "UAE 25, KSA 30",
+   "dir": "79404_TC-CAPCHECK-OMANAIRV17-POS-01",
+   "pnrs": []
+  },
+  {
+   "id": 79455,
+   "tc": "TC-RESHOP-BND-05",
+   "title": "[Re-Issue][Reshop][Request] Validate a new date of today (same-day change) is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79455_TC-RESHOP-BND-05",
+   "pnrs": [
+    "OYENKY"
+   ]
+  },
+  {
+   "id": 79669,
+   "tc": "TC-SPLIT-VAL-09",
+   "title": "[Re-Issue][Reshop][Request] Validate paxIds = null is treated as no ids.",
+   "status": "PASS",
+   "detail": "200/200",
+   "dir": "79669_TC-SPLIT-VAL-09",
+   "pnrs": [
+    "SLVVWT"
+   ]
+  },
+  {
+   "id": 79537,
+   "tc": "TC-RETRIEVE-INT-01",
+   "title": "[Re-Issue][Exchange]&[Retrieve] Verify Retrieve with the Exchange pnr returns the reissued booking.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79537_TC-RETRIEVE-INT-01",
+   "pnrs": [
+    "OPWQFM (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79427,
+   "tc": "TC-RESHOP-NEG-01",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a held booking that has no tickets.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead.",
+   "dir": "79427_TC-RESHOP-NEG-01",
+   "pnrs": [
+    "OYHFER"
+   ]
+  },
+  {
+   "id": 79450,
+   "tc": "TC-REISSUE-NEG-01",
+   "title": "[Re-Issue][Response] Verify the error body shape is the same across Eligibility, Reshop, Reprice and Exchange for a missing supplier.",
+   "status": "PASS",
+   "detail": "400:status,transactionId,errorCode,errorMessage,context,originalSupplierRequest,originalSupplierResponse | 400:status,transactionId,errorCode,errorMessage,context,originalSupplierRequest,originalSupplierResponse | 400:status,transactionId,errorCode,errorMessage,context,originalSupplierRequest,origin",
+   "dir": "79450_TC-REISSUE-NEG-01",
+   "pnrs": [
+    "OWMIAH"
+   ]
+  },
+  {
+   "id": 79449,
+   "tc": "TC-EXCHANGE-NEG-05",
+   "title": "[Re-Issue][Exchange][Request] Validate repriced ids from an earlier Reshop are handled after a newer Reshop on the same PNR.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79449_TC-EXCHANGE-NEG-05",
+   "pnrs": [
+    "OPEBEC (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79513,
+   "tc": "TC-RETRIEVE-BIZ-01",
+   "title": "[Re-Issue][Retrieve][Response] Verify the ticketStatus of the new tickets after Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79513_TC-RETRIEVE-BIZ-01",
+   "pnrs": [
+    "SAENAX (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79476,
+   "tc": "TC-RESHOP-VAL-02",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria[0].origin\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria[0].Origin: The Origin field is required.",
+   "dir": "79476_TC-RESHOP-VAL-02",
+   "pnrs": [
+    "SEGKTI"
+   ]
+  },
+  {
+   "id": 79529,
+   "tc": "TC-RESHOP-SEC-04",
+   "title": "[Re-Issue][Reshop][Request] Validate a foreign gdsPNR and bookingToken with the tester's pnr do not expose another booking.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 403: Requested PNR/OrderID does not match with the BookingID",
+   "dir": "79529_TC-RESHOP-SEC-04",
+   "pnrs": [
+    "SMZTNJ",
+    "SLEOKS"
+   ]
+  },
+  {
+   "id": 79586,
+   "tc": "TC-RETRIEVE-BIZ-05",
+   "title": "[Re-Issue][Retrieve][Response] Verify passenger names, dates of birth, documents and contacts are unchanged after Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79586_TC-RETRIEVE-BIZ-05",
+   "pnrs": [
+    "SHRHVO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79563,
+   "tc": "TC-RESHOP-BIZ-09",
+   "title": "[Re-Issue][Reshop]&[FlightSearch][Response] Verify the Reshop offer priceDetails equals the V2 Search price for the same flight and fare family.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79563_TC-RESHOP-BIZ-09",
+   "pnrs": [
+    "OYERCX"
+   ]
+  },
+  {
+   "id": 79625,
+   "tc": "TC-REISSUE-SEC-05",
+   "title": "[Re-Issue][Response] Validate a cross-origin request gets no permissive CORS answer.",
+   "status": "PASS",
+   "detail": "405 ACAO=-, 405 ACAO=-",
+   "dir": "79625_TC-REISSUE-SEC-05",
+   "pnrs": []
+  },
+  {
+   "id": 79557,
+   "tc": "TC-REPRICE-REG-01",
+   "title": "[Re-Issue][Reprice][Response] Verify the Reprice response keeps the documented fields between builds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79557_TC-REPRICE-REG-01",
+   "pnrs": [
+    "OYFYDI"
+   ]
+  },
+  {
+   "id": 79619,
+   "tc": "TC-EXCHANGE-SEC-06",
+   "title": "[Re-Issue][Exchange][Request] Validate other HTTP methods on the four Reissue routes return 405 and cause no side effect.",
+   "status": "PASS",
+   "detail": "all 404/405",
+   "dir": "79619_TC-EXCHANGE-SEC-06",
+   "pnrs": [
+    "OYFBEW"
+   ]
+  },
+  {
+   "id": 79697,
+   "tc": "TC-SPLIT-NEG-08",
+   "title": "[Re-Issue][Exchange][Response] Verify a price change after the split returns 409 naming the new PNR and sends no commit.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79697_TC-SPLIT-NEG-08",
+   "pnrs": [
+    "SEGFYG"
+   ]
+  },
+  {
+   "id": 79674,
+   "tc": "TC-SPLIT-VAL-14",
+   "title": "[Re-Issue][Reshop][Request] Validate ids on one passenger type but not on another in the same request.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79674_TC-SPLIT-VAL-14",
+   "pnrs": [
+    "OYHLMJ"
+   ]
+  },
+  {
+   "id": 79511,
+   "tc": "TC-REISSUE-BIZ-07",
+   "title": "[Re-Issue][Response] Verify a lower new fare is handled (residual value).",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79511_TC-REISSUE-BIZ-07",
+   "pnrs": [
+    "OYSUDN (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79486,
+   "tc": "TC-RESHOP-VAL-12",
+   "title": "[Re-Issue][Reshop][Response] Verify offerId values are unique within one Reshop response.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79486_TC-RESHOP-VAL-12",
+   "pnrs": [
+    "OYNZCE"
+   ]
+  },
+  {
+   "id": 79613,
+   "tc": "TC-EXCHANGE-SEC-05",
+   "title": "[Re-Issue][Exchange][Request] Validate script payloads in responseId and selectedOfferId are not echoed in the error.",
+   "status": "FAIL",
+   "detail": "responseId 200, selectedOfferId 409",
+   "dir": "79613_TC-EXCHANGE-SEC-05",
+   "pnrs": [
+    "SEQGYN (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79688,
+   "tc": "TC-SPLIT-INT-01",
+   "title": "[Re-Issue][Retrieve] Verify after a split the new PNR holds only the moved passenger on the new flight.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137052863\",\"PAX2\":\"722137052864\"} after {\"PAX1\":\"722137053101\",\"PAX2\":\"722137053102\"}; r",
+   "dir": "79688_TC-SPLIT-INT-01",
+   "pnrs": [
+    "OPUUIB (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79718,
+   "tc": "FLOW-V2-RI-SPLIT-05",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify abandoning the split flow after Reshop or after Reprice changes nothing.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79718_FLOW-V2-RI-SPLIT-05",
+   "pnrs": [
+    "SLWMRE"
+   ]
+  },
+  {
+   "id": 79651,
+   "tc": "FLOW-V2-RI-06",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify two reissues in a row on the same PNR complete end to end.",
+   "status": "PASS",
+   "detail": "HTTP 200 / HTTP 200",
+   "dir": "79651_FLOW-V2-RI-06",
+   "pnrs": [
+    "SJYYBB (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79632,
+   "tc": "TC-RESHOP-SEC-12",
+   "title": "[Re-Issue][Reshop][Request] Validate the error for an unknown PNR is the same as for a real PNR with a wrong bookingToken.",
+   "status": "FAIL",
+   "detail": "409/400",
+   "dir": "79632_TC-RESHOP-SEC-12",
+   "pnrs": [
+    "OYSEPG"
+   ]
+  },
+  {
+   "id": 79438,
+   "tc": "TC-RESHOP-NEG-15",
+   "title": "[Re-Issue][Reshop][Response] Verify a route the supplier does not serve returns no offers without an error.",
+   "status": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Offers are not available",
+   "dir": "79438_TC-RESHOP-NEG-15",
+   "pnrs": [
+    "OYJTQP"
+   ]
+  },
+  {
+   "id": 79567,
+   "tc": "TC-RESHOP-BIZ-13",
+   "title": "[Re-Issue][Reshop][Response] Verify an Economy to Business upgrade offer charges the fare and tax difference.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79567_TC-RESHOP-BIZ-13",
+   "pnrs": [
+    "OPFHVN"
+   ]
+  },
+  {
+   "id": 79475,
+   "tc": "TC-RESHOP-VAL-01",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"searchCriteria\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SearchCriteria: SearchCriteria must contain at least one journey.",
+   "dir": "79475_TC-RESHOP-VAL-01",
+   "pnrs": [
+    "SKTFKL"
+   ]
+  },
+  {
+   "id": 79535,
+   "tc": "TC-REPRICE-INT-01",
+   "title": "[Re-Issue][Reshop]&[Reissue Reprice] Verify the Reshop responseId and offerId are accepted by Reprice.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79535_TC-REPRICE-INT-01",
+   "pnrs": [
+    "OYOZCT"
+   ]
+  },
+  {
+   "id": 79536,
+   "tc": "TC-EXCHANGE-INT-01",
+   "title": "[Re-Issue][Reprice]&[Reissue Exchange] Verify the new ids from Reprice are accepted by Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79536_TC-EXCHANGE-INT-01",
+   "pnrs": [
+    "OYDOJY (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79683,
+   "tc": "TC-SPLIT-BIZ-09",
+   "title": "[Re-Issue][Reprice][Response] Verify the split quote covers only the selected passenger.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2",
+   "dir": "79683_TC-SPLIT-BIZ-09",
+   "pnrs": [
+    "OPFSBW"
+   ]
+  },
+  {
+   "id": 79694,
+   "tc": "TC-SPLIT-NEG-05",
+   "title": "[Re-Issue][Exchange][Request] Verify Exchange is rejected when the selected passenger already left the parent PNR.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | A HTTP 200 / B HTTP 200 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053039\",\"PAX2\":\"722137053040\"} after {\"PAX1\":\"722137053052\",\"PAX2\":\"722137053133\"}; r",
+   "dir": "79694_TC-SPLIT-NEG-05",
+   "pnrs": [
+    "OXEPVT (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79618,
+   "tc": "TC-ELIG-SEC-07",
+   "title": "[Re-Issue][Eligibility][Request] Validate an XML body, an external-entity payload and other content types are rejected and nothing is expanded.",
+   "status": "PASS",
+   "detail": "xml_xxe 400, text_plain 400, form 400",
+   "dir": "79618_TC-ELIG-SEC-07",
+   "pnrs": [
+    "OYZBKW"
+   ]
+  },
+  {
+   "id": 79704,
+   "tc": "TC-SPLIT-BND-04",
+   "title": "[Re-Issue][Reshop][Request] Validate a very long or special-character paxId is rejected without a server error.",
+   "status": "FAIL",
+   "detail": "200/200/200",
+   "dir": "79704_TC-SPLIT-BND-04",
+   "pnrs": [
+    "OYCDEJ"
+   ]
+  },
+  {
+   "id": 79665,
+   "tc": "TC-SPLIT-VAL-05",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId from another booking is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79665_TC-SPLIT-VAL-05",
+   "pnrs": [
+    "SMWEJU",
+    "SGEUNU"
+   ]
+  },
+  {
+   "id": 79633,
+   "tc": "TC-RESHOP-SEC-13",
+   "title": "[Re-Issue][Reshop][Request] Validate odd credentialsSelector values never fall back to another selector.",
+   "status": "PASS",
+   "detail": "\"uae\" 200, \" UAE\" 200, \"UAE,KSA\" 409, \"UAE\\u0000\" 400, \"KSA\" 409",
+   "dir": "79633_TC-RESHOP-SEC-13",
+   "pnrs": [
+    "OYHJBH"
+   ]
+  },
+  {
+   "id": 79491,
+   "tc": "TC-REPRICE-VAL-04",
+   "title": "[Re-Issue][Reprice][Request] Validate a missing \"selectedOfferId\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SelectedOfferId: The SelectedOfferId field is required.",
+   "dir": "79491_TC-REPRICE-VAL-04",
+   "pnrs": [
+    "OYHVCF"
+   ]
+  },
+  {
+   "id": 79556,
+   "tc": "TC-RESHOP-REG-01",
+   "title": "[Re-Issue][Reshop][Response] Verify the Reshop response keeps the documented fields between builds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79556_TC-RESHOP-REG-01",
+   "pnrs": [
+    "OYJIOG"
+   ]
+  },
+  {
+   "id": 79472,
+   "tc": "TC-ELIG-VAL-07",
+   "title": "[Re-Issue][Eligibility][Request] Validate a numeric pnr (wrong type) is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.pnr: The JSON value could not be converted to System.String. Path: $.pnr | LineNumber: 0 | BytePositionInLine: 62.",
+   "dir": "79472_TC-ELIG-VAL-07",
+   "pnrs": [
+    "OZTAMJ"
+   ]
+  },
+  {
+   "id": 79431,
+   "tc": "TC-RESHOP-NEG-06",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers with an extra type not in the booking is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79431_TC-RESHOP-NEG-06",
+   "pnrs": [
+    "SFEPOK"
+   ]
+  },
+  {
+   "id": 79554,
+   "tc": "TC-REISSUE-REG-05",
+   "title": "[Re-Issue][Request] Validate the Reissue endpoints do not exist in V1.",
+   "status": "PASS",
+   "detail": "Eligibility 404, Reshop 404, Reprice 404, Exchange 404",
+   "dir": "79554_TC-REISSUE-REG-05",
+   "pnrs": []
+  },
+  {
+   "id": 79447,
+   "tc": "TC-EXCHANGE-NEG-03",
+   "title": "[Re-Issue][Exchange][Request] Validate unknown responseId and selectedOfferId are rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79447_TC-EXCHANGE-NEG-03",
+   "pnrs": []
+  },
+  {
+   "id": 79686,
+   "tc": "TC-SPLIT-POS-04",
+   "title": "[Re-Issue][Exchange][Response] Verify a split Exchange returns the new PNR in pnr and the parent PNR in originalPnr.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137052646\",\"PAX2\":\"722137052647\"} after {\"PAX1\":\"722137052648\",\"PAX2\":\"722137052649\"}; r | pnr OXXUUP; parent OXXUUP; originalPnr absent",
+   "dir": "79686_TC-SPLIT-POS-04",
+   "pnrs": [
+    "OXXUUP (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79574,
+   "tc": "TC-EXCHANGE-BIZ-02",
+   "title": "[Re-Issue][Exchange][Response] Verify the amount charged by Exchange equals the Reprice totalPayable.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79574_TC-EXCHANGE-BIZ-02",
+   "pnrs": [
+    "OWGRPF (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79424,
+   "tc": "TC-ELIG-NEG-02",
+   "title": "[Re-Issue][Eligibility][Response] Verify the result for a voided booking.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "dir": "79424_TC-ELIG-NEG-02",
+   "pnrs": [
+    "OPYURJ"
+   ]
+  },
+  {
+   "id": 79615,
+   "tc": "TC-ELIG-SEC-06",
+   "title": "[Re-Issue][Eligibility][Request] Validate control, bidirectional and oversized characters in identifiers are rejected without a server error.",
+   "status": "PASS",
+   "detail": "control 400, bidi 400, oversized 400",
+   "dir": "79615_TC-ELIG-SEC-06",
+   "pnrs": [
+    "SBUOKK"
+   ]
+  },
+  {
+   "id": 79661,
+   "tc": "TC-SPLIT-VAL-01",
+   "title": "[Re-Issue][Reshop][Request] Validate count greater than the number of paxIds is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79661_TC-SPLIT-VAL-01",
+   "pnrs": [
+    "SAEMYS"
+   ]
+  },
+  {
+   "id": 79604,
+   "tc": "TC-ELIG-VAL-10",
+   "title": "[Re-Issue][Eligibility][Request] Validate field-name case and null versus missing fields give consistent results.",
+   "status": "PASS",
+   "detail": "400/400/200",
+   "dir": "79604_TC-ELIG-VAL-10",
+   "pnrs": [
+    "OOHJIV"
+   ]
+  },
+  {
+   "id": 79481,
+   "tc": "TC-RESHOP-VAL-07",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing \"gdsPNR\" field is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79481_TC-RESHOP-VAL-07",
+   "pnrs": [
+    "SAESJE"
+   ]
+  },
+  {
+   "id": 79666,
+   "tc": "TC-SPLIT-VAL-06",
+   "title": "[Re-Issue][Reshop][Request] Validate the same paxId listed twice is rejected.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79666_TC-SPLIT-VAL-06",
+   "pnrs": [
+    "OYZKKA"
+   ]
+  },
+  {
+   "id": 79550,
+   "tc": "TC-REISSUE-REG-01",
+   "title": "[Re-Issue][FlightSearch]&[FareConfirm]&[FlightBook] Verify the V2 booking chain for the supplier is unchanged by the Reissue release.",
+   "status": "PASS",
+   "detail": "SLDABL",
+   "dir": "79550_TC-REISSUE-REG-01",
+   "pnrs": [
+    "SLDABL"
+   ]
+  },
+  {
+   "id": 79434,
+   "tc": "TC-RESHOP-NEG-11",
+   "title": "[Re-Issue][Reshop][Request] Validate a Reshop identical to the booked itinerary (same route and date) is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79434_TC-RESHOP-NEG-11",
+   "pnrs": [
+    "OXVSYQ"
+   ]
+  },
+  {
+   "id": 79462,
+   "tc": "TC-ELIG-BND-02",
+   "title": "[Re-Issue][Eligibility][Request] Validate a pnr with leading and trailing spaces is handled.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | PNR: Maximum length of a PNR is 9 characters",
+   "dir": "79462_TC-ELIG-BND-02",
+   "pnrs": [
+    "OYGXVB"
+   ]
+  },
+  {
+   "id": 79406,
+   "tc": "TC-ELIG-POS-01",
+   "title": "[Re-Issue][Eligibility][Response] Verify a ticketed booked PNR returns HTTP 200 with isChangeable = true.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79406_TC-ELIG-POS-01",
+   "pnrs": [
+    "OWOHPV"
+   ]
+  },
+  {
+   "id": 79445,
+   "tc": "TC-EXCHANGE-NEG-01",
+   "title": "[Re-Issue][Exchange][Request] Validate Exchange with Reshop ids (Reprice skipped) is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79445_TC-EXCHANGE-NEG-01",
+   "pnrs": [
+    "SHBHYO"
+   ]
+  },
+  {
+   "id": 79626,
+   "tc": "TC-REISSUE-SEC-06",
+   "title": "[Re-Issue][Request] Validate a plain-HTTP request is redirected or refused and returns no business data.",
+   "status": "PASS",
+   "detail": "301",
+   "dir": "79626_TC-REISSUE-SEC-06",
+   "pnrs": []
+  },
+  {
+   "id": 79471,
+   "tc": "TC-ELIG-VAL-06",
+   "title": "[Re-Issue][Eligibility][Request] Validate empty-string pnr, gdsPNR and bookingToken are rejected.",
+   "status": "FAIL",
+   "detail": "pnr 400, gdsPNR 200, bookingToken 400",
+   "dir": "79471_TC-ELIG-VAL-06",
+   "pnrs": [
+    "SBLPWV"
+   ]
+  },
+  {
+   "id": 79542,
+   "tc": "FLOW-V2-RI-05",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify an Economy to Business change completes end to end.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79542_FLOW-V2-RI-05",
+   "pnrs": [
+    "OYHAZL (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79461,
+   "tc": "TC-ELIG-BND-01",
+   "title": "[Re-Issue][Eligibility][Request] Validate a lowercase pnr is handled.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79461_TC-ELIG-BND-01",
+   "pnrs": [
+    "OYBOLW"
+   ]
+  },
+  {
+   "id": 79561,
+   "tc": "TC-RESHOP-BIZ-07",
+   "title": "[Re-Issue][Reshop][Response] Verify modifyPrice per-passenger amounts multiplied by passengerQuantity add up to the offer totals.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79561_TC-RESHOP-BIZ-07",
+   "pnrs": [
+    "OYVECN"
+   ]
+  },
+  {
+   "id": 79647,
+   "tc": "TC-RESHOP-NEG-09",
+   "title": "[Re-Issue][Reshop][Request] Validate reissuing only the infant of an ADT and INF booking is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: INF count must be less than or equal to ADT count.",
+   "dir": "79647_TC-RESHOP-NEG-09",
+   "pnrs": [
+    "OPGTRR"
+   ]
+  },
+  {
+   "id": 79701,
+   "tc": "TC-SPLIT-BND-01",
+   "title": "[Re-Issue][Exchange][Response] Verify paxIds on a one-passenger booking is a whole-booking reissue.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79701_TC-SPLIT-BND-01",
+   "pnrs": [
+    "SIVZQJ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79548,
+   "tc": "FLOW-V2-RI-01-NEGHOP8",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Reprice gets an invalid id.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79548_FLOW-V2-RI-01-NEGHOP8",
+   "pnrs": [
+    "OZWQAA"
+   ]
+  },
+  {
+   "id": 79507,
+   "tc": "TC-RESHOP-BIZ-02",
+   "title": "[Re-Issue][Reshop][Response] Verify the exchange penalty text uses the rulesAndPenalties format.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79507_TC-RESHOP-BIZ-02",
+   "pnrs": [
+    "OYXHAH"
+   ]
+  },
+  {
+   "id": 79429,
+   "tc": "TC-RESHOP-NEG-03",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a cancelled hold.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "dir": "79429_TC-RESHOP-NEG-03",
+   "pnrs": [
+    "OYLTIG"
+   ]
+  },
+  {
+   "id": 79577,
+   "tc": "TC-RETRIEVE-BIZ-03",
+   "title": "[Re-Issue][Retrieve][Response] Verify the booking price after Exchange equals the new fare of the reissued offer.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79577_TC-RETRIEVE-BIZ-03",
+   "pnrs": [
+    "OZQFQD (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79568,
+   "tc": "TC-RESHOP-BIZ-14",
+   "title": "[Re-Issue][Reshop][Response] Verify the change penalty matches the exchange penalty in the booked fare rules.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79568_TC-RESHOP-BIZ-14",
+   "pnrs": [
+    "OYZNQV"
+   ]
+  },
+  {
+   "id": 79699,
+   "tc": "TC-SPLIT-NEG-10",
+   "title": "[Re-Issue][Reshop][Request] Validate a partial split on a supplier with isSplitSupported = false is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79699_TC-SPLIT-NEG-10",
+   "pnrs": [
+    "OYDFDU"
+   ]
+  },
+  {
+   "id": 79444,
+   "tc": "TC-REPRICE-NEG-04",
+   "title": "[Re-Issue][Reprice][Request] Validate an offerId from one Reshop combined with the responseId of another Reshop is handled.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79444_TC-REPRICE-NEG-04",
+   "pnrs": [
+    "OPXQXJ"
+   ]
+  },
+  {
+   "id": 79711,
+   "tc": "TC-SPLIT-INT-08",
+   "title": "[Re-Issue][Response] Verify a split from an already split PNR names that PNR as originalPnr.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx3 | HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053138\",\"PAX2\":\"722137053139\",\"PAX3\":\"722137053140\"} after {\"PAX1\":\"722137053156",
+   "dir": "79711_TC-SPLIT-INT-08",
+   "pnrs": [
+    "OPGCNT (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79621,
+   "tc": "TC-ELIG-SEC-10",
+   "title": "[Re-Issue][Eligibility][Request] Validate the API key is accepted only in the x-api-key header and is never echoed.",
+   "status": "PASS",
+   "detail": "401/401/200",
+   "dir": "79621_TC-ELIG-SEC-10",
+   "pnrs": [
+    "SJQEUU"
+   ]
+  },
+  {
+   "id": 79518,
+   "tc": "TC-ELIG-SEC-03",
+   "title": "[Re-Issue][Eligibility][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header / HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your cre",
+   "dir": "79518_TC-ELIG-SEC-03",
+   "pnrs": [
+    "SGIIXQ"
+   ]
+  },
+  {
+   "id": 79611,
+   "tc": "TC-RESHOP-SEC-07",
+   "title": "[Re-Issue][Reshop][Request] Validate script payloads in pnr, gdsPNR, bookingToken, supplier and credentialsSelector are not echoed in the error.",
+   "status": "PASS",
+   "detail": "pnr 400, gdsPNR 200, bookingToken 400, supplier 400, credentialsSelector 400",
+   "dir": "79611_TC-RESHOP-SEC-07",
+   "pnrs": [
+    "SDZKIH"
+   ]
+  },
+  {
+   "id": 79558,
+   "tc": "TC-EXCHANGE-REG-01",
+   "title": "[Re-Issue][Exchange][Response] Verify the Exchange response keeps the documented fields between builds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79558_TC-EXCHANGE-REG-01",
+   "pnrs": [
+    "SATGVQ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79565,
+   "tc": "TC-RESHOP-BIZ-11",
+   "title": "[Re-Issue][Reshop][Response] Verify no offer has a negative totalPayable or negative penalty.",
+   "status": "PASS",
+   "detail": "D+37 10 offers, D+60 10 offers",
+   "dir": "79565_TC-RESHOP-BIZ-11",
+   "pnrs": [
+    "OYIJDU"
+   ]
+  },
+  {
+   "id": 79502,
+   "tc": "TC-REISSUE-BIZ-01",
+   "title": "[Re-Issue][Response] Verify a reissue without a split keeps the original PNR.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79502_TC-REISSUE-BIZ-01",
+   "pnrs": [
+    "SBHOGU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79597,
+   "tc": "TC-EXCHANGE-NEG-07",
+   "title": "[Re-Issue][Exchange][Request] Validate two different repriced offers exchanged at the same time on one PNR give one reissue only.",
+   "status": "INCONCLUSIVE",
+   "detail": "INCONCLUSIVE (graded FAIL by the runner): neither parallel Exchange succeeded (offer 1: 409 540 \"fare has changed\"; offer 2: 409 \"Another exchange of this booking is in progress\"). Offer 1 was repriced before offer 2, so the supplier may have superseded it; the in-progress lock behaved as expected. ",
+   "dir": "79597_TC-EXCHANGE-NEG-07",
+   "pnrs": [
+    "OYMNYR"
+   ]
+  },
+  {
+   "id": 79599,
+   "tc": "TC-REPRICE-BIZ-04",
+   "title": "[Re-Issue][Reprice][Response] Verify a price change between Reshop and Reprice is shown and Exchange charges the Reprice price.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79599_TC-REPRICE-BIZ-04",
+   "pnrs": [
+    "SJFZTO (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79637,
+   "tc": "TC-REISSUE-SEC-04",
+   "title": "[Re-Issue][Response] Validate malformed bodies and wrong field types return a clean 400 with no stack trace or server detail.",
+   "status": "PASS",
+   "detail": "Eligibility 400/400, Reshop 400/400, Reprice 400/400, Exchange 400/400",
+   "dir": "79637_TC-REISSUE-SEC-04",
+   "pnrs": [
+    "SFSBCX"
+   ]
+  },
+  {
+   "id": 79712,
+   "tc": "TC-SPLIT-INT-09",
+   "title": "[Re-Issue][Void] Verify voiding the reissued ticket on the new PNR leaves the parent PNR untouched.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053166\",\"PAX2\":\"722137053167\"} after {\"PAX1\":\"722137053065\",\"PAX2\":\"722137053066\"}; r",
+   "dir": "79712_TC-SPLIT-INT-09",
+   "pnrs": [
+    "SLTKPZ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79408,
+   "tc": "TC-ELIG-POS-03",
+   "title": "[Re-Issue][Eligibility][Response] Verify a ticketed booking with ADT, CHD and INF returns isChangeable = true.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79408_TC-ELIG-POS-03",
+   "pnrs": [
+    "SCQYCY"
+   ]
+  },
+  {
+   "id": 79652,
+   "tc": "TC-REISSUE-BIZ-09",
+   "title": "[Re-Issue][Response] Verify a passenger split creates a new PNR once the split flag exists.",
+   "status": "BLOCKED",
+   "detail": "Waiting for the split feature on Gulf Air (case says: expect BLOCKED until the flag exists). Eligibility {\"isChangeable\":true}: no isSplitSupported flag.",
+   "dir": "79652_TC-REISSUE-BIZ-09",
+   "pnrs": [
+    "OYXUTQ"
+   ]
+  },
+  {
+   "id": 79644,
+   "tc": "TC-EXCHANGE-BIZ-01",
+   "title": "[Re-Issue][Exchange][Response] Verify the infant ticket is reissued together with the adult ticket.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79644_TC-EXCHANGE-BIZ-01",
+   "pnrs": [
+    "SKABSR (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79538,
+   "tc": "TC-EXCHANGE-INT-02",
+   "title": "[Re-Issue][Exchange]&[FlightBooking Void] Verify a reissued ticket can be voided.",
+   "status": "FAIL",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | Unknown: Error description not available",
+   "dir": "79538_TC-EXCHANGE-INT-02",
+   "pnrs": [
+    "OYFKLB (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79592,
+   "tc": "TC-REPRICE-BND-02",
+   "title": "[Re-Issue][Reprice][Request] Validate Reprice after a 30-minute wait following Reshop is handled.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer expired at 2026-12-14T11:38:02Z. Run the reissue reshop again and select an offer from the new response.",
+   "dir": "79592_TC-REPRICE-BND-02",
+   "pnrs": [
+    "SLIBDL"
+   ]
+  },
+  {
+   "id": 79663,
+   "tc": "TC-SPLIT-VAL-03",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxId that is not a passenger of the order is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79663_TC-SPLIT-VAL-03",
+   "pnrs": [
+    "SFUJKV"
+   ]
+  },
+  {
+   "id": 79495,
+   "tc": "TC-EXCHANGE-VAL-03",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"responseId\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | ResponseId: The ResponseId field is required.",
+   "dir": "79495_TC-EXCHANGE-VAL-03",
+   "pnrs": [
+    "OYOLWD"
+   ]
+  },
+  {
+   "id": 79628,
+   "tc": "TC-EXCHANGE-SEC-07",
+   "title": "[Re-Issue][Exchange][Request] Validate client-supplied price, penalty or payment fields on Exchange cannot lower what is charged.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79628_TC-EXCHANGE-SEC-07",
+   "pnrs": [
+    "OPFMPG (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79516,
+   "tc": "TC-ELIG-SEC-01",
+   "title": "[Re-Issue][Eligibility][Request] Validate a request without the x-api-key header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79516_TC-ELIG-SEC-01",
+   "pnrs": [
+    "OYGYWY"
+   ]
+  },
+  {
+   "id": 79521,
+   "tc": "TC-RESHOP-SEC-03",
+   "title": "[Re-Issue][Reshop][Request] Validate a missing or invalid Client-Id header returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header / HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your cre",
+   "dir": "79521_TC-RESHOP-SEC-03",
+   "pnrs": [
+    "SFBXKD"
+   ]
+  },
+  {
+   "id": 79410,
+   "tc": "TC-RESHOP-POS-02",
+   "title": "[Re-Issue][Reshop][Response] Verify a destination change returns offers for the new destination.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79410_TC-RESHOP-POS-02",
+   "pnrs": [
+    "SMPORX"
+   ]
+  },
+  {
+   "id": 79605,
+   "tc": "FLOW-V2-RI-01-NEGHOP6",
+   "title": "[Re-Issue][Flow Reissue][Request] Validate the chain stops cleanly when Eligibility gets an invalid id.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 603: Access denied: You donât have permission to perform any actions on this booking.",
+   "dir": "79605_FLOW-V2-RI-01-NEGHOP6",
+   "pnrs": [
+    "OXYJLD"
+   ]
+  },
+  {
+   "id": 79635,
+   "tc": "TC-REISSUE-SEC-02",
+   "title": "[Re-Issue][Request] Validate Void of one booking with the ticket numbers of another booking is rejected and the other tickets stay valid.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79635_TC-REISSUE-SEC-02",
+   "pnrs": [
+    "SLOGHC",
+    "OYOHCL"
+   ]
+  },
+  {
+   "id": 79594,
+   "tc": "TC-RESHOP-VAL-16",
+   "title": "[Re-Issue][Reshop][Request] Validate a date with a time part or a time-zone offset searches the intended local day.",
+   "status": "FAIL",
+   "detail": "time_2330 200, offset_plus4 200",
+   "dir": "79594_TC-RESHOP-VAL-16",
+   "pnrs": [
+    "OYTLZC"
+   ]
+  },
+  {
+   "id": 79496,
+   "tc": "TC-EXCHANGE-VAL-04",
+   "title": "[Re-Issue][Exchange][Request] Validate a missing \"selectedOfferId\" field is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | SelectedOfferId: The SelectedOfferId field is required.",
+   "dir": "79496_TC-EXCHANGE-VAL-04",
+   "pnrs": [
+    "OYNATR"
+   ]
+  },
+  {
+   "id": 79715,
+   "tc": "FLOW-V2-RI-SPLIT-02",
+   "title": "[Re-Issue][Flow Reissue Split][Response] Verify two of three passengers move to a new PNR end to end.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 18 offers priced for ADTx3 | HTTP 200; selected PAX2,PAX3; tickets before {\"PAX1\":\"722137053161\",\"PAX2\":\"722137053162\",\"PAX3\":\"722137053163\"} after {\"PAX1\":\"722137053178",
+   "dir": "79715_FLOW-V2-RI-SPLIT-02",
+   "pnrs": [
+    "OYGEMU (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79430,
+   "tc": "TC-RESHOP-NEG-04",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a partly flown booking.",
+   "status": "N/A",
+   "detail": "N/A on staging: needs a partly flown booking (first segment already flown)",
+   "dir": "",
+   "pnrs": []
+  },
+  {
+   "id": 79523,
+   "tc": "TC-REPRICE-SEC-02",
+   "title": "[Re-Issue][Reprice][Request] Validate a request with an invalid x-api-key returns 401.",
+   "status": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "dir": "79523_TC-REPRICE-SEC-02",
+   "pnrs": [
+    "OYNKPC"
+   ]
+  },
+  {
+   "id": 79588,
+   "tc": "TC-RETRIEVE-INT-02",
+   "title": "[Re-Issue][Exchange]&[Retrieve] Verify the pre-reissue gdsPNR and bookingToken still work for Retrieve, Eligibility and Void after Exchange.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79588_TC-RETRIEVE-INT-02",
+   "pnrs": [
+    "OYHMZQ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79653,
+   "tc": "TC-REISSUE-BIZ-04",
+   "title": "[Re-Issue][Response] Verify no discount is applied to the reissue amount.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79653_TC-REISSUE-BIZ-04",
+   "pnrs": [
+    "OYZKOT (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79534,
+   "tc": "TC-ELIG-INT-01",
+   "title": "[Re-Issue][FlightBook]&[Reissue Eligibility] Verify pnr, gdsPNR and bookingToken from Book are accepted by Eligibility unchanged.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79534_TC-ELIG-INT-01",
+   "pnrs": [
+    "OYIQXN"
+   ]
+  },
+  {
+   "id": 79670,
+   "tc": "TC-SPLIT-VAL-10",
+   "title": "[Re-Issue][Reshop][Request] Validate a paxIds value that is not an array is rejected with 400.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79670_TC-SPLIT-VAL-10",
+   "pnrs": [
+    "OYUUKM"
+   ]
+  },
+  {
+   "id": 79598,
+   "tc": "TC-EXCHANGE-NEG-08",
+   "title": "[Re-Issue][Exchange]&[FlightBooking Void][Request] Validate Void and Exchange sent at the same time leave the booking in one consistent state.",
+   "status": "PASS",
+   "detail": "void 200 / exchange 409",
+   "dir": "79598_TC-EXCHANGE-NEG-08",
+   "pnrs": [
+    "OYCNZA"
+   ]
+  },
+  {
+   "id": 79616,
+   "tc": "TC-RESHOP-SEC-09",
+   "title": "[Re-Issue][Reshop][Request] Validate an oversized request body and oversized arrays are rejected without a server error or a hang.",
+   "status": "FAIL",
+   "detail": "200/409",
+   "dir": "79616_TC-RESHOP-SEC-09",
+   "pnrs": [
+    "OPZXJU"
+   ]
+  },
+  {
+   "id": 79407,
+   "tc": "TC-ELIG-POS-02",
+   "title": "[Re-Issue][Eligibility][Response] Verify a booking ticketed through Hold and BookAfterHold returns isChangeable = true.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79407_TC-ELIG-POS-02",
+   "pnrs": [
+    "OYHWMV"
+   ]
+  },
+  {
+   "id": 79428,
+   "tc": "TC-RESHOP-NEG-02",
+   "title": "[Re-Issue][Reshop][Response] Verify Reshop rejects a voided booking.",
+   "status": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+   "dir": "79428_TC-RESHOP-NEG-02",
+   "pnrs": [
+    "OYZNLM"
+   ]
+  },
+  {
+   "id": 79540,
+   "tc": "FLOW-V2-RI-02",
+   "title": "[Re-Issue][Flow Reissue][Response] Verify a date change completes on a booking ticketed through Hold and BookAfterHold.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79540_FLOW-V2-RI-02",
+   "pnrs": [
+    "OWCZTK (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79439,
+   "tc": "TC-RESHOP-NEG-16",
+   "title": "[Re-Issue][Reshop][Request] Validate an invalid supplier value is rejected.",
+   "status": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.supplier: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.Supplier. Path: $.supplier | LineNumber: 0 | BytePositionInLine: 26.",
+   "dir": "79439_TC-RESHOP-NEG-16",
+   "pnrs": [
+    "OPFQKX"
+   ]
+  },
+  {
+   "id": 79609,
+   "tc": "TC-RESHOP-SEC-06",
+   "title": "[Re-Issue][Reshop][Request] Validate script, HTML-attribute and URL-scheme payloads in paxIds are not echoed in the error.",
+   "status": "PASS",
+   "detail": "script 200, attr 200, url 200",
+   "dir": "79609_TC-RESHOP-SEC-06",
+   "pnrs": [
+    "OYIETP"
+   ]
+  },
+  {
+   "id": 79414,
+   "tc": "TC-RESHOP-POS-06",
+   "title": "[Re-Issue][Reshop][Request] Validate a booking with 1 ADT + 1 CHD is reshopped when passengers lists the same types and counts.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79414_TC-RESHOP-POS-06",
+   "pnrs": [
+    "OYOUPB"
+   ]
+  },
+  {
+   "id": 79707,
+   "tc": "TC-SPLIT-INT-04",
+   "title": "[Re-Issue][Eligibility][Response] Verify the new PNR from a split is eligible for a further reissue.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053152\",\"PAX2\":\"722137053153\"} after {\"PAX1\":\"722137053168\",\"PAX2\":\"722137053060\"}; r",
+   "dir": "79707_TC-SPLIT-INT-04",
+   "pnrs": [
+    "OYGSXJ (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79679,
+   "tc": "TC-SPLIT-BIZ-05",
+   "title": "[Re-Issue][Reshop][Request] Verify whether a child can be split from the adult.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx1,CHDx1",
+   "dir": "79679_TC-SPLIT-BIZ-05",
+   "pnrs": [
+    "OXCXZK"
+   ]
+  },
+  {
+   "id": 79420,
+   "tc": "TC-REPRICE-POS-02",
+   "title": "[Re-Issue][Reprice][Response] Verify repricing a non-first Reshop offer returns that offer.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79420_TC-REPRICE-POS-02",
+   "pnrs": [
+    "SKIKQD"
+   ]
+  },
+  {
+   "id": 79460,
+   "tc": "TC-RESHOP-BND-10",
+   "title": "[Re-Issue][Reshop][Response] Verify a 9-passenger booking (maximum) is reshopped and exchanged for all 9 passengers.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79460_TC-RESHOP-BND-10",
+   "pnrs": [
+    "OZDRQI (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79706,
+   "tc": "TC-SPLIT-SEC-02",
+   "title": "[Re-Issue][Exchange][Response] Verify errors after a split name the new PNR and no secrets.",
+   "status": "FAIL",
+   "detail": "partial selection accepted: HTTP 200; 20 offers priced for ADTx2 | HTTP 200; selected PAX2; tickets before {\"PAX1\":\"722137053136\",\"PAX2\":\"722137053137\"} after {\"PAX1\":\"722137053151\",\"PAX2\":\"722137053057\"}; r",
+   "dir": "79706_TC-SPLIT-SEC-02",
+   "pnrs": [
+    "OXFDMD (ACTIVE)"
+   ]
+  },
+  {
+   "id": 79638,
+   "tc": "TC-SPLIT-SEC-03",
+   "title": "[Re-Issue][Reshop][Response] Validate the error for a wrong paxId does not reveal the booking's real passenger ids, names or types.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79638_TC-SPLIT-SEC-03",
+   "pnrs": [
+    "OYSZXS"
+   ]
+  },
+  {
+   "id": 79506,
+   "tc": "TC-REISSUE-BIZ-03",
+   "title": "[Re-Issue][Response] Verify the supplier change fee or penalty is returned in the reissue pricing.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79506_TC-REISSUE-BIZ-03",
+   "pnrs": [
+    "SEECOF"
+   ]
+  },
+  {
+   "id": 79555,
+   "tc": "TC-ELIG-REG-01",
+   "title": "[Re-Issue][Eligibility][Response] Verify the Eligibility response keeps the documented fields between builds.",
+   "status": "PASS",
+   "detail": "HTTP 200",
+   "dir": "79555_TC-ELIG-REG-01",
+   "pnrs": [
+    "OZSGVE"
+   ]
+  },
+  {
+   "id": 79607,
+   "tc": "TC-REISSUE-VAL-01",
+   "title": "[Re-Issue][Response] Verify every Reissue response, success or error, carries a unique correlation id.",
+   "status": "PASS",
+   "detail": "5/5",
+   "dir": "79607_TC-REISSUE-VAL-01",
+   "pnrs": [
+    "OPGDAY"
+   ]
+  },
+  {
+   "id": 79677,
+   "tc": "TC-SPLIT-BIZ-03",
+   "title": "[Re-Issue][Reshop][Request] Validate selecting an infant with the wrong adult is rejected with 409.",
+   "status": "FAIL",
+   "detail": "HTTP 200",
+   "dir": "79677_TC-SPLIT-BIZ-03",
+   "pnrs": [
+    "SAJTHN"
+   ]
+  },
+  {
+   "id": 79624,
+   "tc": "TC-RESHOP-SEC-14",
+   "title": "[Re-Issue][Reshop][Request] Validate hostile Client-Id values are rejected and not echoed.",
+   "status": "PASS",
+   "detail": "script 401, long 401, sqli 401",
+   "dir": "79624_TC-RESHOP-SEC-14",
+   "pnrs": [
+    "SMVIWF"
+   ]
+  },
+  {
+   "id": 79673,
+   "tc": "TC-SPLIT-VAL-13",
+   "title": "[Re-Issue][Reshop][Request] Validate passengers is still required when paxIds would be used.",
+   "status": "PASS",
+   "detail": "400/400",
+   "dir": "79673_TC-SPLIT-VAL-13",
+   "pnrs": [
+    "OYFWRE"
+   ]
+  }
+ ],
+ "summary": {
+  "PASS": 87,
+  "FAIL": 40,
+  "SUITE ONLY": 11,
+  "NOT RUN": 2,
+  "N/A": 10,
+  "N/A (verified)": 5,
+  "BLOCKED": 3,
+  "covered": 146
+ },
+ "adoSummary": {
+  "FAIL": 101,
+  "PASS": 203,
+  "N/A": 4,
+  "N/A (verified)": 1,
+  "BLOCKED": 5,
+  "INCONCLUSIVE": 1
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "TC-RI-CAP-04",
+ "title": "TC-RI-CAP-04 - A supplier that has not implemented the common Reissue interface returns 409 OperationNotSupported",
+ "phase": "9_individual_csv",
+ "category": "Negative",
+ "csv": [
+  "TC-RI-CAP-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "SabreAtpco HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupporte | SabreNDC HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupporte",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "a supplier without Reissue returns 409 OperationNotSupported",
+   "verdict": "PASS",
+   "detail": "SabreAtpco HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupporte | SabreNDC HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupporte",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Eligibility_SabreAtpco",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "c0aec9b0-3f1a-48e7-965e-47b681fb4779",
+   "file": "01_Eligibility_SabreAtpco_req_res.json",
+   "at": "2026-12-14T12:13:14.049Z",
+   "ms": 128,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "Eligibility_SabreNDC",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 409,
+   "cid": "761e8570-78b1-44e8-81ab-890524d20535",
+   "file": "02_Eligibility_SabreNDC_req_res.json",
+   "at": "2026-12-14T12:13:14.179Z",
+   "ms": 127,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

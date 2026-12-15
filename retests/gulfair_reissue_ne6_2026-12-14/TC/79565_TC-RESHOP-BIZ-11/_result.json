@@ -1,0 +1,150 @@
+{
+ "id": "79565_TC-RESHOP-BIZ-11",
+ "title": "TC-RESHOP-BIZ-11 - No offer has a negative totalPayable or negative penalty (highest Economy family booked)",
+ "phase": "9_individual_tc",
+ "category": "Business Rule",
+ "csv": [
+  "TC-RESHOP-BIZ-11"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "D+37 10 offers, D+60 10 offers",
+ "pnrs": [
+  {
+   "pnr": "OYIJDU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:49:24.315Z",
+   "voided": true,
+   "case": "79565_TC-RESHOP-BIZ-11",
+   "bookCid": "f89d5b33-0346-4a41-bfc9-7e56f6cdc2cd",
+   "offerFamily": "ECONOMY FLEX",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYIJDU&k7dUUEM2MDUxNTE2MDY0NkQxNDEyMjAyNsDZJGZhNzcyYzQ1LTJiYTItNGQ1Mi1iZjhjLWUxOWY0YTdjZjQxMw=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "D+37: no negative totalPayable/penalty",
+   "verdict": "PASS",
+   "detail": "0/10 negative; min payable 0",
+   "ref": ""
+  },
+  {
+   "endpoint": "Reshop",
+   "category": "Business Rule",
+   "name": "D+60: no negative totalPayable/penalty",
+   "verdict": "PASS",
+   "detail": "0/10 negative; min payable 0",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "c6006585-0ff0-4c99-a427-52b552e0074c",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:48:36.470Z",
+   "ms": 1407,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "bf0b01ac-3255-4e7d-98c0-fd9a3f101261",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:48:37.920Z",
+   "ms": 4931,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "c242067d-6753-4d98-b97a-e1a1025452e5",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:48:42.862Z",
+   "ms": 162,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "f89d5b33-0346-4a41-bfc9-7e56f6cdc2cd",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:48:43.031Z",
+   "ms": 41267,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "6fe96d2c-c1d9-4759-9130-42be5ad50ec7",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:49:24.321Z",
+   "ms": 11060,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_D+37",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "f33139e6-0465-4cd7-ae5f-7c4de877de67",
+   "file": "06_Reshop_D+37_req_res.json",
+   "at": "2026-12-14T11:49:35.386Z",
+   "ms": 11425,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_D+60",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 200,
+   "cid": "e8cc5f4b-766c-482f-b72e-134b00be0561",
+   "file": "07_Reshop_D+60_req_res.json",
+   "at": "2026-12-14T11:49:46.828Z",
+   "ms": 11036,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 1060 AED ECONOMY S ECONOMY FLEX canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYIJDU / gdsPNR \"\" (Book, UAE); tickets GF-722137052556(Booked)",
+  "cleanup OYIJDU: Void 200 cid fd4629a9-0fdb-4f31-97c2-0e9537733728 [\"722137052556:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}

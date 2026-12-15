@@ -1,0 +1,40 @@
+{
+ "id": "79426_TC-ELIG-NEG-04",
+ "title": "TC-ELIG-NEG-04 - An unknown pnr is rejected",
+ "phase": "9_individual_tc",
+ "category": "Negative",
+ "csv": [
+  "TC-ELIG-NEG-04"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+ "pnrs": [],
+ "checks": [
+  {
+   "endpoint": "Eligibility",
+   "category": "Negative",
+   "name": "unknown pnr rejected (4xx)",
+   "verdict": "PASS",
+   "detail": "HTTP 400 NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | bookingToken: Booking Token is an invalid token for TPC provider.",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Eligibility_UnknownPnr",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "ep": "Eligibility",
+   "status": 400,
+   "cid": "3285d953-3c75-4923-b85a-b5df7705d515",
+   "file": "01_Eligibility_UnknownPnr_req_res.json",
+   "at": "2026-12-14T11:21:18.563Z",
+   "ms": 146,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

@@ -1,0 +1,130 @@
+{
+ "id": "79482_TC-RESHOP-VAL-08",
+ "title": "TC-RESHOP-VAL-08 - An invalid passengerTypeCode is rejected",
+ "phase": "9_individual_tc",
+ "category": "Validation",
+ "csv": [
+  "TC-RESHOP-VAL-08"
+ ],
+ "bugs": [],
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-14",
+ "verdict": "PASS",
+ "summary": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.passengers[0].passengerTypeCode: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.PassengerTypeCodes. Path: $.passengers[0].passengerTypeCode | LineNumber: 0 | By",
+ "pnrs": [
+  {
+   "pnr": "OYKFOU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "DXB",
+     "BAH",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "sel": "UAE",
+   "mode": "Book",
+   "createdAt": "2026-12-14T11:31:33.269Z",
+   "voided": true,
+   "case": "79482_TC-RESHOP-VAL-08",
+   "bookCid": "9d18f94d-096f-4856-ab9a-1d4390011df3",
+   "offerFamily": "ECONOMY SMART",
+   "cabin": "ECONOMY",
+   "cur": "AED",
+   "token0": "OYKFOU&k7dUUEM2MDUxNTE2MDU2NUQxNDEyMjAyNsDZJGVjZGM4MmE0LWZlYTYtNDQwNC04ZGE4LWRiZThmNTlkYWNhZA=="
+  }
+ ],
+ "checks": [
+  {
+   "endpoint": "Reshop",
+   "category": "Validation",
+   "name": "An invalid passengerTypeCode is rejected",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.passengers[0].passengerTypeCode: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.PassengerTypeCodes. Path: $.passengers[0].passengerTypeCode | LineNumber: 0 | By",
+   "ref": ""
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "ep": "Search",
+   "status": 200,
+   "cid": "13a73944-c107-4c76-9be0-e11023774d3f",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-14T11:30:44.978Z",
+   "ms": 1399,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "ep": "FareConfirm",
+   "status": 200,
+   "cid": "17de6214-ab7f-49e5-8e4d-46e4e7adbf73",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-14T11:30:46.404Z",
+   "ms": 5347,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "ep": "AddPassengerDetails",
+   "status": 200,
+   "cid": "d3fabef9-9359-4cdc-b049-0af7eccd20c2",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-14T11:30:51.753Z",
+   "ms": 184,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "ep": "Book",
+   "status": 200,
+   "cid": "9d18f94d-096f-4856-ab9a-1d4390011df3",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-14T11:30:51.939Z",
+   "ms": 41325,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "ep": "Retrieve",
+   "status": 200,
+   "cid": "8795c5c8-fb26-4df2-beba-94d90bf279e9",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-14T11:31:33.271Z",
+   "ms": 10453,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_VAL-08",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "ep": "Reshop",
+   "status": 400,
+   "cid": "c3d4b494-1b48-4f68-96cd-a44c7fc2386f",
+   "file": "06_Reshop_VAL-08_req_res.json",
+   "at": "2026-12-14T11:31:43.727Z",
+   "ms": 119,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 920 AED ECONOMY S ECONOMY SMART canBeHeld true: GF501 DXB-BAH 2027-01-13T07:45:00",
+  "PNR OYKFOU / gdsPNR \"\" (Book, UAE); tickets GF-722137052269(Booked)",
+  "cleanup OYKFOU: Void 200 cid 5d41ff5b-d8e6-45f2-b97e-c26386be7d20 [\"722137052269:Voided\"]; Retrieve after: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; VOIDED"
+ ]
+}
