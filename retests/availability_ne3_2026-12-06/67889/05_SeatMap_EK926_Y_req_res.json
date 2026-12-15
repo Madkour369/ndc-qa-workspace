@@ -1,0 +1,43 @@
+{
+  "bug": "67889",
+  "step": 5,
+  "endpoint": "POST api/v2/SeatMap/Seat",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/SeatMap/Seat",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:11:16.864Z",
+  "durationMs": 223,
+  "correlationId": "f874d258-1a62-4151-9b56-361f7bd1e364",
+  "responseCorrelationId": "f874d258-1a62-4151-9b56-361f7bd1e364",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "f874d258-1a62-4151-9b56-361f7bd1e364",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreAtpco",
+      "credentialsSelector": "EGY",
+      "ResponseId": "5c4cc6ff-0903-4d36-ad88-c5154af211a3",
+      "SelectedOfferId": "974c13bd-d11e-4083-b9db-765207011da7&lMCBpFBheDGaAZOkT21hcqCqQXV0b21hdGlvbtb/HIZkgAEBoTCak6RPbWFyoKpBdXRvbWF0aW9uokVH1v92B3qA1v9lGLaAqEEyMzQ1NjAxAQGiRUfW/xyGZICiRUfAokVHokVHgaEwk7ZhdXRvbWF0aW9uQGV4YW1wbGUuY29tk6MrMjCqMTAwMTIzNDU2N6hQZXJzb25hbJSmTGluZSAxp0Zsb29yIDilQ0FJUk+iRUeWwKc2NTU5MS44kZrAoVnNA57W/2sh4DjW/2siKzijQ0FJo0RYQqJFS6JFS5asRUNPIEZMRVhQTFVTqkVDT0ZMWFBMVVOlQ0ZGRUuuT1RBIEJSQU5ESU5HIDGmMjQ2OTQ5oUGBqFlPT1dGRUcxkQGRk8CjQURUAZOSpzY1NTkxLjijRUdQkqY1NDE0LjijRUdQkqU2MDE3N6NFR1A="
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "f874d258-1a62-4151-9b56-361f7bd1e364",
+      "ErrorCode": "OperationNotSupported",
+      "ErrorMessage": "This action is not currently supported by the selected supplier.",
+      "Context": [
+        {
+          "Name": "OperationNotSupported",
+          "Value": "SabreAtpco does not exists"
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

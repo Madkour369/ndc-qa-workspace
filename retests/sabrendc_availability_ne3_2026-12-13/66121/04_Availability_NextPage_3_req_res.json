@@ -1,0 +1,932 @@
+{
+  "bug": "66121",
+  "step": 4,
+  "endpoint": "POST api/V2/FlightSearch/Availability",
+  "url": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/V2/FlightSearch/Availability",
+  "environment": "ne3 (https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/)",
+  "executedAtUtc": "2026-12-13T14:41:21.666Z",
+  "durationMs": 357,
+  "correlationId": "3ea0bc84-69e2-4ac5-ac8a-89091e4f1520",
+  "responseCorrelationId": "3ea0bc84-69e2-4ac5-ac8a-89091e4f1520",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "3ea0bc84-69e2-4ac5-ac8a-89091e4f1520",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreNDC",
+      "credentialsSelector": "EGY",
+      "availabilityId": "514ee22b-e1c3-4240-8c97-031ad159d5f2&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",
+      "responseId": "4ef61096-e8f2-4ffd-b941-273560258aae",
+      "isDebug": false
+    }
+  },
+  "response": {
+    "httpStatus": 200,
+    "body": {
+      "availabilityId": "514ee22b-e1c3-4240-8c97-031ad159d5f2&yAEEY9IAAAEA8FHcABDZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsADwsCRk6NDQUmjSkVE1v9rMFUAkpKjQURUApKjSU5GAdlkU2hhcmVkL0lETDpJY2VTZXNzXC8GAPMVTWdyOjFcLjAuSURML0NvbW1vbi8hSUNFU01TXC9BQ1BDUlREEADwYkxCXC9DUlQuTEIhMTc5NzE3Mjg3MjEwNiEzMDY3ITUzN9kiNmNkNzYxYTM0MDU0NDRmZjgxNjgzMjA5ODQxOTFlODQtMMDAwMDAANkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+      "responseId": "315eddd6-ccbb-4bf2-8fe6-471edc27d10d",
+      "supplier": "SabreNdc",
+      "pageNumber": 3,
+      "journeys": {
+        "P3-J0": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 1,
+          "segmentRefIds": [
+            "P3-S0",
+            "P3-S1"
+          ]
+        },
+        "P3-J1": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 1,
+          "segmentRefIds": [
+            "P3-S2",
+            "P3-S3"
+          ]
+        },
+        "P3-J2": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 1,
+          "segmentRefIds": [
+            "P3-S4",
+            "P3-S5"
+          ]
+        },
+        "P3-J3": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 1,
+          "segmentRefIds": [
+            "P3-S6",
+            "P3-S7"
+          ]
+        },
+        "P3-J4": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 1,
+          "segmentRefIds": [
+            "P3-S8",
+            "P3-S9"
+          ]
+        }
+      },
+      "flightSegments": {
+        "P3-S0": {
+          "origin": "CAI",
+          "destination": "DOH",
+          "departureDateTime": "2026-12-27T02:15:00",
+          "arrivalDateTime": "2026-12-27T06:20:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 245,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1310",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1310",
+          "equipment": "788"
+        },
+        "P3-S1": {
+          "origin": "DOH",
+          "destination": "JED",
+          "departureDateTime": "2026-12-27T17:55:00",
+          "arrivalDateTime": "2026-12-27T20:35:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 160,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1188",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1188",
+          "equipment": "77L"
+        },
+        "P3-S2": {
+          "origin": "CAI",
+          "destination": "DOH",
+          "departureDateTime": "2026-12-27T19:35:00",
+          "arrivalDateTime": "2026-12-27T23:40:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 245,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1302",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1302",
+          "equipment": "77W"
+        },
+        "P3-S3": {
+          "origin": "DOH",
+          "destination": "JED",
+          "departureDateTime": "2026-12-28T06:30:00",
+          "arrivalDateTime": "2026-12-28T09:10:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 160,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1192",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1192",
+          "equipment": "77W"
+        },
+        "P3-S4": {
+          "origin": "CAI",
+          "destination": "DOH",
+          "departureDateTime": "2026-12-27T20:20:00",
+          "arrivalDateTime": "2026-12-28T00:25:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 245,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1308",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1308",
+          "equipment": "789"
+        },
+        "P3-S5": {
+          "origin": "DOH",
+          "destination": "JED",
+          "departureDateTime": "2026-12-28T07:25:00",
+          "arrivalDateTime": "2026-12-28T10:05:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 160,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1190",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1190",
+          "equipment": "77W"
+        },
+        "P3-S6": {
+          "origin": "CAI",
+          "destination": "DOH",
+          "departureDateTime": "2026-12-27T19:35:00",
+          "arrivalDateTime": "2026-12-27T23:40:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 245,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1302",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1302",
+          "equipment": "77W"
+        },
+        "P3-S7": {
+          "origin": "DOH",
+          "destination": "JED",
+          "departureDateTime": "2026-12-28T07:25:00",
+          "arrivalDateTime": "2026-12-28T10:05:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 160,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1190",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1190",
+          "equipment": "77W"
+        },
+        "P3-S8": {
+          "origin": "CAI",
+          "destination": "DOH",
+          "departureDateTime": "2026-12-27T20:20:00",
+          "arrivalDateTime": "2026-12-28T00:25:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 245,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1308",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1308",
+          "equipment": "789"
+        },
+        "P3-S9": {
+          "origin": "DOH",
+          "destination": "JED",
+          "departureDateTime": "2026-12-28T12:50:00",
+          "arrivalDateTime": "2026-12-28T15:30:00",
+          "departureTerminal": null,
+          "arrivalTerminal": null,
+          "flightTime": 160,
+          "operatingCarrierCode": "QR",
+          "operatingFlightNumber": "1248",
+          "marketingCarrierCode": "QR",
+          "marketingFlightNumber": "1248",
+          "equipment": "788"
+        }
+      },
+      "originDestinations": [
+        {
+          "origin": "CAI",
+          "destination": "JED",
+          "departureDate": "2026-12-27T00:00:00Z",
+          "journeys": [
+            {
+              "journeyRefId": "P3-J0",
+              "segments": [
+                {
+                  "segmentRefId": "P3-S0",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B0&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjAABwASShYAcTChRsAJAsBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B1&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjEABwASShYAcTChQcAJAsBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B2&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjIABwASShYAcTChWcAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B3&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjMABwASShYAcTChQsAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B4&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjQABwASShYAcTChSMAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B5&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjUABwASShYAcTChS8AJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B6&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjYABwASShYAcTChTcAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B7&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjcABwASShYAcTChTMAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B8&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjgABwASShYAcTChVsAJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B9&x7hj0gAAAMLyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAEAxAZGYCQAwQjkABwASShYAcTChU8AJAMBAACFTMCEAIVMwPwCQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B10&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxMAARABJKFwBxMKFOwAkAwEEAMFMwmBoAIVMwQACQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B11&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxMQARABJKFwBxMKFRwAkAwEEAMFMwmBoAIVMwQACQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B12&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxMgARABJKFwBxMKFUwAkAwEEAMFMwmBoAIVMwQACQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B13&x7lj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMIxAZGYplAzLUIxMwAuAAAGAIFTMKFPwAkAwEEAMlMwmBQAAUAAkERPSNb/azB0pAYA8CSuEKJRUqJRUqQxMzEw2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B14&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxNAARABJKFwBxMKFXwAkAwEEAMFMwmBoAIVMwQACQRE9I1v9rMHSkBgDwJK4QolFSolFSpDEzMTDZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "segmentRefId": "P3-S1",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B15&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxNQARABNKFwBhoUbACQLAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B16&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxNgARABNKFwBhoUHACQLAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B17&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxNwARABNKFwBhoVnACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B18&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxOAARABNKFwBhoULACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B19&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIxOQARABNKFwBhoUjACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B20&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyMAARABNKFwBhoUvACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B21&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyMQARABNKFwBhoU3ACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B22&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyMgARABNKFwBhoUzACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B23&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyMwARABNKFwBhoVbACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B24&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyNAARABNKFwBhoVPACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B25&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyNQARABNKFwBhoU7ACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B26&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyNgARABNKFwBhoVHACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B27&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyNwARABNKFwBhoVTACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B28&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyOAARABNKFwBhoU/ACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B29&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMJYHAKAAo0NBSaNKRUSSEAAhUzAGAMAxAZGYplAzLUIyOQARABNKFwBhoVfACQDAQQAwUzGYGgBgUzGjRE9IQABg1v9rMVD0BgDwJHZ0olFSolFSpDExODjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "journeyRefId": "P3-J1",
+              "segments": [
+                {
+                  "segmentRefId": "P3-S2",
+                  "cabins": [
+                    {
+                      "cabin": "BUSINESS",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B30&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzMAARACBKMQYAgVMyoUrACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "J",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B31&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzMQARACBKMQYAgVMyoUPACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "C",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B32&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzMgARACBKMQYAgVMyoUTACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "D",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B33&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzMwARACBKMQYAgVMyoUnACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "I",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B34&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzNAARACBKMQYAgVMyoVLACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "R",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B35&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzNQARACBKMQYAgVMyoVDACQHAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "P",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B36&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzNgARACBKMQYAgVMyoVnACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B37&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzNwARACBKMQYAgVMyoULACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B38&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzOAARACBKMQYAgVMyoUjACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B39&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUIzOQARACBKMQYAgVMyoUvACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B40&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0MAARACBKMQYAgVMyoU3ACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B41&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0MQARACBKMQYAgVMyoUzACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B42&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0MgARACBKMQYAgVMyoVbACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B43&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0MwARACBKMQYAgVMyoVPACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B44&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0NAARACBKMQYAgVMyoU7ACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B45&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0NQARACBKMQYAgVMyoVHACQDAQQAyUzKYBwABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B46&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0NgARACBKMQYAgVMyoVTACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B47&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0NwARACBKMQYAgVMyoU/ACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B48&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0OAARACBKMQYAgVMyoVfACQDAQQAyUzKYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "segmentRefId": "P3-S3",
+                  "cabins": [
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B49&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI0OQARACBKMQYAgVMzoVnACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B50&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1MAARACBKMQYAgVMzoULACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B51&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1MQARACBKMQYAgVMzoUjACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B52&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1MgARACBKMQYAgVMzoUvACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B53&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1MwARACBKMQYAgVMzoU3ACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B54&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1NAARACBKMQYAgVMzoUzACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B55&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1NQARACBKMQYAgVMzoVbACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B56&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1NgARACBKMQYAgVMzoVPACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B57&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1NwARACBKMQYAgVMzoU7ACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B58&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1OAARACBKMQYAgVMzoVHACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B59&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI1OQARACBKMQYAgVMzoVTACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B60&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI2MAARACBKMQYAgVMzoU/ACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B61&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMZYHAKAAo0NBSaNKRUSSEAAhUzIGAMAzAZGYplAzLUI2MQARACBKMQYAgVMzoVfACQDAQQAyUzOYFABAo0RPSEAAYNb/azIB6AYA8CQnaKJRUqJRUqQxMTky2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "journeyRefId": "P3-J2",
+              "segments": [
+                {
+                  "segmentRefId": "P3-S4",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B62&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2MgARACBKMgYAgVM0oUbACQLAQQAyUzSYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B63&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2MwARACBKMgYAgVM0oUHACQLAQQAyUzSYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B64&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2NAARACBKMgYAgVM0oVfACQDAQQAyUzSYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "segmentRefId": "P3-S5",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B65&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2NQARACBKMgYAgVM1oUbACQLAQQAyUzWYFABAo0RPSEAAYNb/azIOzAYA8CQ0TKJRUqJRUqQxMTkw2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B66&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2NgARACBKMgYAgVM1oUHACQLAQQAyUzWYFABAo0RPSEAAYNb/azIOzAYA8CQ0TKJRUqJRUqQxMTkw2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B67&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KMpYHAKAAo0NBSaNKRUSSEAAhUzQGAMA1AZGYplAzLUI2NwARACBKMgYAgVM1oVfACQDAQQAyUzWYFABAo0RPSEAAYNb/azIOzAYA8CQ0TKJRUqJRUqQxMTkw2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "journeyRefId": "P3-J3",
+              "segments": [
+                {
+                  "segmentRefId": "P3-S6",
+                  "cabins": [
+                    {
+                      "cabin": "BUSINESS",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B68&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI2OAARACBKMwYAgVM2oUrACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "J",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B69&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI2OQARACBKMwYAgVM2oUPACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "C",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B70&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3MAARACBKMwYAgVM2oUTACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "D",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B71&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3MQARACBKMwYAgVM2oUnACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "I",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B72&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3MgARACBKMwYAgVM2oVLACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "R",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B73&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3MwARACBKMwYAgVM2oVDACQHAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "P",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B74&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3NAARACBKMwYAgVM2oVfACQDAQQAyUzaYFAABQACQRE9I1v9rMWhkBgDwJKHQolFSolFSpDEzMDLZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "segmentRefId": "P3-S7",
+                  "cabins": [
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B75&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KM5YHAKAAo0NBSaNKRUSSEAAhUzYGAMA3AZGYplAzLUI3NQARACBKMwYAgVM3oVfACQDAQQAyUzeYFABAo0RPSEAAYNb/azIOzAYA8CQ0TKJRUqJRUqQxMTkw2SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "journeyRefId": "P3-J4",
+              "segments": [
+                {
+                  "segmentRefId": "P3-S8",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B76&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI3NgARACBKNAYAgVM4oUbACQLAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B77&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI3NwARACBKNAYAgVM4oUHACQLAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B78&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI3OAARACBKNAYAgVM4oVnACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B79&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI3OQARACBKNAYAgVM4oULACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B80&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4MAARACBKNAYAgVM4oUjACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B81&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4MQARACBKNAYAgVM4oUvACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B82&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4MgARACBKNAYAgVM4oU3ACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B83&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4MwARACBKNAYAgVM4oUzACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B84&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4NAARACBKNAYAgVM4oVbACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B85&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4NQARACBKNAYAgVM4oVPACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B86&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4NgARACBKNAYAgVM4oU7ACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B87&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4NwARACBKNAYAgVM4oVHACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B88&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4OAARACBKNAYAgVM4oVTACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B89&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI4OQARACBKNAYAgVM4oU/ACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B90&x7tj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5MAARACBKNAYAgVM4oVfACQDAQQAyUziYFAABQACQRE9I1v9rMXLwBgDwJKxcolFSolFSpDEzMDjZJDMxNWVkZGQ2LWNjYmItNGJmMi04ZmU2LTQ3MWVkYzI3ZDEwZA==",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "segmentRefId": "P3-S9",
+                  "cabins": [
+                    {
+                      "cabin": "FIRST",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B91&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5MQARACBKNAYAgVM5oUbACQLAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "F",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B92&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5MgARACBKNAYAgVM5oUHACQLAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "A",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    },
+                    {
+                      "cabin": "ECONOMY",
+                      "bookingClasses": [
+                        {
+                          "bookingClassId": "P3-B93&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5MwARACBKNAYAgVM5oVnACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "Y",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B94&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5NAARACBKNAYAgVM5oULACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "B",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B95&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5NQARACBKNAYAgVM5oUjACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "H",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B96&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5NgARACBKNAYAgVM5oUvACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "K",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B97&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5NwARACBKNAYAgVM5oU3ACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "M",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B98&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5OAARACBKNAYAgVM5oUzACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "L",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B99&x7xj0gAAAMPyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGAMA5AZGYplAzLUI5OQARACBKNAYAgVM5oVbACQDAQQAyUzmYFABAo0RPSEAAYNb/azJa+AYA8CSAeKJRUqJRUqQxMjQ42SQzMTVlZGRkNi1jY2JiLTRiZjItOGZlNi00NzFlZGMyN2QxMGQ=",
+                          "bookingCode": "V",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B100&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDAAEgAgSjQGAIFTOaFTwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "S",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B101&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDEAEgAgSjQGAIFTOaFOwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "N",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B102&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDIAEgAgSjQGAIFTOaFRwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "Q",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B103&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDMAEgAgSjQGAIFTOaFUwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "T",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B104&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDQAEgAgSjQGAIFTOaFPwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "O",
+                          "seatsAvailable": 9
+                        },
+                        {
+                          "bookingClassId": "P3-B105&x71j0gAAAMTyKJzZJDUxNGVlMjJiLWUxYzMtNDI0MC04Yzk3LTAzMWFkMTU5ZDVmMsDAAgABkZEAgaVQMy1KNJYHAKAAo0NBSaNKRUSSEAAhUzgGANA5AZGYp1AzLUIxMDUAEgAgSjQGAIFTOaFXwAkAwEIAMlM5mBQAQKNET0hBAGDW/2syWvgGAPAkgHiiUVKiUVKkMTI0ONkkMzE1ZWRkZDYtY2NiYi00YmYyLThmZTYtNDcxZWRjMjdkMTBk",
+                          "bookingCode": "W",
+                          "seatsAvailable": 9
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hasMoreResults": false
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

@@ -1,0 +1,2449 @@
+{
+ "results": {
+  "67561": {
+   "bug": 67561,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "FareConfirm keeps operatingCarrierCode/FlightNumber exactly as Availability",
+   "actual": "3 of 6 codeshare offers priced, 0 mismatched. LHR-JFK 2026-12-16: 3 codeshare journeys;   IB3545 op BA117: not priced (HTTP 409 'NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC' (e9c37bc4-fc77-43ca-84be-36f462d511ac));   KL2502 op VS3: not priced (HTTP 409 'NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC' (51b1647f-7262-4e22-b1b6-eb0c18482e9f));   AF6752 op VS3: not priced (HTTP 409 'NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC' (21e2fe9a-cedd-4ef6-bbae-18ff400f87fe)); CAI-DXB 2026-12-16: 3 codeshare journeys;   MK9927_Y: Availability operating EK/926 / FareConfirm EK/926 ✓ (FareConfirm f4b84fc1-b95c-4c4a-a2e9-390854cef9e2);   SQ6043_Y: Availability operating MS/901 / FareConfirm MS/901 ✓ (FareConfirm 7e8d9f66-666d-4606-ac77-4312b629b1fc);   SQ6034_Y: Availability operating MS/912 / FareConfirm MS/912 ✓ (FareConfirm 6c7bbab2-fc02-4421-b165-1e12803eba3e)",
+   "durationSec": 32,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LHR-JFK",
+     "status": 200,
+     "cid": "82228263-35da-4fde-9a8b-10e57aaf2826",
+     "ms": 4011,
+     "err": null,
+     "file": "01_Availability_LHR-JFK_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "IB3545_Y",
+     "status": 200,
+     "cid": "05443a17-65fc-4758-93ed-b4d7366aaf66",
+     "ms": 242,
+     "err": null,
+     "file": "02_SelectAvailability_IB3545_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "IB3545_Y",
+     "status": 409,
+     "cid": "fa38e2ac-6cd8-4956-9673-590384b11ef5",
+     "ms": 2313,
+     "err": null,
+     "file": "03_FareConfirm_IB3545_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "IB3545_W",
+     "status": 200,
+     "cid": "9845fb8a-c0c2-4193-b2c8-36f574d300a5",
+     "ms": 184,
+     "err": null,
+     "file": "04_SelectAvailability_IB3545_W_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "IB3545_W",
+     "status": 409,
+     "cid": "e9c37bc4-fc77-43ca-84be-36f462d511ac",
+     "ms": 1520,
+     "err": null,
+     "file": "05_FareConfirm_IB3545_W_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "KL2502_Y",
+     "status": 200,
+     "cid": "f4e20984-f170-468a-8327-cef0c20af2e1",
+     "ms": 239,
+     "err": null,
+     "file": "06_SelectAvailability_KL2502_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "KL2502_Y",
+     "status": 409,
+     "cid": "9c486d91-3404-4413-bfa3-b707ca8589eb",
+     "ms": 2154,
+     "err": null,
+     "file": "07_FareConfirm_KL2502_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "KL2502_B",
+     "status": 200,
+     "cid": "69ff7487-2ab1-4ff4-b5c4-b74e5c49439a",
+     "ms": 277,
+     "err": null,
+     "file": "08_SelectAvailability_KL2502_B_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "KL2502_B",
+     "status": 409,
+     "cid": "51b1647f-7262-4e22-b1b6-eb0c18482e9f",
+     "ms": 2381,
+     "err": null,
+     "file": "09_FareConfirm_KL2502_B_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 10,
+     "ep": "SelectAvailability",
+     "label": "AF6752_Y",
+     "status": 200,
+     "cid": "06be235b-2137-4ea2-9935-9358ca3daf4c",
+     "ms": 195,
+     "err": null,
+     "file": "10_SelectAvailability_AF6752_Y_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "FareConfirm",
+     "label": "AF6752_Y",
+     "status": 409,
+     "cid": "7a3386e0-7e39-4152-a113-07a0c22cc769",
+     "ms": 2225,
+     "err": null,
+     "file": "11_FareConfirm_AF6752_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 12,
+     "ep": "SelectAvailability",
+     "label": "AF6752_B",
+     "status": 200,
+     "cid": "e9a21da6-2111-45a9-9175-85c082a092de",
+     "ms": 286,
+     "err": null,
+     "file": "12_SelectAvailability_AF6752_B_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "FareConfirm",
+     "label": "AF6752_B",
+     "status": 409,
+     "cid": "21e2fe9a-cedd-4ef6-bbae-18ff400f87fe",
+     "ms": 2330,
+     "err": null,
+     "file": "13_FareConfirm_AF6752_B_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 14,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "6db56e64-6b16-4d8c-8724-015f1c4c0153",
+     "ms": 1628,
+     "err": null,
+     "file": "14_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 15,
+     "ep": "SelectAvailability",
+     "label": "MK9927_G",
+     "status": 200,
+     "cid": "6fe39726-ab0e-4a30-bfea-9e717a485524",
+     "ms": 165,
+     "err": null,
+     "file": "15_SelectAvailability_MK9927_G_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "FareConfirm",
+     "label": "MK9927_G",
+     "status": 409,
+     "cid": "983bc59c-bee9-4001-a172-c5182c6e3b61",
+     "ms": 1711,
+     "err": null,
+     "file": "16_FareConfirm_MK9927_G_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 17,
+     "ep": "SelectAvailability",
+     "label": "MK9927_Y",
+     "status": 200,
+     "cid": "efc1e695-0421-4be1-ac30-2648200c45b8",
+     "ms": 285,
+     "err": null,
+     "file": "17_SelectAvailability_MK9927_Y_req_res.json"
+    },
+    {
+     "n": 18,
+     "ep": "FareConfirm",
+     "label": "MK9927_Y",
+     "status": 200,
+     "cid": "f4b84fc1-b95c-4c4a-a2e9-390854cef9e2",
+     "ms": 3202,
+     "err": null,
+     "file": "18_FareConfirm_MK9927_Y_req_res.json"
+    },
+    {
+     "n": 19,
+     "ep": "SelectAvailability",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "29706dbe-c296-43a4-a889-5912a5ce1670",
+     "ms": 211,
+     "err": null,
+     "file": "19_SelectAvailability_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 20,
+     "ep": "FareConfirm",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "7e8d9f66-666d-4606-ac77-4312b629b1fc",
+     "ms": 3149,
+     "err": null,
+     "file": "20_FareConfirm_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 21,
+     "ep": "SelectAvailability",
+     "label": "SQ6034_Y",
+     "status": 200,
+     "cid": "87576ce3-96c9-4e21-a82e-c22996c8209c",
+     "ms": 298,
+     "err": null,
+     "file": "21_SelectAvailability_SQ6034_Y_req_res.json"
+    },
+    {
+     "n": 22,
+     "ep": "FareConfirm",
+     "label": "SQ6034_Y",
+     "status": 200,
+     "cid": "6c7bbab2-fc02-4421-b165-1e12803eba3e",
+     "ms": 2827,
+     "err": null,
+     "file": "22_FareConfirm_SQ6034_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:05:33.618Z"
+  },
+  "67562": {
+   "bug": 67562,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "HTTP 400 'Departure date must be within the bookable window' (not 409 A08 CHECK DATE)",
+   "actual": "OW_2027-12-06 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days).' (7a5f0aae-84d7-4828-ad4c-b0b3d34f6976); OW_2027-12-24 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days).' (97ad3a09-d715-4838-84c8-c0f7e70eae8d); RT_return_2027-12-11 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days).' (efce7b2d-b38b-4591-a401-6def858ded79)",
+   "durationSec": 1,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "OW_2027-12-06",
+     "status": 400,
+     "cid": "7a5f0aae-84d7-4828-ad4c-b0b3d34f6976",
+     "ms": 192,
+     "err": null,
+     "file": "01_Availability_OW_2027-12-06_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days)."
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "OW_2027-12-24",
+     "status": 400,
+     "cid": "97ad3a09-d715-4838-84c8-c0f7e70eae8d",
+     "ms": 257,
+     "err": null,
+     "file": "02_Availability_OW_2027-12-24_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days)."
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "RT_return_2027-12-11",
+     "status": 400,
+     "cid": "efce7b2d-b38b-4591-a401-6def858ded79",
+     "ms": 171,
+     "err": null,
+     "file": "03_Availability_RT_return_2027-12-11_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Departure date must be within the bookable window (361 days)."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:05.511Z"
+  },
+  "67564": {
+   "bug": 67564,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "Airport codes normalised to upper case everywhere in the response (or 400)",
+   "actual": "HTTP 200 (c99086a7-0b64-4488-856c-c4a6ac9fe1fe); originDestinations [{\"origin\":\"CAI\",\"destination\":\"JED\"}]; lower-case code values: none",
+   "durationSec": 2,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LowerCase_cai-jed",
+     "status": 200,
+     "cid": "c99086a7-0b64-4488-856c-c4a6ac9fe1fe",
+     "ms": 2152,
+     "err": null,
+     "file": "01_Availability_LowerCase_cai-jed_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:06.150Z"
+  },
+  "67566": {
+   "bug": 67566,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "Concurrent FareConfirm / next-page calls never fail with '93|Session|Illogical conversation'",
+   "actual": "16 concurrent calls, 0 with 'Illogical conversation'. R1: 6 FareConfirm + 2 next-page in parallel → parallel_1 200, parallel_2 200, parallel_3 200, parallel_4 200, parallel_5 200, parallel_6 200, NextPage_parallel_1 200, NextPage_parallel_2 200; R2: 6 FareConfirm + 2 next-page in parallel → parallel_1 200, parallel_2 200, parallel_3 200, parallel_4 200, parallel_5 200, parallel_6 200, NextPage_parallel_1 200, NextPage_parallel_2 200",
+   "durationSec": 21,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "R1_CAI-JED",
+     "status": 200,
+     "cid": "c489ced0-d96f-421d-9a44-957b54933d0c",
+     "ms": 1784,
+     "err": null,
+     "file": "01_Availability_R1_CAI-JED_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "R1_MH4770_Y",
+     "status": 200,
+     "cid": "454a7376-c80d-4935-9425-1ab1c517b7ca",
+     "ms": 263,
+     "err": null,
+     "file": "02_SelectAvailability_R1_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "R1_SV386_Y",
+     "status": 200,
+     "cid": "18ab809f-f799-47e6-be64-8bbd7b6fade9",
+     "ms": 166,
+     "err": null,
+     "file": "03_SelectAvailability_R1_SV386_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "R1_MS673_Y",
+     "status": 200,
+     "cid": "1e3cbeff-0d24-4952-a2a6-1ca59215ac45",
+     "ms": 164,
+     "err": null,
+     "file": "04_SelectAvailability_R1_MS673_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "R1_MS665_Y",
+     "status": 200,
+     "cid": "f79fa457-c529-413c-9b5d-391a6d89e2b3",
+     "ms": 173,
+     "err": null,
+     "file": "05_SelectAvailability_R1_MS665_Y_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "R1_GA9664_Y",
+     "status": 200,
+     "cid": "67a3f9fa-e20a-43dc-9d78-4c50d99b0594",
+     "ms": 269,
+     "err": null,
+     "file": "06_SelectAvailability_R1_GA9664_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "SelectAvailability",
+     "label": "R1_MH4795_Y",
+     "status": 200,
+     "cid": "bf29c858-921d-4410-ae07-6a98138b5aea",
+     "ms": 271,
+     "err": null,
+     "file": "07_SelectAvailability_R1_MH4795_Y_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_2",
+     "status": 200,
+     "cid": "95dd325f-6721-4b60-9b4f-f37b39b90f27",
+     "ms": 2187,
+     "err": null,
+     "file": "08_FareConfirm_R1_parallel_2_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_1",
+     "status": 200,
+     "cid": "129a544a-176f-4e66-aae1-6925b98503bb",
+     "ms": 3612,
+     "err": null,
+     "file": "09_FareConfirm_R1_parallel_1_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "Availability",
+     "label": "R1_NextPage_parallel_1",
+     "status": 200,
+     "cid": "ccedb029-9361-4c19-955e-dbbbd85bf5a9",
+     "ms": 3970,
+     "err": null,
+     "file": "10_Availability_R1_NextPage_parallel_1_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "Availability",
+     "label": "R1_NextPage_parallel_2",
+     "status": 200,
+     "cid": "e2d0b2ea-2e58-415d-a65e-0d58ac10f92b",
+     "ms": 4034,
+     "err": null,
+     "file": "11_Availability_R1_NextPage_parallel_2_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_5",
+     "status": 200,
+     "cid": "7048ae82-d025-442a-aa1b-85ac102bf49c",
+     "ms": 4225,
+     "err": null,
+     "file": "12_FareConfirm_R1_parallel_5_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_6",
+     "status": 200,
+     "cid": "c0051b4d-5591-43f7-8936-d6d024efd02c",
+     "ms": 4474,
+     "err": null,
+     "file": "13_FareConfirm_R1_parallel_6_req_res.json"
+    },
+    {
+     "n": 14,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_3",
+     "status": 200,
+     "cid": "2da46785-cd51-48c0-9b70-e2bb2b99d253",
+     "ms": 5555,
+     "err": null,
+     "file": "14_FareConfirm_R1_parallel_3_req_res.json"
+    },
+    {
+     "n": 15,
+     "ep": "FareConfirm",
+     "label": "R1_parallel_4",
+     "status": 200,
+     "cid": "a56032d6-6a97-4f29-b5d4-1515ef29e1ae",
+     "ms": 7357,
+     "err": null,
+     "file": "15_FareConfirm_R1_parallel_4_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "Availability",
+     "label": "R2_CAI-JED",
+     "status": 200,
+     "cid": "185fc5c1-db95-4dba-9b68-848ad9bf8294",
+     "ms": 1590,
+     "err": null,
+     "file": "16_Availability_R2_CAI-JED_req_res.json"
+    },
+    {
+     "n": 17,
+     "ep": "SelectAvailability",
+     "label": "R2_MH4770_Y",
+     "status": 200,
+     "cid": "67d5afb6-fadb-4592-b309-e5cb68bbe8bc",
+     "ms": 192,
+     "err": null,
+     "file": "17_SelectAvailability_R2_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 18,
+     "ep": "SelectAvailability",
+     "label": "R2_SV386_Y",
+     "status": 200,
+     "cid": "f5c5ffed-d615-4a9a-8bea-59a6e7cbc5f5",
+     "ms": 284,
+     "err": null,
+     "file": "18_SelectAvailability_R2_SV386_Y_req_res.json"
+    },
+    {
+     "n": 19,
+     "ep": "SelectAvailability",
+     "label": "R2_MS673_Y",
+     "status": 200,
+     "cid": "50440f68-5150-48fa-8b49-550fde3756da",
+     "ms": 159,
+     "err": null,
+     "file": "19_SelectAvailability_R2_MS673_Y_req_res.json"
+    },
+    {
+     "n": 20,
+     "ep": "SelectAvailability",
+     "label": "R2_MS665_Y",
+     "status": 200,
+     "cid": "d15bbb20-4a30-418d-879b-f8fdf3d58096",
+     "ms": 168,
+     "err": null,
+     "file": "20_SelectAvailability_R2_MS665_Y_req_res.json"
+    },
+    {
+     "n": 21,
+     "ep": "SelectAvailability",
+     "label": "R2_GA9664_Y",
+     "status": 200,
+     "cid": "7172761b-8926-4a98-baf5-ec3650f095c8",
+     "ms": 159,
+     "err": null,
+     "file": "21_SelectAvailability_R2_GA9664_Y_req_res.json"
+    },
+    {
+     "n": 22,
+     "ep": "SelectAvailability",
+     "label": "R2_MH4795_Y",
+     "status": 200,
+     "cid": "70ba4101-2722-4be5-b81d-9ff89943fb27",
+     "ms": 267,
+     "err": null,
+     "file": "22_SelectAvailability_R2_MH4795_Y_req_res.json"
+    },
+    {
+     "n": 23,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_4",
+     "status": 200,
+     "cid": "ea2a704c-580d-4bd0-a90f-1ce7c2b1b8a8",
+     "ms": 1660,
+     "err": null,
+     "file": "23_FareConfirm_R2_parallel_4_req_res.json"
+    },
+    {
+     "n": 24,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_2",
+     "status": 200,
+     "cid": "b4b7afed-544a-4cc9-81ae-a2eca32ebdbb",
+     "ms": 2192,
+     "err": null,
+     "file": "24_FareConfirm_R2_parallel_2_req_res.json"
+    },
+    {
+     "n": 25,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_1",
+     "status": 200,
+     "cid": "d172fca9-a596-4080-9b9f-7c410263b8e3",
+     "ms": 2555,
+     "err": null,
+     "file": "25_FareConfirm_R2_parallel_1_req_res.json"
+    },
+    {
+     "n": 26,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_5",
+     "status": 200,
+     "cid": "aa39fd14-6694-4065-a9de-c83ad7ade06e",
+     "ms": 4026,
+     "err": null,
+     "file": "26_FareConfirm_R2_parallel_5_req_res.json"
+    },
+    {
+     "n": 27,
+     "ep": "Availability",
+     "label": "R2_NextPage_parallel_2",
+     "status": 200,
+     "cid": "ad4d42ba-7c00-451a-91ca-b4a91c7b8c8b",
+     "ms": 6549,
+     "err": null,
+     "file": "27_Availability_R2_NextPage_parallel_2_req_res.json"
+    },
+    {
+     "n": 28,
+     "ep": "Availability",
+     "label": "R2_NextPage_parallel_1",
+     "status": 200,
+     "cid": "f20cfa63-ad8b-4913-a1ac-efbb847776c2",
+     "ms": 7270,
+     "err": null,
+     "file": "28_Availability_R2_NextPage_parallel_1_req_res.json"
+    },
+    {
+     "n": 29,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_6",
+     "status": 200,
+     "cid": "c04903d0-00ab-4a89-81a2-990f177cba63",
+     "ms": 7555,
+     "err": null,
+     "file": "29_FareConfirm_R2_parallel_6_req_res.json"
+    },
+    {
+     "n": 30,
+     "ep": "FareConfirm",
+     "label": "R2_parallel_3",
+     "status": 200,
+     "cid": "84d25e82-df98-4ec8-87eb-ea1ac319f73c",
+     "ms": 7985,
+     "err": null,
+     "file": "30_FareConfirm_R2_parallel_3_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:08.310Z"
+  },
+  "67567": {
+   "bug": 67567,
+   "story": 64106,
+   "result": "FAIL",
+   "expected": "Direct and final connecting segments carry a positive flightTime; intermediate connecting segments may be 0 (Amadeus limitation agreed in #68388)",
+   "actual": "CAI-JFK 2026-12-13: 5 journeys (1 direct, 4 connecting). flightTime 0/null: intermediate 4/4, final 4/4, direct 0/1.  Sample: MS799 CAI-CDG 0 / 6X9813 CDG-JFK 0; MS783 CAI-LHR 0 / 6X1318 LHR-JFK 0; MS783 CAI-LHR 0 / 6X1315 LHR-JFK 0; MS783 CAI-LHR 0 / 6X1317 LHR-JFK 0 (Availability 06bcb499-d34d-40ab-a551-19ea5fc90531)",
+   "strictPerSegment": false,
+   "durationSec": 8,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JFK",
+     "status": 200,
+     "cid": "06bcb499-d34d-40ab-a551-19ea5fc90531",
+     "ms": 8070,
+     "err": null,
+     "file": "01_Availability_CAI-JFK_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:29.625Z"
+  },
+  "67568": {
+   "bug": 67568,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "Flights on the requested calendar day (2026-12-16); a time-zone offset is either rejected with 400 or returns the same day",
+   "actual": "DateZ → HTTP 200 (b38baca0-bbc6-4c1f-9e2d-e6fd71c67258) departure days 2026-12-16; DatePlus0200 → HTTP 200 (7a958398-b0d4-44df-b561-1776f6a8bc1b) departure days 2026-12-16; DateMinus0500 → HTTP 200 (85e95fad-7136-4932-8ed4-b8449ed2697f) departure days 2026-12-16",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "DateZ",
+     "status": 200,
+     "cid": "b38baca0-bbc6-4c1f-9e2d-e6fd71c67258",
+     "ms": 1844,
+     "err": null,
+     "file": "01_Availability_DateZ_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "DatePlus0200",
+     "status": 200,
+     "cid": "7a958398-b0d4-44df-b561-1776f6a8bc1b",
+     "ms": 1972,
+     "err": null,
+     "file": "02_Availability_DatePlus0200_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "DateMinus0500",
+     "status": 200,
+     "cid": "85e95fad-7136-4932-8ed4-b8449ed2697f",
+     "ms": 2042,
+     "err": null,
+     "file": "03_Availability_DateMinus0500_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:37.707Z"
+  },
+  "67569": {
+   "bug": 67569,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "Agreed (closed as not a bug): supplier rejections are allowed but must carry a classified NDC-INT code and readable text (no bare '911 EC', no 5xx)",
+   "actual": "6 priced, 6 rejected, 0 unclassified. 6X5501_Y HTTP 409 'NDC-INT-BYP-A0012 | No ticketable validating carrier is available for the selected flights. | 911: NO TICKETABLE VALIDATING CARRIER | 911: EC' (680906aa-f9dc-4bf3-8b76-8dfca786a596); 6X690_Y HTTP 409 'NDC-INT-BYP-A0012 | No ticketable validating carrier is available for the selected flights. | 911: NO TICKETABLE VALIDATING CARRIER | 911: EC' (ed6ffe6e-e9b4-468d-b76d-1aae23d3c383); B62220_Y HTTP 409 'NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC' (983efc00-a994-4ff9-abbb-9e977895f24e); MS985_Y 200; MS799+6X9813_YU HTTP 409 'NDC-INT-BYP-A0001 | The requested flight or class is no longer available. | 911: NO INTERLINE AGREEMENT - PRICE SEPARATELY | 911: EC' (b74ee8d2-38ac-4231-a340-671eed127f12); MS783+6X1316_YU HTTP 409 'NDC-INT-BYP-A0001 | The requested flight or class is no longer available. | 911: NO INTERLINE AGREEMENT - PRICE SEPARATELY | 911: EC' (91108238-5d84-4acf-a911-daae7b7fabc7); EK926_Y 200; MK9927_G HTTP 409 'NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC' (4af3c280-8cbf-49e4-a816-87342be2f20e); MS901_Y 200; MH4770_Y 200; SV386_Y 200; MS673_Y 200",
+   "durationSec": 30,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "OW_LHR-JFK",
+     "status": 200,
+     "cid": "dc566734-8b7a-4ac4-a358-82f914860b0e",
+     "ms": 3132,
+     "err": null,
+     "file": "01_Availability_OW_LHR-JFK_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "6X5501_Y",
+     "status": 200,
+     "cid": "9e1626b8-479c-4e70-85ae-01f91e574028",
+     "ms": 270,
+     "err": null,
+     "file": "02_SelectAvailability_6X5501_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "6X5501_Y",
+     "status": 409,
+     "cid": "680906aa-f9dc-4bf3-8b76-8dfca786a596",
+     "ms": 772,
+     "err": null,
+     "file": "03_FareConfirm_6X5501_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0012 | No ticketable validating carrier is available for the selected flights. | 911: NO TICKETABLE VALIDATING CARRIER | 911: EC"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "6X690_Y",
+     "status": 200,
+     "cid": "5e35d01f-dbae-4040-ad30-6b8a214d098f",
+     "ms": 194,
+     "err": null,
+     "file": "04_SelectAvailability_6X690_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "6X690_Y",
+     "status": 409,
+     "cid": "ed6ffe6e-e9b4-468d-b76d-1aae23d3c383",
+     "ms": 763,
+     "err": null,
+     "file": "05_FareConfirm_6X690_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0012 | No ticketable validating carrier is available for the selected flights. | 911: NO TICKETABLE VALIDATING CARRIER | 911: EC"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "B62220_Y",
+     "status": 200,
+     "cid": "5106534c-bb46-42ff-9579-064913c4e2ae",
+     "ms": 176,
+     "err": null,
+     "file": "06_SelectAvailability_B62220_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "B62220_Y",
+     "status": 409,
+     "cid": "983efc00-a994-4ff9-abbb-9e977895f24e",
+     "ms": 1160,
+     "err": null,
+     "file": "07_FareConfirm_B62220_Y_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 8,
+     "ep": "Availability",
+     "label": "OW_CAI-JFK",
+     "status": 200,
+     "cid": "59f21302-f108-4b92-98d7-517c2e2dc4e0",
+     "ms": 1786,
+     "err": null,
+     "file": "08_Availability_OW_CAI-JFK_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "SelectAvailability",
+     "label": "MS985_Y",
+     "status": 200,
+     "cid": "a81afce2-ec44-43d4-837a-ae07d488c58c",
+     "ms": 165,
+     "err": null,
+     "file": "09_SelectAvailability_MS985_Y_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "FareConfirm",
+     "label": "MS985_Y",
+     "status": 200,
+     "cid": "579e8147-7b54-4d3e-ace8-603676ffc692",
+     "ms": 1752,
+     "err": null,
+     "file": "10_FareConfirm_MS985_Y_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "SelectAvailability",
+     "label": "MS799+6X9813_YU",
+     "status": 200,
+     "cid": "639ea164-dd0b-407c-bcd1-3da5bbed9f6a",
+     "ms": 260,
+     "err": null,
+     "file": "11_SelectAvailability_MS799+6X9813_YU_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "FareConfirm",
+     "label": "MS799+6X9813_YU",
+     "status": 409,
+     "cid": "b74ee8d2-38ac-4231-a340-671eed127f12",
+     "ms": 1387,
+     "err": null,
+     "file": "12_FareConfirm_MS799+6X9813_YU_req_res.json",
+     "error": "NDC-INT-BYP-A0001 | The requested flight or class is no longer available. | 911: NO INTERLINE AGREEMENT - PRICE SEPARATELY | 911: EC"
+    },
+    {
+     "n": 13,
+     "ep": "SelectAvailability",
+     "label": "MS783+6X1316_YU",
+     "status": 200,
+     "cid": "cdd4cfc4-c5a2-4e40-8089-7d0f7a461f06",
+     "ms": 182,
+     "err": null,
+     "file": "13_SelectAvailability_MS783+6X1316_YU_req_res.json"
+    },
+    {
+     "n": 14,
+     "ep": "FareConfirm",
+     "label": "MS783+6X1316_YU",
+     "status": 409,
+     "cid": "91108238-5d84-4acf-a911-daae7b7fabc7",
+     "ms": 798,
+     "err": null,
+     "file": "14_FareConfirm_MS783+6X1316_YU_req_res.json",
+     "error": "NDC-INT-BYP-A0001 | The requested flight or class is no longer available. | 911: NO INTERLINE AGREEMENT - PRICE SEPARATELY | 911: EC"
+    },
+    {
+     "n": 15,
+     "ep": "Availability",
+     "label": "OW_CAI-DXB",
+     "status": 200,
+     "cid": "4798bd67-6346-4aeb-b7b1-7383da6bdc6c",
+     "ms": 1987,
+     "err": null,
+     "file": "15_Availability_OW_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "b98df92a-047e-4163-8426-ccaaa25869b5",
+     "ms": 161,
+     "err": null,
+     "file": "16_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 17,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "14be5167-1156-4dbf-ba88-6cc9aa7ac379",
+     "ms": 2134,
+     "err": null,
+     "file": "17_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 18,
+     "ep": "SelectAvailability",
+     "label": "MK9927_G",
+     "status": 200,
+     "cid": "d92ad7c0-b853-40bc-aed5-6ea429d56f36",
+     "ms": 170,
+     "err": null,
+     "file": "18_SelectAvailability_MK9927_G_req_res.json"
+    },
+    {
+     "n": 19,
+     "ep": "FareConfirm",
+     "label": "MK9927_G",
+     "status": 409,
+     "cid": "4af3c280-8cbf-49e4-a816-87342be2f20e",
+     "ms": 1267,
+     "err": null,
+     "file": "19_FareConfirm_MK9927_G_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 20,
+     "ep": "SelectAvailability",
+     "label": "MS901_Y",
+     "status": 200,
+     "cid": "d89c25e6-4fd4-4b46-950c-5a839b543795",
+     "ms": 176,
+     "err": null,
+     "file": "20_SelectAvailability_MS901_Y_req_res.json"
+    },
+    {
+     "n": 21,
+     "ep": "FareConfirm",
+     "label": "MS901_Y",
+     "status": 200,
+     "cid": "4a7a2b7c-5d19-4dd2-b806-b90d3e645a0c",
+     "ms": 1949,
+     "err": null,
+     "file": "21_FareConfirm_MS901_Y_req_res.json"
+    },
+    {
+     "n": 22,
+     "ep": "Availability",
+     "label": "OW_CAI-JED",
+     "status": 200,
+     "cid": "3cd142e7-93bf-4939-b057-8ccf2379e965",
+     "ms": 2021,
+     "err": null,
+     "file": "22_Availability_OW_CAI-JED_req_res.json"
+    },
+    {
+     "n": 23,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "eb44e71d-e560-452e-a2a7-a32f792481c4",
+     "ms": 263,
+     "err": null,
+     "file": "23_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 24,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "253badc8-ee4b-4671-baca-af0e3842487e",
+     "ms": 2605,
+     "err": null,
+     "file": "24_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 25,
+     "ep": "SelectAvailability",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "816317d8-c1d7-4a2e-b489-a1ff1b0f8260",
+     "ms": 191,
+     "err": null,
+     "file": "25_SelectAvailability_SV386_Y_req_res.json"
+    },
+    {
+     "n": 26,
+     "ep": "FareConfirm",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "9f3f20f5-3d90-4827-ae8d-5655c43231bb",
+     "ms": 1628,
+     "err": null,
+     "file": "26_FareConfirm_SV386_Y_req_res.json"
+    },
+    {
+     "n": 27,
+     "ep": "SelectAvailability",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "cb21b752-e529-4ea3-9645-448b6591f4ec",
+     "ms": 329,
+     "err": null,
+     "file": "27_SelectAvailability_MS673_Y_req_res.json"
+    },
+    {
+     "n": 28,
+     "ep": "FareConfirm",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "4e27da52-397e-437b-be53-c55eb29ecd46",
+     "ms": 2487,
+     "err": null,
+     "file": "28_FareConfirm_MS673_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:43.578Z"
+  },
+  "67570": {
+   "bug": 67570,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "FareConfirm flightTime equals the Availability flightTime for the same segment",
+   "actual": "8 priced chains, 0 mismatched: MH4770_Y Availability 130 / FareConfirm 130 ✓ (4043cbd1-e3f3-4ddd-a03a-4e48ac166823); SV386_Y Availability 130 / FareConfirm 130 ✓ (85972360-35b0-47cd-b950-724da7cf79a8); MS673_Y Availability 130 / FareConfirm 130 ✓ (465b7b45-0056-4688-9178-620390979cb6); MS665_Y Availability 130 / FareConfirm 130 ✓ (4410792e-8876-4df7-9bcc-daa0c311643d); MH4770_Y Availability 130 / FareConfirm 130 ✓ (5c19d7da-607e-4778-9b52-de842d890aae); SV386_Y Availability 130 / FareConfirm 130 ✓ (e3f65a58-a9e4-43d9-ae90-3b6356dce5eb); MS673_Y Availability 130 / FareConfirm 130 ✓ (50f731ad-e435-4ea9-8b88-b442b012bff2); SM471_Y Availability 125 / FareConfirm 125 ✓ (5b28b316-1d00-4856-9738-23956b96db8c)",
+   "durationSec": 21,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JED_1pax",
+     "status": 200,
+     "cid": "a318bdea-ac7b-4a43-9e05-8d20bdf7ddc0",
+     "ms": 1763,
+     "err": null,
+     "file": "01_Availability_CAI-JED_1pax_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "c5b97f8b-9e0b-45b5-a485-88524dc173c8",
+     "ms": 200,
+     "err": null,
+     "file": "02_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "4043cbd1-e3f3-4ddd-a03a-4e48ac166823",
+     "ms": 2627,
+     "err": null,
+     "file": "03_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "67a766e5-282c-4f4e-b071-ae6f3119ff82",
+     "ms": 183,
+     "err": null,
+     "file": "04_SelectAvailability_SV386_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "85972360-35b0-47cd-b950-724da7cf79a8",
+     "ms": 1581,
+     "err": null,
+     "file": "05_FareConfirm_SV386_Y_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "a41b7581-1c5f-49d0-8ebe-0d785209c5d4",
+     "ms": 172,
+     "err": null,
+     "file": "06_SelectAvailability_MS673_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "465b7b45-0056-4688-9178-620390979cb6",
+     "ms": 1906,
+     "err": null,
+     "file": "07_FareConfirm_MS673_Y_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "MS665_Y",
+     "status": 200,
+     "cid": "c989fe54-5bb1-40fa-aa5d-543db0addeef",
+     "ms": 178,
+     "err": null,
+     "file": "08_SelectAvailability_MS665_Y_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "MS665_Y",
+     "status": 200,
+     "cid": "4410792e-8876-4df7-9bcc-daa0c311643d",
+     "ms": 1841,
+     "err": null,
+     "file": "09_FareConfirm_MS665_Y_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "Availability",
+     "label": "CAI-JED_2pax",
+     "status": 200,
+     "cid": "9f1d67f3-c953-4369-8b57-1bf87cfea0df",
+     "ms": 1783,
+     "err": null,
+     "file": "10_Availability_CAI-JED_2pax_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "cdfe1e06-8aa1-4cb7-86c2-6dafbe049119",
+     "ms": 170,
+     "err": null,
+     "file": "11_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "5c19d7da-607e-4778-9b52-de842d890aae",
+     "ms": 2939,
+     "err": null,
+     "file": "12_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "SelectAvailability",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "1848d618-5f9d-4111-b286-12cd33f9f732",
+     "ms": 174,
+     "err": null,
+     "file": "13_SelectAvailability_SV386_Y_req_res.json"
+    },
+    {
+     "n": 14,
+     "ep": "FareConfirm",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "e3f65a58-a9e4-43d9-ae90-3b6356dce5eb",
+     "ms": 2003,
+     "err": null,
+     "file": "14_FareConfirm_SV386_Y_req_res.json"
+    },
+    {
+     "n": 15,
+     "ep": "SelectAvailability",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "31ac02b7-19ef-4778-92ae-f044f98af100",
+     "ms": 181,
+     "err": null,
+     "file": "15_SelectAvailability_MS673_Y_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "FareConfirm",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "50f731ad-e435-4ea9-8b88-b442b012bff2",
+     "ms": 1762,
+     "err": null,
+     "file": "16_FareConfirm_MS673_Y_req_res.json"
+    },
+    {
+     "n": 17,
+     "ep": "SelectAvailability",
+     "label": "SM471_Y",
+     "status": 200,
+     "cid": "7f0e8345-4ba2-44d9-a211-bc3d8853acbb",
+     "ms": 172,
+     "err": null,
+     "file": "17_SelectAvailability_SM471_Y_req_res.json"
+    },
+    {
+     "n": 18,
+     "ep": "FareConfirm",
+     "label": "SM471_Y",
+     "status": 200,
+     "cid": "5b28b316-1d00-4856-9738-23956b96db8c",
+     "ms": 1488,
+     "err": null,
+     "file": "18_FareConfirm_SM471_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:07:13.830Z"
+  },
+  "67571": {
+   "bug": 67571,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "FareConfirm operatingCarrierCode/FlightNumber equal Availability (never null)",
+   "actual": "8 priced chains, 0 mismatched: MH4770_Y Availability SV/386 / FareConfirm SV/386 ✓ (ad20f107-a401-41f4-84ac-3817fdb256f8); SV386_Y Availability SV/386 / FareConfirm SV/386 ✓ (d88761a1-9508-454a-a8c4-ca176aa31bfd); MS673_Y Availability MS/673 / FareConfirm MS/673 ✓ (e67f3442-36e2-43ab-94a4-7960cdec9b3c); MS665_Y Availability MS/665 / FareConfirm MS/665 ✓ (3a19151b-e6d9-4646-a63c-8221f5d9d3d5); MH4770_Y Availability SV/386 / FareConfirm SV/386 ✓ (8ede8517-32a9-40e6-97c7-abe94a9ba6db); SV386_Y Availability SV/386 / FareConfirm SV/386 ✓ (74033710-45ba-4181-acd8-5fe5a2a07c70); MS673_Y Availability MS/673 / FareConfirm MS/673 ✓ (bb72fe69-4e9a-4429-84c9-7e1f47691a41); SM471_Y Availability SM/471 / FareConfirm SM/471 ✓ (909d7403-7356-42b5-9098-e23775d346bd)",
+   "durationSec": 21,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JED_1pax",
+     "status": 200,
+     "cid": "8c9d5f55-4133-4788-bbec-acd72940e936",
+     "ms": 2202,
+     "err": null,
+     "file": "01_Availability_CAI-JED_1pax_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "462d385d-0c30-4167-8653-ee231738b303",
+     "ms": 200,
+     "err": null,
+     "file": "02_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "ad20f107-a401-41f4-84ac-3817fdb256f8",
+     "ms": 2298,
+     "err": null,
+     "file": "03_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "fab643e6-4c91-4ed4-a705-1b24536b93fc",
+     "ms": 173,
+     "err": null,
+     "file": "04_SelectAvailability_SV386_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "d88761a1-9508-454a-a8c4-ca176aa31bfd",
+     "ms": 2131,
+     "err": null,
+     "file": "05_FareConfirm_SV386_Y_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "e75e5527-1e24-43d2-8d63-f057278b481e",
+     "ms": 186,
+     "err": null,
+     "file": "06_SelectAvailability_MS673_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "e67f3442-36e2-43ab-94a4-7960cdec9b3c",
+     "ms": 1780,
+     "err": null,
+     "file": "07_FareConfirm_MS673_Y_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "MS665_Y",
+     "status": 200,
+     "cid": "919d3f30-31b8-459c-b184-0503028eedad",
+     "ms": 193,
+     "err": null,
+     "file": "08_SelectAvailability_MS665_Y_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "MS665_Y",
+     "status": 200,
+     "cid": "3a19151b-e6d9-4646-a63c-8221f5d9d3d5",
+     "ms": 1856,
+     "err": null,
+     "file": "09_FareConfirm_MS665_Y_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "Availability",
+     "label": "CAI-JED_2pax",
+     "status": 200,
+     "cid": "53807731-3db1-4fc5-806c-cd9af694de01",
+     "ms": 1769,
+     "err": null,
+     "file": "10_Availability_CAI-JED_2pax_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "8815e240-66fe-4274-88e2-7385fd6d7018",
+     "ms": 164,
+     "err": null,
+     "file": "11_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "8ede8517-32a9-40e6-97c7-abe94a9ba6db",
+     "ms": 2586,
+     "err": null,
+     "file": "12_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "SelectAvailability",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "e3d1e720-a85d-4c3a-bf76-76c55f5b0be4",
+     "ms": 186,
+     "err": null,
+     "file": "13_SelectAvailability_SV386_Y_req_res.json"
+    },
+    {
+     "n": 14,
+     "ep": "FareConfirm",
+     "label": "SV386_Y",
+     "status": 200,
+     "cid": "74033710-45ba-4181-acd8-5fe5a2a07c70",
+     "ms": 1460,
+     "err": null,
+     "file": "14_FareConfirm_SV386_Y_req_res.json"
+    },
+    {
+     "n": 15,
+     "ep": "SelectAvailability",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "6059a08e-916a-46f4-8386-3db64b23b181",
+     "ms": 196,
+     "err": null,
+     "file": "15_SelectAvailability_MS673_Y_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "FareConfirm",
+     "label": "MS673_Y",
+     "status": 200,
+     "cid": "bb72fe69-4e9a-4429-84c9-7e1f47691a41",
+     "ms": 1468,
+     "err": null,
+     "file": "16_FareConfirm_MS673_Y_req_res.json"
+    },
+    {
+     "n": 17,
+     "ep": "SelectAvailability",
+     "label": "SM471_Y",
+     "status": 200,
+     "cid": "2965a856-b2f0-4411-9fb6-e38d4786535f",
+     "ms": 173,
+     "err": null,
+     "file": "17_SelectAvailability_SM471_Y_req_res.json"
+    },
+    {
+     "n": 18,
+     "ep": "FareConfirm",
+     "label": "SM471_Y",
+     "status": 200,
+     "cid": "909d7403-7356-42b5-9098-e23775d346bd",
+     "ms": 2057,
+     "err": null,
+     "file": "18_FareConfirm_SM471_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:07:35.006Z"
+  },
+  "67572": {
+   "bug": 67572,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "HTTP 400 'ResponseId does not match the selected offer' / 'ResponseId must be provided'",
+   "actual": "Control (search B ids) → HTTP 200 (048fef68-4371-49c2-a567-77a317951afd); ResponseId of search A + offer of B → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | ResponseId does not match the selected offer.' (91b670de-6ddd-4022-a210-54aada7596fa); no ResponseId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | ResponseId must be provided.' (706037e3-5dbc-4ad3-8d00-5f61648dea4e)",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "SearchA",
+     "status": 200,
+     "cid": "3bffb0e4-c6cc-4e01-b1e1-b1c85f52a365",
+     "ms": 1652,
+     "err": null,
+     "file": "01_Availability_SearchA_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "SearchB",
+     "status": 200,
+     "cid": "f0e65987-5c39-46ff-a61f-cae52fcd88b7",
+     "ms": 1735,
+     "err": null,
+     "file": "02_Availability_SearchB_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "d9583fe1-6fef-468a-8b82-bd40b2e6c17e",
+     "ms": 282,
+     "err": null,
+     "file": "03_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "048fef68-4371-49c2-a567-77a317951afd",
+     "ms": 2004,
+     "err": null,
+     "file": "04_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "ResponseIdOfSearchA",
+     "status": 400,
+     "cid": "91b670de-6ddd-4022-a210-54aada7596fa",
+     "ms": 161,
+     "err": null,
+     "file": "05_FareConfirm_ResponseIdOfSearchA_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | ResponseId does not match the selected offer."
+    },
+    {
+     "n": 6,
+     "ep": "FareConfirm",
+     "label": "NoResponseId",
+     "status": 400,
+     "cid": "706037e3-5dbc-4ad3-8d00-5f61648dea4e",
+     "ms": 120,
+     "err": null,
+     "file": "06_FareConfirm_NoResponseId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | ResponseId must be provided."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:07:56.132Z"
+  },
+  "67573": {
+   "bug": 67573,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "Agreed (closed as not a bug): no airport-code validation; only a 5xx/crash would be a failure",
+   "actual": "origin XXX → HTTP 200 (8d19f233-bebe-4587-a7c0-384b3e4835ff) pageNumber 1, journeys 0; destination QQQ → HTTP 409 'CS8 | CS8 | CS8: CHECK BOARDING OR DISEMBARKATION POINT' (c3fcec47-0771-4ff8-82c1-642deb127497)",
+   "durationSec": 1,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "Origin_XXX",
+     "status": 200,
+     "cid": "8d19f233-bebe-4587-a7c0-384b3e4835ff",
+     "ms": 660,
+     "err": null,
+     "file": "01_Availability_Origin_XXX_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "Destination_QQQ",
+     "status": 409,
+     "cid": "c3fcec47-0771-4ff8-82c1-642deb127497",
+     "ms": 791,
+     "err": null,
+     "file": "02_Availability_Destination_QQQ_req_res.json",
+     "error": "CS8 | CS8 | CS8: CHECK BOARDING OR DISEMBARKATION POINT"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:02.104Z"
+  },
+  "67574": {
+   "bug": 67574,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "HTTP 400/404: responseId does not belong to availabilityId (control next page 200)",
+   "actual": "availabilityId A + responseId B → HTTP 404 'NotFoundResource | The requested resource was not found. | 1009: Availability search was not found.' (4bcd1c6c-2ccb-4216-9f27-4ec0f6713099); control (B's own ids, hasMoreResults true) → HTTP 200 (495ddcab-d5f3-4dbc-89e9-ead9af8975cd)",
+   "durationSec": 5,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "SearchA",
+     "status": 200,
+     "cid": "4d3eb3b3-0215-4f77-84e0-96cfad0c3fad",
+     "ms": 1660,
+     "err": null,
+     "file": "01_Availability_SearchA_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "SearchB",
+     "status": 200,
+     "cid": "e87ec14d-2149-4056-9156-e9f743b85f08",
+     "ms": 1844,
+     "err": null,
+     "file": "02_Availability_SearchB_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "NextPage_AvailabilityIdA_ResponseIdB",
+     "status": 404,
+     "cid": "4bcd1c6c-2ccb-4216-9f27-4ec0f6713099",
+     "ms": 194,
+     "err": null,
+     "file": "03_Availability_NextPage_AvailabilityIdA_ResponseIdB_req_res.json",
+     "error": "NotFoundResource | The requested resource was not found. | 1009: Availability search was not found."
+    },
+    {
+     "n": 4,
+     "ep": "Availability",
+     "label": "NextPage_Control_SearchB",
+     "status": 200,
+     "cid": "495ddcab-d5f3-4dbc-89e9-ead9af8975cd",
+     "ms": 1353,
+     "err": null,
+     "file": "04_Availability_NextPage_Control_SearchB_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:03.564Z"
+  },
+  "67575": {
+   "bug": 67575,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "SeatMap → HTTP 409 OperationNotSupported (supplier does not support seat maps, agreed on the bug) or HTTP 200 with a seat map",
+   "actual": "EK926_Y: SeatMap HTTP 409 'OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: Amadeus does not exists' (374f5a35-2304-413a-9a01-f3af53407776)",
+   "durationSec": 4,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "d7a18178-9293-43bc-b52f-a3f1b2ae1317",
+     "ms": 1737,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "9151b9f4-b4d6-4993-a10c-8dbcbeb87568",
+     "ms": 207,
+     "err": null,
+     "file": "02_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "ad037c05-ef62-478d-9e71-0ac43f8afbe1",
+     "ms": 1674,
+     "err": null,
+     "file": "03_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "AddPassengerDetails",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "e4d208ed-5104-42b8-8e12-76827d0ce052",
+     "ms": 463,
+     "err": null,
+     "file": "04_AddPassengerDetails_EK926_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "SeatMap",
+     "label": "EK926_Y",
+     "status": 409,
+     "cid": "374f5a35-2304-413a-9a01-f3af53407776",
+     "ms": 138,
+     "err": null,
+     "file": "05_SeatMap_EK926_Y_req_res.json",
+     "error": "OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: Amadeus does not exists"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:08.641Z"
+  },
+  "67577": {
+   "bug": 67577,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "HTTP 400 naming the invalid journeyRefId / segmentRefId / bookingClassId (control 200)",
+   "actual": "Control MH4770 Y → HTTP 200 (3deabb7a-f301-4f16-b09f-288e7d3a4404); unknown journeyRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Journey 'UNKNOWNJOURNEY==' does not offer booking class 'P1-B5': it belongs to journey 'P1-J0'.' (7f2d482f-79ba-4ffa-964a-90dc4b06cbd1); unknown segmentRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Segment 'UNKNOWNSEGMENT==' is not part of journey 'P1-J0'.' (b465ec48-7198-415e-8c9a-1c2d49eca597); class Y of SV386 under MH4770 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Journey 'P1-J0' does not offer booking class 'P1-B20': it belongs to journey 'P1-J1'.' (ed4c9087-7c2d-45e8-9df9-97fc06e16758)",
+   "durationSec": 2,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JED",
+     "status": 200,
+     "cid": "eb8c26d0-f01b-4ad1-803e-1911954ebdb9",
+     "ms": 1664,
+     "err": null,
+     "file": "01_Availability_CAI-JED_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "Control",
+     "status": 200,
+     "cid": "3deabb7a-f301-4f16-b09f-288e7d3a4404",
+     "ms": 208,
+     "err": null,
+     "file": "02_SelectAvailability_Control_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "UnknownJourneyRefId",
+     "status": 400,
+     "cid": "7f2d482f-79ba-4ffa-964a-90dc4b06cbd1",
+     "ms": 207,
+     "err": null,
+     "file": "03_SelectAvailability_UnknownJourneyRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Journey 'UNKNOWNJOURNEY==' does not offer booking class 'P1-B5': it belongs to journey 'P1-J0'."
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "UnknownSegmentRefId",
+     "status": 400,
+     "cid": "b465ec48-7198-415e-8c9a-1c2d49eca597",
+     "ms": 177,
+     "err": null,
+     "file": "04_SelectAvailability_UnknownSegmentRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Segment 'UNKNOWNSEGMENT==' is not part of journey 'P1-J0'."
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "BookingClassFromOtherJourney",
+     "status": 400,
+     "cid": "ed4c9087-7c2d-45e8-9df9-97fc06e16758",
+     "ms": 170,
+     "err": null,
+     "file": "05_SelectAvailability_BookingClassFromOtherJourney_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Journey 'P1-J0' does not offer booking class 'P1-B20': it belongs to journey 'P1-J1'."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:12.881Z"
+  },
+  "67578": {
+   "bug": 67578,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "A supplier failure/timeout is surfaced as a classified error; an empty 200 only when Amadeus really has no flights",
+   "actual": "run 1 → HTTP 200 (d9949c75-7e87-404f-bc4d-b69bcfcb4280) 2773 ms, journeys per leg [5,5]; run 2 → HTTP 200 (23df34df-bb39-4d4e-b0eb-abb19ec2505d) 3671 ms, journeys per leg [5,5]; run 3 → HTTP 200 (bb182b49-ebe0-4b56-ade0-1ff688d4fc5c) 3374 ms, journeys per leg [5,5]",
+   "durationSec": 10,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "RT_LHR-JFK_run1",
+     "status": 200,
+     "cid": "d9949c75-7e87-404f-bc4d-b69bcfcb4280",
+     "ms": 2773,
+     "err": null,
+     "file": "01_Availability_RT_LHR-JFK_run1_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "RT_LHR-JFK_run2",
+     "status": 200,
+     "cid": "23df34df-bb39-4d4e-b0eb-abb19ec2505d",
+     "ms": 3671,
+     "err": null,
+     "file": "02_Availability_RT_LHR-JFK_run2_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "RT_LHR-JFK_run3",
+     "status": 200,
+     "cid": "bb182b49-ebe0-4b56-ade0-1ff688d4fc5c",
+     "ms": 3374,
+     "err": null,
+     "file": "03_Availability_RT_LHR-JFK_run3_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:15.322Z"
+  },
+  "67879": {
+   "bug": 67879,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "Agreed (closure approved): FareConfirm may reject with 409 'NO COMBINABLE FARES / NO FARE FOR CLASS USED' (supplier fare validation); only 5xx/unreadable errors fail",
+   "actual": "3 priced, 2 rejected by the supplier, 0 unclassified. EK926_Y HTTP 200 (414f41cd-f823-45b1-be85-ed6e9014e5e0); MK9927_G HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing' (a7713b93-97ae-4d3e-a9bc-323351e5eb71); MS901_Y HTTP 200 (2ce5ee18-a56c-45ea-b138-610b32b6d0a2); SQ6043_Y HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing' (50222969-d1ee-4593-907b-c49259623fab); EK930_Y HTTP 200 (6febe5b2-aa00-44b0-a652-5661310a0114)",
+   "durationSec": 36,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "dd504ca0-fc99-4e40-840f-4e0b7c9c0799",
+     "ms": 4010,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "796fe146-5de6-45c2-a9ac-dbe12de66e22",
+     "ms": 507,
+     "err": null,
+     "file": "02_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "414f41cd-f823-45b1-be85-ed6e9014e5e0",
+     "ms": 1859,
+     "err": null,
+     "file": "03_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "MK9927_G",
+     "status": 200,
+     "cid": "8199c91d-04ee-4519-81ba-1958362b6df1",
+     "ms": 332,
+     "err": null,
+     "file": "04_SelectAvailability_MK9927_G_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "MK9927_G",
+     "status": 409,
+     "cid": "a7713b93-97ae-4d3e-a9bc-323351e5eb71",
+     "ms": 926,
+     "err": null,
+     "file": "05_FareConfirm_MK9927_G_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "MS901_Y",
+     "status": 200,
+     "cid": "e9d55bc5-bf0f-48c4-8a95-62c5a6222260",
+     "ms": 424,
+     "err": null,
+     "file": "06_SelectAvailability_MS901_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "MS901_Y",
+     "status": 200,
+     "cid": "2ce5ee18-a56c-45ea-b138-610b32b6d0a2",
+     "ms": 1013,
+     "err": null,
+     "file": "07_FareConfirm_MS901_Y_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "2e4f5aa6-db59-4343-8333-fe53af442e86",
+     "ms": 327,
+     "err": null,
+     "file": "08_SelectAvailability_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "SQ6043_Y",
+     "status": 409,
+     "cid": "50222969-d1ee-4593-907b-c49259623fab",
+     "ms": 820,
+     "err": null,
+     "file": "09_FareConfirm_SQ6043_Y_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing"
+    },
+    {
+     "n": 10,
+     "ep": "SelectAvailability",
+     "label": "EK930_Y",
+     "status": 200,
+     "cid": "eae94f48-1e73-4282-a117-b852d893ddbd",
+     "ms": 420,
+     "err": null,
+     "file": "10_SelectAvailability_EK930_Y_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "FareConfirm",
+     "label": "EK930_Y",
+     "status": 200,
+     "cid": "6febe5b2-aa00-44b0-a652-5661310a0114",
+     "ms": 778,
+     "err": null,
+     "file": "11_FareConfirm_EK930_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:09:40.371Z"
+  },
+  "67883": {
+   "bug": 67883,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "No HTTP 500 for 9999-12-31 (empty page or validation error); known limitation accepted: Sabre ignores the year",
+   "actual": "9999-12-31 → HTTP 200 (b2d3c128-f8b3-4402-9bfc-fbc12b3b798d), journeys 10, first departure 9999-12-31T00:50:00",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "9999-12-31",
+     "status": 200,
+     "cid": "b2d3c128-f8b3-4402-9bfc-fbc12b3b798d",
+     "ms": 3047,
+     "err": null,
+     "file": "01_Availability_9999-12-31_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:05:51.462Z"
+  },
+  "67884": {
+   "bug": 67884,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "FareConfirm cabin equals the Availability cabin for the same booking class (F/A = FIRST)",
+   "actual": "6 priced, 0 mismatched: EK926 F: Availability FIRST / FareConfirm FIRST ✓ (ef2f9339-b365-4803-9063-b79b7c3bb68c); EK926 A: Availability FIRST / FareConfirm FIRST ✓ (d2e0a3f7-edba-4c0d-9ea9-70960be54d8d); EK926 J: Availability BUSINESS / FareConfirm BUSINESS ✓ (dd70ed3c-ed03-4248-8f5b-898edf00753d); EK926 C: Availability BUSINESS / FareConfirm BUSINESS ✓ (dcd436b3-bbf4-4379-9a76-6ea1abb70aa9); EK926 Y: Availability ECONOMY / FareConfirm ECONOMY ✓ (d13a67b8-84b6-407b-aef0-6485e1eef637); EK926 R: Availability ECONOMY / FareConfirm ECONOMY ✓ (08840b27-c80b-425b-a258-f9f819cfe1f7)",
+   "durationSec": 42,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "fbc41059-d2e0-46c4-b572-ab50e753047d",
+     "ms": 3320,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "EK926_F",
+     "status": 200,
+     "cid": "48bd1cd0-8aa6-48ee-b7f8-0c5d02cda748",
+     "ms": 347,
+     "err": null,
+     "file": "02_SelectAvailability_EK926_F_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "EK926_F",
+     "status": 200,
+     "cid": "ef2f9339-b365-4803-9063-b79b7c3bb68c",
+     "ms": 728,
+     "err": null,
+     "file": "03_FareConfirm_EK926_F_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "EK926_A",
+     "status": 200,
+     "cid": "7b3684f1-5a4b-426d-8631-022e02439fdb",
+     "ms": 313,
+     "err": null,
+     "file": "04_SelectAvailability_EK926_A_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "EK926_A",
+     "status": 200,
+     "cid": "d2e0a3f7-edba-4c0d-9ea9-70960be54d8d",
+     "ms": 841,
+     "err": null,
+     "file": "05_FareConfirm_EK926_A_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "EK926_J",
+     "status": 200,
+     "cid": "5434f47d-c740-4527-b6ed-060bda5714e5",
+     "ms": 308,
+     "err": null,
+     "file": "06_SelectAvailability_EK926_J_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "EK926_J",
+     "status": 200,
+     "cid": "dd70ed3c-ed03-4248-8f5b-898edf00753d",
+     "ms": 751,
+     "err": null,
+     "file": "07_FareConfirm_EK926_J_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "EK926_C",
+     "status": 200,
+     "cid": "6528722c-7305-4fcc-816b-7eba8acbec62",
+     "ms": 317,
+     "err": null,
+     "file": "08_SelectAvailability_EK926_C_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "FareConfirm",
+     "label": "EK926_C",
+     "status": 200,
+     "cid": "dcd436b3-bbf4-4379-9a76-6ea1abb70aa9",
+     "ms": 797,
+     "err": null,
+     "file": "09_FareConfirm_EK926_C_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "364c5f18-c9dc-4539-9db2-0feaaae85855",
+     "ms": 309,
+     "err": null,
+     "file": "10_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 11,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "d13a67b8-84b6-407b-aef0-6485e1eef637",
+     "ms": 748,
+     "err": null,
+     "file": "11_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "SelectAvailability",
+     "label": "EK926_R",
+     "status": 200,
+     "cid": "f2e76ffa-c616-477c-983f-137a99eb8821",
+     "ms": 336,
+     "err": null,
+     "file": "12_SelectAvailability_EK926_R_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "FareConfirm",
+     "label": "EK926_R",
+     "status": 200,
+     "cid": "08840b27-c80b-425b-a258-f9f819cfe1f7",
+     "ms": 726,
+     "err": null,
+     "file": "13_FareConfirm_EK926_R_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:10:16.868Z"
+  },
+  "67887": {
+   "bug": 67887,
+   "story": 69732,
+   "result": "PASS",
+   "expected": "operatingCarrierCode and operatingFlightNumber populated on every Availability segment (equal to marketing values for own metal)",
+   "actual": "22/22 segments complete, 0 missing operating data. LHR-JFK 2026-12-16 HTTP 200 (1ec6df38-3f28-465c-a330-5d1bc93b8e7a): 10 segments – own metal 4 (operatingFlightNumber null 0), codeshare 6 (operatingFlightNumber null 0), operatingCarrierCode null 0. Codeshare sample: AY5517 op BA117, AF6752 op VS3, AY5475 op BA175, BA1516 op AA103, AS6901 op AA103; CAI-DXB 2026-12-20 HTTP 200 (55bee419-a3b7-4e4e-aa57-32802c2f8330): 12 segments – own metal 7 (operatingFlightNumber null 0), codeshare 5 (operatingFlightNumber null 0), operatingCarrierCode null 0. Codeshare sample: MK9927 op EK926, SQ6043 op MS901, SQ6034 op MS912, SQ6045 op MS905, MK9925 op EK922; FareConfirm MK9927: HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing' (e29ef726-9e26-4a1d-8efc-3f81390e6a10); FareConfirm SQ6043: HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing' (93a85982-667a-4472-b1d8-2d792a5e0171). isDebug supplier XML: 5 <OperatingAirline> tags, 0 with FlightNumber; Air Schedule call present: yes",
+   "durationSec": 28,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LHR-JFK",
+     "status": 200,
+     "cid": "1ec6df38-3f28-465c-a330-5d1bc93b8e7a",
+     "ms": 8172,
+     "err": null,
+     "file": "01_Availability_LHR-JFK_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "CAI-DXB_isDebug",
+     "status": 200,
+     "cid": "55bee419-a3b7-4e4e-aa57-32802c2f8330",
+     "ms": 4801,
+     "err": null,
+     "file": "02_Availability_CAI-DXB_isDebug_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "MK9927_G",
+     "status": 200,
+     "cid": "e5c9b9a4-26d7-4db2-ab60-5ae108edd6d7",
+     "ms": 436,
+     "err": null,
+     "file": "03_SelectAvailability_MK9927_G_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "FareConfirm",
+     "label": "MK9927_G",
+     "status": 409,
+     "cid": "e29ef726-9e26-4a1d-8efc-3f81390e6a10",
+     "ms": 778,
+     "err": null,
+     "file": "04_FareConfirm_MK9927_G_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing"
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "2d2d3f0d-f489-4d65-967c-1b6a9f907422",
+     "ms": 547,
+     "err": null,
+     "file": "05_SelectAvailability_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "FareConfirm",
+     "label": "SQ6043_Y",
+     "status": 409,
+     "cid": "93a85982-667a-4472-b1d8-2d792a5e0171",
+     "ms": 845,
+     "err": null,
+     "file": "06_FareConfirm_SQ6043_Y_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | PROCESS: NO FARE FOR CLASS USED | ERR: Error during Processing"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:20:10.167Z"
+  },
+  "67888": {
+   "bug": 67888,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "Light check (3 paced searches): no \"limit of Host TAs\" error. Session-per-search is agreed supplier behaviour (closure approved); full ~165-search exhaustion deliberately not run on shared staging",
+   "actual": "run 1 → HTTP 200 (9f9497b5-3246-4681-82a5-89a2ed03e5e6) journeys 11, SessionCreateRQ 2, SessionCloseRQ 4, ConversationIds 3; run 2 → HTTP 200 (1311e59f-1ae5-4162-b50d-cf3c843036eb) journeys 11, SessionCreateRQ 2, SessionCloseRQ 4, ConversationIds 3; run 3 → HTTP 200 (56a31d2e-9aad-4ab8-99c6-2d72c3447c33) journeys 11, SessionCreateRQ 2, SessionCloseRQ 4, ConversationIds 3",
+   "durationSec": 22,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "isDebug_run1",
+     "status": 200,
+     "cid": "9f9497b5-3246-4681-82a5-89a2ed03e5e6",
+     "ms": 5637,
+     "err": null,
+     "file": "01_Availability_isDebug_run1_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "isDebug_run2",
+     "status": 200,
+     "cid": "1311e59f-1ae5-4162-b50d-cf3c843036eb",
+     "ms": 3900,
+     "err": null,
+     "file": "02_Availability_isDebug_run2_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "isDebug_run3",
+     "status": 200,
+     "cid": "56a31d2e-9aad-4ab8-99c6-2d72c3447c33",
+     "ms": 3653,
+     "err": null,
+     "file": "03_Availability_isDebug_run3_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:06:19.756Z"
+  },
+  "67889": {
+   "bug": 67889,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "SeatMap → HTTP 409 OperationNotSupported (supplier does not support seat maps, agreed on the bug) or HTTP 200 with a seat map",
+   "actual": "EK926_Y: SeatMap HTTP 409 'OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SabreAtpco does not exists' (f874d258-1a62-4151-9b56-361f7bd1e364)",
+   "durationSec": 18,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "c29acaff-5711-4fd2-a460-b0a1783bf934",
+     "ms": 3559,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "b02f3d5c-1688-495f-8e01-131bef86be4b",
+     "ms": 333,
+     "err": null,
+     "file": "02_SelectAvailability_EK926_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "7ed2bc4d-3cb1-4868-8250-d7e2a08096d2",
+     "ms": 799,
+     "err": null,
+     "file": "03_FareConfirm_EK926_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "AddPassengerDetails",
+     "label": "EK926_Y",
+     "status": 200,
+     "cid": "3d2df9b3-0b1b-4fb4-bf8a-1457dfda4629",
+     "ms": 343,
+     "err": null,
+     "file": "04_AddPassengerDetails_EK926_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "SeatMap",
+     "label": "EK926_Y",
+     "status": 409,
+     "cid": "f874d258-1a62-4151-9b56-361f7bd1e364",
+     "ms": 223,
+     "err": null,
+     "file": "05_SeatMap_EK926_Y_req_res.json",
+     "error": "OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: SabreAtpco does not exists"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:10:59.300Z"
+  },
+  "67890": {
+   "bug": 67890,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "Every booking class offered for 5 ADT has at least 5 seats",
+   "actual": "HTTP 200 (3958528f-1c63-428a-b97d-864c3cea88ef): 9 journeys, 113 classes, 0 with fewer than 5 seats",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB_5ADT",
+     "status": 200,
+     "cid": "3958528f-1c63-428a-b97d-864c3cea88ef",
+     "ms": 3471,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_5ADT_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:07:09.335Z"
+  },
+  "67891": {
+   "bug": 67891,
+   "story": 67726,
+   "result": "PASS",
+   "expected": "HTTP 400 naming the invalid journeyRefId / segmentRefId / bookingClassId (control 200)",
+   "actual": "Control EK926 Y → HTTP 200 (1067dae2-47ec-4364-b26f-64d5332b00bc); unknown journeyRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B6&x7Zj0gAAALfxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUwM' (0974464f-2e98-4a13-a3ea-79e0900759dc); unknown segmentRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B6&x7Zj0gAAALfxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUwM' (57dee9fb-b38b-47a3-b012-7590b5fdbc80); class G of MK9927 under EK926 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B34&x7lj0gAAALnxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUw' (aba43a2d-3459-4cf5-96b3-c4783d3d89ba)",
+   "durationSec": 17,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "f0ee6bfa-907a-4af2-b6ff-49c62d15207e",
+     "ms": 3476,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "Control",
+     "status": 200,
+     "cid": "1067dae2-47ec-4364-b26f-64d5332b00bc",
+     "ms": 363,
+     "err": null,
+     "file": "02_SelectAvailability_Control_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "UnknownJourneyRefId",
+     "status": 400,
+     "cid": "0974464f-2e98-4a13-a3ea-79e0900759dc",
+     "ms": 132,
+     "err": null,
+     "file": "03_SelectAvailability_UnknownJourneyRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B6&x7Zj0gAAALfxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUwMWUwMmM4AQAAkZMAo0NBSaNEWEKBpVAxLUowlaVQMS1KMACjQ0FJo0RYQpGlUDEtUzAeADRTMJcXAPAJ1v9rIeA41v9rIis4okVLozkyNqJFS5GWJwAwQjYABwCwSjClUDEtUzChWQk=' does not belong to journey 'UNKNOWNJOURNEY==' and segment 'P1-S0' of this availability page."
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "UnknownSegmentRefId",
+     "status": 400,
+     "cid": "57dee9fb-b38b-47a3-b012-7590b5fdbc80",
+     "ms": 129,
+     "err": null,
+     "file": "04_SelectAvailability_UnknownSegmentRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B6&x7Zj0gAAALfxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUwMWUwMmM4AQAAkZMAo0NBSaNEWEKBpVAxLUowlaVQMS1KMACjQ0FJo0RYQpGlUDEtUzAeADRTMJcXAPAJ1v9rIeA41v9rIis4okVLozkyNqJFS5GWJwAwQjYABwCwSjClUDEtUzChWQk=' does not belong to journey 'P1-J0' and segment 'UNKNOWNSEGMENT==' of this availability page."
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "BookingClassFromOtherJourney",
+     "status": 400,
+     "cid": "aba43a2d-3459-4cf5-96b3-c4783d3d89ba",
+     "ms": 132,
+     "err": null,
+     "file": "05_SelectAvailability_BookingClassFromOtherJourney_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Booking class 'P1-B34&x7lj0gAAALnxapnZJGU0NGFlZGY1LTlmYzItNDMxYS04ZjhiLTRmNTZlMjMwN2RhN9kkOTdhNjU2MWItOTgyZC00MjQ5LTkzMDAtNzAzNWUwMWUwMmM4AQAAkZMAo0NBSaNEWEKBpVAxLUoxlaVQMS1KMQCjQ0FJo0RYQpGlUDEtUzEeADRTMZcXAPAS1v9rIe5I1v9rIis4ok1LpDk5MjeiRUuRlqZQMS1CMzQAMACwSjGlUDEtUzGhRwk=' does not belong to journey 'P1-J0' and segment 'P1-S0' of this availability page."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:11:17.095Z"
+  },
+  "68238": {
+   "bug": 68238,
+   "story": 64106,
+   "result": "PASS",
+   "expected": "FareConfirm keeps the marketing carrier/flight of the selected codeshare offer (operating as operating data)",
+   "actual": "6 of 6 codeshare offers priced, 0 mismatched. CAI-JED 2026-12-10: 3 codeshare journeys;   MH4770_Y: Availability marketing MH/4770 / FareConfirm MH/4770 ✓ (FareConfirm 3fd46a16-a8c0-4c89-b2a7-502416031854);   GA9664_Y: Availability marketing GA/9664 / FareConfirm GA/9664 ✓ (FareConfirm ef4e65f7-46c0-4529-8d31-036f6316bfdf);   MH4795_Y: Availability marketing MH/4795 / FareConfirm MH/4795 ✓ (FareConfirm a4fcc712-a503-4d72-9e0b-90fb71842ff4); CAI-DXB 2026-12-16: 3 codeshare journeys;   MK9927_Y: Availability marketing MK/9927 / FareConfirm MK/9927 ✓ (FareConfirm b59db9ea-a2ee-4f8a-81a1-5268bfee85c1);   SQ6043_Y: Availability marketing SQ/6043 / FareConfirm SQ/6043 ✓ (FareConfirm ad9315ce-27d9-4de6-b51d-17bd89dbc231);   SQ6034_Y: Availability marketing SQ/6034 / FareConfirm SQ/6034 ✓ (FareConfirm 7b5ca15e-2e43-45e0-abbb-c56392d1cf41)",
+   "durationSec": 22,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JED",
+     "status": 200,
+     "cid": "0c1f3d1e-d8af-4417-b480-7b6eff25bdb0",
+     "ms": 1751,
+     "err": null,
+     "file": "01_Availability_CAI-JED_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "598c8218-ae63-4265-84c6-5286c7865a4d",
+     "ms": 165,
+     "err": null,
+     "file": "02_SelectAvailability_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "FareConfirm",
+     "label": "MH4770_Y",
+     "status": 200,
+     "cid": "3fd46a16-a8c0-4c89-b2a7-502416031854",
+     "ms": 2902,
+     "err": null,
+     "file": "03_FareConfirm_MH4770_Y_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "GA9664_Y",
+     "status": 200,
+     "cid": "ebdf2a83-d871-4004-9d72-4d0909c893ac",
+     "ms": 278,
+     "err": null,
+     "file": "04_SelectAvailability_GA9664_Y_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "FareConfirm",
+     "label": "GA9664_Y",
+     "status": 200,
+     "cid": "ef4e65f7-46c0-4529-8d31-036f6316bfdf",
+     "ms": 2534,
+     "err": null,
+     "file": "05_FareConfirm_GA9664_Y_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "MH4795_Y",
+     "status": 200,
+     "cid": "9e9c0c2b-4067-4f20-b055-989845c3cfad",
+     "ms": 304,
+     "err": null,
+     "file": "06_SelectAvailability_MH4795_Y_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "FareConfirm",
+     "label": "MH4795_Y",
+     "status": 200,
+     "cid": "a4fcc712-a503-4d72-9e0b-90fb71842ff4",
+     "ms": 2104,
+     "err": null,
+     "file": "07_FareConfirm_MH4795_Y_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "165c7188-9ecf-41fb-88a1-2470fd3647db",
+     "ms": 1601,
+     "err": null,
+     "file": "08_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 9,
+     "ep": "SelectAvailability",
+     "label": "MK9927_G",
+     "status": 200,
+     "cid": "b813af70-8b74-44b3-a5c5-dac66c3ac1a6",
+     "ms": 165,
+     "err": null,
+     "file": "09_SelectAvailability_MK9927_G_req_res.json"
+    },
+    {
+     "n": 10,
+     "ep": "FareConfirm",
+     "label": "MK9927_G",
+     "status": 409,
+     "cid": "7f6f9455-a10c-42dc-b9f0-f0ef163a1870",
+     "ms": 1427,
+     "err": null,
+     "file": "10_FareConfirm_MK9927_G_req_res.json",
+     "error": "NDC-INT-BYP-A0011 | No fare is available for the selected flights and booking classes. | 911: NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS | 911: EC"
+    },
+    {
+     "n": 11,
+     "ep": "SelectAvailability",
+     "label": "MK9927_Y",
+     "status": 200,
+     "cid": "86321665-b2b9-48de-a3c0-5c17cc02bbab",
+     "ms": 182,
+     "err": null,
+     "file": "11_SelectAvailability_MK9927_Y_req_res.json"
+    },
+    {
+     "n": 12,
+     "ep": "FareConfirm",
+     "label": "MK9927_Y",
+     "status": 200,
+     "cid": "b59db9ea-a2ee-4f8a-81a1-5268bfee85c1",
+     "ms": 2344,
+     "err": null,
+     "file": "12_FareConfirm_MK9927_Y_req_res.json"
+    },
+    {
+     "n": 13,
+     "ep": "SelectAvailability",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "cab2ee27-f456-4b6a-8bf0-f5bb44b4683b",
+     "ms": 202,
+     "err": null,
+     "file": "13_SelectAvailability_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 14,
+     "ep": "FareConfirm",
+     "label": "SQ6043_Y",
+     "status": 200,
+     "cid": "ad9315ce-27d9-4de6-b51d-17bd89dbc231",
+     "ms": 2815,
+     "err": null,
+     "file": "14_FareConfirm_SQ6043_Y_req_res.json"
+    },
+    {
+     "n": 15,
+     "ep": "SelectAvailability",
+     "label": "SQ6034_Y",
+     "status": 200,
+     "cid": "ae8b904a-e432-46f9-a253-c9e22163d0f7",
+     "ms": 192,
+     "err": null,
+     "file": "15_SelectAvailability_SQ6034_Y_req_res.json"
+    },
+    {
+     "n": 16,
+     "ep": "FareConfirm",
+     "label": "SQ6034_Y",
+     "status": 200,
+     "cid": "7b5ca15e-2e43-45e0-abbb-c56392d1cf41",
+     "ms": 2752,
+     "err": null,
+     "file": "16_FareConfirm_SQ6034_Y_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:25.165Z"
+  },
+  "68388": {
+   "bug": 68388,
+   "story": 64106,
+   "result": "FAIL",
+   "expected": "Direct and final connecting segments carry a positive flightTime; intermediate connecting segments may be 0 (Amadeus limitation agreed in #68388)",
+   "actual": "CAI-JFK 2026-12-13: 5 journeys (1 direct, 4 connecting). flightTime 0/null: intermediate 4/4, final 4/4, direct 0/1.  Sample: MS799 CAI-CDG 0 / 6X9813 CDG-JFK 0; MS783 CAI-LHR 0 / 6X1315 LHR-JFK 0; MS783 CAI-LHR 0 / 6X1319 LHR-JFK 0; MS783 CAI-LHR 0 / 6X1316 LHR-JFK 0 (Availability c66dbb17-1f67-41d2-a636-b9147a4dfa68)",
+   "strictPerSegment": false,
+   "durationSec": 2,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JFK",
+     "status": 200,
+     "cid": "c66dbb17-1f67-41d2-a636-b9147a4dfa68",
+     "ms": 1587,
+     "err": null,
+     "file": "01_Availability_CAI-JFK_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.azurewebsites.net/",
+   "ranAtUtc": "2026-12-06T12:08:46.942Z"
+  }
+ }
+}

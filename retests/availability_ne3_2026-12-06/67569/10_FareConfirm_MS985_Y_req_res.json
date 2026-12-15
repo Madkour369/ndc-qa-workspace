@@ -1,0 +1,402 @@
+{
+  "bug": "67569",
+  "step": 10,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:06:52.024Z",
+  "durationMs": 1752,
+  "correlationId": "579e8147-7b54-4d3e-ace8-603676ffc692",
+  "responseCorrelationId": "579e8147-7b54-4d3e-ace8-603676ffc692",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "579e8147-7b54-4d3e-ace8-603676ffc692",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "c5bcf562-f91b-4861-856e-786926cc5c28",
+      "selectedOfferId": "9e1f9fca890341f491313cb7e270208e&x6lj0gAAAK30B56RkgEBwJGRmZWmMTMxMjI2pDA1MTUMAPEgMTAxNcCSk6NDQUnAoTOTo0pGS8ChMaM5ODWUozM1OcChMMCTok1TwMCWwMChWcABAPANkaFZksDAgMCSolJQolJVkKdVbktub3duw8CRlkkAAEUAMKJNU0UAA2cA8BrNAtDZJGM1YmNmNTYyLWY5MWItNDg2MS04NTZlLTc4NjkyNmNjNWMyOA=="
+    }
+  },
+  "response": {
+    "httpStatus": 200,
+    "body": {
+      "responseId": "e820e9dc-bfbe-4277-9102-e4e093cab1d4",
+      "supplier": "Amadeus",
+      "journeys": {
+        "ea3e04b9-1308-4f7e-a175-04817f5f970e": {
+          "origin": "CAI",
+          "destination": "JFK",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "CAI-JFK-985-131226"
+          ]
+        }
+      },
+      "flightSegments": {
+        "CAI-JFK-985-131226": {
+          "origin": "CAI",
+          "destination": "JFK",
+          "departureDateTime": "2026-12-13T05:15:00",
+          "arrivalDateTime": "2026-12-13T10:15:00",
+          "departureTerminal": "3",
+          "arrivalTerminal": "1",
+          "flightTime": 720,
+          "operatingCarrierCode": "MS",
+          "operatingFlightNumber": "985",
+          "marketingCarrierCode": "MS",
+          "marketingFlightNumber": "985",
+          "equipment": "359"
+        }
+      },
+      "priceClasses": {
+        "YLRSEGO-ADT": {
+          "priceClassName": "YLRSEGO",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": [
+            "13DEC26CAI MS NYC M/IT END",
+            "NON-REFUNDABLE",
+            "NONREF/INCASE OF REFUND PENALTY FOR CHG/120 USD NOSHOW 220 USD -BG:MS",
+            " - DATE OF ORIGIN",
+            "BAG/SEAT/SERVICES AT A CHARGE MAY BE AVAILABLE-ENTER FXK",
+            "CAT35 NEGOTIATED FARES",
+            "BG CXR: MS",
+            "PRICED WITH VALIDATING CARRIER MS - REPRICE IF DIFFERENT VC"
+          ]
+        }
+      },
+      "baggageDetails": {
+        "2- units(bags)": {
+          "carryOnBaggage": null,
+          "checkInBaggage": "2  units(bags)"
+        }
+      },
+      "selectedOffer": {
+        "offerId": "912d65b3-c9b2-4e23-b228-be422aebc35a&n4GhMZGZlKYxMzEyMjakMDUxNaYxMzEyMjakMTAxNZGjQ0FJkaNKRkuSok1TwJKjOTg1oVmRoTGhMcDAAQAAwMCSwMCBskNBSS1KRkstOTg1LTEzMTIyNs0C0IGuMi0gdW5pdHMoYmFncynAAMCSolJQolJVp1VuS25vd26BskNBSS1KRkstOTg1LTEzMTIyNqZNUy85ODXA",
+        "offerJourneys": [
+          "ea3e04b9-1308-4f7e-a175-04817f5f970e"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 92657,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 24593,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 68064,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "AC",
+                "amount": {
+                  "amount": 600,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "AD",
+                "amount": {
+                  "amount": 1485,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "VA",
+                "amount": {
+                  "amount": 18188,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "VB",
+                "amount": {
+                  "amount": 5,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "TR",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "GO",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "DC",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "SO",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CA",
+                "amount": {
+                  "amount": 54,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CB",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EB",
+                "amount": {
+                  "amount": 1350,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EC",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EM",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "TI",
+                "amount": {
+                  "amount": 11,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "AS",
+                "amount": {
+                  "amount": 1263,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CO",
+                "amount": {
+                  "amount": 215,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CR",
+                "amount": {
+                  "amount": 378,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "AE",
+                "amount": {
+                  "amount": 411,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "CAI-JFK-985-131226",
+                "priceClassRefId": "YLRSEGO-ADT",
+                "baggageDetailsRefId": "2- units(bags)",
+                "cabinCode": "Economy",
+                "rbd": "Y"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 92657,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 24593,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 68064,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "AC",
+              "amount": {
+                "amount": 600,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "AD",
+              "amount": {
+                "amount": 1485,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "VA",
+              "amount": {
+                "amount": 18188,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "VB",
+              "amount": {
+                "amount": 5,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "TR",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "GO",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "DC",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "SO",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CA",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CB",
+              "amount": {
+                "amount": 2,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EB",
+              "amount": {
+                "amount": 1350,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EC",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EM",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "TI",
+              "amount": {
+                "amount": 11,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "AS",
+              "amount": {
+                "amount": 1263,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CO",
+              "amount": {
+                "amount": 215,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CR",
+              "amount": {
+                "amount": 378,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "AE",
+              "amount": {
+                "amount": 411,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "UnKnown",
+        "haveBundles": false,
+        "canBeHeld": true,
+        "isDealCodeApplied": false,
+        "appliedDealCode": "",
+        "isPromoted": false,
+        "appliedPromotionCode": "",
+        "isAncillaryRequired": false,
+        "offerHasAncillary": false,
+        "offerHasSeat": false,
+        "isBaggageRequired": false,
+        "isMealRequired": false,
+        "isSeatMapRequired": false,
+        "isBundleRequired": false,
+        "sellBundleRequiresAncillary": null
+      }
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

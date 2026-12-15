@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDC Integration - Execution Time Breakdown</title>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+      --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+      --line:#232E40; --line-strong:#324058;
+      --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+      --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+      --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+      --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+      --shadow:rgba(0,0,0,0.5);
+      --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+    --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+    --line:#232E40; --line-strong:#324058;
+    --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+    --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+    --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+    --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+    --shadow:rgba(0,0,0,0.5);
+    --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+        font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  a{ color:var(--accent-ink); }
+  .wrap{ max-width:1040px; margin:0 auto; padding:32px 20px 80px; }
+  .dashboard-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; padding:24px; }
+  code,.mono{ font-family:var(--font-mono); font-size:.92em; }
+  .tb-back{ font-size:13px; color:var(--ink-muted); text-decoration:none; }
+  .tb-back:hover{ text-decoration:underline; }
+  .header{ margin-bottom:20px; }
+  .header h1{ font-size:30px; font-weight:800; margin:10px 0 8px; }
+  .meta-card{ margin-top:8px; }
+  .fields{ display:flex; flex-direction:column; gap:4px; margin:4px 0 6px; }
+  .field-row{ display:flex; flex-wrap:wrap; gap:4px 28px; }
+  .field{ font-size:14px; display:flex; gap:6px; }
+  .field .k{ color:var(--ink-2); font-weight:700; font-size:15px; letter-spacing:normal; text-transform:none; flex-shrink:0; }
+  .field .k::after{ content:':'; }
+  .field .v{ color:var(--ink); }
+  h2.section-num{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; }
+  .empty{ color:var(--ink-muted); font-size:13px; font-style:italic; }
+
+  .tb-cat-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .tb-cat-card{ text-align:center; }
+  .tb-cat-card .val{ font-size:22px; font-weight:700; color:var(--ink); }
+  .tb-cat-card .pct{ font-size:13px; font-weight:600; margin-top:2px; }
+  .tb-cat-card .lbl{ font-size:12px; color:var(--ink-muted); margin-top:4px; }
+  .tb-cat-card .swatch{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+  .tb-cat-card.exec .pct{ color:var(--time-exec); }
+  .tb-cat-card.wait .pct{ color:var(--time-wait); }
+  .tb-cat-card.claude .pct{ color:var(--time-claude); }
+  .tb-cat-card.report .pct{ color:var(--time-report); }
+  .tb-cat-card.overhead .pct{ color:var(--time-overhead); }
+
+  .tb-bars{ display:flex; flex-direction:column; gap:10px; margin:18px 0 20px; }
+  .tb-bar-row{ display:flex; align-items:center; gap:14px; }
+  .tb-bar-label{ width:180px; flex-shrink:0; font-size:13px; font-weight:600; color:var(--ink-2); display:flex; align-items:center; gap:8px; }
+  .tb-bar-track{ flex:1 1 auto; background:var(--surface-2); border-radius:7px; height:16px; overflow:hidden; }
+  .tb-bar-fill{ height:100%; border-radius:7px; }
+  .tb-bar-value{ width:170px; flex-shrink:0; text-align:right; font-size:12.5px; color:var(--ink-2); font-family:var(--font-mono); }
+
+  .tb-reconcile{ font-size:13px; color:var(--ink-2); margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .tb-reconcile b{ color:var(--ink); }
+  .tb-warning{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:13px; color:var(--ink); }
+  .tb-warning .w-title{ font-weight:700; color:var(--warning); margin-bottom:4px; }
+
+  table.tb-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.tb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line-strong); white-space:nowrap; }
+  table.tb-table td{ padding:9px 10px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tb-table tr:last-child td{ border-bottom:none; }
+  table.tb-table td.num, table.tb-table th.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  .tb-table-wrap{ overflow-x:auto; }
+  table.tb-table tr.tb-sub td{ background:rgba(127,127,127,.06); font-size:12.5px; }
+  table.tb-table tr.tb-sub td:first-child{ padding-left:28px; }
+  .tb-sub-arrow{ color:var(--ink-muted); margin-right:8px; }
+  table.tb-table tfoot td{ border-top:1px solid var(--line-strong); padding-top:12px; }
+  .tb-foot-note{ font-weight:400; color:var(--ink-muted); font-size:12px; }
+
+  .tc-toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; }
+  .tc-toolbar input[type="search"]{ flex:1 1 220px; min-width:160px; padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar select{ padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+  .tc-toolbar button:hover{ background:var(--surface-2); }
+  #tcbReset{ color:var(--critical); border-color:var(--critical); }
+  #tcbReset:hover{ background:var(--critical-wash); }
+  .tc-toolbar .tc-count{ font-size:12px; color:var(--ink-muted); margin-left:auto; white-space:nowrap; }
+  .tb-no-results{ padding:24px 16px; text-align:center; color:var(--critical); font-size:15px; font-weight:700; background:var(--critical-wash); border:1px solid var(--critical); border-radius:12px; margin-top:8px; }
+  .tb-no-results.js-hidden{ display:none; }
+
+  table.tcb-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.tcb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted); font-weight:700; padding:8px 9px; border-bottom:1px solid var(--line-strong); white-space:nowrap; cursor:pointer; user-select:none; }
+  table.tcb-table th:hover{ color:var(--ink); }
+  table.tcb-table th .sort-arrow{ font-size:9px; margin-left:3px; color:var(--accent-ink); }
+  table.tcb-table td{ padding:8px 9px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tcb-table td.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  table.tcb-table tr.js-hidden{ display:none; }
+  .badge{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; white-space:nowrap; }
+  .badge.PASS{ background:var(--good-wash); color:var(--good); }
+  .badge.FAIL{ background:var(--critical-wash); color:var(--critical); }
+  .badge.BLOCKED{ background:var(--serious-wash); color:var(--serious); }
+  .timing-partial{ font-size:10.5px; font-style:italic; color:var(--warning); display:block; margin-top:2px; }
+
+  .tb-timeline{ display:flex; flex-direction:column; }
+  .tb-tl-row{ display:flex; gap:14px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .tb-tl-row:last-child{ border-bottom:none; }
+  .tb-tl-time{ width:150px; flex-shrink:0; font-family:var(--font-mono); color:var(--ink-muted); font-size:12px; }
+  .tb-tl-label{ color:var(--ink-2); }
+  .tb-tl-label b{ color:var(--ink); }
+
+  .tb-overhead-box{ margin:0; padding:0; }
+  .tb-overhead-box .oh-title{ font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px; }
+  .tb-oh-rows{ display:flex; flex-direction:column; gap:6px; }
+  .tb-oh-row{ display:grid; grid-template-columns:minmax(0,1fr) 90px 80px; align-items:center; column-gap:16px; font-size:12.5px; color:var(--ink-2); }
+  .tb-oh-row .oh-val{ font-family:var(--font-mono); color:var(--ink); white-space:nowrap; text-align:right; }
+  .tb-phase-note{ font-size:12px; color:var(--ink-muted); margin:-6px 0 14px; }
+
+  /* --- overhead-row detail popup (added 2026-09-30): every .tb-oh-row opens #tbModal --- */
+  .tb-oh-row.tb-oh-click{ cursor:pointer; padding:6px 8px; margin:0 -8px; border-radius:8px; border:1px solid transparent; }
+  .tb-oh-row.tb-oh-click:hover, .tb-oh-row.tb-oh-click:focus-visible{ background:var(--accent-wash); border-color:var(--accent); outline:none; }
+  .tb-table tr.tb-oh-click{ cursor:pointer; }
+  .tb-table tr.tb-oh-click:hover td, .tb-table tr.tb-oh-click:focus-visible td{ background:var(--accent-wash); }
+  .tb-table td.oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  .tb-oh-row .oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  @media (max-width:560px){ .tb-oh-row{ grid-template-columns:minmax(0,1fr) auto; } .tb-oh-row .oh-more{ display:none; } }
+  .tb-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(10,14,21,.55); }
+  .tb-modal.js-hidden{ display:none; }
+  .tb-modal-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:14px; box-shadow:0 18px 50px var(--shadow); width:min(720px,100%); max-height:88vh; overflow:auto; padding:20px 22px; }
+  .tb-modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .tb-modal-title{ font-size:16px; font-weight:700; }
+  .tb-modal-x{ border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); border-radius:8px; padding:2px 10px; font-size:16px; cursor:pointer; }
+  .tb-modal-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .tb-modal-grid .mg{ background:var(--surface-2); border-radius:10px; padding:8px 12px; }
+  .tb-modal-grid .mg .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; }
+  .tb-modal-grid .mg .v{ font-size:13px; font-family:var(--font-mono); margin-top:2px; }
+  .tb-modal h4{ margin:12px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2); }
+  .tb-modal p, .tb-modal li{ font-size:13px; line-height:1.55; color:var(--ink-2); margin:0 0 4px; }
+  .tb-modal ol{ margin:0; padding-left:20px; }
+  .tb-modal .mnote{ margin-top:14px; font-size:11.5px; color:var(--ink-muted); }
+  /* --- collapsible sections 2-6 (click the title) --- */
+  details.tb-sec{ margin:0; }
+  details.tb-sec > summary{ font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; cursor:pointer; list-style:none; }
+  details.tb-sec > summary::-webkit-details-marker{ display:none; }
+  details.tb-sec > summary:hover{ color:var(--accent-ink); }
+  /* --- Expand all / Collapse all above section 2 --- */
+.tc-actions{ display:flex; justify-content:flex-end; gap:8px; margin:32px 0 8px; }
+.tc-actions button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-cat-actions{ display:flex; justify-content:flex-end; gap:8px; margin:4px 0 10px; }
+.tc-cat-actions button{ padding:5px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11px; font-weight:600; cursor:pointer; }
+.tc-cat-actions button:hover{ background:var(--surface-2); }
+.tc-actions button:hover{ background:var(--surface-2); }
+</style>
+</head><body><div class="wrap">
+<a class="tb-back" href="./sabre_ndc_retest_ne3_2026-12-13_report.html">&larr; Back to QA Execution Report</a>
+
+<div class="header">
+<h1>Execution Time Breakdown</h1>
+</div>
+
+<div class="meta-card dashboard-card">
+<div class="field-row">
+<div class="field"><span class="k">Total Duration</span><span class="v">5m 44s</span></div>
+<div class="field"><span class="k">Execution Start</span><span class="v">2026-12-13 14:37:32 UTC</span></div>
+<div class="field"><span class="k">Execution End</span><span class="v">2026-12-13 14:43:15 UTC</span></div>
+</div>
+</div>
+
+<h2 class="section-num">1. Time Breakdown</h2>
+<div class="tb-cat-cards">
+<div class="tb-cat-card exec dashboard-card"><div class="val">3m 58s</div><div class="pct">69.3%</div><div class="lbl"><span class="swatch" style="background:var(--time-exec)"></span>Test Case Execution</div></div>
+<div class="tb-cat-card wait dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-wait)"></span>Waiting</div></div>
+<div class="tb-cat-card claude dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-claude)"></span>Claude / AI Processing</div></div>
+<div class="tb-cat-card report dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-report)"></span>Reporting</div></div>
+<div class="tb-cat-card overhead dashboard-card"><div class="val">1m 45s</div><div class="pct">30.7%</div><div class="lbl"><span class="swatch" style="background:var(--time-overhead)"></span>Other / Overhead</div></div>
+</div>
+
+<div class="dashboard-card">
+<div class="tb-bars">
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-exec)"></span>Test Case Execution</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:69.3%;background:var(--time-exec)"></div></div><div class="tb-bar-value">3m 58s &middot; 69.3%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-wait)"></span>Waiting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-wait)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-claude)"></span>Claude / AI Processing</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-claude)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-report)"></span>Reporting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-report)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-overhead)"></span>Other / Overhead</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:30.7%;background:var(--time-overhead)"></div></div><div class="tb-bar-value">1m 45s &middot; 30.7%</div></div>
+</div>
+
+<div class="tb-reconcile">Accounted Time: <b>5m 44s</b> &nbsp;=&nbsp; Total Duration: <b>5m 44s</b> &nbsp;&#10003;<br><span style="font-size:12px;color:var(--ink-muted)">Waiting, Claude / AI and Reporting were not logged for this run, so they show 0s and all time outside recorded API calls is Other / Overhead. Call windows are taken as [at &minus; ms, at] (at = response received).</span></div>
+</div>
+
+<div class="tc-actions">
+<button type="button" id="tbExpandAll">Expand all</button>
+<button type="button" id="tbCollapseAll">Collapse all</button>
+</div>
+<details class="tb-sec" open><summary>2. Execution Phases</summary>
+<div class="dashboard-card tb-table-wrap">
+<div class="empty">No execution phases were recorded for this run (the source data has per-call timestamps only).</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>3. Claude / AI Operations</summary>
+<div class="dashboard-card tb-table-wrap">
+<div class="empty">No AI operations recorded for this run.</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>4. Test Case Time</summary>
+<div class="tc-toolbar dashboard-card">
+<input type="search" id="tcbSearch" placeholder="Search test case ID or title...">
+<select id="tcbStatusFilter">
+<option value="">All statuses</option>
+<option value="PASS">Passed</option>
+<option value="FAIL">Failed</option>
+<option value="BLOCKED">Blocked</option>
+</select>
+<select id="tcbCategoryFilter">
+<option value="">All categories</option>
+<option value="regression">Regression</option>
+<option value="integration">Integration</option>
+</select>
+<button type="button" id="tcbReset">Reset</button>
+<span class="tc-count" id="tcbCount">13 / 13 shown</span>
+</div>
+<div class="tb-no-results js-hidden" id="tcbNoResults">No test cases match the current search/filter.</div>
+<div class="dashboard-card tb-table-wrap">
+<table class="tcb-table" id="tcbTable">
+<thead><tr>
+<th data-sort="idx" data-type="num">#</th>
+<th data-sort="tcid" data-type="text">Test Case ID</th>
+<th data-sort="title" data-type="text">Test Case</th>
+<th data-sort="status" data-type="text">Status</th>
+<th data-sort="start" data-type="num">Start</th>
+<th data-sort="end" data-type="num">End</th>
+<th data-sort="exec" data-type="num" class="num">Execution</th>
+<th data-sort="wait" data-type="num" class="num">Waiting</th>
+<th data-sort="claude" data-type="num" class="num">Claude</th>
+<th data-sort="report" data-type="num" class="num">Reporting</th>
+<th data-sort="total" data-type="num" class="num">Total</th>
+</tr></thead>
+<tbody>
+<tr data-tcid="SAB3-RT-66121" data-title="Retest #66121 [V2][SabreNDC][FlightSearch/Availability] – Request Timeout" data-status="PASS" data-cat="regression">
+<td data-sort-v="1">1</td>
+<td>SAB3-RT-66121</td>
+<td>Retest #66121 [V2][SabreNDC][FlightSearch/Availability] – Request Timeout</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172848287">14:40:48</td>
+<td data-sort-v="1797172882023">14:41:22</td>
+<td class="num" data-sort-v="34">34s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="34">34s</td>
+</tr>
+<tr data-tcid="SAB3-RT-66126" data-title="Retest #66126 [V2][SabreNDC][FlightSearch/Availability] – Cabin Field Returned as Null" data-status="PASS" data-cat="regression">
+<td data-sort-v="2">2</td>
+<td>SAB3-RT-66126</td>
+<td>Retest #66126 [V2][SabreNDC][FlightSearch/Availability] – Cabin Field Returned as Null</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172652394">14:37:32</td>
+<td data-sort-v="1797172656016">14:37:36</td>
+<td class="num" data-sort-v="4">4s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="4">4s</td>
+</tr>
+<tr data-tcid="SAB3-RT-66132" data-title="Retest #66132 [V2][SabreNDC][Availability] – OriginalSupplierRequest and OriginalSupplierResponse Exposed in Error Response with isDebug=false" data-status="PASS" data-cat="regression">
+<td data-sort-v="3">3</td>
+<td>SAB3-RT-66132</td>
+<td>Retest #66132 [V2][SabreNDC][Availability] – OriginalSupplierRequest and OriginalSupplierResponse Exposed in Error Response with isDebug=false</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172884534">14:41:24</td>
+<td data-sort-v="1797172900938">14:41:40</td>
+<td class="num" data-sort-v="16">16s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="16">16s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67494" data-title="Retest #67494 [SabreNDC][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations" data-status="PASS" data-cat="regression">
+<td data-sort-v="4">4</td>
+<td>SAB3-RT-67494</td>
+<td>Retest #67494 [SabreNDC][V2][Availability] – Lower-case airport codes are accepted but echoed un-normalised in originDestinations</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172674369">14:37:54</td>
+<td data-sort-v="1797172676809">14:37:56</td>
+<td class="num" data-sort-v="2">2s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="2">2s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67498" data-title="Retest #67498 [SabreNDC][V2][Availability] – Availability returns HTTP 500 ServerError for departure date 9999-12-31" data-status="PASS" data-cat="regression">
+<td data-sort-v="5">5</td>
+<td>SAB3-RT-67498</td>
+<td>Retest #67498 [SabreNDC][V2][Availability] – Availability returns HTTP 500 ServerError for departure date 9999-12-31</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172679322">14:37:59</td>
+<td data-sort-v="1797172679451">14:37:59</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67499" data-title="Retest #67499 [SabreNDC][V2][Availability] – isDebug=true exposes the Sabre login username (wsse:Username) and PCC in supplierRequest" data-status="FAIL" data-cat="regression">
+<td data-sort-v="6">6</td>
+<td>SAB3-RT-67499</td>
+<td>Retest #67499 [SabreNDC][V2][Availability] – isDebug=true exposes the Sabre login username (wsse:Username) and PCC in supplierRequest</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1797172681956">14:38:01</td>
+<td data-sort-v="1797172695258">14:38:15</td>
+<td class="num" data-sort-v="13">13s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="13">13s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67500" data-title="Retest #67500 [SabreNDC][V2][Availability] – Empty or invalid-airport searches return 200 with pageNumber 0 and no originDestinations entry" data-status="FAIL" data-cat="regression">
+<td data-sort-v="7">7</td>
+<td>SAB3-RT-67500</td>
+<td>Retest #67500 [SabreNDC][V2][Availability] – Empty or invalid-airport searches return 200 with pageNumber 0 and no originDestinations entry</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1797172697761">14:38:17</td>
+<td data-sort-v="1797172701368">14:38:21</td>
+<td class="num" data-sort-v="4">4s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="4">4s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67501" data-title="Retest #67501 [SabreNDC][V2][FareConfirm] – FareConfirm prices a different booking class/cabin than selected (e.g. FIRST class F → ECONOMY class N/S)" data-status="BLOCKED" data-cat="regression">
+<td data-sort-v="8">8</td>
+<td>SAB3-RT-67501</td>
+<td>Retest #67501 [SabreNDC][V2][FareConfirm] – FareConfirm prices a different booking class/cabin than selected (e.g. FIRST class F → ECONOMY class N/S)</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1797172703882">14:38:23</td>
+<td data-sort-v="1797172734739">14:38:54</td>
+<td class="num" data-sort-v="31">31s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="31">31s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67503" data-title="Retest #67503 [SabreNDC][V2][Availability] – operatingFlightNumber is null on every flight segment, including codeshares" data-status="PASS" data-cat="regression">
+<td data-sort-v="9">9</td>
+<td>SAB3-RT-67503</td>
+<td>Retest #67503 [SabreNDC][V2][Availability] – operatingFlightNumber is null on every flight segment, including codeshares</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172737249">14:38:57</td>
+<td data-sort-v="1797172750582">14:39:10</td>
+<td class="num" data-sort-v="13">13s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="13">13s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67504" data-title="Retest #67504 [SabreNDC][V2][Availability (next page)] – Next-page call accepts an availabilityId from one search with a responseId from another" data-status="PASS" data-cat="regression">
+<td data-sort-v="10">10</td>
+<td>SAB3-RT-67504</td>
+<td>Retest #67504 [SabreNDC][V2][Availability (next page)] – Next-page call accepts an availabilityId from one search with a responseId from another</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172753091">14:39:13</td>
+<td data-sort-v="1797172770461">14:39:30</td>
+<td class="num" data-sort-v="17">17s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="17">17s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67510" data-title="Retest #67510 [SabreNDC][V2][Availability] – Availability offers booking classes with fewer seats than the requested seated passengers" data-status="PASS" data-cat="regression">
+<td data-sort-v="11">11</td>
+<td>SAB3-RT-67510</td>
+<td>Retest #67510 [SabreNDC][V2][Availability] – Availability offers booking classes with fewer seats than the requested seated passengers</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172903445">14:41:43</td>
+<td data-sort-v="1797172934840">14:42:14</td>
+<td class="num" data-sort-v="31">31s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="31">31s</td>
+</tr>
+<tr data-tcid="SAB3-RT-67512" data-title="Retest #67512 [SabreNDC][V2][SelectAvailability] – SelectAvailability accepts unknown journeyRefId/segmentRefId and a bookingClassId from another journey" data-status="PASS" data-cat="regression">
+<td data-sort-v="12">12</td>
+<td>SAB3-RT-67512</td>
+<td>Retest #67512 [SabreNDC][V2][SelectAvailability] – SelectAvailability accepts unknown journeyRefId/segmentRefId and a bookingClassId from another journey</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1797172778525">14:39:38</td>
+<td data-sort-v="1797172791937">14:39:51</td>
+<td class="num" data-sort-v="13">13s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="13">13s</td>
+</tr>
+<tr data-tcid="SAB3-PROBE-SELECT" data-title="Probe – SabreNDC SelectAvailability can price economy offers returned by Availability (observation, no ADO bug)" data-status="FAIL" data-cat="integration">
+<td data-sort-v="13">13</td>
+<td>SAB3-PROBE-SELECT</td>
+<td>Probe – SabreNDC SelectAvailability can price economy offers returned by Availability (observation, no ADO bug)</td>
+<td><span class="badge FAIL">FAIL/DEFECT</span></td>
+<td data-sort-v="1797172937346">14:42:17</td>
+<td data-sort-v="1797172995897">14:43:15</td>
+<td class="num" data-sort-v="59">59s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="0">0s</td>
+<td class="num" data-sort-v="59">59s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tb-reconcile">Execution column: rows sum to 3m 58s, minus 0s of overlap (test cases that share recorded calls or whose call windows overlap), = 3m 58s Test Case Execution (section 1). Reporting column: not logged for this run (0s).</div>
+
+</details>
+<details class="tb-sec" open><summary>5. Timeline</summary>
+<div class="dashboard-card">
+<div class="tb-timeline">
+<div class="tb-tl-row"><div class="tb-tl-time">14:37:32</div><div class="tb-tl-label">SAB3-RT-66126 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:37:54</div><div class="tb-tl-label">SAB3-RT-67494 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:37:59</div><div class="tb-tl-label">SAB3-RT-67498 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:38:01</div><div class="tb-tl-label">SAB3-RT-67499 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:38:17</div><div class="tb-tl-label">SAB3-RT-67500 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:38:23</div><div class="tb-tl-label">SAB3-RT-67501 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:38:57</div><div class="tb-tl-label">SAB3-RT-67503 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:39:13</div><div class="tb-tl-label">SAB3-RT-67504 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:39:38</div><div class="tb-tl-label">SAB3-RT-67512 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:40:48</div><div class="tb-tl-label">SAB3-RT-66121 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:41:24</div><div class="tb-tl-label">SAB3-RT-66132 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:41:43</div><div class="tb-tl-label">SAB3-RT-67510 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:42:17</div><div class="tb-tl-label">SAB3-PROBE-SELECT started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">14:43:15</div><div class="tb-tl-label">Execution completed</div></div>
+</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>6. Other / Overhead</summary>
+<div class="dashboard-card">
+<div class="tb-overhead-box">
+<div class="oh-title">What's in Other / Overhead (1m 45s) &mdash; click a row for details</div>
+<div class="tb-oh-rows">
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-66126 and SAB3-RT-67494&quot;,&quot;start&quot;:&quot;2026-12-13 14:37:36 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:37:54 UTC&quot;,&quot;duration&quot;:&quot;18s&quot;,&quot;share&quot;:&quot;5.3% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-66126 last recorded call, ended 14:37:36&quot;,&quot;after&quot;:&quot;SAB3-RT-67494 first recorded call, started 14:37:54&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-66126 and SAB3-RT-67494</span><span class="oh-val">18s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67494 and SAB3-RT-67498&quot;,&quot;start&quot;:&quot;2026-12-13 14:37:56 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:37:59 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67494 last recorded call, ended 14:37:56&quot;,&quot;after&quot;:&quot;SAB3-RT-67498 first recorded call, started 14:37:59&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67494 and SAB3-RT-67498</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67498 and SAB3-RT-67499&quot;,&quot;start&quot;:&quot;2026-12-13 14:37:59 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:38:01 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67498 last recorded call, ended 14:37:59&quot;,&quot;after&quot;:&quot;SAB3-RT-67499 first recorded call, started 14:38:01&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67498 and SAB3-RT-67499</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67499 and SAB3-RT-67500&quot;,&quot;start&quot;:&quot;2026-12-13 14:38:15 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:38:17 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67499 last recorded call, ended 14:38:15&quot;,&quot;after&quot;:&quot;SAB3-RT-67500 first recorded call, started 14:38:17&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67499 and SAB3-RT-67500</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67500 and SAB3-RT-67501&quot;,&quot;start&quot;:&quot;2026-12-13 14:38:21 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:38:23 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67500 last recorded call, ended 14:38:21&quot;,&quot;after&quot;:&quot;SAB3-RT-67501 first recorded call, started 14:38:23&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67500 and SAB3-RT-67501</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67501 and SAB3-RT-67503&quot;,&quot;start&quot;:&quot;2026-12-13 14:38:54 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:38:57 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67501 last recorded call, ended 14:38:54&quot;,&quot;after&quot;:&quot;SAB3-RT-67503 first recorded call, started 14:38:57&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67501 and SAB3-RT-67503</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67503 and SAB3-RT-67504&quot;,&quot;start&quot;:&quot;2026-12-13 14:39:10 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:39:13 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67503 last recorded call, ended 14:39:10&quot;,&quot;after&quot;:&quot;SAB3-RT-67504 first recorded call, started 14:39:13&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67503 and SAB3-RT-67504</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67504 and SAB3-RT-67512&quot;,&quot;start&quot;:&quot;2026-12-13 14:39:30 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:39:38 UTC&quot;,&quot;duration&quot;:&quot;8s&quot;,&quot;share&quot;:&quot;2.3% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67504 last recorded call, ended 14:39:30&quot;,&quot;after&quot;:&quot;SAB3-RT-67512 first recorded call, started 14:39:38&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67504 and SAB3-RT-67512</span><span class="oh-val">8s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67512 and SAB3-RT-66121&quot;,&quot;start&quot;:&quot;2026-12-13 14:39:51 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:40:48 UTC&quot;,&quot;duration&quot;:&quot;56s&quot;,&quot;share&quot;:&quot;16.4% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67512 last recorded call, ended 14:39:51&quot;,&quot;after&quot;:&quot;SAB3-RT-66121 first recorded call, started 14:40:48&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67512 and SAB3-RT-66121</span><span class="oh-val">56s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-66121 and SAB3-RT-66132&quot;,&quot;start&quot;:&quot;2026-12-13 14:41:22 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:41:24 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-66121 last recorded call, ended 14:41:22&quot;,&quot;after&quot;:&quot;SAB3-RT-66132 first recorded call, started 14:41:24&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-66121 and SAB3-RT-66132</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-66132 and SAB3-RT-67510&quot;,&quot;start&quot;:&quot;2026-12-13 14:41:40 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:41:43 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-66132 last recorded call, ended 14:41:40&quot;,&quot;after&quot;:&quot;SAB3-RT-67510 first recorded call, started 14:41:43&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-66132 and SAB3-RT-67510</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Between SAB3-RT-67510 and SAB3-PROBE-SELECT&quot;,&quot;start&quot;:&quot;2026-12-13 14:42:14 UTC&quot;,&quot;end&quot;:&quot;2026-12-13 14:42:17 UTC&quot;,&quot;duration&quot;:&quot;3s&quot;,&quot;share&quot;:&quot;0.7% of total&quot;,&quot;before&quot;:&quot;SAB3-RT-67510 last recorded call, ended 14:42:14&quot;,&quot;after&quot;:&quot;SAB3-PROBE-SELECT first recorded call, started 14:42:17&quot;,&quot;steps&quot;:[&quot;No API call was recorded in this window.&quot;],&quot;note&quot;:&quot;Derived from the recorded API-call timestamps: the time in this window is not covered by any recorded call. The source data has no log of what happened here (for example request pacing, local processing or reporting), so no steps are listed.&quot;}"><span class="oh-label">Between SAB3-RT-67510 and SAB3-PROBE-SELECT</span><span class="oh-val">3s</span><span class="oh-more">Details &rsaquo;</span></div>
+</div>
+</div>
+</div>
+
+</details>
+<div class="tb-modal js-hidden" id="tbModal" role="dialog" aria-modal="true" aria-labelledby="tbModalTitle">
+<div class="tb-modal-card">
+<div class="tb-modal-head"><div class="tb-modal-title" id="tbModalTitle"></div><button type="button" class="tb-modal-x" id="tbModalClose" aria-label="Close">&times;</button></div>
+<div class="tb-modal-grid" id="tbModalGrid"></div>
+<h4>Right before</h4><p id="tbModalBefore"></p>
+<h4>What happened in this window</h4><ol id="tbModalSteps"></ol>
+<h4>Right after</h4><p id="tbModalAfter"></p>
+<div class="mnote" id="tbModalNote"></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var search = document.getElementById('tcbSearch');
+  var statusFilter = document.getElementById('tcbStatusFilter');
+  var catFilter = document.getElementById('tcbCategoryFilter');
+  var resetBtn = document.getElementById('tcbReset');
+  var countEl = document.getElementById('tcbCount');
+  var noResults = document.getElementById('tcbNoResults');
+  var table = document.getElementById('tcbTable');
+  if(!table) return;
+  var tbody = table.tBodies[0];
+  var allRows = Array.prototype.slice.call(tbody.rows);
+  var total = allRows.length;
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var st = statusFilter.value;
+    var ct = catFilter ? catFilter.value : '';
+    var shown = 0;
+    allRows.forEach(function(row){
+      var matchesQ = !q || (row.getAttribute('data-tcid').toLowerCase().indexOf(q) !== -1) ||
+                     (row.getAttribute('data-title').toLowerCase().indexOf(q) !== -1);
+      var matchesSt = !st || row.getAttribute('data-status') === st;
+      var matchesCt = !ct || row.getAttribute('data-cat') === ct;
+      var show = matchesQ && matchesSt && matchesCt;
+      row.classList.toggle('js-hidden', !show);
+      if(show) shown++;
+    });
+    countEl.textContent = shown + ' / ' + total + ' shown';
+    noResults.classList.toggle('js-hidden', shown !== 0);
+  }
+
+  search.addEventListener('input', applyFilter);
+  statusFilter.addEventListener('change', applyFilter);
+  if (catFilter) catFilter.addEventListener('change', applyFilter);
+  resetBtn.addEventListener('click', function(){
+    search.value = ''; statusFilter.value = ''; if (catFilter) catFilter.value = ''; applyFilter();
+  });
+
+  var sortState = { key: null, dir: 1 };
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function(th, colIdx){
+    var key = th.getAttribute('data-sort');
+    if(!key) return;
+    th.addEventListener('click', function(){
+      var dir = (sortState.key === key) ? -sortState.dir : 1;
+      sortState = { key: key, dir: dir };
+      headers.forEach(function(h){ h.querySelectorAll('.sort-arrow').forEach(function(a){ a.remove(); }); });
+      var arrow = document.createElement('span');
+      arrow.className = 'sort-arrow';
+      arrow.textContent = dir === 1 ? '▴' : '▾';
+      th.appendChild(arrow);
+
+      var type = th.getAttribute('data-type');
+      var rows = Array.prototype.slice.call(tbody.rows);
+      rows.sort(function(a, b){
+        var av = a.cells[colIdx].getAttribute('data-sort-v');
+        var bv = b.cells[colIdx].getAttribute('data-sort-v');
+        if(type === 'num'){
+          av = parseFloat(av); bv = parseFloat(bv);
+          return (av - bv) * dir;
+        }
+        av = a.cells[colIdx].textContent.trim().toLowerCase();
+        bv = b.cells[colIdx].textContent.trim().toLowerCase();
+        return av.localeCompare(bv) * dir;
+      });
+      rows.forEach(function(r){ tbody.appendChild(r); });
+    });
+  });
+
+  applyFilter();
+})();
+</script>
+<script>
+(function(){
+  var reset = document.getElementById('tcbReset');
+  var table = document.getElementById('tcbTable');
+  if (!reset || !table) return;
+  var wrap = table.closest('.tb-table-wrap') || table.parentNode;
+  var noRes = document.getElementById('tcbNoResults');
+  function make(id, label, open){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.textContent = label;
+    b.addEventListener('click', function(){
+      wrap.hidden = !open;
+      if (noRes) noRes.style.display = open ? '' : 'none';
+    });
+    return b;
+  }
+  reset.parentNode.insertBefore(make('tcbExpandAll', 'Expand all', true), reset);
+  reset.parentNode.insertBefore(make('tcbCollapseAll', 'Collapse all', false), reset);
+})();
+</script>
+
+<script>
+(function(){
+  var modal=document.getElementById("tbModal"); if(!modal) return;
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+  function open(row){
+    var d=JSON.parse(row.getAttribute("data-detail"));
+    $("tbModalTitle").textContent=d.title;
+    $("tbModalGrid").innerHTML=[["Start",d.start],["End",d.end],["Duration",d.duration],["Share of total",d.share]].map(function(x){return "<div class=\"mg\"><div class=\"k\">"+esc(x[0])+"</div><div class=\"v\">"+esc(x[1])+"</div></div>"}).join("");
+    $("tbModalBefore").textContent=d.before; $("tbModalAfter").textContent=d.after;
+    $("tbModalSteps").innerHTML=d.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+    $("tbModalNote").textContent=d.note||"";
+    modal.classList.remove("js-hidden"); $("tbModalClose").focus();
+  }
+  function close(){ modal.classList.add("js-hidden"); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tb-oh-click"),function(r){
+    r.addEventListener("click",function(){open(r)});
+    r.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();open(r)} });
+  });
+  $("tbModalClose").addEventListener("click",close);
+  modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var secs=function(){return Array.prototype.slice.call(document.querySelectorAll("details.tb-sec"))};
+  var e=document.getElementById("tbExpandAll"), c=document.getElementById("tbCollapseAll");
+  if(e) e.addEventListener("click",function(){secs().forEach(function(d){d.open=true})});
+  if(c) c.addEventListener("click",function(){secs().forEach(function(d){d.open=false})});
+})();
+</script>
+
+</div></body></html>

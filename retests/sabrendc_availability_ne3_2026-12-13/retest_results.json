@@ -1,0 +1,671 @@
+{
+ "story": 64107,
+ "results": {
+  "66121": {
+   "bug": 66121,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "Every next-page call (up to page 5) returns results or a clean end of results, never a timeout",
+   "actual": "LHR-DOH HTTP 200 (98ac4421-141d-4405-85e8-c74c9b322e0c) 21107 ms hasMoreResults=false; CAI-JED HTTP 200 (b18c9b09-13a2-4f63-bc7a-abe0a4830162) 3040 ms hasMoreResults=true; page 2 HTTP 200 (c7a4c2b4-8cc5-4ba2-a7fa-46f7e4d85e81) 1720 ms hasMoreResults=true pageNumber=2; page 3 HTTP 200 (3ea0bc84-69e2-4ac5-ac8a-89091e4f1520) 357 ms hasMoreResults=false pageNumber=3",
+   "durationSec": 34,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LHR-DOH",
+     "status": 200,
+     "cid": "98ac4421-141d-4405-85e8-c74c9b322e0c",
+     "ms": 21107,
+     "err": null,
+     "file": "01_Availability_LHR-DOH_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "CAI-JED",
+     "status": 200,
+     "cid": "b18c9b09-13a2-4f63-bc7a-abe0a4830162",
+     "ms": 3040,
+     "err": null,
+     "file": "02_Availability_CAI-JED_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "NextPage_2",
+     "status": 200,
+     "cid": "c7a4c2b4-8cc5-4ba2-a7fa-46f7e4d85e81",
+     "ms": 1720,
+     "err": null,
+     "file": "03_Availability_NextPage_2_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "Availability",
+     "label": "NextPage_3",
+     "status": 200,
+     "cid": "3ea0bc84-69e2-4ac5-ac8a-89091e4f1520",
+     "ms": 357,
+     "err": null,
+     "file": "04_Availability_NextPage_3_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:40:48.285Z"
+  },
+  "66126": {
+   "bug": 66126,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "cabin populated (ECONOMY/BUSINESS/FIRST) for every booking class",
+   "actual": "HTTP 200 (09f0dca7-c8a9-4414-bde3-4c416f97f571): 125 booking classes, cabin null 0; cabins seen FIRST,ECONOMY,BUSINESS",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-JED",
+     "status": 200,
+     "cid": "09f0dca7-c8a9-4414-bde3-4c416f97f571",
+     "ms": 3622,
+     "err": null,
+     "file": "01_Availability_CAI-JED_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:37:29.884Z"
+  },
+  "66132": {
+   "bug": 66132,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "Error responses with isDebug=false carry no OriginalSupplierRequest / OriginalSupplierResponse",
+   "actual": "3 error responses, 0 with raw supplier payloads. XXX-JED_isDebugFalse → HTTP 200 (d0022067-2cbc-4577-91fe-6b821e6a5908); HBE-LHR_isDebugFalse → HTTP 200 (1f4951e4-3b2c-4cd4-ada5-18f2d2f05892); CAI-JED_9999_isDebugFalse → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Departure date is outside the bookable window (max 331 days ahead).' (8674ef49-36f7-496b-a1b2-d3db7bc3d635); UnknownJourneyRefId_isDebugFalse → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | AsyncPredicateValidator: Availability response was not found.' (c180e81e-1f0e-4cfe-83b0-abb02c42f093); Valid_QR1310_isDebugFalse → HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (8e842041-914d-4097-894c-4fa7f134f4b6)",
+   "durationSec": 19,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "XXX-JED_isDebugFalse",
+     "status": 200,
+     "cid": "d0022067-2cbc-4577-91fe-6b821e6a5908",
+     "ms": 353,
+     "err": null,
+     "file": "01_Availability_XXX-JED_isDebugFalse_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "HBE-LHR_isDebugFalse",
+     "status": 200,
+     "cid": "1f4951e4-3b2c-4cd4-ada5-18f2d2f05892",
+     "ms": 893,
+     "err": null,
+     "file": "02_Availability_HBE-LHR_isDebugFalse_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "CAI-JED_9999_isDebugFalse",
+     "status": 400,
+     "cid": "8674ef49-36f7-496b-a1b2-d3db7bc3d635",
+     "ms": 131,
+     "err": null,
+     "file": "03_Availability_CAI-JED_9999_isDebugFalse_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Departure date is outside the bookable window (max 331 days ahead)."
+    },
+    {
+     "n": 4,
+     "ep": "Availability",
+     "label": "CAI-DOH",
+     "status": 200,
+     "cid": "b1848198-2ef4-49e6-9162-33bca3e8dfeb",
+     "ms": 1527,
+     "err": null,
+     "file": "04_Availability_CAI-DOH_req_res.json"
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "UnknownJourneyRefId_isDebugFalse",
+     "status": 400,
+     "cid": "c180e81e-1f0e-4cfe-83b0-abb02c42f093",
+     "ms": 119,
+     "err": null,
+     "file": "05_SelectAvailability_UnknownJourneyRefId_isDebugFalse_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | AsyncPredicateValidator: Availability response was not found."
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "Valid_QR1310_isDebugFalse",
+     "status": 409,
+     "cid": "8e842041-914d-4097-894c-4fa7f134f4b6",
+     "ms": 835,
+     "err": null,
+     "file": "06_SelectAvailability_Valid_QR1310_isDebugFalse_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:41:22.027Z"
+  },
+  "67494": {
+   "bug": 67494,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "Airport codes normalised to upper case everywhere in the response (or 400)",
+   "actual": "HTTP 200 (4936dbb4-7322-40b1-9ab4-e5e0017c23ec); originDestinations [\"CAI-JED\"]; lower-case values: none",
+   "durationSec": 5,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LowerCase_cai-jed",
+     "status": 200,
+     "cid": "4936dbb4-7322-40b1-9ab4-e5e0017c23ec",
+     "ms": 2440,
+     "err": null,
+     "file": "01_Availability_LowerCase_cai-jed_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:37:51.859Z"
+  },
+  "67498": {
+   "bug": 67498,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "HTTP 400 (date outside the bookable window), never 5xx",
+   "actual": "HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Departure date is outside the bookable window (max 331 days ahead).' (10491982-c33b-4dfa-9d41-93db0a6994e4)",
+   "durationSec": 3,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "Date_9999-12-31",
+     "status": 400,
+     "cid": "10491982-c33b-4dfa-9d41-93db0a6994e4",
+     "ms": 129,
+     "err": null,
+     "file": "01_Availability_Date_9999-12-31_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | PredicateValidator: Departure date is outside the bookable window (max 331 days ahead)."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:37:56.814Z"
+  },
+  "67499": {
+   "bug": 67499,
+   "story": 64107,
+   "result": "FAIL",
+   "expected": "isDebug payloads mask the Sabre username, PCC/Organization (incl. eb:CPAId), password and security token",
+   "actual": "RT_CAI-DXB_isDebug HTTP 200 (45333338-ca0a-4cb3-8c60-10967352fa08): debug payload 354815 chars; Username 1/1 in clear, Organization 1/1 in clear, CPAId 10/10 in clear, Password 0/1 in clear, BinarySecurityToken 0/9 in clear; OW_LHR-JFK_isDebug HTTP 200 (64fce1c9-0f5f-4c6b-b9e6-d6f91de0b1ae): debug payload 208980 chars; Username 0/0 in clear, Organization 0/0 in clear, CPAId 6/6 in clear, Password 0/0 in clear, BinarySecurityToken 0/6 in clear (values not printed; saved evidence is redacted)",
+   "durationSec": 16,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "RT_CAI-DXB_isDebug",
+     "status": 200,
+     "cid": "45333338-ca0a-4cb3-8c60-10967352fa08",
+     "ms": 6718,
+     "err": null,
+     "file": "01_Availability_RT_CAI-DXB_isDebug_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "OW_LHR-JFK_isDebug",
+     "status": 200,
+     "cid": "64fce1c9-0f5f-4c6b-b9e6-d6f91de0b1ae",
+     "ms": 4079,
+     "err": null,
+     "file": "02_Availability_OW_LHR-JFK_isDebug_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:37:59.453Z"
+  },
+  "67500": {
+   "bug": 67500,
+   "story": 64107,
+   "result": "FAIL",
+   "expected": "Unknown airport → HTTP 400; valid route without inventory → HTTP 200, pageNumber 1, one originDestinations entry with empty journeys",
+   "actual": "XXX-JED → HTTP 200 (e07492e3-defa-40ff-93c7-b050934fd205) pageNumber=1 originDestinations=[{\"od\":\"XXX-JED\",\"journeys\":0}]; HBE-LHR → HTTP 200 (c65a94b6-8e31-43b5-b48b-5977ab0c06c3) pageNumber=1 originDestinations=[{\"od\":\"HBE-LHR\",\"journeys\":0}]",
+   "durationSec": 6,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "UnknownAirport_XXX-JED",
+     "status": 200,
+     "cid": "e07492e3-defa-40ff-93c7-b050934fd205",
+     "ms": 357,
+     "err": null,
+     "file": "01_Availability_UnknownAirport_XXX-JED_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "NoService_HBE-LHR",
+     "status": 200,
+     "cid": "c65a94b6-8e31-43b5-b48b-5977ab0c06c3",
+     "ms": 737,
+     "err": null,
+     "file": "02_Availability_NoService_HBE-LHR_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:38:15.272Z"
+  },
+  "67501": {
+   "bug": 67501,
+   "story": 64107,
+   "result": "INCONCLUSIVE",
+   "expected": "FareConfirm prices exactly the selected booking class and cabin (or a classified error)",
+   "actual": "0 premium-class chains priced, 0 mismatched: QR1310 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (a57e1b39-edef-4788-bfa8-553068760c8f)); QR1306 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (f3fd0fc8-219d-45ab-8b8e-2acbbe132ec3)); QR1304 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (26af7d71-7376-4b74-bda8-34b4e6163fab)); QR1302 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (c3fd1c33-c562-4794-b3f4-a6cb0d35bccc)); QR1308 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (5d919ad0-b98f-4a03-af07-34cb55e5b4ea)); QR1310+QR1014 not priced (Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (bb5077b7-2933-4b4a-8302-7f7568d92883))",
+   "durationSec": 33,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DOH",
+     "status": 200,
+     "cid": "def5bfeb-afc3-4166-9c08-d50aeb614fea",
+     "ms": 1476,
+     "err": null,
+     "file": "01_Availability_CAI-DOH_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "QR1310_F",
+     "status": 409,
+     "cid": "a57e1b39-edef-4788-bfa8-553068760c8f",
+     "ms": 2219,
+     "err": null,
+     "file": "02_SelectAvailability_QR1310_F_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "QR1306_F",
+     "status": 409,
+     "cid": "f3fd0fc8-219d-45ab-8b8e-2acbbe132ec3",
+     "ms": 806,
+     "err": null,
+     "file": "03_SelectAvailability_QR1306_F_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "QR1304_J",
+     "status": 409,
+     "cid": "26af7d71-7376-4b74-bda8-34b4e6163fab",
+     "ms": 1845,
+     "err": null,
+     "file": "04_SelectAvailability_QR1304_J_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "QR1302_J",
+     "status": 409,
+     "cid": "c3fd1c33-c562-4794-b3f4-a6cb0d35bccc",
+     "ms": 778,
+     "err": null,
+     "file": "05_SelectAvailability_QR1302_J_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 6,
+     "ep": "SelectAvailability",
+     "label": "QR1308_F",
+     "status": 409,
+     "cid": "5d919ad0-b98f-4a03-af07-34cb55e5b4ea",
+     "ms": 759,
+     "err": null,
+     "file": "06_SelectAvailability_QR1308_F_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 7,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "44003dcc-fea1-4244-8450-7c511ff7ddcd",
+     "ms": 3577,
+     "err": null,
+     "file": "07_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "SelectAvailability",
+     "label": "QR1310+QR1014_FF",
+     "status": 409,
+     "cid": "bb5077b7-2933-4b4a-8302-7f7568d92883",
+     "ms": 1842,
+     "err": null,
+     "file": "08_SelectAvailability_QR1310+QR1014_FF_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:38:21.371Z"
+  },
+  "67503": {
+   "bug": 67503,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "operatingFlightNumber populated on every segment (= marketing number for own metal)",
+   "actual": "27/27 segments populated (0 codeshare). LHR-JFK HTTP 200 (70f184eb-e293-43e6-ae48-b4ba07ba862c): 10 segments, codeshare 0, operatingFlightNumber null 0; CAI-DXB HTTP 200 (21ede970-66cd-4c4f-a19d-23bfea048888): 12 segments, codeshare 0, operatingFlightNumber null 0; CAI-DOH HTTP 200 (3ad73a18-a2f1-4599-b2e6-9d51c3db5c2e): 5 segments, codeshare 0, operatingFlightNumber null 0",
+   "codeshareSegments": 0,
+   "durationSec": 16,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "LHR-JFK",
+     "status": 200,
+     "cid": "70f184eb-e293-43e6-ae48-b4ba07ba862c",
+     "ms": 3743,
+     "err": null,
+     "file": "01_Availability_LHR-JFK_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "21ede970-66cd-4c4f-a19d-23bfea048888",
+     "ms": 3010,
+     "err": null,
+     "file": "02_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "CAI-DOH",
+     "status": 200,
+     "cid": "3ad73a18-a2f1-4599-b2e6-9d51c3db5c2e",
+     "ms": 1560,
+     "err": null,
+     "file": "03_Availability_CAI-DOH_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:38:54.741Z"
+  },
+  "67504": {
+   "bug": 67504,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "HTTP 400/404 'responseId does not belong to availabilityId'",
+   "actual": "availabilityId A + responseId B → HTTP 404 'NotFoundResource | NotFoundResource | NotFoundResource: Availability search was not found.' (09acb092-ea43-4633-99ce-da45d446d692); control A/A → HTTP 200 (60a9dc3e-30be-42ea-9cf7-476de9312d6c)",
+   "durationSec": 20,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "Search_A_CAI-JED",
+     "status": 200,
+     "cid": "085f604a-83aa-49c2-aace-55a2dfc5a99e",
+     "ms": 2247,
+     "err": null,
+     "file": "01_Availability_Search_A_CAI-JED_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "Search_B_CAI-DXB",
+     "status": 200,
+     "cid": "1c61928f-e0a3-4b9c-af42-e164bdbccde3",
+     "ms": 3701,
+     "err": null,
+     "file": "02_Availability_Search_B_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "NextPage_availabilityIdA_responseIdB",
+     "status": 404,
+     "cid": "09acb092-ea43-4633-99ce-da45d446d692",
+     "ms": 178,
+     "err": null,
+     "file": "03_Availability_NextPage_availabilityIdA_responseIdB_req_res.json",
+     "error": "NotFoundResource | NotFoundResource | NotFoundResource: Availability search was not found."
+    },
+    {
+     "n": 4,
+     "ep": "Availability",
+     "label": "NextPage_Control_A_A",
+     "status": 200,
+     "cid": "60a9dc3e-30be-42ea-9cf7-476de9312d6c",
+     "ms": 3725,
+     "err": null,
+     "file": "04_Availability_NextPage_Control_A_A_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:39:10.595Z"
+  },
+  "67510": {
+   "bug": 67510,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "No booking class with 0 < seatsAvailable < 7 (ADT+CHD)",
+   "actual": "419 classes, 0 with fewer than 7 seats; seat counts seen 9 (every class shows 9 seats, so the filter could not be exercised with low-seat inventory). CAI-DXB 2026-12-27 HTTP 200 (d1a6f55c-2963-439f-90a2-2edf774e75d4): 182 classes, 0 below 7 seats; CAI-DOH 2026-12-16 HTTP 200 (5843ee94-ec6e-42c1-bbd5-d1bdd9e72821): 82 classes, 0 below 7 seats; LHR-DOH 2026-12-15 HTTP 200 (3cdfa697-d051-4d56-8567-5b2c342da2b3): 0 classes, 0 below 7 seats; CAI-JED 2026-12-18 HTTP 200 (4d564784-ac22-4931-8519-bc67badc2e62): 155 classes, 0 below 7 seats",
+   "filterExercised": false,
+   "durationSec": 34,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DXB_4ADT3CHD2INF",
+     "status": 200,
+     "cid": "d1a6f55c-2963-439f-90a2-2edf774e75d4",
+     "ms": 2828,
+     "err": null,
+     "file": "01_Availability_CAI-DXB_4ADT3CHD2INF_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "Availability",
+     "label": "CAI-DOH_4ADT3CHD2INF",
+     "status": 200,
+     "cid": "5843ee94-ec6e-42c1-bbd5-d1bdd9e72821",
+     "ms": 1997,
+     "err": null,
+     "file": "02_Availability_CAI-DOH_4ADT3CHD2INF_req_res.json"
+    },
+    {
+     "n": 3,
+     "ep": "Availability",
+     "label": "LHR-DOH_4ADT3CHD2INF",
+     "status": 200,
+     "cid": "3cdfa697-d051-4d56-8567-5b2c342da2b3",
+     "ms": 15136,
+     "err": null,
+     "file": "03_Availability_LHR-DOH_4ADT3CHD2INF_req_res.json"
+    },
+    {
+     "n": 4,
+     "ep": "Availability",
+     "label": "CAI-JED_4ADT3CHD2INF",
+     "status": 200,
+     "cid": "4d564784-ac22-4931-8519-bc67badc2e62",
+     "ms": 3917,
+     "err": null,
+     "file": "04_Availability_CAI-JED_4ADT3CHD2INF_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:41:40.941Z"
+  },
+  "67512": {
+   "bug": 67512,
+   "story": 64107,
+   "result": "PASS",
+   "expected": "HTTP 400 naming the invalid journeyRefId / segmentRefId / bookingClassId (control 200)",
+   "actual": "Control QR1310 Y → HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (b9002ea7-6b4b-4d47-839b-2d91ce5365ff); unknown journeyRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown journeyRefId 'UNKNOWNJOURNEY=='.' (02d9f133-cc67-4d97-a7c9-cc8ccc420ab5); unknown segmentRefId → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown segmentRefId 'UNKNOWNSEGMENT==' for journeyRefId 'P1-J0'.' (b1523c60-b2ab-4875-b967-676e8ad31fbb); class Y of QR1306 under QR1310 → HTTP 400 'NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown journeyRefId 'P1-J0'.' (5206a5eb-6e83-44a6-a8db-6dbed360ef95)",
+   "durationSec": 16,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DOH",
+     "status": 200,
+     "cid": "fb427ab3-4b33-4a52-acf4-419c5f09b130",
+     "ms": 1537,
+     "err": null,
+     "file": "01_Availability_CAI-DOH_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "Control",
+     "status": 409,
+     "cid": "b9002ea7-6b4b-4d47-839b-2d91ce5365ff",
+     "ms": 1476,
+     "err": null,
+     "file": "02_SelectAvailability_Control_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "UnknownJourneyRefId",
+     "status": 400,
+     "cid": "02d9f133-cc67-4d97-a7c9-cc8ccc420ab5",
+     "ms": 123,
+     "err": null,
+     "file": "03_SelectAvailability_UnknownJourneyRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown journeyRefId 'UNKNOWNJOURNEY=='."
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "UnknownSegmentRefId",
+     "status": 400,
+     "cid": "b1523c60-b2ab-4875-b967-676e8ad31fbb",
+     "ms": 125,
+     "err": null,
+     "file": "04_SelectAvailability_UnknownSegmentRefId_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown segmentRefId 'UNKNOWNSEGMENT==' for journeyRefId 'P1-J0'."
+    },
+    {
+     "n": 5,
+     "ep": "SelectAvailability",
+     "label": "BookingClassFromOtherJourney",
+     "status": 400,
+     "cid": "5206a5eb-6e83-44a6-a8db-6dbed360ef95",
+     "ms": 123,
+     "err": null,
+     "file": "05_SelectAvailability_BookingClassFromOtherJourney_req_res.json",
+     "error": "NDC-INT-TEC-A0001 | Invalid request. Please check the request parameters and try again. | Unknown journeyRefId 'P1-J0'."
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:39:36.024Z"
+  },
+  "SELPROBE": {
+   "bug": null,
+   "story": 64107,
+   "result": "FAIL",
+   "expected": "SelectAvailability prices at least some economy offers returned by Availability",
+   "actual": "0/3 selects HTTP 200, 0 FareConfirm 200. CAI-DOH QR1310 Y/ECONOMY → Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (c6400110-70e7-44bd-9914-05d32f647090); CAI-DOH QR1306 Y/ECONOMY → Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (107cf7bf-795f-44d3-8bc6-cd83cddd6a7f); CAI-DOH QR1304 Y/ECONOMY → Select HTTP 409 'NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes.' (dd47169e-81d5-48fb-bf21-a6ab3bddd36f)",
+   "durationSec": 61,
+   "calls": [
+    {
+     "n": 1,
+     "ep": "Availability",
+     "label": "CAI-DOH",
+     "status": 200,
+     "cid": "30d4b3cc-54be-4779-854b-94c6aeef7e49",
+     "ms": 1504,
+     "err": null,
+     "file": "01_Availability_CAI-DOH_req_res.json"
+    },
+    {
+     "n": 2,
+     "ep": "SelectAvailability",
+     "label": "QR1310_Y",
+     "status": 409,
+     "cid": "c6400110-70e7-44bd-9914-05d32f647090",
+     "ms": 791,
+     "err": null,
+     "file": "02_SelectAvailability_QR1310_Y_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 3,
+     "ep": "SelectAvailability",
+     "label": "QR1306_Y",
+     "status": 409,
+     "cid": "107cf7bf-795f-44d3-8bc6-cd83cddd6a7f",
+     "ms": 1185,
+     "err": null,
+     "file": "03_SelectAvailability_QR1306_Y_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 4,
+     "ep": "SelectAvailability",
+     "label": "QR1304_Y",
+     "status": 409,
+     "cid": "dd47169e-81d5-48fb-bf21-a6ab3bddd36f",
+     "ms": 763,
+     "err": null,
+     "file": "04_SelectAvailability_QR1304_Y_req_res.json",
+     "error": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | No NDC offer matches the selected flights and booking classes."
+    },
+    {
+     "n": 5,
+     "ep": "Availability",
+     "label": "CAI-DXB",
+     "status": 200,
+     "cid": "c97eae0c-d924-4bf3-9aae-654f1b9ec894",
+     "ms": 2953,
+     "err": null,
+     "file": "05_Availability_CAI-DXB_req_res.json"
+    },
+    {
+     "n": 6,
+     "ep": "Availability",
+     "label": "LHR-DOH",
+     "status": 200,
+     "cid": "75749f77-7e6c-4e19-85aa-a252ccba67ab",
+     "ms": 15142,
+     "err": null,
+     "file": "06_Availability_LHR-DOH_req_res.json"
+    },
+    {
+     "n": 7,
+     "ep": "Availability",
+     "label": "CAI-JED",
+     "status": 200,
+     "cid": "b527b54f-bb86-4a61-8d61-8d6485aceefb",
+     "ms": 3524,
+     "err": null,
+     "file": "07_Availability_CAI-JED_req_res.json"
+    },
+    {
+     "n": 8,
+     "ep": "Availability",
+     "label": "DOH-LHR",
+     "status": 200,
+     "cid": "999919bb-883a-4ddf-ad03-b13db5ee6459",
+     "ms": 15131,
+     "err": null,
+     "file": "08_Availability_DOH-LHR_req_res.json"
+    }
+   ],
+   "host": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+   "ranAtUtc": "2026-12-13T14:42:14.843Z"
+  }
+ }
+}

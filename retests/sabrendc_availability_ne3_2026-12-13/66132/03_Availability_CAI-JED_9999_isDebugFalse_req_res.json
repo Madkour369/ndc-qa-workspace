@@ -1,0 +1,55 @@
+{
+  "bug": "66132",
+  "step": 3,
+  "endpoint": "POST api/V2/FlightSearch/Availability",
+  "url": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/V2/FlightSearch/Availability",
+  "environment": "ne3 (https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/)",
+  "executedAtUtc": "2026-12-13T14:41:30.788Z",
+  "durationMs": 131,
+  "correlationId": "8674ef49-36f7-496b-a1b2-d3db7bc3d635",
+  "responseCorrelationId": "8674ef49-36f7-496b-a1b2-d3db7bc3d635",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "8674ef49-36f7-496b-a1b2-d3db7bc3d635",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreNDC",
+      "credentialsSelector": "EGY",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "JED",
+          "date": "9999-12-31T00:00:00Z"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ],
+      "isDebug": false
+    }
+  },
+  "response": {
+    "httpStatus": 400,
+    "body": {
+      "Status": 400,
+      "TransactionId": "8674ef49-36f7-496b-a1b2-d3db7bc3d635",
+      "ErrorCode": "NDC-INT-TEC-A0001",
+      "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+      "Context": [
+        {
+          "Name": "PredicateValidator",
+          "Value": "Departure date is outside the bookable window (max 331 days ahead)."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

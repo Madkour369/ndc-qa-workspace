@@ -1,0 +1,319 @@
+{
+  "bug": "67570",
+  "step": 5,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:07:18.616Z",
+  "durationMs": 1581,
+  "correlationId": "85972360-35b0-47cd-b950-724da7cf79a8",
+  "responseCorrelationId": "85972360-35b0-47cd-b950-724da7cf79a8",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "85972360-35b0-47cd-b950-724da7cf79a8",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "6021aabd-b244-424d-bbbc-06330e2e70f7",
+      "selectedOfferId": "a9bd358f66494a6db59344f7c7a14655&x6dj0gAAAKz1B56RkgEBwJGRmZWmMTAxMjI2pDAxMDAMAPEfNDEwwJKTo0NBScChMpOjSkVEwKExozM4NpSjMzMwwKEwwJOiU1bAwJbAwKFZwAEA8A2RoVmSwMCAwJKiUlCiUlWQp1VuS25vd27DwJGWSQAARQAwolNWRQADZwDwGcyC2SQ2MDIxYWFiZC1iMjQ0LTQyNGQtYmJiYy0wNjMzMGUyZTcwZjc="
+    }
+  },
+  "response": {
+    "httpStatus": 200,
+    "body": {
+      "responseId": "0334be25-1fe6-4a27-893c-c0234b6cca8a",
+      "supplier": "Amadeus",
+      "journeys": {
+        "99caaf7d-5e41-4376-a789-c27d256b4b1d": {
+          "origin": "CAI",
+          "destination": "JED",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "CAI-JED-386-101226"
+          ]
+        }
+      },
+      "flightSegments": {
+        "CAI-JED-386-101226": {
+          "origin": "CAI",
+          "destination": "JED",
+          "departureDateTime": "2026-12-10T01:00:00",
+          "arrivalDateTime": "2026-12-10T04:10:00",
+          "departureTerminal": "2",
+          "arrivalTerminal": "1",
+          "flightTime": 130,
+          "operatingCarrierCode": "SV",
+          "operatingFlightNumber": "386",
+          "marketingCarrierCode": "SV",
+          "marketingFlightNumber": "386",
+          "equipment": "330"
+        }
+      },
+      "priceClasses": {
+        "YLOTEGB4-ADT": {
+          "priceClassName": "YLOTEGB4",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": [
+            "10DEC26CAI SV JED470.00NUC470.00END ROE1.00",
+            "NON-REFUNDABLE",
+            "TKT VALD 1Y FRM ISSUE DATE",
+            " - DATE OF ORIGIN",
+            "FARE FAMILIES:    (ENTER FQFn FOR DETAILS, FXY FOR UPSELL)",
+            "FARE FAMILY:FC1:1:NBASICE",
+            "TICKET STOCK RESTRICTION",
+            "BG CXR: SV",
+            "PRICED WITH VALIDATING CARRIER SV - REPRICE IF DIFFERENT VC"
+          ]
+        }
+      },
+      "baggageDetails": {
+        "1- units(bags)": {
+          "carryOnBaggage": null,
+          "checkInBaggage": "1  units(bags)"
+        }
+      },
+      "selectedOffer": {
+        "offerId": "8fa46ce9-58ff-403d-9b43-431a1c5507b3&n4GhMZGZlKYxMDEyMjakMDEwMKYxMDEyMjakMDQxMJGjQ0FJkaNKRUSSolNWwJKjMzg2oVmRoTGhMcDAAQAAwMCSwMCBskNBSS1KRUQtMzg2LTEwMTIyNsyCga4xLSB1bml0cyhiYWdzKcAAwJKiUlCiUlWnVW5Lbm93boGyQ0FJLUpFRC0zODYtMTAxMjI2plNWLzM4NsA=",
+        "offerJourneys": [
+          "99caaf7d-5e41-4376-a789-c27d256b4b1d"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "paxTotalAmount": {
+              "amount": 28608.8,
+              "currency": "EGP"
+            },
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 3242.8,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 25366,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "VA",
+                "amount": {
+                  "amount": 1080,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "TR",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "GO",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "DC",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "SO",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CA",
+                "amount": {
+                  "amount": 54,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "CB",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EB",
+                "amount": {
+                  "amount": 1350,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EC",
+                "amount": {
+                  "amount": 108,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EM",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "TI",
+                "amount": {
+                  "amount": 10.8,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "SE",
+                "amount": {
+                  "amount": 115,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "CAI-JED-386-101226",
+                "priceClassRefId": "YLOTEGB4-ADT",
+                "baggageDetailsRefId": "1- units(bags)",
+                "cabinCode": "Economy",
+                "rbd": "Y"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAmount": {
+            "amount": 28608.8,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 3242.8,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 25366,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "VA",
+              "amount": {
+                "amount": 1080,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "TR",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "GO",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "DC",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "SO",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CA",
+              "amount": {
+                "amount": 54,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "CB",
+              "amount": {
+                "amount": 2,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EB",
+              "amount": {
+                "amount": 1350,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EC",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EM",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "TI",
+              "amount": {
+                "amount": 10.8,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "SE",
+              "amount": {
+                "amount": 115,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "UnKnown",
+        "haveBundles": false,
+        "canBeHeld": true,
+        "isDealCodeApplied": false,
+        "appliedDealCode": "",
+        "isPromoted": false,
+        "appliedPromotionCode": "",
+        "isAncillaryRequired": false,
+        "offerHasAncillary": false,
+        "offerHasSeat": false,
+        "isBaggageRequired": false,
+        "isMealRequired": false,
+        "isSeatMapRequired": false,
+        "isBundleRequired": false,
+        "sellBundleRequiresAncillary": null
+      }
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

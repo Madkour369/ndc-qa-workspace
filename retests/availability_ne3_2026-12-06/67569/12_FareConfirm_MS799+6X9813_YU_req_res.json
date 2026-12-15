@@ -1,0 +1,49 @@
+{
+  "bug": "67569",
+  "step": 12,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:06:54.040Z",
+  "durationMs": 1387,
+  "correlationId": "b74ee8d2-38ac-4231-a340-671eed127f12",
+  "responseCorrelationId": "b74ee8d2-38ac-4231-a340-671eed127f12",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "b74ee8d2-38ac-4231-a340-671eed127f12",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "c5bcf562-f91b-4861-856e-786926cc5c28",
+      "selectedOfferId": "6574a4ce4ea044aaa540f992c04b25a5&x+dj0gAAAQ/0B56RkgEBwJGSmZWmMTMxMjI2pDA5MzUMAPEgMTMyNcCSk6NDQUnAoTOTo0NER8ChMaM3OTmUozM1OcChMMCTok1TwMCWwMChWcABAAZKAEUxNTAwSgAxNzAwSgDyBkRHwMCTo0pGS8DApDk4MTOUozMyMEkAKTZYSQDwD5KhWaFVksDAgMCSolJQolJVkKdVbktub3duw8CSlpQAAE4AMKJNU5AAA2gAIACWFAAAXwAxojZYYAAEGQDwF9kkYzViY2Y1NjItZjkxYi00ODYxLTg1NmUtNzg2OTI2Y2M1YzI4"
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "b74ee8d2-38ac-4231-a340-671eed127f12",
+      "ErrorCode": "NDC-INT-BYP-A0001",
+      "ErrorMessage": "The requested flight or class is no longer available.",
+      "Context": [
+        {
+          "Name": "911",
+          "Value": "NO INTERLINE AGREEMENT - PRICE SEPARATELY"
+        },
+        {
+          "Name": "911",
+          "Value": "EC"
+        }
+      ],
+      "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>8ccd15c68b024c66b3b76bb415241b7c</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<redacted>\" AgentDutyCode=\"SU\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username><redacted></oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\"><redacted></oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><redacted></oas:Password>\n        <oas1:Created>2026-12-06T12:06:52.798Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>4629a9cfbd3643e7ab0b0467026dee0c</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/TIPNRQ_18_1_1A</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <Fare_InformativePricingWithoutPNR xmlns=\"http://xml.amadeus.com/TIPNRQ_18_1_1A\">\n      <passengersGroup>\n        <segmentRepetitionControl>\n          <segmentControlDetails>\n            <quantity>1</quantity>\n            <numberOfUnits>1</numberOfUnits>\n          </segmentControlDetails>\n        </segmentRepetitionControl>\n        <travellersID>\n          <travellerDetails>\n            <measurementValue>1</measurementValue>\n          </travellerDetails>\n        </travellersID>\n        <discountPtc>\n          <valueQualifier>ADT</valueQualifier>\n        </discountPtc>\n      </passengersGroup>\n      <segmentGroup>\n        <segmentInformation>\n          <flightDate>\n            <departureDate>131226</departureDate>\n            <departureTime>0935</departureTime>\n            <arrivalDate>131226</arrivalDate>\n            <arrivalTime>1325</arrivalTime>\n          </flightDate>\n          <boardPointDetails>\n            <trueLocationId>CAI</trueLocationId>\n          </boardPointDetails>\n          <offpointDetails>\n            <trueLocationId>CDG</trueLocationId>\n          </offpointDetails>\n          <companyDetails>\n            <marketingCompany>MS</marketingCompany>\n          </companyDetails>\n          <flightIdentification>\n            <flightNumber>799</flightNumber>\n            <bookingClass>Y</bookingClass>\n          </flightIdentification>\n          <flightTypeDetails>\n            <flightIndicator>1</flightIndicator>\n          </flightTypeDetails>\n          <itemNumber>1</itemNumber>\n        </segmentInformation>\n        <additionnalSegmentDetails>\n          <legDetails>\n            <equipment>359</equipment>\n          </legDetails>\n        </additionnalSegmentDetails>\n      </segmentGroup>\n      <segmentGroup>\n        <segmentInformation>\n          <flightDate>\n            <departureDate>131226</departureDate>\n            <departureTime>1500</departureTime>\n            <arrivalDate>131226</arrivalDate>\n            <arrivalTime>1700</arrivalTime>\n          </flightDate>\n          <boardPointDetails>\n            <trueLocationId>CDG</trueLocationId>\n          </boardPointDetails>\n          <offpointDetails>\n            <trueLocationId>JFK</trueLocationId>\n          </offpointDetails>\n          <companyDetails>\n            <marketingCompany>6X</marketingCompany>\n          </companyDetails>\n          <flightIdentification>\n            <flightNumber>9813</flightNumber>\n            <bookingClass>U</bookingClass>\n          </flightIdentification>\n          <flightTypeDetails>\n            <flightIndicator>1</flightIndicator>\n          </flightTypeDetails>\n          <itemNumber>2</itemNumber>\n        </segmentInformation>\n        <additionnalSegmentDetails>\n          <legDetails>\n            <equipment>320</equipment>\n          </legDetails>\n        </additionnalSegmentDetails>\n      </segmentGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>FCO</pricingOptionKey>\n        </pricingOptionKey>\n        <currency>\n          <firstCurrencyDetails>\n            <currencyQualifier>FCO</currencyQualifier>\n            <currencyIsoCode>EGP</currencyIsoCode>\n          </firstCurrencyDetails>\n        </currency>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RLO</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RP</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RU</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n    </Fare_InformativePricingWithoutPNR>\n  </soapenv:Body>\n</soapenv:Envelope>",
+      "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soapenv:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/TIPNRQ_18_1_1A</wsa:Action><wsa:MessageID>urn:uuid:a2b4e1bc-4b02-e934-6d83-a73a86a556ce</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">4629a9cfbd3643e7ab0b0467026dee0c</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>8ccd15c68b024c66b3b76bb415241b7c</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:aa3c81e5-156e-5629-af21-53f72b048ed3</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>03828JHY7T</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soapenv:Header><soapenv:Body><Fare_InformativePricingWithoutPNRReply xmlns=\"http://xml.amadeus.com/TIPNRR_18_1_1A\"><messageDetails><messageFunctionDetails><businessFunction>1</businessFunction><messageFunction>741</messageFunction><responsibleAgency>1A</responsibleAgency></messageFunctionDetails><responseType>8</responseType></messageDetails><errorGroup><errorOrWarningCodeDetails><errorDetails><errorCode>911</errorCode><errorCategory>EC</errorCategory></errorDetails></errorOrWarningCodeDetails><errorWarningDescription><freeTextDetails><textSubjectQualifier>3</textSubjectQualifier><source>M</source><encoding>1</encoding></freeTextDetails><freeText>NO INTERLINE AGREEMENT - PRICE SEPARATELY</freeText></errorWarningDescription></errorGroup></Fare_InformativePricingWithoutPNRReply></soapenv:Body></soapenv:Envelope>"
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

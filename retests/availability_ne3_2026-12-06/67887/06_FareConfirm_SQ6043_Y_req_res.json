@@ -1,0 +1,49 @@
+{
+  "bug": "67887",
+  "step": 6,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:20:37.426Z",
+  "durationMs": 845,
+  "correlationId": "93a85982-667a-4472-b1d8-2d792a5e0171",
+  "responseCorrelationId": "93a85982-667a-4472-b1d8-2d792a5e0171",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "93a85982-667a-4472-b1d8-2d792a5e0171",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreAtpco",
+      "credentialsSelector": "EGY",
+      "ResponseId": "39aa13a1-e2b7-41b0-87e3-b66c0308233f",
+      "selectedOfferId": "2517287a-33f7-43d7-b7c5-d60a92572913&lMCRlsDW/2snWJyjQ0FJo0RYQpGawKFZzReb1v9rJ1ic1v9rJ6Jwo0NBSaNEWEKiTVOiU1HAkJGTwKNBRFQBkZPAo0FEVAE="
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "93a85982-667a-4472-b1d8-2d792a5e0171",
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Name": "PROCESS",
+          "Value": "NO FARE FOR CLASS USED"
+        },
+        {
+          "Name": "ERR",
+          "Value": "Error during Processing"
+        }
+      ],
+      "OriginalSupplierRequest": "{\"OTA_AirLowFareSearchRQ\":{\"OriginDestinationInformation\":[{\"DepartureDateTime\":\"2026-12-20T04:25:00\",\"DestinationLocation\":{\"LocationCode\":\"DXB\"},\"OriginLocation\":{\"LocationCode\":\"CAI\"},\"TPA_Extensions\":{\"Flight\":[{\"Airline\":{\"Marketing\":\"SQ\",\"Operating\":\"MS\"},\"ArrivalDateTime\":\"2026-12-20T09:40:00\",\"ClassOfService\":\"Y\",\"DepartureDateTime\":\"2026-12-20T04:25:00\",\"DestinationLocation\":{\"LocationCode\":\"DXB\"},\"Number\":6043,\"OriginLocation\":{\"LocationCode\":\"CAI\"}}]}}],\"POS\":{\"Source\":[{\"PseudoCityCode\":\"EZ4K\",\"RequestorID\":{\"CompanyName\":{\"Code\":\"TN\"},\"ID\":\"1\",\"Type\":\"1\"}}]},\"TPA_Extensions\":{},\"TravelPreferences\":{\"Baggage\":{\"CarryOnInfo\":true,\"Description\":true},\"TPA_Extensions\":{\"JumpCabinLogic\":{\"Disabled\":true},\"KeepSameCabin\":{\"Enabled\":true},\"VerificationItinCallLogic\":{\"AlwaysCheckAvailability\":true,\"Value\":\"M\"}}},\"TravelerInfoSummary\":{\"AirTravelerAvail\":[{\"PassengerTypeQuantity\":[{\"Code\":\"ADT\",\"Quantity\":1,\"TPA_Extensions\":{\"VoluntaryChanges\":{\"Match\":\"Info\"}}}]}],\"PriceRequestInformation\":{\"CurrencyCode\":\"EGP\",\"NegotiatedFaresOnly\":false,\"TPA_Extensions\":{\"BrandedFareIndicators\":{\"MultipleBrandedFares\":false,\"ReturnBrandAncillaries\":true,\"SingleBrandedFare\":true}}}},\"Version\":\"\"}}",
+      "OriginalSupplierResponse": "{\"groupedItineraryResponse\":{\"version\":\"6.7.2\",\"messages\":[{\"severity\":\"Info\",\"type\":\"SERVER\",\"code\":\"GCA14-ISELL-TN-00-3CQT\",\"text\":\"27131\"},{\"severity\":\"Info\",\"type\":\"WORKERTHREAD\",\"code\":\"TRANSACTIONID\",\"text\":\"7726761879431871618\"},{\"severity\":\"Info\",\"type\":\"DRE\",\"code\":\"RULEID\",\"text\":\"25961\"},{\"severity\":\"Info\",\"type\":\"DEFAULT\",\"code\":\"RULEID\",\"text\":\"25959\"},{\"severity\":\"Error\",\"type\":\"MIP\",\"code\":\"PROCESS\",\"text\":\"NO FARE FOR CLASS USED\"},{\"severity\":\"Info\",\"type\":\"MIP\",\"code\":\"MIP\",\"shortCode\":\"MIP:5011\",\"text\":\"NO FARE FOR CLASS USED\"},{\"severity\":\"Error\",\"type\":\"ERR\",\"code\":\"ERR\",\"text\":\"Error during Processing\"}],\"statistics\":{\"itineraryCount\":0}}}"
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

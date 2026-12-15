@@ -1,0 +1,60 @@
+{
+  "bug": "67500",
+  "step": 2,
+  "endpoint": "POST api/V2/FlightSearch/Availability",
+  "url": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/V2/FlightSearch/Availability",
+  "environment": "ne3 (https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/)",
+  "executedAtUtc": "2026-12-13T14:38:20.631Z",
+  "durationMs": 737,
+  "correlationId": "c65a94b6-8e31-43b5-b48b-5977ab0c06c3",
+  "responseCorrelationId": "c65a94b6-8e31-43b5-b48b-5977ab0c06c3",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "c65a94b6-8e31-43b5-b48b-5977ab0c06c3",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreNDC",
+      "credentialsSelector": "EGY",
+      "searchCriteria": [
+        {
+          "origin": "HBE",
+          "destination": "LHR",
+          "date": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ],
+      "isDebug": false
+    }
+  },
+  "response": {
+    "httpStatus": 200,
+    "body": {
+      "availabilityId": "f643f039-e221-47c3-ab82-d2362d274402",
+      "responseId": "fbc29980-c059-4852-aece-17025a3f244f",
+      "supplier": "SabreNdc",
+      "pageNumber": 1,
+      "journeys": {},
+      "flightSegments": {},
+      "originDestinations": [
+        {
+          "origin": "HBE",
+          "destination": "LHR",
+          "departureDate": "2026-12-27T00:00:00Z",
+          "journeys": []
+        }
+      ],
+      "hasMoreResults": false
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

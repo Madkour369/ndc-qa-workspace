@@ -1,0 +1,43 @@
+{
+  "bug": "67575",
+  "step": 5,
+  "endpoint": "POST api/v2/SeatMap/Seat",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/SeatMap/Seat",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:08:12.741Z",
+  "durationMs": 138,
+  "correlationId": "374f5a35-2304-413a-9a01-f3af53407776",
+  "responseCorrelationId": "374f5a35-2304-413a-9a01-f3af53407776",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "374f5a35-2304-413a-9a01-f3af53407776",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "e77d131f-65ae-47bd-9dd6-d5c1344de7ea",
+      "SelectedOfferId": "54f556ed-ac39-4e36-84f5-c3b5cdd665e5&lMCBpFBheDGaAZOkT21hcqCqQXV0b21hdGlvbtb/HIZkgAEBoTCak6RPbWFyoKpBdXRvbWF0aW9uokVH1v92B3qA1v9lGLaAqEEyMzQ1NjAxAQGiRUfW/xyGZICiRUfAokVHokVHgaEwk7ZhdXRvbWF0aW9uQGV4YW1wbGUuY29tk6MrMjCqMTAwMTIzNDU2N6hQZXJzb25hbJSmTGluZSAxp0Zsb29yIDilQ0FJUk+iRUefgaExkZmUpjE2MTIyNqQwMDUwpjE2MTIyNqQwNjEwkaNDQUmRo0RYQpKiRUvAkqM5MjahWZGhMaExwMABAADAwJLAwIGyQ0FJLURYQi05MjYtMTYxMjI2zMiBrjItIHVuaXRzKGJhZ3MpwADAkqJSUKJSVadVbktub3dugbJDQUktRFhCLTkyNi0xNjEyMjamRUsvOTI2wA=="
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "374f5a35-2304-413a-9a01-f3af53407776",
+      "ErrorCode": "OperationNotSupported",
+      "ErrorMessage": "This action is not currently supported by the selected supplier.",
+      "Context": [
+        {
+          "Name": "OperationNotSupported",
+          "Value": "Amadeus does not exists"
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

@@ -1,0 +1,58 @@
+{
+  "bug": "67562",
+  "step": 2,
+  "endpoint": "POST api/V2/FlightSearch/Availability",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/V2/FlightSearch/Availability",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:06:05.710Z",
+  "durationMs": 257,
+  "correlationId": "97ad3a09-d715-4838-84c8-c0f7e70eae8d",
+  "responseCorrelationId": "97ad3a09-d715-4838-84c8-c0f7e70eae8d",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "97ad3a09-d715-4838-84c8-c0f7e70eae8d",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "JED",
+          "date": "2027-12-24T00:00:00Z"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 2
+        },
+        {
+          "passengerTypeCode": "INF",
+          "count": 1
+        }
+      ],
+      "isDebug": true
+    }
+  },
+  "response": {
+    "httpStatus": 400,
+    "body": {
+      "Status": 400,
+      "TransactionId": "97ad3a09-d715-4838-84c8-c0f7e70eae8d",
+      "ErrorCode": "NDC-INT-TEC-A0001",
+      "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+      "Context": [
+        {
+          "Value": "Departure date must be within the bookable window (361 days)."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

@@ -1,0 +1,64 @@
+{
+  "bug": "67573",
+  "step": 1,
+  "endpoint": "POST api/V2/FlightSearch/Availability",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/V2/FlightSearch/Availability",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:08:02.105Z",
+  "durationMs": 660,
+  "correlationId": "8d19f233-bebe-4587-a7c0-384b3e4835ff",
+  "responseCorrelationId": "8d19f233-bebe-4587-a7c0-384b3e4835ff",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "8d19f233-bebe-4587-a7c0-384b3e4835ff",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "searchCriteria": [
+        {
+          "origin": "XXX",
+          "destination": "JED",
+          "date": "2026-12-16T00:00:00Z"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 2
+        },
+        {
+          "passengerTypeCode": "INF",
+          "count": 1
+        }
+      ],
+      "isDebug": true
+    }
+  },
+  "response": {
+    "httpStatus": 200,
+    "body": {
+      "availabilityId": "29409616-edc7-4517-9c39-d0cca50bbc73",
+      "responseId": "f88faaa7-f7f4-4294-a851-d0e0642858f5",
+      "supplier": "Amadeus",
+      "pageNumber": 1,
+      "journeys": {},
+      "flightSegments": {},
+      "originDestinations": [
+        {
+          "origin": "XXX",
+          "destination": "JED",
+          "departureDate": "2026-12-16T00:00:00Z",
+          "journeys": []
+        }
+      ],
+      "hasMoreResults": false
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

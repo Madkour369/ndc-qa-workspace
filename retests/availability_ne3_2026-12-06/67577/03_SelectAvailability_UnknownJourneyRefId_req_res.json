@@ -1,0 +1,47 @@
+{
+  "bug": "67577",
+  "step": 3,
+  "endpoint": "POST api/V2/FlightSearch/SelectAvailability",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/V2/FlightSearch/SelectAvailability",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:08:14.760Z",
+  "durationMs": 207,
+  "correlationId": "7f2d482f-79ba-4ffa-964a-90dc4b06cbd1",
+  "responseCorrelationId": "7f2d482f-79ba-4ffa-964a-90dc4b06cbd1",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "7f2d482f-79ba-4ffa-964a-90dc4b06cbd1",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "availabilityId": "dda43a76-22fa-429d-9931-4a86775ba016&x51j0gAAAJbwh5vZJGRkYTQzYTc2LTIyZmEtNDI5ZC05OTMxLTRhODY3NzViYTAxNsABw8CRk6NDQUmjSkVE1v9rIdSAkpKjQURUApKjSU5GAaowNFI2TEc2MkdDoTG6Mk5GMUhNQkw2UjFUMTNDMTNMSkkxQU5EUE/ZJGU0MDkwNzgzLTM5YzQtNDI5MC05ODUyLThjODE2ZTg5YjU1MQ==",
+      "responseId": "e4090783-39c4-4290-9852-8c816e89b551",
+      "bookingClassIds": {
+        "UNKNOWNJOURNEY==": {
+          "P1-S0": "P1-B5&x+Jj0gAAAOjyKJzZJGRkYTQzYTc2LTIyZmEtNDI5ZC05OTMxLTRhODY3NzViYTAxNsDAAgABkZEAgaVQMS1KMJUHAEAAwMCRCgBAUzCRlwgAMEI1AAcAIEowBgBhUzChWcAJMQD1AVMwmZWmMTYxMjI2pDAxMDAMAPA7NDEwwJKTo0NBScChMpOjSkVEwKExpDQ3NzCUozMzMMChMMCTok1IolNWwJbAwKFZwMDAwKMzODaiU1bZJGU0MDkwNzgzLTM5YzS4APANMC05ODUyLThjODE2ZTg5YjU1MYGlUDEtUzDMgg=="
+        }
+      }
+    }
+  },
+  "response": {
+    "httpStatus": 400,
+    "body": {
+      "Status": 400,
+      "TransactionId": "7f2d482f-79ba-4ffa-964a-90dc4b06cbd1",
+      "ErrorCode": "NDC-INT-TEC-A0001",
+      "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+      "Context": [
+        {
+          "Value": "Journey 'UNKNOWNJOURNEY==' does not offer booking class 'P1-B5': it belongs to journey 'P1-J0'."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

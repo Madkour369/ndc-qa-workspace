@@ -1,0 +1,47 @@
+{
+  "bug": "67501",
+  "step": 4,
+  "endpoint": "POST api/V2/FlightSearch/SelectAvailability",
+  "url": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/V2/FlightSearch/SelectAvailability",
+  "environment": "ne3 (https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/)",
+  "executedAtUtc": "2026-12-13T14:38:35.905Z",
+  "durationMs": 1845,
+  "correlationId": "26af7d71-7376-4b74-bda8-34b4e6163fab",
+  "responseCorrelationId": "26af7d71-7376-4b74-bda8-34b4e6163fab",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "26af7d71-7376-4b74-bda8-34b4e6163fab",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreNDC",
+      "credentialsSelector": "EGY",
+      "availabilityId": "dd3074da-7328-4e21-bd40-dcdae07d5dea&x/5j0gAAAPrwS9wAENkkZGQzMDc0ZGEtNzMyOC00ZTIxLWJkNDAtZGNkYWUwN2Q1ZGVhwAHCwJGTo0NBSaNET0jW/2swVQCRkqNBRFQB2WRTaGFyZWQvSURMOkljZVNlc3NcLwYA8xVNZ3I6MVwuMC5JREwvQ29tbW9uLyFJQ0VTTVNcL0FDUENSVEQQAPBiTEJcL0NSVC5MQiExNzk3MTcyNjUyNjMzITkwMjQhNTQ12SI3MjI4M2M5ZGVhZWU0NzhhYjE2Yzc2NzI0MWM2NjRhMS0wwMDAwMAA2SQ0YjYzMWNlYS01NmJmLTRiNzUtOGE0ZS1hYWZlNzU5MzgwNTk=",
+      "responseId": "4b631cea-56bf-4b75-8a4e-aafe75938059",
+      "bookingClassIds": {
+        "P1-J2": {
+          "P1-S2": "P1-B30&x7Rj0gAAAL3yKJzZJGRkMzA3NGRhLTczMjgtNGUyMS1iZDQwLWRjZGFlMDdkNWRlYcDAAQAAkZEAgaVQMS1KMpYHAKAAo0NBSaNET0iREADQUzIAkZimUDEtQjMwABEAIEoyBgCBUzKhSsAJAcA7ADJTMpgUAAQ6AGDW/2sxDPwGAPAkRmiiUVKiUVKkMTMwNNkkNGI2MzFjZWEtNTZiZi00Yjc1LThhNGUtYWFmZTc1OTM4MDU5"
+        }
+      }
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "26af7d71-7376-4b74-bda8-34b4e6163fab",
+      "ErrorCode": "NDC-INT-UNC-Z9999",
+      "ErrorMessage": "NDC-INT-UNC-Z9999",
+      "Context": [
+        {
+          "Value": "No NDC offer matches the selected flights and booking classes."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

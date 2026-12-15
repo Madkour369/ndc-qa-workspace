@@ -1,0 +1,49 @@
+{
+  "bug": "67561",
+  "step": 5,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:05:40.381Z",
+  "durationMs": 1520,
+  "correlationId": "e9c37bc4-fc77-43ca-84be-36f462d511ac",
+  "responseCorrelationId": "e9c37bc4-fc77-43ca-84be-36f462d511ac",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "e9c37bc4-fc77-43ca-84be-36f462d511ac",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "338c1989-ba1f-4592-bbe2-ef4f9e60085a",
+      "selectedOfferId": "ea19313931cf4b9999f4922a7cd54652&x71j0gAAAND0B56RkgEBwJGRmZWmMTYxMjI2pDA4MjAMAPBJMTEyMMCSk6NMSFLAoTWTo0pGS8ChOKQzNTQ1lKM3NzfAoTDAk6JJQqJCQcCWwMChWcDAwMCjMTE3okJBkaFXksDAgMCSolJQolJVkKdVbktub3duw8CSllEAAE0AMaJJQk0AA3AANs0B4BsAIEJBSQAGGgDwF9kkMzM4YzE5ODktYmExZi00NTkyLWJiZTItZWY0ZjllNjAwODVh"
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "Status": 409,
+      "TransactionId": "e9c37bc4-fc77-43ca-84be-36f462d511ac",
+      "ErrorCode": "NDC-INT-BYP-A0011",
+      "ErrorMessage": "No fare is available for the selected flights and booking classes.",
+      "Context": [
+        {
+          "Name": "911",
+          "Value": "NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS"
+        },
+        {
+          "Name": "911",
+          "Value": "EC"
+        }
+      ],
+      "OriginalSupplierRequest": "<soapenv:Envelope xmlns:sec=\"http://xml.amadeus.com/2010/06/Security_v1\" xmlns:typ=\"http://xml.amadeus.com/2010/06/Types_v1\" xmlns:iat=\"http://www.iata.org/IATA/2007/00/IATA2010.1\" xmlns:app=\"http://xml.amadeus.com/2010/06/AppMdw_CommonTypes_v3\" xmlns:link=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:ses=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:oas=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:oas1=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" xmlns:add=\"http://www.w3.org/2005/08/addressing\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <link:TransactionFlowLink>\n      <link:Consumer>\n        <link:UniqueID>0cd4b10e525b42ad8a3685cbaae99448</link:UniqueID>\n      </link:Consumer>\n    </link:TransactionFlowLink>\n    <sec:AMA_SecurityHostedUser>\n      <sec:UserID POS_Type=\"1\" PseudoCityCode=\"<redacted>\" AgentDutyCode=\"SU\" RequestorType=\"U\" />\n    </sec:AMA_SecurityHostedUser>\n    <oas:Security>\n      <oas:UsernameToken oas1:Id=\"UsernameToken-1\">\n        <oas:Username><redacted></oas:Username>\n        <oas:Nonce EncodingType=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary\"><redacted></oas:Nonce>\n        <oas:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest\"><redacted></oas:Password>\n        <oas1:Created>2026-12-06T12:05:39.930Z</oas1:Created>\n      </oas:UsernameToken>\n    </oas:Security>\n    <add:MessageID>925b8259fa034c07b135b0de39ca4464</add:MessageID>\n    <add:Action>http://webservices.amadeus.com/TIPNRQ_18_1_1A</add:Action>\n    <add:To>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</add:To>\n  </soapenv:Header>\n  <soapenv:Body>\n    <Fare_InformativePricingWithoutPNR xmlns=\"http://xml.amadeus.com/TIPNRQ_18_1_1A\">\n      <passengersGroup>\n        <segmentRepetitionControl>\n          <segmentControlDetails>\n            <quantity>1</quantity>\n            <numberOfUnits>1</numberOfUnits>\n          </segmentControlDetails>\n        </segmentRepetitionControl>\n        <travellersID>\n          <travellerDetails>\n            <measurementValue>1</measurementValue>\n          </travellerDetails>\n        </travellersID>\n        <discountPtc>\n          <valueQualifier>ADT</valueQualifier>\n        </discountPtc>\n      </passengersGroup>\n      <segmentGroup>\n        <segmentInformation>\n          <flightDate>\n            <departureDate>161226</departureDate>\n            <departureTime>0820</departureTime>\n            <arrivalDate>161226</arrivalDate>\n            <arrivalTime>1120</arrivalTime>\n          </flightDate>\n          <boardPointDetails>\n            <trueLocationId>LHR</trueLocationId>\n          </boardPointDetails>\n          <offpointDetails>\n            <trueLocationId>JFK</trueLocationId>\n          </offpointDetails>\n          <companyDetails>\n            <marketingCompany>BA</marketingCompany>\n          </companyDetails>\n          <flightIdentification>\n            <flightNumber>117</flightNumber>\n            <bookingClass>W</bookingClass>\n          </flightIdentification>\n          <flightTypeDetails>\n            <flightIndicator>1</flightIndicator>\n          </flightTypeDetails>\n          <itemNumber>1</itemNumber>\n        </segmentInformation>\n        <additionnalSegmentDetails>\n          <legDetails>\n            <equipment>777</equipment>\n          </legDetails>\n        </additionnalSegmentDetails>\n      </segmentGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>FCO</pricingOptionKey>\n        </pricingOptionKey>\n        <currency>\n          <firstCurrencyDetails>\n            <currencyQualifier>FCO</currencyQualifier>\n            <currencyIsoCode>EGP</currencyIsoCode>\n          </firstCurrencyDetails>\n        </currency>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RLO</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RP</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n      <pricingOptionGroup>\n        <pricingOptionKey>\n          <pricingOptionKey>RU</pricingOptionKey>\n        </pricingOptionKey>\n      </pricingOptionGroup>\n    </Fare_InformativePricingWithoutPNR>\n  </soapenv:Body>\n</soapenv:Envelope>",
+      "OriginalSupplierResponse": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:awsl=\"http://wsdl.amadeus.com/2010/06/ws/Link_v1\" xmlns:awsse=\"http://xml.amadeus.com/2010/06/Session_v3\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><soapenv:Header><wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To><wsa:From><wsa:Address>https://nodeD3.test.webservices.amadeus.com/1ASIWWONWNT</wsa:Address></wsa:From><wsa:Action>http://webservices.amadeus.com/TIPNRQ_18_1_1A</wsa:Action><wsa:MessageID>urn:uuid:e453f05e-09ff-c874-055a-d2cb4f1a61b9</wsa:MessageID><wsa:RelatesTo RelationshipType=\"http://www.w3.org/2005/08/addressing/reply\">925b8259fa034c07b135b0de39ca4464</wsa:RelatesTo><awsl:TransactionFlowLink><awsl:Consumer><awsl:UniqueID>0cd4b10e525b42ad8a3685cbaae99448</awsl:UniqueID></awsl:Consumer><awsl:Receiver><awsl:ServerID>urn:uuid:f18b5d60-c7d1-590b-a5af-ddc56d3cd3d9</awsl:ServerID></awsl:Receiver></awsl:TransactionFlowLink><awsse:Session TransactionStatusCode=\"End\"><awsse:SessionId>02O347AWZW</awsse:SessionId><awsse:SequenceNumber>1</awsse:SequenceNumber><awsse:SecurityToken>***</awsse:SecurityToken></awsse:Session></soapenv:Header><soapenv:Body><Fare_InformativePricingWithoutPNRReply xmlns=\"http://xml.amadeus.com/TIPNRR_18_1_1A\"><messageDetails><messageFunctionDetails><businessFunction>1</businessFunction><messageFunction>741</messageFunction><responsibleAgency>1A</responsibleAgency></messageFunctionDetails><responseType>8</responseType></messageDetails><errorGroup><errorOrWarningCodeDetails><errorDetails><errorCode>911</errorCode><errorCategory>EC</errorCategory></errorDetails></errorOrWarningCodeDetails><errorWarningDescription><freeTextDetails><textSubjectQualifier>3</textSubjectQualifier><source>M</source><encoding>1</encoding></freeTextDetails><freeText>NO FARE FOR BOOKING CODE-TRY OTHER PRICING OPTIONS</freeText></errorWarningDescription></errorGroup></Fare_InformativePricingWithoutPNRReply></soapenv:Body></soapenv:Envelope>"
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

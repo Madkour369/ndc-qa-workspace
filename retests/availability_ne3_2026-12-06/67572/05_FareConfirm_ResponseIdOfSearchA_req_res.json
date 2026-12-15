@@ -1,0 +1,42 @@
+{
+  "bug": "67572",
+  "step": 5,
+  "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+  "url": "https://ndc-integration-stg-ne-3.azurewebsites.net/api/v2/FlightSearch/FareConfirm",
+  "environment": "App Service 3 (ne3)",
+  "executedAtUtc": "2026-12-06T12:08:01.819Z",
+  "durationMs": 161,
+  "correlationId": "91b670de-6ddd-4022-a210-54aada7596fa",
+  "responseCorrelationId": "91b670de-6ddd-4022-a210-54aada7596fa",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "91b670de-6ddd-4022-a210-54aada7596fa",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "Amadeus",
+      "credentialsSelector": "EGY",
+      "ResponseId": "6b12186e-7a6d-4b95-b38c-1fc17fdbbb8d",
+      "selectedOfferId": "2ec10053e7d7415c8610e58868952af0&x6pj0gAAAK/1Cp6SkgECkgMBwJGRmZWmMTYxMjI2pDAwNTAMAPEfNjEwwJKTo0NBScChMpOjRFhCwKEzozkyNpSjMzg4wKEwwJOiRUvAwJbAwKFZwAEA8A2RoVmSwMCAwJKiUlCiUlWQp1VuS25vd27DwJGWSQAARQAwokVLRQADZwDwGczI2SRmOWQwZjhhMi04YzRmLTRmNDktYThiOS02NzhhNTNlN2QwYzM="
+    }
+  },
+  "response": {
+    "httpStatus": 400,
+    "body": {
+      "Status": 400,
+      "TransactionId": "91b670de-6ddd-4022-a210-54aada7596fa",
+      "ErrorCode": "NDC-INT-TEC-A0001",
+      "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+      "Context": [
+        {
+          "Value": "ResponseId does not match the selected offer."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}

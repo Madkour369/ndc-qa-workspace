@@ -1,0 +1,47 @@
+{
+  "bug": "67512",
+  "step": 5,
+  "endpoint": "POST api/V2/FlightSearch/SelectAvailability",
+  "url": "https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/V2/FlightSearch/SelectAvailability",
+  "environment": "ne3 (https://ndc-integration-stg-ne-3.calmplant-96dd21b3.northeurope.azurecontainerapps.io/)",
+  "executedAtUtc": "2026-12-13T14:39:51.814Z",
+  "durationMs": 123,
+  "correlationId": "5206a5eb-6e83-44a6-a8db-6dbed360ef95",
+  "responseCorrelationId": "5206a5eb-6e83-44a6-a8db-6dbed360ef95",
+  "httpStatus": 400,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "5206a5eb-6e83-44a6-a8db-6dbed360ef95",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "SabreNDC",
+      "credentialsSelector": "EGY",
+      "availabilityId": "f7b08275-8301-412f-99d8-8fa575beebbe&x/5j0gAAAPrwS9wAENkkZjdiMDgyNzUtODMwMS00MTJmLTk5ZDgtOGZhNTc1YmVlYmJlwAHCwJGTo0NBSaNET0jW/2swVQCRkqNBRFQB2WRTaGFyZWQvSURMOkljZVNlc3NcLwYA8xVNZ3I6MVwuMC5JREwvQ29tbW9uLyFJQ0VTTVNcL0FDUENSVEQQAPBiTEJcL0NSVC5MQiExNzk3MTcyNjUyNjMzITkwMjQhNTQ12SI3MjI4M2M5ZGVhZWU0NzhhYjE2Yzc2NzI0MWM2NjRhMS0wwMDAwMAA2SQ2YzMxZmU1My0yZjAwLTRkNmUtYjNhZi1iOTY3OTBiNzE0YzQ=",
+      "responseId": "6c31fe53-2f00-4d6e-b3af-b96790b714c4",
+      "bookingClassIds": {
+        "P1-J0": {
+          "P1-S0": "P1-B17&x7Rj0gAAAL3yKJzZJGY3YjA4Mjc1LTgzMDEtNDEyZi05OWQ4LThmYTU3NWJlZWJiZcDAAQAAkZEAgaVQMS1KMZYHAKAAo0NBSaNET0iREADQUzEAkZimUDEtQjE3ABEAIEoxBgCBUzGhWcAJAMA7ADJTMZgUAAQ6AGDW/2swZDwGAPAknaiiUVKiUVKkMTMwNtkkNmMzMWZlNTMtMmYwMC00ZDZlLWIzYWYtYjk2NzkwYjcxNGM0"
+        }
+      }
+    }
+  },
+  "response": {
+    "httpStatus": 400,
+    "body": {
+      "Status": 400,
+      "TransactionId": "5206a5eb-6e83-44a6-a8db-6dbed360ef95",
+      "ErrorCode": "NDC-INT-TEC-A0001",
+      "ErrorMessage": "Invalid request. Please check the request parameters and try again.",
+      "Context": [
+        {
+          "Value": "Unknown journeyRefId 'P1-J0'."
+        }
+      ]
+    }
+  },
+  "note": "Raw staging payloads. Only credentials are redacted (x-api-key and supplier SOAP credentials inside isDebug XML)."
+}
