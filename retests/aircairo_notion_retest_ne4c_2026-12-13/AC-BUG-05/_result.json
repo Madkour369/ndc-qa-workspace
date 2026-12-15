@@ -1,0 +1,132 @@
+{
+ "id": "AC-BUG-05",
+ "title": "Offer priceDetails show the change charge as the base fare; baseDifference 0 and taxDifference = re-collected tax",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL (partially fixed)",
+ "summary": "priceDetails now show the new fare (base 4300 / tax 4582.8 / total 8882.8 = Search fare for the same flight and RBD) and baseDifference is 0 = new base - original base (fixed). Still wrong: taxDifference is 119.8 on every offer although the new tax (4582.8) equals the original tax (4582.8); the bug expects taxDifference = max(0, new tax - original tax) = 0 and the penalty separate. Reprice repeats taxDifference 119.8 (taxesAndFees one entry \"total taxes\").",
+ "pnrs": [
+  {
+   "pnr": "94IUW3",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:33:25.043Z",
+   "voided": true,
+   "ado": "AC-BUG-05",
+   "bookCid": "63f0e8dc-f878-4138-9927-d52d86d9e659"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "93d0aee4-34eb-4ce9-8ee5-26debb97e0cc",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:33:04.672Z",
+   "ms": 1630
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "a3f68e90-7232-4993-b89d-28a127c9e9f3",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:33:06.312Z",
+   "ms": 925
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "54d39f15-f459-4d7b-9e1e-c29f66c049f7",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:33:07.238Z",
+   "ms": 154
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "63f0e8dc-f878-4138-9927-d52d86d9e659",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:33:07.395Z",
+   "ms": 17646
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e463dd29-06c0-4e2c-a18d-1806a74c16b3",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:33:25.045Z",
+   "ms": 5568
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "00b11fd3-75dc-4251-9e9f-8039b7e2a1e5",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:33:30.614Z",
+   "ms": 3453
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "baa1fddc-0078-4349-b3f5-451bdcc49a5c",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-13T15:33:34.068Z",
+   "ms": 6844
+  },
+  {
+   "n": 8,
+   "step": "Search_SameDay_Reference",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "684a8f2e-d2e6-46f7-8adf-7b47d5c08420",
+   "file": "08_Search_SameDay_Reference_req_res.json",
+   "at": "2026-12-13T15:33:40.921Z",
+   "ms": 1511
+  },
+  {
+   "n": 9,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "b3606b99-0a22-4390-907b-37e2da2462ff",
+   "file": "09_Reprice_req_res.json",
+   "at": "2026-12-13T15:33:42.452Z",
+   "ms": 2345
+  }
+ ],
+ "obs": [
+  "booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94IUW3 / gdsPNR ",
+  "original booking: base 4300, tax 4582.8, total 8882.8",
+  "offer0 SM471 CAI-JED 2027-01-19T01:25:00 S: priceDetails {\"base\":4300,\"tax\":4582.8,\"total\":8882.8}; modifyPrice {\"totalPayableWithoutPenalty\":119.8,\"taxDifference\":119.8,\"baseDifference\":0,\"penalty\":2011,\"totalPayable\":2130.8}",
+  "Search reference for the same flight/RBD: base 4300, tax 4582.8, total 8882.8",
+  "Reprice modifyPrice: {\"totalPayableWithoutPenalty\":{\"amount\":119.8,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":119.8,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":2011,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":2130.8,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"total taxes\",\"amount\":{\"amount\":119.8,\"currency\":\"EGP\"}}],\"passengerFareBreakdown\":[{\"passengerTypeCode\":\"ADT\",\"passengerQuantity\":1,\"paxTotalAmount\":{\"amount\":2130.8,\"currency\":\"EGP\"},\"paxBaseAmount\":{\"amount\":0,\"currenc",
+  "cleanup 94IUW3: Void 200 cid 70d8e5c9-0bb6-4f5c-a835-4468ff0b3f0a; tickets after: none; VOIDED",
+  "Regraded by QC: the automatic check covered priceDetails and baseDifference only; taxDifference row of the bug still fails."
+ ]
+}

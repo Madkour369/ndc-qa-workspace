@@ -1,0 +1,153 @@
+{
+ "id": "AC-BUG-10",
+ "title": "Round trip: outbound moved after the inbound is accepted and priced; both-leg Reshop returns 200 with 0 offers",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "FAIL",
+ "summary": "out-of-order (both legs, outbound D+45 after inbound D+37): HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination, 0 offers; outbound only D+45: HTTP 200, 39 offers, Reprice HTTP 200; both legs D+34/D+41: HTTP 200, 0 offers",
+ "pnrs": [
+  {
+   "pnr": "9ECEGN",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ],
+    [
+     "JED",
+     "CAI",
+     "2027-01-21T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-15T08:57:16.386Z",
+   "voided": true,
+   "ado": "AC-BUG-10",
+   "bookCid": "9caee7cc-b56c-4074-af38-ef00feb1dd73"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c0f3db86-ca40-4dfb-b1a8-7f25d32bb9da",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T08:56:53.465Z",
+   "ms": 3008
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "53c2d5c3-f9ca-4c88-8130-171e0c67860f",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T08:56:56.517Z",
+   "ms": 1041
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "9fbc6313-7a10-4d38-ae76-a218324d278b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T08:56:57.561Z",
+   "ms": 204
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "9caee7cc-b56c-4074-af38-ef00feb1dd73",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T08:56:57.770Z",
+   "ms": 18612
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "a88b19ac-7e2b-4b33-91f5-c5ff1ad65620",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T08:57:16.386Z",
+   "ms": 6536
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "4b95610f-42d8-427d-a3a3-91bf42c2e04f",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T08:57:22.931Z",
+   "ms": 3390
+  },
+  {
+   "n": 7,
+   "step": "Reshop_OutboundAfterInbound",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "c0daf609-e1a0-438f-a9f8-334d6e48c7d4",
+   "file": "07_Reshop_OutboundAfterInbound_req_res.json",
+   "at": "2026-12-15T08:57:26.322Z",
+   "ms": 5645
+  },
+  {
+   "n": 8,
+   "step": "Reshop_OnlyOutbound_D+45",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "7ffe2043-5d7d-42f2-adb6-c5123fab983a",
+   "file": "08_Reshop_OnlyOutbound_D+45_req_res.json",
+   "at": "2026-12-15T08:57:31.969Z",
+   "ms": 7212
+  },
+  {
+   "n": 9,
+   "step": "Reprice_OnlyOutbound",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "4ed04d45-996d-4d32-92f3-dc3d8961682d",
+   "file": "09_Reprice_OnlyOutbound_req_res.json",
+   "at": "2026-12-15T08:57:39.219Z",
+   "ms": 2454
+  },
+  {
+   "n": 10,
+   "step": "Reshop_Control_OutboundOnly_D+33_InOrder",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "3cf3f42c-5f46-404c-88a2-0258cb72232a",
+   "file": "10_Reshop_Control_OutboundOnly_D+33_InOrder_req_res.json",
+   "at": "2026-12-15T08:57:41.675Z",
+   "ms": 6704
+  },
+  {
+   "n": 11,
+   "step": "Reshop_BothLegs",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "f5afef83-de93-413c-a45f-f367b012dd13",
+   "file": "11_Reshop_BothLegs_req_res.json",
+   "at": "2026-12-15T08:57:48.403Z",
+   "ms": 6805
+  }
+ ],
+ "obs": [
+  "booked offer 14260.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-14T22:40:00 | SM476 JED-CAI 2027-01-21T10:10:00",
+  "PNR 9ECEGN / gdsPNR ",
+  "control (outbound only to D+33, still before the inbound D+37): HTTP 200, 44 offers",
+  "cleanup 9ECEGN: Void 200 cid 80fcb0d2-d0dd-4114-9fca-ee1ed34b1c87; tickets after: none; VOIDED"
+ ],
+ "qcNote": "QC: not fixed. (a) Both legs out of order (outbound 2027-01-29 after inbound 2027-01-21): 409 NDC-INT-UNC-Z9999 \"201: Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination\" (correct). But moving ONLY the outbound to 2027-01-29, after the booked inbound JED-CAI 2027-01-21, is now accepted: Reshop 200 with 39 offers (CAI-JED 2027-01-29) and Reprice 200 (totalPayable 962.8 EGP). On 2026-12-13 the same request was rejected with 409 BUSINESS_CONFLICT; the developer removed the API order check for AirCairo and the supplier does not reject it when only the changed journey is sent, so this part regressed. Control: outbound only to 2027-01-17 (before the inbound) → 200, 44 offers (correct). (b) Both legs in order (2027-01-18 / 2027-01-25) → 200 with 0 offers and no error (unchanged; developer comment says supplier side)."
+}

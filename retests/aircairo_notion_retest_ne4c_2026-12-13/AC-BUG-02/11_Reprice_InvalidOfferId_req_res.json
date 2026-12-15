@@ -1,0 +1,41 @@
+{
+  "step": 11,
+  "endpoint": "POST api/v2/Reissue/Reprice",
+  "url": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reprice",
+  "environment": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AirCairo",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-13T15:31:56.727Z",
+  "durationMs": 138,
+  "correlationId": "89c36de3-5ea2-45a5-9088-469d9ce0dd84",
+  "responseCorrelationId": "89c36de3-5ea2-45a5-9088-469d9ce0dd84",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "89c36de3-5ea2-45a5-9088-469d9ce0dd84",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AirCairo",
+      "credentialsSelector": "EGY",
+      "responseId": "5ebab5ff-3c39-47a7-82f2-fb24041ce799",
+      "selectedOfferId": "INVALID-OFFER-ID"
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "89c36de3-5ea2-45a5-9088-469d9ce0dd84",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "BUSINESS_CONFLICT",
+        "Value": "The selected offer was not found, has expired or was already exchanged. Run the reissue reshop again and select an offer from the new response."
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

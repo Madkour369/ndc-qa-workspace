@@ -1,0 +1,148 @@
+{
+ "id": "AC-BUG-02",
+ "title": "Error responses return the raw supplier request/response (OriginalSupplierRequest/Response) including the TPConnects security header",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "3 error responses (3 supplier 409), 2 with OriginalSupplierRequest/Response, 2 with security-header data. HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: NO ITINERARY FOUND FO ; HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: No available flight f ; HTTP 200 ; HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The selected offer was not found, has expired or was",
+ "pnrs": [
+  {
+   "pnr": "94IZ6M",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:31:21.171Z",
+   "voided": true,
+   "ado": "AC-BUG-02",
+   "bookCid": "16c61b0c-5992-47be-ba89-4c1dfd8f8fd8"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "5d9e9e4d-671a-482a-a513-f583258e087b",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:30:56.727Z",
+   "ms": 4508
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "4fa474ef-f470-4b02-8818-87939f4c7f15",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:31:01.246Z",
+   "ms": 983
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "affbff39-cd97-41b0-af93-431192581fa8",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:31:02.231Z",
+   "ms": 159
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "16c61b0c-5992-47be-ba89-4c1dfd8f8fd8",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:31:02.397Z",
+   "ms": 18773
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "97ac9ba2-99cf-4320-8199-65ff2c1128c5",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:31:21.172Z",
+   "ms": 5723
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "d1e64b1f-d588-4273-81ce-2c4c8d571520",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:31:26.906Z",
+   "ms": 3677
+  },
+  {
+   "n": 7,
+   "step": "Reshop_UnknownOrigin_ZZZ",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "1f95a59b-b9e9-45bc-841f-e25d89e19baf",
+   "file": "07_Reshop_UnknownOrigin_ZZZ_req_res.json",
+   "at": "2026-12-13T15:31:30.585Z",
+   "ms": 5874
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Date_D+355",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "0454de1d-02e2-4d9d-97ee-bf6c6891cb9e",
+   "file": "08_Reshop_Date_D+355_req_res.json",
+   "at": "2026-12-13T15:31:36.460Z",
+   "ms": 6734
+  },
+  {
+   "n": 9,
+   "step": "Reshop_UnservedRoute_CAI-CDG",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "f62533a6-c655-4503-883f-19a12d9c5ce3",
+   "file": "09_Reshop_UnservedRoute_CAI-CDG_req_res.json",
+   "at": "2026-12-13T15:31:43.197Z",
+   "ms": 6494
+  },
+  {
+   "n": 10,
+   "step": "Reshop_Valid",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "0f5aaf7d-2504-4228-85f3-0a60b1fa7e0e",
+   "file": "10_Reshop_Valid_req_res.json",
+   "at": "2026-12-13T15:31:49.698Z",
+   "ms": 7015
+  },
+  {
+   "n": 11,
+   "step": "Reprice_InvalidOfferId",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 409,
+   "cid": "89c36de3-5ea2-45a5-9088-469d9ce0dd84",
+   "file": "11_Reprice_InvalidOfferId_req_res.json",
+   "at": "2026-12-13T15:31:56.727Z",
+   "ms": 138
+  }
+ ],
+ "obs": [
+  "booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94IZ6M / gdsPNR ",
+  "1f95a59b-b9e9-45bc-841f-e25d89e19baf: HTTP 409 [OriginalSupplier* present]; 0454de1d-02e2-4d9d-97ee-bf6c6891cb9e: HTTP 409 [OriginalSupplier* present]; 89c36de3-5ea2-45a5-9088-469d9ce0dd84: HTTP 409",
+  "cleanup 94IZ6M: Void 200 cid 4777263c-5cec-4113-930b-b1ebc574b4d4; tickets after: none; VOIDED"
+ ]
+}

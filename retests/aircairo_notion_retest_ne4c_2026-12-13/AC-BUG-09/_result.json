@@ -1,0 +1,220 @@
+{
+ "id": "AC-BUG-09",
+ "title": "responseId of one Reshop accepted with an offerId from another booking's Reshop",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "Reprice responseId A + offerId B → HTTP 200; control A/A → HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "94KLSD",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:37:01.094Z",
+   "voided": true,
+   "ado": "AC-BUG-09",
+   "bookCid": "18d1e12b-b2e9-4dd2-b8f9-845de69687c0"
+  },
+  {
+   "pnr": "94JAO7",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:37:27.680Z",
+   "voided": true,
+   "ado": "AC-BUG-09",
+   "bookCid": "47a6f726-3938-408d-86ea-ee1f982b0387"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "A_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c20a3b20-68f7-414a-a2fa-5a2c76a24c79",
+   "file": "01_A_Search_req_res.json",
+   "at": "2026-12-13T15:36:39.688Z",
+   "ms": 1589
+  },
+  {
+   "n": 2,
+   "step": "A_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "ab0ae4c1-6eef-4f67-bc12-7888b2a55b8d",
+   "file": "02_A_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:36:41.309Z",
+   "ms": 1004
+  },
+  {
+   "n": 3,
+   "step": "A_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "75dc1b24-9d27-47ec-9e08-51eb732f4a06",
+   "file": "03_A_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:36:42.314Z",
+   "ms": 157
+  },
+  {
+   "n": 4,
+   "step": "A_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "18d1e12b-b2e9-4dd2-b8f9-845de69687c0",
+   "file": "04_A_Book_req_res.json",
+   "at": "2026-12-13T15:36:42.475Z",
+   "ms": 18618
+  },
+  {
+   "n": 5,
+   "step": "A_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "81f53e26-ebb8-4fa9-9028-977bbb18bc0e",
+   "file": "05_A_Retrieve_req_res.json",
+   "at": "2026-12-13T15:37:01.095Z",
+   "ms": 6151
+  },
+  {
+   "n": 6,
+   "step": "B_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "d6015462-8667-4391-8307-1016f6c183b5",
+   "file": "06_B_Search_req_res.json",
+   "at": "2026-12-13T15:37:07.251Z",
+   "ms": 1597
+  },
+  {
+   "n": 7,
+   "step": "B_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "5a7b4d53-4fad-4fc5-96f6-cbd4afb6af12",
+   "file": "07_B_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:37:08.860Z",
+   "ms": 1037
+  },
+  {
+   "n": 8,
+   "step": "B_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "b684297a-2796-4a8a-808f-93169925e9d4",
+   "file": "08_B_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:37:09.900Z",
+   "ms": 177
+  },
+  {
+   "n": 9,
+   "step": "B_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "47a6f726-3938-408d-86ea-ee1f982b0387",
+   "file": "09_B_Book_req_res.json",
+   "at": "2026-12-13T15:37:10.078Z",
+   "ms": 17596
+  },
+  {
+   "n": 10,
+   "step": "B_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "90b7a8ce-39da-40f2-8d08-79b1fa02860c",
+   "file": "10_B_Retrieve_req_res.json",
+   "at": "2026-12-13T15:37:27.683Z",
+   "ms": 5663
+  },
+  {
+   "n": 11,
+   "step": "A_Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "248c6b67-c633-408e-8b75-33f275fcdaac",
+   "file": "11_A_Eligibility_req_res.json",
+   "at": "2026-12-13T15:37:33.349Z",
+   "ms": 3265
+  },
+  {
+   "n": 12,
+   "step": "A_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "f79699f9-14d6-4987-ba56-43b12d38993e",
+   "file": "12_A_Reshop_req_res.json",
+   "at": "2026-12-13T15:37:36.615Z",
+   "ms": 6989
+  },
+  {
+   "n": 13,
+   "step": "B_Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "a20bcdc4-c818-489b-87d3-2bdb9f9815dd",
+   "file": "13_B_Eligibility_req_res.json",
+   "at": "2026-12-13T15:37:43.618Z",
+   "ms": 3320
+  },
+  {
+   "n": 14,
+   "step": "B_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "dbed655a-5819-4279-8ac2-46dc6d86f57b",
+   "file": "14_B_Reshop_req_res.json",
+   "at": "2026-12-13T15:37:46.939Z",
+   "ms": 6490
+  },
+  {
+   "n": 15,
+   "step": "Reprice_ResponseIdA_OfferIdB",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "0e1ab31c-a57b-48e3-92c1-44074d3f1d51",
+   "file": "15_Reprice_ResponseIdA_OfferIdB_req_res.json",
+   "at": "2026-12-13T15:37:53.442Z",
+   "ms": 2334
+  },
+  {
+   "n": 16,
+   "step": "Reprice_Control_A_A",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "2070c1cb-cd58-4e73-ab4b-d227d5dcab03",
+   "file": "16_Reprice_Control_A_A_req_res.json",
+   "at": "2026-12-13T15:37:55.781Z",
+   "ms": 2301
+  }
+ ],
+ "obs": [
+  "A_booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "A_PNR 94KLSD / gdsPNR ",
+  "B_booked offer 7882.8 EGP ECONOMY W PROMO: SM479 CAI-JED 2027-01-13T22:40:00",
+  "B_PNR 94JAO7 / gdsPNR ",
+  "cleanup 94KLSD: Void 200 cid c1cd4244-e32e-421a-85f8-66c50041c669; tickets after: none; VOIDED",
+  "cleanup 94JAO7: Void 200 cid 39015869-55e1-4fa3-8de4-0bf870f9f753; tickets after: none; VOIDED"
+ ]
+}

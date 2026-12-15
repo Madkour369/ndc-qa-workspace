@@ -1,0 +1,110 @@
+{
+ "id": "AC-BUG-08",
+ "title": "Change penalty split evenly over every passenger, infants included; passengers listed one by one with quantity 1",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "2 ADT + 1 CHD + 1 INF: ADT x1: penalty 1508.25, total 1628.05; ADT x1: penalty 1508.25, total 1628.05; CHD x1: penalty 1508.25, total 1628.05; INF x1: penalty 1508.25, total 1628.05 (one line per type: false; infant penalty equal to adult: true)",
+ "pnrs": [
+  {
+   "pnr": "94LROO",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:43:37.495Z",
+   "voided": true,
+   "ado": "AC-BUG-08",
+   "bookCid": "dfcf7bfe-5d60-42a1-b4ac-b5d5ffe7c4d7"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "98ccaad1-ee77-4621-b652-58c45b62fd2d",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:43:13.237Z",
+   "ms": 1725
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8d244bb0-14af-4666-a3ff-19a687e59e93",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:43:14.976Z",
+   "ms": 989
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "57a021ee-fafb-4f59-b55f-d40ada673561",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:43:15.967Z",
+   "ms": 201
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "dfcf7bfe-5d60-42a1-b4ac-b5d5ffe7c4d7",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:43:16.172Z",
+   "ms": 21321
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "4f5d8c73-aae6-476c-98ea-1f3781cdde2a",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:43:37.496Z",
+   "ms": 7645
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "d2c6fbeb-289a-4a3f-be05-39545241a3d1",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:43:45.143Z",
+   "ms": 4639
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "76856792-0e3c-448b-9cfd-f86a2534e634",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-13T15:43:49.786Z",
+   "ms": 8811
+  }
+ ],
+ "obs": [
+  "booked offer 29552.2 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94LROO / gdsPNR ",
+  "modifyPrice passengerFareBreakdown: ADT x1: penalty 1508.25, total 1628.05; ADT x1: penalty 1508.25, total 1628.05; CHD x1: penalty 1508.25, total 1628.05; INF x1: penalty 1508.25, total 1628.05; total penalty 6033",
+  "cleanup 94LROO: Void 200 cid 3a536785-031a-436f-b67c-b59db664a83a; tickets after: none; VOIDED"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "step": 7,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "AirCairo",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T08:57:26.322Z",
+  "durationMs": 5645,
+  "correlationId": "c0daf609-e1a0-438f-a9f8-334d6e48c7d4",
+  "responseCorrelationId": "c0daf609-e1a0-438f-a9f8-334d6e48c7d4",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "c0daf609-e1a0-438f-a9f8-334d6e48c7d4",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "AirCairo",
+      "credentialsSelector": "EGY",
+      "pnr": "9ECEGN",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "JED",
+          "date": "2027-01-29T00:00:00"
+        },
+        {
+          "origin": "JED",
+          "destination": "CAI",
+          "date": "2027-01-21T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "c0daf609-e1a0-438f-a9f8-334d6e48c7d4",
+    "ErrorCode": "NDC-INT-UNC-Z9999",
+    "ErrorMessage": "NDC-INT-UNC-Z9999",
+    "Context": [
+      {
+        "Name": "201",
+        "Value": "Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination"
+      }
+    ],
+    "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderReshopRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <EchoTokenText>42b8ee3f-9398-4a14-92f4-b5eacb407be8</EchoTokenText>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <BookingRef>\n          <BookingID><masked-bookingToken></BookingID>\n          <BookingRefTypeCode>TPC</BookingRefTypeCode>\n        </BookingRef>\n        <BookingRef>\n          <BookingID>SM463616D261215S</BookingID>\n          <BookingRefTypeCode>SM</BookingRefTypeCode>\n        </BookingRef>\n        <OrderActionContextText>Reshop</OrderActionContextText>\n        <OrderRefID>9ECEGN</OrderRefID>\n        <ReshopParameters>\n          <CurParameter>\n            <RequestedCurCode>EGP</RequestedCurCode>\n          </CurParameter>\n          <PricingParameter>\n            <AutoExchInd>true</AutoExchInd>\n          </PricingParameter>\n        </ReshopParameters>\n        <UpdateOrder>\n          <ReshopOrder>\n            <ServiceOrder>\n              <AddOfferItems>\n                <FlightCriteria>\n                  <OriginDestCriteria>\n                    <DestArrivalCriteria>\n                      <IATALocationCode>JED</IATALocationCode>\n                    </DestArrivalCriteria>\n                    <OriginDepCriteria>\n                      <Date>2027-01-29</Date>\n                      <IATALocationCode>CAI</IATALocationCode>\n                    </OriginDepCriteria>\n                    <OriginDestID>CAIJED</OriginDestID>\n                  </OriginDestCriteria>\n                </FlightCriteria>\n                <Paxs>\n                  <Pax>\n                    <PaxID>PAX2</PaxID>\n                    <PTC>ADT</PTC>\n                  </Pax>\n                </Paxs>\n                <ShoppingCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>Y</CabinTypeCode>\n                    <CabinTypeName>Economy</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>W</CabinTypeCode>\n                    <CabinTypeName>Premium Economy</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>C</CabinTypeCode>\n                    <CabinTypeName>Business Class</CabinTypeName>\n                  </CabinTypeCriteria>\n                  <CabinTypeCriteria>\n                    <CabinTypeCode>F</CabinTypeCode>\n                    <CabinTypeName>First Class</CabinTypeName>\n                  </CabinTypeCriteria>\n                </ShoppingCriteria>\n              </AddOfferItems>\n              <DeleteOrderItem>\n                <OrderItemRefID>SEG1</OrderItemRefID>\n                <RetainServiceID>FLT1</RetainServiceID>\n              </DeleteOrderItem>\n            </ServiceOrder>\n          </ReshopOrder>\n        </UpdateOrder>\n      </Request>\n    </IATA_OrderReshopRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+    "OriginalSupplierResponse": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns3:IATA_OrderReshopRS xmlns:ns2=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\" xmlns:ns3=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRS\" xmlns:ns4=\"http://tpconnects.com/security/header\"><ns3:Error><ns3:Code>201</ns3:Code><ns3:DescText>Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination</ns3:DescText></ns3:Error><ns3:PayloadAttributes><ns3:EchoTokenText>42b8ee3f-9398-4a14-92f4-b5eacb407be8</ns3:EchoTokenText><ns3:VersionNumber>18.2</ns3:VersionNumber></ns3:PayloadAttributes></ns3:IATA_OrderReshopRS></soap:Body></soap:Envelope>"
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

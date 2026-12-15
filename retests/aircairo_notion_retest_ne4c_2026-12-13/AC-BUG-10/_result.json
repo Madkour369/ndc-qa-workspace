@@ -1,0 +1,132 @@
+{
+ "id": "AC-BUG-10",
+ "title": "Round trip: outbound moved after the inbound is accepted and priced; both-leg Reshop returns 200 with 0 offers",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "out-of-order (both legs, outbound D+45 after inbound D+37): HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journ, 0 offers; outbound only D+45: HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The requested dates put a journey before the one that precedes it in the booking. Each journ, 0 offers; both legs D+34/D+41: HTTP 200, 0 offers",
+ "pnrs": [
+  {
+   "pnr": "94K624",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ],
+    [
+     "JED",
+     "CAI",
+     "2027-01-19T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:38:48.748Z",
+   "voided": true,
+   "ado": "AC-BUG-10",
+   "bookCid": "b13be5ec-cfa2-42ae-87b5-4743a425298e"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "4e5b957c-c549-43eb-9347-184dd4f40642",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:38:25.961Z",
+   "ms": 3663
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "486cd40f-36a8-4ccc-9c6f-5b93920489cf",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:38:29.669Z",
+   "ms": 1116
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "ee25827b-3872-4b11-bcec-e78578f28106",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:38:30.788Z",
+   "ms": 160
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "b13be5ec-cfa2-42ae-87b5-4743a425298e",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:38:30.952Z",
+   "ms": 17792
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "c949bb57-7ff2-42fc-897b-a2120685b663",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:38:48.750Z",
+   "ms": 6204
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "ffa7c869-801b-4305-8386-7dfdba6285b5",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:38:54.957Z",
+   "ms": 3383
+  },
+  {
+   "n": 7,
+   "step": "Reshop_OutboundAfterInbound",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "a591b55c-c35f-4f33-a203-3dbd46a714cc",
+   "file": "07_Reshop_OutboundAfterInbound_req_res.json",
+   "at": "2026-12-13T15:38:58.342Z",
+   "ms": 3455
+  },
+  {
+   "n": 8,
+   "step": "Reshop_OnlyOutbound_D+45",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "9817e3a4-a858-4909-8928-46820634b885",
+   "file": "08_Reshop_OnlyOutbound_D+45_req_res.json",
+   "at": "2026-12-13T15:39:01.798Z",
+   "ms": 3648
+  },
+  {
+   "n": 9,
+   "step": "Reshop_BothLegs",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "d4ddccf7-d156-4951-8726-6bf02fc16ac7",
+   "file": "09_Reshop_BothLegs_req_res.json",
+   "at": "2026-12-13T15:39:05.447Z",
+   "ms": 7065
+  }
+ ],
+ "obs": [
+  "booked offer 14260.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00 | SM472 JED-CAI 2027-01-19T05:30:00",
+  "PNR 94K624 / gdsPNR ",
+  "cleanup 94K624: Void 200 cid 5bb91fde-a0fb-44dc-81be-24e1ff862739; tickets after: none; VOIDED"
+ ]
+}

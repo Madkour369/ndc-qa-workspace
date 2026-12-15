@@ -1,0 +1,182 @@
+{
+ "id": "AC-BUG-07",
+ "title": "Booking with a seat or paid baggage/meal fails: 409 \"UNABLE TO CREATE PAYMENT SOLUTION - REFER TO DISPATCH REPORT\"",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "PASS",
+ "summary": "seat: Book 200 PNR 94IXJQ (cid 35fdeb16-365d-4e7d-b669-e2aa6d9ed303); baggage/meal: Book 200 PNR 94J643 (cid 750fe55f-f514-40b8-adcc-cb2b5a9a906f)",
+ "pnrs": [
+  {
+   "pnr": "94IXJQ",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:35:18.740Z",
+   "voided": true,
+   "ado": "AC-BUG-07",
+   "bookCid": "35fdeb16-365d-4e7d-b669-e2aa6d9ed303"
+  },
+  {
+   "pnr": "94J643",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:35:51.542Z",
+   "voided": true,
+   "ado": "AC-BUG-07",
+   "bookCid": "750fe55f-f514-40b8-adcc-cb2b5a9a906f"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Seat_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "bdd2e788-7e50-4503-a86c-6e8a24a8fc61",
+   "file": "01_Seat_Search_req_res.json",
+   "at": "2026-12-13T15:34:52.226Z",
+   "ms": 1600
+  },
+  {
+   "n": 2,
+   "step": "Seat_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "ecd61173-9aca-4b3b-83e2-3dd8ddbe9ec4",
+   "file": "02_Seat_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:34:53.836Z",
+   "ms": 1056
+  },
+  {
+   "n": 3,
+   "step": "Seat_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "ab5c979b-b6d7-4f8f-b155-4edc2ab109ad",
+   "file": "03_Seat_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:34:54.894Z",
+   "ms": 165
+  },
+  {
+   "n": 4,
+   "step": "Seat_SeatMap",
+   "endpoint": "POST api/v2/SeatMap/Seat",
+   "status": 200,
+   "cid": "a8791543-d955-41c2-b196-3f9988c60159",
+   "file": "04_Seat_SeatMap_req_res.json",
+   "at": "2026-12-13T15:34:55.063Z",
+   "ms": 2574
+  },
+  {
+   "n": 5,
+   "step": "Seat_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "35fdeb16-365d-4e7d-b669-e2aa6d9ed303",
+   "file": "05_Seat_Book_req_res.json",
+   "at": "2026-12-13T15:34:57.654Z",
+   "ms": 21084
+  },
+  {
+   "n": 6,
+   "step": "Seat_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "faaefe92-8552-49fb-a0e3-9ad408f56da7",
+   "file": "06_Seat_Retrieve_req_res.json",
+   "at": "2026-12-13T15:35:18.740Z",
+   "ms": 7010
+  },
+  {
+   "n": 7,
+   "step": "Ancillary_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "0ed70367-9df4-44fc-9484-b5962d8c142c",
+   "file": "07_Ancillary_Search_req_res.json",
+   "at": "2026-12-13T15:35:25.752Z",
+   "ms": 1649
+  },
+  {
+   "n": 8,
+   "step": "Ancillary_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "97bf4f8f-f3a8-4156-902c-45c634ed67a3",
+   "file": "08_Ancillary_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:35:27.416Z",
+   "ms": 1046
+  },
+  {
+   "n": 9,
+   "step": "Ancillary_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "d97a175d-df8b-4aaa-b0c3-8b8d5bf40dd4",
+   "file": "09_Ancillary_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:35:28.465Z",
+   "ms": 153
+  },
+  {
+   "n": 10,
+   "step": "Ancillary_GetAncillary",
+   "endpoint": "POST api/v2/Ancillary/GetAncillary",
+   "status": 200,
+   "cid": "e03f569e-c5d5-4c28-9e8a-bfcfd718ae3e",
+   "file": "10_Ancillary_GetAncillary_req_res.json",
+   "at": "2026-12-13T15:35:28.619Z",
+   "ms": 1858
+  },
+  {
+   "n": 11,
+   "step": "Ancillary_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "750fe55f-f514-40b8-adcc-cb2b5a9a906f",
+   "file": "11_Ancillary_Book_req_res.json",
+   "at": "2026-12-13T15:35:30.483Z",
+   "ms": 21057
+  },
+  {
+   "n": 12,
+   "step": "Ancillary_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "4966454d-fa2d-4185-a032-e8e5ce8064e5",
+   "file": "12_Ancillary_Retrieve_req_res.json",
+   "at": "2026-12-13T15:35:51.543Z",
+   "ms": 7599
+  }
+ ],
+ "obs": [
+  "Seat_booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "Seat_seat chosen: 1A (AvailablePaid)",
+  "Seat_PNR 94IXJQ / gdsPNR ",
+  "Ancillary_booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "Ancillary_ancillaries chosen: Baggage:XBAG 101 EGP, Meal:HNML 604 EGP",
+  "Ancillary_PNR 94J643 / gdsPNR ",
+  "cleanup 94IXJQ: Void 200 cid 7c4ce00b-6014-44d2-aa5f-4cd92e93a073; tickets after: none; VOIDED",
+  "cleanup 94J643: Void 200 cid 719bc9bd-9406-41a0-9b68-67ee82ede142; tickets after: none; VOIDED"
+ ]
+}

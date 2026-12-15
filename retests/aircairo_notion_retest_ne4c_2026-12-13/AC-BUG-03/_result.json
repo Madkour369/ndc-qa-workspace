@@ -1,0 +1,138 @@
+{
+ "id": "AC-BUG-03",
+ "title": "Passenger types/counts that do not match the booking are accepted (200, priced)",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "Reshop_Only2ADT: HTTP 200 (45 offers); Reshop_InfantAsChild: HTTP 200 (45 offers); Reshop_3ADT: HTTP 200 (45 offers); control: HTTP 200 (45 offers)",
+ "pnrs": [
+  {
+   "pnr": "94KX6C",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:42:11.625Z",
+   "voided": true,
+   "ado": "AC-BUG-03",
+   "bookCid": "9da80ebf-4414-4fb1-9cbc-0dd89ee48cd7"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "7f5e5e90-f689-4830-8fe3-dd5068cacad2",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:41:45.604Z",
+   "ms": 4757
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "0bfc058e-552e-4c9c-a46f-1cf2b85476a1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:41:50.376Z",
+   "ms": 998
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "28d5e27a-3e5f-4c52-b2b1-0b0440514e8f",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:41:51.376Z",
+   "ms": 191
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "9da80ebf-4414-4fb1-9cbc-0dd89ee48cd7",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:41:51.576Z",
+   "ms": 20047
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "0343d3e7-c3a2-4657-b98a-76afc65e79bf",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:42:11.627Z",
+   "ms": 7329
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "f51a5f31-645c-4fc6-95fb-287040a9b45b",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:42:18.962Z",
+   "ms": 4123
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Only2ADT",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "8c9775fe-55d1-419e-85c5-1fb202a61cbc",
+   "file": "07_Reshop_Only2ADT_req_res.json",
+   "at": "2026-12-13T15:42:23.086Z",
+   "ms": 7867
+  },
+  {
+   "n": 8,
+   "step": "Reshop_InfantAsChild",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "406bc248-c112-492a-b2f8-cb7c9c0a712d",
+   "file": "08_Reshop_InfantAsChild_req_res.json",
+   "at": "2026-12-13T15:42:30.972Z",
+   "ms": 8079
+  },
+  {
+   "n": 9,
+   "step": "Reshop_3ADT",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "efe4cb47-4172-44c6-9204-93280e4f41ba",
+   "file": "09_Reshop_3ADT_req_res.json",
+   "at": "2026-12-13T15:42:39.068Z",
+   "ms": 7759
+  },
+  {
+   "n": 10,
+   "step": "Reshop_Control_2ADT1INF",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "cebd9b4d-a49a-4231-bb41-42432bbe41d7",
+   "file": "10_Reshop_Control_2ADT1INF_req_res.json",
+   "at": "2026-12-13T15:42:46.841Z",
+   "ms": 8041
+  }
+ ],
+ "obs": [
+  "booked offer 21744.4 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94KX6C / gdsPNR ",
+  "cleanup 94KX6C: Void 200 cid d82a11fa-e72b-49a1-99f9-8302dba2cd3c; tickets after: none; VOIDED"
+ ]
+}

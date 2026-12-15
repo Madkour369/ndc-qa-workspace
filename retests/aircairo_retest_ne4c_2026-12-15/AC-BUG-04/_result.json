@@ -1,0 +1,108 @@
+{
+ "id": "AC-BUG-04",
+ "title": "Offers have no fare-family data: priceClasses and baggageDetails empty, priceClassRefId and baggageDetailsRefId null",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-15",
+ "verdict": "PASS",
+ "summary": "36 offers, priceClasses 3, baggageDetails 3; segment refs resolving: priceClass 63/63, baggage 63/63",
+ "pnrs": [
+  {
+   "pnr": "9ECJN7",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-15T08:54:11.476Z",
+   "voided": true,
+   "ado": "AC-BUG-04",
+   "bookCid": "66cd082a-3b6d-4e75-ab74-656d08c100bb"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "576d1975-95bb-47a4-902c-05123e80fbbd",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T08:53:46.623Z",
+   "ms": 2567
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "1dc2e228-2da6-401f-aa3a-812b1cd371b2",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T08:53:49.212Z",
+   "ms": 1351
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "5378e41b-c5a3-4f84-9186-43a82f6602f9",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T08:53:50.566Z",
+   "ms": 336
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "66cd082a-3b6d-4e75-ab74-656d08c100bb",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T08:53:50.904Z",
+   "ms": 20569
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "08c55f6f-f1ce-40a6-88fe-64acd6007e17",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T08:54:11.476Z",
+   "ms": 6488
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "460435a3-7752-427a-82bd-5ccd33e05dbb",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T08:54:17.975Z",
+   "ms": 4315
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "ec46db50-10b7-4355-9366-6a431003e482",
+   "file": "07_Reshop_req_res.json",
+   "at": "2026-12-15T08:54:22.292Z",
+   "ms": 7790
+  }
+ ],
+ "obs": [
+  "booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-14T22:40:00",
+  "PNR 9ECJN7 / gdsPNR ",
+  "price classes: SPECIAL, ECO FLEX, ECONOMY",
+  "cleanup 9ECJN7: Void 200 cid 9398e45e-da58-4be3-98f3-cd998062eaf8; tickets after: none; VOIDED"
+ ],
+ "qcNote": "QC: fixed. Reshop now returns priceClasses SPECIAL / ECO FLEX / ECONOMY (7 rules each) and baggageDetails for each (CarryOn 1 HANDBAG 7Kg, Checked 1 PC); every offer segment has priceClassRefId and baggageDetailsRefId that resolve (63/63). On 2026-12-13 baggageDetails was still empty (0/74)."
+}

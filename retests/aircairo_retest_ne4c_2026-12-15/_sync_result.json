@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-15T08:59:16.753Z",
+ "out": [
+  {
+   "ac": "AC-BUG-04",
+   "ado": 83929,
+   "verdict": "PASS",
+   "fixed": true,
+   "notionCard": "https://app.notion.com/p/AC-BUG-04-AirCairo-Reissue-Reissue-Reshop-Offers-have-no-fare-family-data-priceClasses-and-ba-43164d547cab8141b2e0dc9ba9fa9904",
+   "notionStatus": "Resolved",
+   "adoComment": 1217,
+   "adoCommentStatus": 200,
+   "adoCommentId": 35077864,
+   "adoStateStatus": 200,
+   "adoState": "Closed",
+   "notionCommentStatus": 200,
+   "notionText": "QC retest 2026-12-15 on ne4 Container App (https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/), AirCairo, selector EGY, 2026-12-15 08:53-08:54 UTC: FIXED (verified).\nObserved: 36 offers, priceClasses 3, baggageDetails 3; segment refs resolving: priceClass 63/63, baggage 63/63\nQC: fixed. Reshop now returns priceClasses SPECIAL / ECO FLEX / ECONOMY (7 rules each) and baggageDetails for each (CarryOn 1 HANDBAG 7Kg, Checked 1 PC); every offer segment has priceClassRefId and baggageDetailsRefId that resolve (63/63). On 2026-12-13 baggageDetails was still empty (0/74).\nChain (fresh PNR from Search): 1. Search → HTTP 200 · 576d1975-95bb-47a4-902c-05123e80fbbd | 2. FareConfirm → HTTP 200 · 1dc2e228-2da6-401f-aa3a-812b1cd371b2 | 3. AddPassengerDetails → HTTP 200 · 5378e41b-c5a3-4f84-9186-43a82f6602f9 | 4. Book → HTTP 200 · 66cd082a-3b6d-4e75-ab74-656d08c100bb | 5. Retrieve → HTTP 200 · 08c55f6f-f1ce-40a6-88fe-64acd6007e17 | 6. Eligibility → HTTP 200 · 460435a3-7752-427a-82bd-5ccd33e05dbb | 7. Reshop → HTTP 200 · ec46db50-10b7-4355-9366-6a431003e482\nPNR: 9ECJN7 (voided). Evidence: retests/aircairo_retest_ne4c_2026-12-15/AC-BUG-04/ (raw staging payloads, credentials redacted)."
+  },
+  {
+   "ac": "AC-BUG-05",
+   "ado": "83930 (untouched)",
+   "verdict": "FAIL",
+   "fixed": false,
+   "notionCard": "https://app.notion.com/p/AC-BUG-05-AirCairo-Reissue-Reissue-Reshop-Reprice-Offer-priceDetails-show-the-change-charge-a-43164d547cab818182c3d7e893d7790f",
+   "notionStatus": "Resolved",
+   "notionCommentStatus": 200,
+   "notionText": "QC retest 2026-12-15 on ne4 Container App (https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/), AirCairo, selector EGY, 2026-12-15 08:54-08:55 UTC: NOT FIXED.\nObserved: 36 offers, 36 defects (taxDifference 119.8 != max(0, new tax 4582.8 - original tax 4582.8); taxDifference 530.8 != max(0, new tax 4993.8 - original tax 4582.8)). Original base 4300/tax 4582.8; offer0 priceDetails base 7800/tax 4582.8/total 12382.8; modifyPrice baseDifference 3500, taxDifference 119.8, penalty 2011, totalPayable 5630.8; Search fare same flight/RBD 12382.8\nQC: partly fixed, still open. Fixed: priceDetails show the new fare (offer0 base 7800 / tax 4582.8 / total 12382.8 = Search fare for the same flight and RBD) and baseDifference 3500 = new base 7800 - original base 4300. Still wrong: taxDifference is always the real tax difference + 119.8 EGP: 119.8 on the 4582.8-tax offers (original tax 4582.8, expected 0) and 530.8 on the 4993.8-tax offers (expected 411). Reprice repeats taxDifference 119.8 as one taxesAndFees entry \"total taxes\". If the 119.8 EGP is a supplier reissue tax that must be collected, it should be named in taxesAndFees and the bug expectation confirmed by PO; until then the taxDifference row of the bug fails.\nChain (fresh PNR from Search): 1. Search → HTTP 200 · a7777aa5-8466-4ebc-9f6f-2542dfe54296 | 2. FareConfirm → HTTP 200 · b3a23404-2d04-4a8c-9f79-666ef6ac307c | 3. AddPassengerDetails → HTTP 200 · c0b847b8-803e-4dcf-a28c-813020e52945 | 4. Book → HTTP 200 · 609fabbe-3c7c-4294-9e7d-26e65c0c14e5 | 5. Retrieve → HTTP 200 · 957d15b2-001b-4f5e-8770-ef610fd1d581 | 6. Eligibility → HTTP 200 · 8db1b8a2-12db-459a-bc84-57f9528cd7c8 | 7. Reshop → HTTP 200 · ddf80d92-c241-4f19-8c3f-c48cd4f42bf4 | 8. Search_SameDay_Reference → HTTP 200 · 2cd10548-2f1b-4ac7-9b98-f1e9a14e3851 | 9. Reprice → HTTP 200 · b509ddd9-5fef-4fa4-b1e8-8df33836c8ec\nPNR: 9EBQD5 (voided). Evidence: retests/aircairo_retest_ne4c_2026-12-15/AC-BUG-05/ (raw staging payloads, credentials redacted).\nADO #83930 left untouched (QC rule: not-fixed bugs are not moved in ADO)."
+  },
+  {
+   "ac": "AC-BUG-08",
+   "ado": "83931 (untouched)",
+   "verdict": "FAIL",
+   "fixed": false,
+   "notionCard": "https://app.notion.com/p/AC-BUG-08-AirCairo-Reissue-Reissue-Reshop-Change-penalty-split-evenly-over-every-passenger-in-43164d547cab814cb826e75aa1f0df44",
+   "notionStatus": "Resolved",
+   "notionCommentStatus": 200,
+   "notionText": "QC retest 2026-12-15 on ne4 Container App (https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/), AirCairo, selector EGY, 2026-12-15 08:55-08:56 UTC: NOT FIXED.\nObserved: 2 ADT + 1 CHD + 1 INF: ADT x1: penalty 1508.25, total 4121.8; ADT x1: penalty 1508.25, total 4121.8; CHD x1: penalty 1508.25, total 4121.8; INF x1: penalty 1508.25, total 4121.8 (one line per type: false; infant penalty equal to adult: true)\nQC: not fixed, unchanged since 2026-12-13. 2 ADT + 1 CHD + 1 INF: modifyPrice.passengerFareBreakdown still has 4 lines of quantity 1 (ADT, ADT, CHD, INF) and every line carries penalty 1508.25 (total 6033 / 4), the infant included. Expected one line per passenger type and the infant penalty per the fare rules (not equal to the adult).\nChain (fresh PNR from Search): 1. Search → HTTP 200 · 65e6215f-f65d-47a4-8252-4163a0ba1eaf | 2. FareConfirm → HTTP 200 · 4b44f128-c7c2-4a0d-b4c6-7048b344224f | 3. AddPassengerDetails → HTTP 200 · 0a40d398-f360-40cf-a44f-ee66995705b2 | 4. Book → HTTP 200 · 79c0f12c-8ad6-4199-9831-275429434cf7 | 5. Retrieve → HTTP 200 · 722595c8-2e5f-4d98-9285-34eb31b2d275 | 6. Eligibility → HTTP 200 · 637fe5fb-0e9f-442e-ad6d-8616fdbd51ad | 7. Reshop → HTTP 200 · 6175cd99-71dc-48ac-a118-0f2183d000f0\nPNR: 9EBQT5 (voided). Evidence: retests/aircairo_retest_ne4c_2026-12-15/AC-BUG-08/ (raw staging payloads, credentials redacted).\nADO #83931 left untouched (QC rule: not-fixed bugs are not moved in ADO)."
+  },
+  {
+   "ac": "AC-BUG-10",
+   "ado": "83932 (untouched)",
+   "verdict": "FAIL",
+   "fixed": false,
+   "notionCard": "https://app.notion.com/p/AC-BUG-10-AirCairo-Reissue-Reissue-Reshop-Reprice-Round-trip-outbound-moved-after-the-inboun-43164d547cab819eb1f9ca2a18bd84b9",
+   "notionStatus": "Pending",
+   "notionCommentStatus": 200,
+   "notionText": "QC retest 2026-12-15 on ne4 Container App (https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/), AirCairo, selector EGY, 2026-12-15 08:56-08:57 UTC: NOT FIXED.\nObserved: out-of-order (both legs, outbound D+45 after inbound D+37): HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination, 0 offers; outbound only D+45: HTTP 200, 39 offers, Reprice HTTP 200; both legs D+34/D+41: HTTP 200, 0 offers\nQC: not fixed. (a) Both legs out of order (outbound 2027-01-29 after inbound 2027-01-21): 409 NDC-INT-UNC-Z9999 \"201: Supplier Error - UNABLE TO PROCESS SHOPPING: Invalid origin/destination\" (correct). But moving ONLY the outbound to 2027-01-29, after the booked inbound JED-CAI 2027-01-21, is now accepted: Reshop 200 with 39 offers (CAI-JED 2027-01-29) and Reprice 200 (totalPayable 962.8 EGP). On 2026-12-13 the same request was rejected with 409 BUSINESS_CONFLICT; the developer removed the API order check for AirCairo and the supplier does not reject it when only the changed journey is sent, so this part regressed. Control: outbound only to 2027-01-17 (before the inbound) → 200, 44 offers (correct). (b) Both legs in order (2027-01-18 / 2027-01-25) → 200 with 0 offers and no error (unchanged; developer comment says supplier side).\nChain (fresh PNR from Search): 1. Search → HTTP 200 · c0f3db86-ca40-4dfb-b1a8-7f25d32bb9da | 2. FareConfirm → HTTP 200 · 53c2d5c3-f9ca-4c88-8130-171e0c67860f | 3. AddPassengerDetails → HTTP 200 · 9fbc6313-7a10-4d38-ae76-a218324d278b | 4. Book → HTTP 200 · 9caee7cc-b56c-4074-af38-ef00feb1dd73 | 5. Retrieve → HTTP 200 · a88b19ac-7e2b-4b33-91f5-c5ff1ad65620 | 6. Eligibility → HTTP 200 · 4b95610f-42d8-427d-a3a3-91bf42c2e04f | 7. Reshop_OutboundAfterInbound → HTTP 409 · c0daf609-e1a0-438f-a9f8-334d6e48c7d4 | 8. Reshop_OnlyOutbound_D+45 → HTTP 200 · 7ffe2043-5d7d-42f2-adb6-c5123fab983a | 9. Reprice_OnlyOutbound → HTTP 200 · 4ed04d45-996d-4d32-92f3-dc3d8961682d | 10. Reshop_Control_OutboundOnly_D+33_InOrder → HTTP 200 · 3cf3f42c-5f46-404c-88a2-0258cb72232a | 11. Reshop_BothLegs → HTTP 200 · f5afef83-de93-413c-a45f-f367b012dd13\nPNR: 9ECEGN (voided). Evidence: retests/aircairo_retest_ne4c_2026-12-15/AC-BUG-10/ (raw staging payloads, credentials redacted).\nADO #83932 left untouched (QC rule: not-fixed bugs are not moved in ADO)."
+  }
+ ]
+}

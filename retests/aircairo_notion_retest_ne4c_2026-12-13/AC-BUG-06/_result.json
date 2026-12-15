@@ -1,0 +1,127 @@
+{
+ "id": "AC-BUG-06",
+ "title": "An EGY-selector booking is reported changeable under other credentialsSelectors (UAE, KSA, USA)",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "UAE: HTTP 200 {\"isChangeable\":true}; KSA: HTTP 200 {\"isChangeable\":true}; USA: HTTP 200 {\"isChangeable\":true}; control EGY HTTP 200 {\"isChangeable\":true}",
+ "pnrs": [
+  {
+   "pnr": "94JJ6Q",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:34:19.206Z",
+   "voided": true,
+   "ado": "AC-BUG-06",
+   "bookCid": "6dfafaba-9e6b-4ea8-beb3-2978b0ac3bc8"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "894767b3-6416-4344-a869-1389f77aca88",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:33:58.767Z",
+   "ms": 1525
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "5db145fa-73f0-4446-810b-50a61e1fb101",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:34:00.301Z",
+   "ms": 906
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "e48c1d6a-e1c9-40c6-bad7-c24924e27cfa",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:34:01.209Z",
+   "ms": 172
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "6dfafaba-9e6b-4ea8-beb3-2978b0ac3bc8",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:34:01.385Z",
+   "ms": 17817
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "4a3fe93b-7f08-440c-b9af-19625906efdd",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:34:19.208Z",
+   "ms": 5683
+  },
+  {
+   "n": 6,
+   "step": "Eligibility_Selector_UAE",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "1dbea7c2-3130-413c-93e0-ba85bc13ec7e",
+   "file": "06_Eligibility_Selector_UAE_req_res.json",
+   "at": "2026-12-13T15:34:24.896Z",
+   "ms": 3280
+  },
+  {
+   "n": 7,
+   "step": "Eligibility_Selector_KSA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "78b15367-205a-409a-bae8-21cac05e07aa",
+   "file": "07_Eligibility_Selector_KSA_req_res.json",
+   "at": "2026-12-13T15:34:28.180Z",
+   "ms": 3525
+  },
+  {
+   "n": 8,
+   "step": "Eligibility_Selector_USA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "4c76bc7e-bc9b-41c1-8c98-053e6f45c08e",
+   "file": "08_Eligibility_Selector_USA_req_res.json",
+   "at": "2026-12-13T15:34:31.706Z",
+   "ms": 3335
+  },
+  {
+   "n": 9,
+   "step": "Eligibility_Control_EGY",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "3e4b1277-fef8-42b4-a5d3-5482cd8e6692",
+   "file": "09_Eligibility_Control_EGY_req_res.json",
+   "at": "2026-12-13T15:34:35.047Z",
+   "ms": 3262
+  }
+ ],
+ "obs": [
+  "booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94JJ6Q / gdsPNR ",
+  "cleanup 94JJ6Q: Void 200 cid d5a56efb-9a4f-409e-a854-5e8329ffca4a; tickets after: none; VOIDED"
+ ]
+}

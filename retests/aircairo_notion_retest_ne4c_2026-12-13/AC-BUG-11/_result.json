@@ -1,0 +1,117 @@
+{
+ "id": "AC-BUG-11",
+ "title": "Unknown airport code (ZZZ/XXX) returns a supplier 409 instead of a 400 validation error",
+ "env": "https://ndc-integration-stg-ne-4.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL",
+ "summary": "ZZZ → HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: NO ITINERARY FOUND FOR REQUESTED SEGMENT 1; XXX → HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | 201: Supplier Error - UNABLE TO PROCESS SHOPPING: NO ITINERARY FOUND FOR REQUESTED SEGMENT 1",
+ "pnrs": [
+  {
+   "pnr": "94L38P",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T15:39:47.205Z",
+   "voided": true,
+   "ado": "AC-BUG-11",
+   "bookCid": "2585de13-b614-4472-aba9-c99438ea893f"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c3956e41-1e2b-49d0-bcf8-8f20867468ea",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-13T15:39:26.891Z",
+   "ms": 1549
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "62893afe-1a25-4ed3-95c8-45eebaf9dcbf",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-13T15:39:28.454Z",
+   "ms": 885
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "05a56ac6-fbb3-4757-98aa-a6cc53c67891",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-13T15:39:29.341Z",
+   "ms": 154
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "2585de13-b614-4472-aba9-c99438ea893f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-13T15:39:29.500Z",
+   "ms": 17703
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "ecfae7a3-5c7b-47d1-b464-5fe4b9ab34c8",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-13T15:39:47.207Z",
+   "ms": 5485
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "26b5861e-24cf-40b4-bad1-5a33e2ca8bbb",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-13T15:39:52.694Z",
+   "ms": 3186
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Origin_ZZZ",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "8f580137-d79b-4ef1-938a-07af082df67d",
+   "file": "07_Reshop_Origin_ZZZ_req_res.json",
+   "at": "2026-12-13T15:39:55.882Z",
+   "ms": 5962
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Origin_XXX",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "e28d6284-b23c-42ec-b141-88cbdb29853a",
+   "file": "08_Reshop_Origin_XXX_req_res.json",
+   "at": "2026-12-13T15:40:01.845Z",
+   "ms": 6521
+  }
+ ],
+ "obs": [
+  "booked offer 8882.8 EGP ECONOMY S PROMO: SM479 CAI-JED 2027-01-12T22:40:00",
+  "PNR 94L38P / gdsPNR ",
+  "cleanup 94L38P: Void 200 cid d2c92282-97a3-4889-bad8-4a76125ee3b0; tickets after: none; VOIDED"
+ ]
+}
