@@ -1,0 +1,149 @@
+{
+ "id": "MS-SPL-CAP-03",
+ "title": "Eligibility returns isChangeable and isSplitSupported, consistent with Retrieve.isSplitPnrSupported",
+ "area": "Capability",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:12:51.729Z",
+ "end": "2026-12-15T12:13:52.121Z",
+ "verdict": "FAIL",
+ "summary": "Eligibility {\"isChangeable\":true}",
+ "pnrs": [
+  {
+   "pnr": "ZJE67H",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-CAP-03",
+   "createdAt": "2026-12-15T12:13:16.543Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "f835e05f-6960-4526-a7bd-5758c6925836",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Eligibility 200 with isChangeable = true",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":true}",
+   "cid": "c36ed813-2c01-4348-9901-0299cdf97950"
+  },
+  {
+   "name": "Eligibility returns isSplitSupported as a boolean (79655/79656)",
+   "verdict": "FAIL",
+   "detail": "body {\"isChangeable\":true}",
+   "cid": "c36ed813-2c01-4348-9901-0299cdf97950"
+  },
+  {
+   "name": "Eligibility.isSplitSupported equals Retrieve.isSplitPnrSupported",
+   "verdict": "FAIL",
+   "detail": "Eligibility  vs Retrieve false",
+   "cid": "c36ed813-2c01-4348-9901-0299cdf97950"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "7c5598e5-3443-40b0-a62a-6b6883c3c003",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:12:51.729Z",
+   "ms": 1115,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8bdaa059-cb80-47b7-a6ad-2dbbefb8dbb1",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:12:52.862Z",
+   "ms": 940,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "f8989904-2ee0-4166-b084-56939959b5e0",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:12:53.809Z",
+   "ms": 174,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "db8d3fcb-f5a6-49e5-9c0a-ee8e3aef65a9",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:12:53.988Z",
+   "ms": 22551,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "36e8f89c-e716-4d6f-a1e3-6defd712a129",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:13:16.544Z",
+   "ms": 7452,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "c36ed813-2c01-4348-9901-0299cdf97950",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:13:23.999Z",
+   "ms": 5422,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJE67H gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758657(Booked)\",\"PAX3\":\"772453758658(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "cleanup ZJE67H: Void 200 cid f835e05f-6960-4526-a7bd-5758c6925836 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

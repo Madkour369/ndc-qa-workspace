@@ -1,0 +1,558 @@
+{
+  "note": "Cleanup retry, not part of the bug chain",
+  "retrieveBefore": {
+    "n": 1,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-13T14:16:40.575Z",
+    "ms": 11934,
+    "correlationId": "6380f40a-9374-4a11-8afa-bb07bd8d6958",
+    "respCorrelationId": "6380f40a-9374-4a11-8afa-bb07bd8d6958",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "Z8IKRQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "fareType": null,
+      "bookedCredentialsSelector": "EGY",
+      "holdExpirationDate": null,
+      "bookingStatus": "Booked",
+      "pcc": "",
+      "isSplitPnrSupported": false,
+      "supplier": "EgyptAir",
+      "pnr": "Z8IKRQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "voidCapability": "FullVoidOnlyAllowed",
+      "creationDate": "2026-12-13T00:00:00",
+      "ticketingDate": "2026-12-13T00:00:00",
+      "tickets": {
+        "PAX2": {
+          "ticketStatus": "Booked",
+          "ticketNumber": "772453758456",
+          "carrierCode": "MS"
+        }
+      },
+      "passengersSelectedAncillaries": {},
+      "passengersSelectedSeats": {},
+      "journeys": {
+        "FLT1": {
+          "origin": "CAI",
+          "destination": "DXB",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG1"
+          ]
+        },
+        "FLT2": {
+          "origin": "DXB",
+          "destination": "CAI",
+          "numberOfStops": 0,
+          "segmentRefIds": [
+            "SEG2"
+          ]
+        }
+      },
+      "flightSegments": {
+        "SEG1": {
+          "origin": "CAI",
+          "destination": "DXB",
+          "departureDateTime": "2027-01-12T13:45:00",
+          "arrivalDateTime": "2027-01-12T19:00:00",
+          "departureTerminal": "3",
+          "arrivalTerminal": "1",
+          "flightTime": 315,
+          "operatingCarrierCode": "MS",
+          "operatingFlightNumber": "905",
+          "marketingCarrierCode": "MS",
+          "marketingFlightNumber": "905",
+          "equipment": "738"
+        },
+        "SEG2": {
+          "origin": "DXB",
+          "destination": "CAI",
+          "departureDateTime": "2027-01-19T20:00:00",
+          "arrivalDateTime": "2027-01-19T22:05:00",
+          "departureTerminal": "1",
+          "arrivalTerminal": "3",
+          "flightTime": 125,
+          "operatingCarrierCode": "MS",
+          "operatingFlightNumber": "906",
+          "marketingCarrierCode": "MS",
+          "marketingFlightNumber": "906",
+          "equipment": "738"
+        }
+      },
+      "priceClasses": {
+        "BASIC": {
+          "priceClassName": "ECONOMY BEST BUY",
+          "fareDescription": "PublicFare",
+          "rulesAndPenalties": []
+        }
+      },
+      "baggageDetails": {
+        "FBA1": {
+          "carryOnBaggage": "Check with the airline.",
+          "checkInBaggage": "Checked | 1 Piece(s)"
+        }
+      },
+      "passengersList": {
+        "PAX2": {
+          "title": "MR",
+          "name": {
+            "first": "AHMED",
+            "middle": null,
+            "last": "AUTOMATION"
+          },
+          "birthDate": "1996-05-20T00:00:00",
+          "gender": "Male",
+          "passengerTypeCode": "ADT",
+          "contactRefId": "CTCPAX2_1",
+          "travelDocument": {
+            "name": {
+              "first": "AHMED",
+              "middle": null,
+              "last": "AUTOMATION"
+            },
+            "nationality": null,
+            "expirationDate": "2031-12-12T00:00:00",
+            "issuanceDate": "0001-01-01T00:00:00",
+            "documentNumber": "A10060601",
+            "documentType": "Passport",
+            "gender": "Male",
+            "birthCountry": null,
+            "birthDate": "1996-05-20T00:00:00",
+            "issuanceCountryCode": "EG"
+          },
+          "parentPaxRefId": null,
+          "nationality": null,
+          "residentCountry": null,
+          "age": 30
+        }
+      },
+      "contacts": {
+        "CTCPAX2_1": {
+          "email": "WONDERTRAVEL@TILDETECH.AE",
+          "phone": {
+            "type": "MOBILE,MOBILE",
+            "countryDialingCode": "+20",
+            "phoneNumber": "1001234567"
+          },
+          "address": {
+            "line1": null,
+            "line2": null,
+            "city": "",
+            "countryCode": ""
+          }
+        }
+      },
+      "selectedOffer": {
+        "offerId": "bb22d8e6-8046-4c37-b140-d9edc9d047f5",
+        "offerJourneys": [
+          "FLT1",
+          "FLT2"
+        ],
+        "passengerFareBreakdown": [
+          {
+            "passengerRefId": "PAX2",
+            "paxTotalAmount": {
+              "amount": 20323,
+              "currency": "EGP"
+            },
+            "paxTotalAncillaryAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerAncillaries": [],
+            "paxTotalSeatAmount": {
+              "amount": 0,
+              "currency": "EGP"
+            },
+            "passengerSeats": [],
+            "passengerTypeCode": "ADT",
+            "paxTotalTaxAmount": {
+              "amount": 17763,
+              "currency": "EGP"
+            },
+            "paxBaseAmount": {
+              "amount": 2560,
+              "currency": "EGP"
+            },
+            "taxesAndFees": [
+              {
+                "code": "YQ",
+                "amount": {
+                  "amount": 2392,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "YR",
+                "amount": {
+                  "amount": 10863,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EG",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "EQ",
+                "amount": {
+                  "amount": 109,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "JK",
+                "amount": {
+                  "amount": 100,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O2",
+                "amount": {
+                  "amount": 15,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "O9",
+                "amount": {
+                  "amount": 55,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "Q7",
+                "amount": {
+                  "amount": 2,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "QH",
+                "amount": {
+                  "amount": 1629,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "S4",
+                "amount": {
+                  "amount": 216,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XK",
+                "amount": {
+                  "amount": 150,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "XL",
+                "amount": {
+                  "amount": 11,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "AE",
+                "amount": {
+                  "amount": 1109,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "F6",
+                "amount": {
+                  "amount": 740,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "TP",
+                "amount": {
+                  "amount": 74,
+                  "currency": "EGP"
+                }
+              },
+              {
+                "code": "ZR",
+                "amount": {
+                  "amount": 148,
+                  "currency": "EGP"
+                }
+              }
+            ],
+            "segmentDetails": [
+              {
+                "segmentRefId": "SEG1",
+                "priceClassRefId": "BASIC",
+                "baggageDetailsRefId": "FBA1",
+                "cabinCode": "ECONOMY",
+                "rbd": "T"
+              },
+              {
+                "segmentRefId": "SEG2",
+                "priceClassRefId": "BASIC",
+                "baggageDetailsRefId": "FBA1",
+                "cabinCode": "ECONOMY",
+                "rbd": "T"
+              }
+            ],
+            "discount": null
+          }
+        ],
+        "priceDetails": {
+          "totalAncillariesAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalPassengersAncillaries": [],
+          "totalSelectedSeatsAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "totalSelectedSeats": [],
+          "totalAmount": {
+            "amount": 20323,
+            "currency": "EGP"
+          },
+          "totalTaxAmount": {
+            "amount": 17763,
+            "currency": "EGP"
+          },
+          "totalBaseAmount": {
+            "amount": 2560,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 2392,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 10863,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 55,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 2,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1629,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 216,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 11,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "AE",
+              "amount": {
+                "amount": 1109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "F6",
+              "amount": {
+                "amount": 740,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "TP",
+              "amount": {
+                "amount": 74,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "ZR",
+              "amount": {
+                "amount": 148,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "discount": null
+        },
+        "refundability": "UnKnown",
+        "isDealCodeApplied": null,
+        "appliedDealCode": null,
+        "isPromoted": false,
+        "appliedPromotionCode": ""
+      },
+      "isBspCommissionApplied": false,
+      "diRemarks": []
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "6380f40a-9374-4a11-8afa-bb07bd8d6958",
+      "x-api-key": "<masked>"
+    }
+  },
+  "void": {
+    "n": 2,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Void",
+    "at": "2026-12-13T14:16:52.510Z",
+    "ms": 8291,
+    "correlationId": "c7dd9cbd-6852-4965-9b21-ad96939d1ea1",
+    "respCorrelationId": "c7dd9cbd-6852-4965-9b21-ad96939d1ea1",
+    "status": 200,
+    "networkError": null,
+    "req": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "Z8IKRQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation",
+      "voidTickets": [
+        {
+          "ticketStatus": "Booked",
+          "ticketNumber": "772453758456",
+          "carrierCode": "MS"
+        }
+      ]
+    },
+    "res": {
+      "voided": true,
+      "voidedTickets": [
+        {
+          "ticketStatus": "Voided",
+          "ticketNumber": "772453758456",
+          "carrierCode": "MS"
+        }
+      ],
+      "passengersVoidedAncillaries": {},
+      "emdTickets": null
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "c7dd9cbd-6852-4965-9b21-ad96939d1ea1",
+      "x-api-key": "<masked>"
+    }
+  },
+  "retrieveAfter": {
+    "n": 3,
+    "case": null,
+    "method": "POST",
+    "route": "api/v2/FlightBooking/Retrieve",
+    "at": "2026-12-13T14:17:00.801Z",
+    "ms": 2916,
+    "correlationId": "546e1002-aeb6-4cbf-a478-3ccc9e9e9bac",
+    "respCorrelationId": "546e1002-aeb6-4cbf-a478-3ccc9e9e9bac",
+    "status": 409,
+    "networkError": null,
+    "req": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "Z8IKRQ",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    },
+    "res": {
+      "Status": 409,
+      "TransactionId": "546e1002-aeb6-4cbf-a478-3ccc9e9e9bac",
+      "ErrorCode": "NDC-INT-BYP-A0003",
+      "ErrorMessage": "Reservation is already cancelled.",
+      "Context": [
+        {
+          "Name": "OK",
+          "Value": "Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1"
+        }
+      ],
+      "OriginalSupplierRequest": "<soapenv:Envelope xmlns:iata=\"http://www.iata.org/IATA/2015/00/2018.2/request\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soapenv:Header>\n    <SecurityHeader xmlns=\"http://tpconnects.com/security/header\">\n      <agent xmlns=\"\">WON</agent>\n      <apiKey xmlns=\"\"><masked></apiKey>\n      <secretKey xmlns=\"\"><masked></secretKey>\n    </SecurityHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <IATA_OrderRetrieveRQ xmlns=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderRetrieveRQ\">\n      <MessageDoc>\n        <Name>NDC</Name>\n        <RefVersionNumber>18.2</RefVersionNumber>\n      </MessageDoc>\n      <Party>\n        <Participant>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel MS</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n        </Participant>\n        <Sender>\n          <Aggregator>\n            <AggregatorID>AGG</AggregatorID>\n          </Aggregator>\n          <TravelAgency>\n            <AgencyID><masked></AgencyID>\n            <IATANumber><masked></IATANumber>\n            <Name>Wonder Travel MS</Name>\n            <TravelAgent>\n              <TravelAgentID><masked></TravelAgentID>\n            </TravelAgent>\n          </TravelAgency>\n          <EnabledSystem>\n            <SystemID>API</SystemID>\n          </EnabledSystem>\n        </Sender>\n      </Party>\n      <PayloadAttributes>\n        <EchoTokenText>748c9b0a-1875-447b-bcd0-c6100092e312</EchoTokenText>\n        <Timestamp>2026-12-13T14:16:58.5825612Z</Timestamp>\n        <VersionNumber>18.6</VersionNumber>\n      </PayloadAttributes>\n      <PointOfSale>\n        <Country>\n          <CountryName>Egypt</CountryName>\n        </Country>\n        <Device>\n          <DeviceCode>::ffff:10.120.16.17</DeviceCode>\n        </Device>\n      </PointOfSale>\n      <Request>\n        <OrderFilterCriteria>\n          <BookingRefFilterCriteria>\n            <BookingID><masked-bookingToken></BookingID>\n            <TypeCode>TPC</TypeCode>\n          </BookingRefFilterCriteria>\n          <Order>\n            <OrderID>Z8IKRQ</OrderID>\n            <OwnerCode>MS</OwnerCode>\n          </Order>\n        </OrderFilterCriteria>\n      </Request>\n    </IATA_OrderRetrieveRQ>\n  </soapenv:Body>\n</soapenv:Envelope>",
+      "OriginalSupplierResponse": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns3:IATA_OrderViewRS xmlns:ns2=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCreateRQ\" xmlns:ns3=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderViewRS\" xmlns:ns4=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderRetrieveRQ\" xmlns:ns5=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_AirDocIssueRQ\" xmlns:ns6=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRQ\" xmlns:ns7=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderCancelRS\" xmlns:ns8=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderChangeRQ\" xmlns:ns9=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderChangeNotifRQ\" xmlns:ns10=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_Acknowledgement\" xmlns:ns11=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRQ\" xmlns:ns12=\"http://www.iata.org/IATA/2015/00/2018.2/IATA_OrderReshopRS\" xmlns:ns13=\"http://tpconnects.com/security/header\"><ns3:Response><ns3:DataLists><ns3:BaggageAllowanceList><ns3:BaggageAllowance><ns3:ApplicablePartyText>Traveler</ns3:ApplicablePartyText><ns3:BaggageAllowanceID>FBA1</ns3:BaggageAllowanceID><ns3:BDC/><ns3:PieceAllowance><ns3:ApplicablePartyText>Traveler</ns3:ApplicablePartyText><ns3:TotalQty>1.00</ns3:TotalQty></ns3:PieceAllowance><ns3:TypeCode>Checked</ns3:TypeCode></ns3:BaggageAllowance></ns3:BaggageAllowanceList><ns3:ContactInfoList><ns3:ContactInfo><ns3:ContactInfoID>CTCPAX2_1</ns3:ContactInfoID><ns3:ContactTypeText>Primary</ns3:ContactTypeText><ns3:EmailAddress><ns3:EmailAddressText>WONDERTRAVEL@TILDETECH.AE</ns3:EmailAddressText><ns3:LabelText>null</ns3:LabelText></ns3:EmailAddress><ns3:EmailAddress><ns3:EmailAddressText> AUTOMATION@EXAMPLE.COM</ns3:EmailAddressText><ns3:LabelText> null</ns3:LabelText></ns3:EmailAddress><ns3:Individual><ns3:IndividualID>PAX2</ns3:IndividualID></ns3:Individual><ns3:IndividualRefID>PAX2</ns3:IndividualRefID><ns3:Phone><ns3:AreaCodeNumber>0</ns3:AreaCodeNumber><ns3:CountryDialingCode>+20</ns3:CountryDialingCode><ns3:LabelText>MOBILE,MOBILE</ns3:LabelText><ns3:PhoneNumber>1001234567</ns3:PhoneNumber></ns3:Phone></ns3:ContactInfo></ns3:ContactInfoList><ns3:FareList><ns3:FareGroup><ns3:FareDetail><ns3:FareComponent><ns3:FareBasisCityPairText>CAIDXB</ns3:FareBasisCityPairText><ns3:FareBasisCode>TXRIEG</ns3:FareBasisCode><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FiledFareInd>false</ns3:FiledFareInd><ns3:PaxRefID>PAX2</ns3:PaxRefID></ns3:FareDetail><ns3:FareDetail><ns3:FareCalculationInfo><ns3:AddlInfoText>CAI MS DXB M/IT MS CAI M/IT END</ns3:AddlInfoText><ns3:PricingCodeText>I</ns3:PricingCodeText></ns3:FareCalculationInfo><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:FareRule><ns3:TicketlessInd>false</ns3:TicketlessInd></ns3:FareRule><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:FareRule><ns3:TicketlessInd>false</ns3:TicketlessInd></ns3:FareRule><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FarePriceType><ns3:FarePriceTypeCode>FarePriceService</ns3:FarePriceTypeCode><ns3:Price><ns3:BaseAmount CurCode=\"EGP\">2560.00</ns3:BaseAmount><ns3:EquivAmount CurCode=\"EGP\">2560.00</ns3:EquivAmount><ns3:TaxSummary><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1109.00</ns3:Amount><ns3:TaxCode>AE</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TR</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>EG</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>GO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">109.00</ns3:Amount><ns3:TaxCode>EQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">740.00</ns3:Amount><ns3:TaxCode>F6</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>DC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">100.00</ns3:Amount><ns3:TaxCode>JK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">15.00</ns3:Amount><ns3:TaxCode>O2</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">55.00</ns3:Amount><ns3:TaxCode>O9</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">2.00</ns3:Amount><ns3:TaxCode>Q7</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1629.00</ns3:Amount><ns3:TaxCode>QH</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">216.00</ns3:Amount><ns3:TaxCode>S4</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SE</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">74.00</ns3:Amount><ns3:TaxCode>TP</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EM</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>XK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TI</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">11.00</ns3:Amount><ns3:TaxCode>XL</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">600.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1792.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">10858.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">5.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AP</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">148.00</ns3:Amount><ns3:TaxCode>ZR</ns3:TaxCode></ns3:Tax><ns3:TotalTaxAmount CurCode=\"EGP\">17763.00</ns3:TotalTaxAmount></ns3:TaxSummary><ns3:TotalAmount CurCode=\"EGP\">20323.00</ns3:TotalAmount></ns3:Price></ns3:FarePriceType><ns3:FareRefText>BAG. BUSINESS 32KG/158CM BAG. ECONOMY 23KG/158CM HAVE A NICE TRIP</ns3:FareRefText><ns3:FiledFareInd>false</ns3:FiledFareInd><ns3:PaxRefID>PAX2</ns3:PaxRefID></ns3:FareDetail></ns3:FareGroup></ns3:FareList><ns3:OriginDestList><ns3:OriginDest><ns3:DestCode>DXB</ns3:DestCode><ns3:OriginCode>CAI</ns3:OriginCode><ns3:OriginDestID>CAIDXB</ns3:OriginDestID><ns3:PaxJourneyRefID>FLT1</ns3:PaxJourneyRefID></ns3:OriginDest><ns3:OriginDest><ns3:DestCode>CAI</ns3:DestCode><ns3:OriginCode>DXB</ns3:OriginCode><ns3:OriginDestID>DXBCAI</ns3:OriginDestID><ns3:PaxJourneyRefID>FLT2</ns3:PaxJourneyRefID></ns3:OriginDest></ns3:OriginDestList><ns3:PaxJourneyList><ns3:PaxJourney><ns3:Duration>PT3H15M</ns3:Duration><ns3:PaxJourneyID>FLT1</ns3:PaxJourneyID><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID></ns3:PaxJourney><ns3:PaxJourney><ns3:Duration>PT4H5M</ns3:Duration><ns3:PaxJourneyID>FLT2</ns3:PaxJourneyID><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID></ns3:PaxJourney></ns3:PaxJourneyList><ns3:PaxList><ns3:Pax><ns3:Birthdate>1996-05-20</ns3:Birthdate><ns3:ContactInfoRefID>CTCPAX2_1</ns3:ContactInfoRefID><ns3:IdentityDoc><ns3:Birthdate>1996-05-20</ns3:Birthdate><ns3:CitizenshipCountryCode>EG</ns3:CitizenshipCountryCode><ns3:ExpiryDate>2031-12-12</ns3:ExpiryDate><ns3:GenderCode>M</ns3:GenderCode><ns3:GivenName>AHMED</ns3:GivenName><ns3:IdentityDocID>A10060601</ns3:IdentityDocID><ns3:IdentityDocTypeCode>PT</ns3:IdentityDocTypeCode><ns3:IssuingCountryCode>EG</ns3:IssuingCountryCode><ns3:Surname>AUTOMATION</ns3:Surname></ns3:IdentityDoc><ns3:Individual><ns3:Birthdate>1996-05-20</ns3:Birthdate><ns3:GenderCode>M</ns3:GenderCode><ns3:GivenName>AHMED</ns3:GivenName><ns3:IndividualID>PAX2</ns3:IndividualID><ns3:Surname>AUTOMATION</ns3:Surname><ns3:TitleName>MR</ns3:TitleName></ns3:Individual><ns3:PaxID>PAX2</ns3:PaxID><ns3:PTC>ADT</ns3:PTC></ns3:Pax></ns3:PaxList><ns3:PaxSegmentList><ns3:PaxSegment><ns3:Arrival><ns3:AircraftScheduledDateTime>2027-01-12T19:00:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>DXB</ns3:IATALocationCode><ns3:StationName>Dubai International Airport</ns3:StationName><ns3:TerminalName>1</ns3:TerminalName></ns3:Arrival><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:DatedOperatingLeg><ns3:Arrival><ns3:AircraftScheduledDateTime>2027-01-12T19:00:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>DXB</ns3:IATALocationCode><ns3:StationName>Dubai International Airport</ns3:StationName><ns3:TerminalName>1</ns3:TerminalName></ns3:Arrival><ns3:CarrierAircraftType><ns3:CarrierAircraftTypeCode>738</ns3:CarrierAircraftTypeCode></ns3:CarrierAircraftType><ns3:DatedOperatingLegID>LEG1</ns3:DatedOperatingLegID><ns3:Dep><ns3:AircraftScheduledDateTime>2027-01-12T13:45:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>CAI</ns3:IATALocationCode><ns3:StationName>Cairo International Airport</ns3:StationName><ns3:TerminalName>3</ns3:TerminalName></ns3:Dep><ns3:IATAAircraftType><ns3:IATAAircraftTypeCode>738</ns3:IATAAircraftTypeCode></ns3:IATAAircraftType></ns3:DatedOperatingLeg><ns3:Dep><ns3:AircraftScheduledDateTime>2027-01-12T13:45:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>CAI</ns3:IATALocationCode><ns3:StationName>Cairo International Airport</ns3:StationName><ns3:TerminalName>3</ns3:TerminalName></ns3:Dep><ns3:Duration>PT3H15M</ns3:Duration><ns3:MarketingCarrierInfo><ns3:CarrierDesigCode>MS</ns3:CarrierDesigCode><ns3:CarrierName>EGYPTAIR</ns3:CarrierName><ns3:MarketingCarrierFlightNumberText>905</ns3:MarketingCarrierFlightNumberText></ns3:MarketingCarrierInfo><ns3:MarketingCarrierRBD><ns3:RBDCode>T</ns3:RBDCode></ns3:MarketingCarrierRBD><ns3:OperatingCarrierInfo><ns3:CarrierDesigCode>MS</ns3:CarrierDesigCode><ns3:CarrierName>EGYPTAIR</ns3:CarrierName><ns3:OperatingCarrierFlightNumberText>905</ns3:OperatingCarrierFlightNumberText></ns3:OperatingCarrierInfo><ns3:PaxSegmentID>SEG1</ns3:PaxSegmentID><ns3:SecureFlightInd>false</ns3:SecureFlightInd></ns3:PaxSegment><ns3:PaxSegment><ns3:Arrival><ns3:AircraftScheduledDateTime>2027-01-19T22:05:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>CAI</ns3:IATALocationCode><ns3:StationName>Cairo International Airport</ns3:StationName><ns3:TerminalName>3</ns3:TerminalName></ns3:Arrival><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:DatedOperatingLeg><ns3:Arrival><ns3:AircraftScheduledDateTime>2027-01-19T22:05:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>CAI</ns3:IATALocationCode><ns3:StationName>Cairo International Airport</ns3:StationName><ns3:TerminalName>3</ns3:TerminalName></ns3:Arrival><ns3:CarrierAircraftType><ns3:CarrierAircraftTypeCode>738</ns3:CarrierAircraftTypeCode></ns3:CarrierAircraftType><ns3:DatedOperatingLegID>LEG2</ns3:DatedOperatingLegID><ns3:Dep><ns3:AircraftScheduledDateTime>2027-01-19T20:00:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>DXB</ns3:IATALocationCode><ns3:StationName>Dubai International Airport</ns3:StationName><ns3:TerminalName>1</ns3:TerminalName></ns3:Dep><ns3:IATAAircraftType><ns3:IATAAircraftTypeCode>738</ns3:IATAAircraftTypeCode></ns3:IATAAircraftType></ns3:DatedOperatingLeg><ns3:Dep><ns3:AircraftScheduledDateTime>2027-01-19T20:00:00.000</ns3:AircraftScheduledDateTime><ns3:IATALocationCode>DXB</ns3:IATALocationCode><ns3:StationName>Dubai International Airport</ns3:StationName><ns3:TerminalName>1</ns3:TerminalName></ns3:Dep><ns3:Duration>PT4H5M</ns3:Duration><ns3:MarketingCarrierInfo><ns3:CarrierDesigCode>MS</ns3:CarrierDesigCode><ns3:CarrierName>EGYPTAIR</ns3:CarrierName><ns3:MarketingCarrierFlightNumberText>906</ns3:MarketingCarrierFlightNumberText></ns3:MarketingCarrierInfo><ns3:MarketingCarrierRBD><ns3:RBDCode>T</ns3:RBDCode></ns3:MarketingCarrierRBD><ns3:OperatingCarrierInfo><ns3:CarrierDesigCode>MS</ns3:CarrierDesigCode><ns3:CarrierName>EGYPTAIR</ns3:CarrierName><ns3:OperatingCarrierFlightNumberText>906</ns3:OperatingCarrierFlightNumberText></ns3:OperatingCarrierInfo><ns3:PaxSegmentID>SEG2</ns3:PaxSegmentID><ns3:SecureFlightInd>false</ns3:SecureFlightInd></ns3:PaxSegment></ns3:PaxSegmentList><ns3:PriceClassList><ns3:PriceClass><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:Code>BASIC</ns3:Code><ns3:Name>ECONOMY BEST BUY</ns3:Name><ns3:PriceClassID>BASIC</ns3:PriceClassID></ns3:PriceClass></ns3:PriceClassList><ns3:ServiceDefinitionList><ns3:ServiceDefinition><ns3:Desc><ns3:DescText>Bag allowances</ns3:DescText></ns3:Desc><ns3:Name>Bag allowances</ns3:Name><ns3:OwnerCode>MS</ns3:OwnerCode><ns3:ServiceDefinitionAssociation><ns3:BaggageAllowanceRefID>FBA1</ns3:BaggageAllowanceRefID></ns3:ServiceDefinitionAssociation><ns3:ServiceDefinitionID>BAGALLOW_1</ns3:ServiceDefinitionID></ns3:ServiceDefinition></ns3:ServiceDefinitionList></ns3:DataLists><ns3:Order><ns3:BookingRef><ns3:BookingID><masked-bookingToken></ns3:BookingID><ns3:BookingRefTypeCode>TPC</ns3:BookingRefTypeCode></ns3:BookingRef><ns3:BookingRef><ns3:BookingID>MS802A6C16C5894</ns3:BookingID><ns3:BookingRefTypeCode>MS</ns3:BookingRefTypeCode></ns3:BookingRef><ns3:OrderID>Z8IKRQ</ns3:OrderID><ns3:OrderItem><ns3:FareDetail><ns3:FareCalculationInfo><ns3:AddlInfoText>CAI MS DXB M/IT MS CAI M/IT END</ns3:AddlInfoText><ns3:PricingCodeText>I</ns3:PricingCodeText></ns3:FareCalculationInfo><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:FareRule><ns3:TicketlessInd>false</ns3:TicketlessInd></ns3:FareRule><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:FareRule><ns3:TicketlessInd>false</ns3:TicketlessInd></ns3:FareRule><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FarePriceType><ns3:FarePriceTypeCode>FarePriceService</ns3:FarePriceTypeCode><ns3:Price><ns3:BaseAmount CurCode=\"EGP\">2560.00</ns3:BaseAmount><ns3:EquivAmount CurCode=\"EGP\">2560.00</ns3:EquivAmount><ns3:TaxSummary><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1109.00</ns3:Amount><ns3:TaxCode>AE</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TR</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>EG</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>GO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">109.00</ns3:Amount><ns3:TaxCode>EQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">740.00</ns3:Amount><ns3:TaxCode>F6</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>DC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">100.00</ns3:Amount><ns3:TaxCode>JK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">15.00</ns3:Amount><ns3:TaxCode>O2</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">55.00</ns3:Amount><ns3:TaxCode>O9</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">2.00</ns3:Amount><ns3:TaxCode>Q7</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1629.00</ns3:Amount><ns3:TaxCode>QH</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">216.00</ns3:Amount><ns3:TaxCode>S4</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SE</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">74.00</ns3:Amount><ns3:TaxCode>TP</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EM</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>XK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TI</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">11.00</ns3:Amount><ns3:TaxCode>XL</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">600.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1792.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">10858.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">5.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AP</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">148.00</ns3:Amount><ns3:TaxCode>ZR</ns3:TaxCode></ns3:Tax><ns3:TotalTaxAmount CurCode=\"EGP\">17763.00</ns3:TotalTaxAmount></ns3:TaxSummary><ns3:TotalAmount CurCode=\"EGP\">20323.00</ns3:TotalAmount></ns3:Price></ns3:FarePriceType><ns3:FareRefText>BAG. BUSINESS 32KG/158CM BAG. ECONOMY 23KG/158CM HAVE A NICE TRIP</ns3:FareRefText><ns3:FiledFareInd>false</ns3:FiledFareInd><ns3:PaxRefID>PAX2</ns3:PaxRefID></ns3:FareDetail><ns3:OrderItemID>MS077Z8IKRQ00_AIR-1-2_PAX2</ns3:OrderItemID><ns3:OwnerCode>MS</ns3:OwnerCode><ns3:Price><ns3:BaseAmount CurCode=\"EGP\">2560.00</ns3:BaseAmount><ns3:EquivAmount CurCode=\"EGP\">2560.00</ns3:EquivAmount><ns3:TaxSummary><ns3:Tax><ns3:AddlTaxCode>AC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">600.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1792.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">10858.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">5.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TR</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>EG</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>GO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">109.00</ns3:Amount><ns3:TaxCode>EQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>DC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">100.00</ns3:Amount><ns3:TaxCode>JK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">15.00</ns3:Amount><ns3:TaxCode>O2</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">55.00</ns3:Amount><ns3:TaxCode>O9</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">2.00</ns3:Amount><ns3:TaxCode>Q7</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1629.00</ns3:Amount><ns3:TaxCode>QH</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">216.00</ns3:Amount><ns3:TaxCode>S4</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EM</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>XK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TI</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">11.00</ns3:Amount><ns3:TaxCode>XL</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1109.00</ns3:Amount><ns3:TaxCode>AE</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">740.00</ns3:Amount><ns3:TaxCode>F6</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SE</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">74.00</ns3:Amount><ns3:TaxCode>TP</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AP</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">148.00</ns3:Amount><ns3:TaxCode>ZR</ns3:TaxCode></ns3:Tax><ns3:TotalTaxAmount CurCode=\"EGP\">17763.00</ns3:TotalTaxAmount></ns3:TaxSummary><ns3:TotalAmount CurCode=\"EGP\">20323.00</ns3:TotalAmount></ns3:Price><ns3:Service><ns3:PaxRefID>PAX2</ns3:PaxRefID><ns3:ServiceAssociations><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID></ns3:ServiceAssociations><ns3:ServiceID>SEG1_PAX2</ns3:ServiceID><ns3:StatusCode>HX</ns3:StatusCode></ns3:Service><ns3:Service><ns3:PaxRefID>PAX2</ns3:PaxRefID><ns3:ServiceAssociations><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:ServiceDefinitionRef><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:ServiceDefinitionRefID>BAGALLOW_1</ns3:ServiceDefinitionRefID></ns3:ServiceDefinitionRef></ns3:ServiceAssociations><ns3:ServiceID>SEG1_PAX2_BAG1</ns3:ServiceID><ns3:StatusCode>HX</ns3:StatusCode></ns3:Service><ns3:Service><ns3:PaxRefID>PAX2</ns3:PaxRefID><ns3:ServiceAssociations><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID></ns3:ServiceAssociations><ns3:ServiceID>SEG2_PAX2</ns3:ServiceID><ns3:StatusCode>HX</ns3:StatusCode></ns3:Service><ns3:Service><ns3:PaxRefID>PAX2</ns3:PaxRefID><ns3:ServiceAssociations><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID><ns3:ServiceDefinitionRef><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID><ns3:ServiceDefinitionRefID>BAGALLOW_1</ns3:ServiceDefinitionRefID></ns3:ServiceDefinitionRef></ns3:ServiceAssociations><ns3:ServiceID>SEG2_PAX2_BAG1</ns3:ServiceID><ns3:StatusCode>HX</ns3:StatusCode></ns3:Service><ns3:StatusCode>CANCELLEDBYCUSTOMER</ns3:StatusCode></ns3:OrderItem><ns3:OrderKeys><ns3:OrderRefID>Z8IKRQ</ns3:OrderRefID><ns3:OrderItem><ns3:OrderItemRefID>MS077Z8IKRQ00_AIR-1-2_PAX2</ns3:OrderItemRefID></ns3:OrderItem></ns3:OrderKeys><ns3:OwnerCode>MS</ns3:OwnerCode><ns3:PaymentTimeLimitDateTime>2026-12-13T14:16:46.940Z</ns3:PaymentTimeLimitDateTime><ns3:StatusCode>CLOSED</ns3:StatusCode><ns3:TotalPrice><ns3:BaseAmount CurCode=\"EGP\">2560.00</ns3:BaseAmount><ns3:EquivAmount CurCode=\"EGP\">2560.00</ns3:EquivAmount><ns3:TaxSummary><ns3:TotalTaxAmount CurCode=\"EGP\">17763.00</ns3:TotalTaxAmount></ns3:TaxSummary><ns3:TotalAmount CurCode=\"EGP\">20323.00</ns3:TotalAmount></ns3:TotalPrice></ns3:Order><ns3:TicketDocInfo><ns3:BookingRef><ns3:BookingID><masked-bookingToken></ns3:BookingID><ns3:BookingRefTypeCode>TPC</ns3:BookingRefTypeCode></ns3:BookingRef><ns3:FareDetail><ns3:FareCalculationInfo><ns3:AddlInfoText>CAI MS DXB M/IT MS CAI M/IT END</ns3:AddlInfoText><ns3:PricingCodeText>I</ns3:PricingCodeText></ns3:FareCalculationInfo><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FareComponent><ns3:CabinType><ns3:CabinTypeCode>5</ns3:CabinTypeCode><ns3:CabinTypeName>ECO</ns3:CabinTypeName></ns3:CabinType><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID><ns3:PriceClassRefID>BASIC</ns3:PriceClassRefID><ns3:RBD><ns3:RBDCode>T</ns3:RBDCode></ns3:RBD></ns3:FareComponent><ns3:FarePriceType><ns3:FarePriceTypeCode>FarePriceService</ns3:FarePriceTypeCode><ns3:Price><ns3:BaseAmount CurCode=\"EGP\">2560.00</ns3:BaseAmount><ns3:EquivAmount CurCode=\"EGP\">2560.00</ns3:EquivAmount><ns3:TaxSummary><ns3:Tax><ns3:AddlTaxCode>AC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">600.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1792.00</ns3:Amount><ns3:TaxCode>YQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">10858.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>VB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">5.00</ns3:Amount><ns3:TaxCode>YR</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TR</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>EG</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>GO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">109.00</ns3:Amount><ns3:TaxCode>EQ</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>DC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">100.00</ns3:Amount><ns3:TaxCode>JK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">15.00</ns3:Amount><ns3:TaxCode>O2</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CA</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">55.00</ns3:Amount><ns3:TaxCode>O9</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>CB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">2.00</ns3:Amount><ns3:TaxCode>Q7</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EB</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1629.00</ns3:Amount><ns3:TaxCode>QH</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EC</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">216.00</ns3:Amount><ns3:TaxCode>S4</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>EM</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">150.00</ns3:Amount><ns3:TaxCode>XK</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TI</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">11.00</ns3:Amount><ns3:TaxCode>XL</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AD</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">1109.00</ns3:Amount><ns3:TaxCode>AE</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>TO</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">740.00</ns3:Amount><ns3:TaxCode>F6</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>SE</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">74.00</ns3:Amount><ns3:TaxCode>TP</ns3:TaxCode></ns3:Tax><ns3:Tax><ns3:AddlTaxCode>AP</ns3:AddlTaxCode><ns3:Amount CurCode=\"EGP\">148.00</ns3:Amount><ns3:TaxCode>ZR</ns3:TaxCode></ns3:Tax><ns3:TotalTaxAmount CurCode=\"EGP\">17763.00</ns3:TotalTaxAmount></ns3:TaxSummary><ns3:TotalAmount CurCode=\"EGP\">20323.00</ns3:TotalAmount></ns3:Price></ns3:FarePriceType><ns3:FareRefText>BAG. BUSINESS 32KG/158CM BAG. ECONOMY 23KG/158CM HAVE A NICE TRIP</ns3:FareRefText><ns3:FiledFareInd>false</ns3:FiledFareInd><ns3:PaxRefID>PAX2</ns3:PaxRefID></ns3:FareDetail><ns3:OriginalIssueInfo><ns3:IssueDate>2026-12-13</ns3:IssueDate><ns3:IssuingAirlineDesigCode>MS</ns3:IssuingAirlineDesigCode><ns3:IssuingCarrier><ns3:AirlineDesigCode>MS</ns3:AirlineDesigCode></ns3:IssuingCarrier></ns3:OriginalIssueInfo><ns3:OriginDest><ns3:DestCode>CAI</ns3:DestCode><ns3:OriginCode>CAI</ns3:OriginCode></ns3:OriginDest><ns3:PaxRefID>PAX2</ns3:PaxRefID><ns3:PaymentInfoRefID>PI1</ns3:PaymentInfoRefID><ns3:PricingDate>2026-12-13</ns3:PricingDate><ns3:RefdOrder><ns3:OrderRefID>Z8IKRQ</ns3:OrderRefID><ns3:OrderItem><ns3:OrderItemRefID>MS077Z8IKRQ00_AIR-1-2_PAX2</ns3:OrderItemRefID><ns3:OwnerCode>MS</ns3:OwnerCode></ns3:OrderItem><ns3:OwnerCode>MS</ns3:OwnerCode></ns3:RefdOrder><ns3:Ticket><ns3:ConnectedDocNumber>0772453758456</ns3:ConnectedDocNumber><ns3:Coupon><ns3:BaggageAllowanceRefID>FBA1</ns3:BaggageAllowanceRefID><ns3:ConnectedCouponNumber>0</ns3:ConnectedCouponNumber><ns3:CouponNumber>1</ns3:CouponNumber><ns3:CouponRefNumber>0</ns3:CouponRefNumber><ns3:CouponSeqNumber>0</ns3:CouponSeqNumber><ns3:CouponStatusCode>V</ns3:CouponStatusCode><ns3:CouponValidityPeriod><ns3:EffectiveDate>2027-01-19</ns3:EffectiveDate><ns3:ExpirationDate>2027-01-19</ns3:ExpirationDate></ns3:CouponValidityPeriod><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:ResChangeInfo><ns3:ResStatusCode>success</ns3:ResStatusCode></ns3:ResChangeInfo><ns3:SoldAirlineInfo><ns3:PaxSegmentRefID>SEG1</ns3:PaxSegmentRefID></ns3:SoldAirlineInfo></ns3:Coupon><ns3:Coupon><ns3:BaggageAllowanceRefID>FBA1</ns3:BaggageAllowanceRefID><ns3:ConnectedCouponNumber>0</ns3:ConnectedCouponNumber><ns3:CouponNumber>2</ns3:CouponNumber><ns3:CouponRefNumber>0</ns3:CouponRefNumber><ns3:CouponSeqNumber>0</ns3:CouponSeqNumber><ns3:CouponStatusCode>V</ns3:CouponStatusCode><ns3:CouponValidityPeriod><ns3:EffectiveDate>2027-01-19</ns3:EffectiveDate><ns3:ExpirationDate>2027-01-19</ns3:ExpirationDate></ns3:CouponValidityPeriod><ns3:FareBasisCode>TXRIEG/PV</ns3:FareBasisCode><ns3:ResChangeInfo><ns3:ResStatusCode>success</ns3:ResStatusCode></ns3:ResChangeInfo><ns3:SoldAirlineInfo><ns3:PaxSegmentRefID>SEG2</ns3:PaxSegmentRefID></ns3:SoldAirlineInfo></ns3:Coupon><ns3:RoutingCode>I</ns3:RoutingCode><ns3:TicketDocTypeCode>T</ns3:TicketDocTypeCode><ns3:TicketNumber>0772453758456</ns3:TicketNumber></ns3:Ticket></ns3:TicketDocInfo></ns3:Response><ns3:MessageDoc><ns3:Name>NDC</ns3:Name><ns3:RefVersionNumber>18.2</ns3:RefVersionNumber></ns3:MessageDoc><ns3:Party><ns3:Sender><ns3:EnabledSystem><ns3:SystemID>API</ns3:SystemID></ns3:EnabledSystem><ns3:TravelAgency><ns3:AgencyID><masked></ns3:AgencyID><ns3:IATANumber><masked></ns3:IATANumber><ns3:Name>Wonder Travel MS</ns3:Name><ns3:TravelAgent><ns3:TravelAgentID><masked></ns3:TravelAgentID></ns3:TravelAgent></ns3:TravelAgency></ns3:Sender></ns3:Party><ns3:PayloadAttributes><ns3:CorrelationID>4.26-SNAPSHOT</ns3:CorrelationID><ns3:EchoTokenText>9becf1a6-1170-44de-9ec9-416070346e01</ns3:EchoTokenText><ns3:VersionNumber>18.2</ns3:VersionNumber></ns3:PayloadAttributes><ns3:PaymentInfo><ns3:Amount CurCode=\"EGP\">20323.00</ns3:Amount><ns3:ContactInfoRefID>CTCPAX2_1</ns3:ContactInfoRefID><ns3:Desc><ns3:DescText>BSP Cash</ns3:DescText></ns3:Desc><ns3:OrderRefID>MS802A6C16C5894</ns3:OrderRefID><ns3:PaymentInfoID>PI1</ns3:PaymentInfoID><ns3:PaymentMethod><ns3:Cash/><ns3:LoyaltyRedemption/><ns3:OtherPaymentMethod><ns3:Remark><ns3:RemarkText>FOP Text</ns3:RemarkText></ns3:Remark></ns3:OtherPaymentMethod></ns3:PaymentMethod><ns3:TypeCode>BSP Cash</ns3:TypeCode></ns3:PaymentInfo></ns3:IATA_OrderViewRS></soap:Body></soap:Envelope>"
+    },
+    "reqHeaders": {
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "546e1002-aeb6-4cbf-a478-3ccc9e9e9bac",
+      "x-api-key": "<masked>"
+    }
+  }
+}

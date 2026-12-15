@@ -1,0 +1,136 @@
+{
+ "id": "MS-SPL-BND-01",
+ "title": "100 paxIds in one passenger entry are rejected without a server error",
+ "area": "Boundary",
+ "type": "Boundary",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:16:27.032Z",
+ "end": "2026-12-15T12:17:30.117Z",
+ "verdict": "PASS",
+ "summary": "Reshop_100PaxIds 400",
+ "pnrs": [
+  {
+   "pnr": "ZJF7LU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-BND-01",
+   "createdAt": "2026-12-15T12:16:59.049Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "23f31923-6b85-4e7a-a3d9-6283a2754fc5",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "100 paxIds rejected (4xx) within 60 s, no 5xx",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | Passengers[0].Count: Passenger count must be between 1 and 9 in 222 ms",
+   "cid": "b10c4317-a6f2-4ee9-a3cf-6b978da4ef19"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "cc67c052-6c83-4cbe-be83-1cfa13bd7e0a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:16:27.032Z",
+   "ms": 1417,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8732cb2f-0aae-43db-9c66-f274d1f43098",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:16:28.458Z",
+   "ms": 955,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "443f1609-f19f-470c-9b8d-99996c2ef080",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:16:29.415Z",
+   "ms": 247,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "fdc8414c-59a7-49ae-8402-73cc02b79107",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:16:29.667Z",
+   "ms": 29379,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "c44e772d-da91-4102-8257-fe3b62041651",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:16:59.050Z",
+   "ms": 8744,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_100PaxIds",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 400,
+   "cid": "b10c4317-a6f2-4ee9-a3cf-6b978da4ef19",
+   "file": "06_Reshop_100PaxIds_req_res.json",
+   "at": "2026-12-15T12:17:07.798Z",
+   "ms": 222,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJF7LU gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758703(Booked)\",\"PAX3\":\"772453758704(Booked)\"}",
+  "cleanup ZJF7LU: Void 200 cid 23f31923-6b85-4e7a-a3d9-6283a2754fc5 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

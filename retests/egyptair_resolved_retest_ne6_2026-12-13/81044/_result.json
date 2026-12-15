@@ -1,0 +1,141 @@
+{
+ "id": "81044",
+ "title": "[Void after Exchange] A reissued PNR cannot be voided (Void 409)",
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL (supplier limitation per dev)",
+ "summary": "Void after exchange -> HTTP 409 cid 0fced1f9-61b5-46a8-9705-253f7a403efa; tickets after: MS-772453758458(Booked); bookingStatus Booked",
+ "pnrs": [
+  {
+   "pnr": "Z8IU73",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T14:13:01.816Z",
+   "voided": false,
+   "ado": "81044"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "0e8703d0-3e48-4435-b2ba-51eb0d67386a",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "bc5acfc1-16c8-4c28-9e22-3064de27e244",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "36204e97-6b19-4b9b-b360-8bb855dce7fd",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "b1b45362-e700-4e81-b955-d1c054cbba83",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "25e0aa21-3044-473a-a550-1dacc696a7f7",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "b055cafc-6bf3-4ae2-b90f-5068d17da1b9",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "52f8954f-9193-43fc-9bcc-7c91e5484251",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "927d2531-979e-4550-9f38-8c0f51d367a5",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "0e0c234e-2961-484a-bda5-635fa2d99d65",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "44594749-3be9-464e-b91f-dd54b8a069c3",
+   "file": "10_Retrieve_AfterExchange_req_res.json"
+  },
+  {
+   "n": 11,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "9571c0e0-0569-4530-8ec7-16f818f41bbd",
+   "file": "11_Retrieve_BeforeVoid_req_res.json"
+  },
+  {
+   "n": 12,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "status": 409,
+   "cid": "0fced1f9-61b5-46a8-9705-253f7a403efa",
+   "file": "12_Void_req_res.json"
+  },
+  {
+   "n": 13,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "2acecda6-2309-49d1-b032-47f0e41e4203",
+   "file": "13_Retrieve_AfterVoid_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer 11369 EGP: MS905 CAI-DXB 2027-01-12T13:45:00",
+  "PNR Z8IU73 / gdsPNR ",
+  "cleanup Z8IU73: Void 409 cid 0fced1f9-61b5-46a8-9705-253f7a403efa; tickets after: MS-772453758458(Booked); bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"0fced1f9-61b5-46a8-9705-253f7a403efa\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Name\":\"400\",\"Value\":\"Error occurred while getting re",
+  "Developer comment (ADO 2026-12-10): \"void is not supported after exchange\" (supplier answer)."
+ ]
+}

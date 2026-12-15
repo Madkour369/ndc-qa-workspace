@@ -1,0 +1,102 @@
+{
+ "id": "81045",
+ "title": "[Reshop] Round trip: outbound can be moved after the inbound date",
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "PASS",
+ "summary": "Reshop with outbound after inbound: HTTP 409, 0 offers, 0 out-of-order priced offers",
+ "pnrs": [
+  {
+   "pnr": "Z8IKRQ",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-12T00:00:00"
+    ],
+    [
+     "DXB",
+     "CAI",
+     "2027-01-19T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T14:12:00.521Z",
+   "voided": true,
+   "ado": "81045"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "03dcf835-492f-4f3a-8c4e-baa75494b82f",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "14cb0bb8-7a3a-4a3c-a36d-f310446a2f30",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "fa960192-3abb-46a4-8a47-d389bf74da08",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "2a064869-9ea0-445f-b300-c485f0463507",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "207c264d-cef6-473b-890d-9174ed59300f",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "4ec94e36-6827-4e45-a3c4-88c4c08f4c74",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop_OutboundAfterInbound",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "8e4bd851-229a-4e29-9207-41605fae0846",
+   "file": "07_Reshop_OutboundAfterInbound_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer 20323 EGP: MS905 CAI-DXB 2027-01-12T13:45:00 | MS906 DXB-CAI 2027-01-19T20:00:00",
+  "PNR Z8IKRQ / gdsPNR ",
+  "Reshop outbound 2027-01-26 / inbound 2027-01-19 -> HTTP 409, offers 0, out-of-order offers 0 {\"Status\":409,\"TransactionId\":\"8e4bd851-229a-4e29-9207-41605fae0846\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Name\":\"BUSINESS_CONFLICT\",\"Value\":\"The requested dates put a journey before the one that precedes it ",
+  "Chain stops at Reshop on purpose (no Exchange) so the PNR can be voided.",
+  "cleanup Z8IKRQ: Void 409 cid 39332d15-b24d-4121-93ea-d1ce39c9d01c; tickets after: MS-772453758456(Booked); bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"39332d15-b24d-4121-93ea-d1ce39c9d01c\",\"ErrorCode\":\"NDC-INT-UNC-Z9999\",\"ErrorMessage\":\"NDC-INT-UNC-Z9999\",\"Context\":[{\"Value\":\"ITEM NOT VOIDED: SYSTEM UNABLE TO PROCESS\"}],\"OriginalSupplierRequest\":\"<soapenv:Envelope xml"
+ ],
+ "extra": [
+  "Cleanup: first Void 409 NDC-INT-UNC-Z9999 \"ITEM NOT VOIDED: SYSTEM UNABLE TO PROCESS\" (cid 39332d15-b24d-4121-93ea-d1ce39c9d01c); retry Void 200 (cid c7dd9cbd-6852-4965-9b21-ad96939d1ea1), PNR Z8IKRQ cancelled. See Cleanup_Void_Z8IKRQ_retry_req_res.json."
+ ]
+}

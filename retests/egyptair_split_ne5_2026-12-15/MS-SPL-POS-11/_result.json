@@ -1,0 +1,136 @@
+{
+ "id": "MS-SPL-POS-11",
+ "title": "paxIds = null is treated as no ids",
+ "area": "paxIds null",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:21:38.370Z",
+ "end": "2026-12-15T12:22:40.826Z",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ZJHAC6",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-11",
+   "createdAt": "2026-12-15T12:22:00.873Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "c7c4a55e-50c0-496a-8e9b-041baae19522",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "paxIds null: Reshop 200 priced for both adults",
+   "verdict": "PASS",
+   "detail": "HTTP 200; ADT+ADT",
+   "cid": "c2e5677b-e502-40c0-9901-070a24bba789"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "a451615d-9d90-4571-a458-6c2b70a8edd6",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:21:38.370Z",
+   "ms": 1300,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "c638d5b8-d1af-43a9-a616-a07e6816d1fc",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:21:39.681Z",
+   "ms": 901,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "49c04b36-73a4-4202-b250-7bdaa2ffd444",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:21:40.590Z",
+   "ms": 205,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "a6376811-9907-4474-937d-895ab98107ff",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:21:40.800Z",
+   "ms": 20068,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "6378cf3e-0338-4b48-8506-2be7a0bea4e1",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:22:00.874Z",
+   "ms": 7884,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_PaxIdsNull",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "c2e5677b-e502-40c0-9901-070a24bba789",
+   "file": "06_Reshop_PaxIdsNull_req_res.json",
+   "at": "2026-12-15T12:22:08.763Z",
+   "ms": 7774,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJHAC6 gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758760(Booked)\",\"PAX3\":\"772453758761(Booked)\"}",
+  "cleanup ZJHAC6: Void 200 cid c7c4a55e-50c0-496a-8e9b-041baae19522 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

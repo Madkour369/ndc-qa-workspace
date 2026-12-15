@@ -1,0 +1,437 @@
+{
+  "step": 13,
+  "endpoint": "POST api/v2/FlightBooking/Retrieve",
+  "url": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/FlightBooking/Retrieve",
+  "environment": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "EgyptAir",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-13T14:14:02.662Z",
+  "durationMs": 6944,
+  "correlationId": "2acecda6-2309-49d1-b032-47f0e41e4203",
+  "responseCorrelationId": "2acecda6-2309-49d1-b032-47f0e41e4203",
+  "httpStatus": 200,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "2acecda6-2309-49d1-b032-47f0e41e4203",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "EgyptAir",
+      "credentialsSelector": "EGY",
+      "pnr": "Z8IU73",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "surName": "Automation"
+    }
+  },
+  "response": {
+    "fareType": null,
+    "bookedCredentialsSelector": "EGY",
+    "holdExpirationDate": null,
+    "bookingStatus": "Booked",
+    "pcc": "",
+    "isSplitPnrSupported": false,
+    "supplier": "EgyptAir",
+    "pnr": "Z8IU73",
+    "gdsPNR": "",
+    "bookingToken": "<masked-bookingToken>",
+    "voidCapability": "VoidNotAllowed",
+    "creationDate": "2026-12-13T00:00:00",
+    "ticketingDate": "2026-12-13T00:00:00",
+    "tickets": {
+      "PAX2": {
+        "ticketStatus": "Booked",
+        "ticketNumber": "772453758458",
+        "carrierCode": "MS"
+      }
+    },
+    "passengersSelectedAncillaries": {},
+    "passengersSelectedSeats": {},
+    "journeys": {
+      "FLT2": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "numberOfStops": 0,
+        "segmentRefIds": [
+          "SEG2"
+        ]
+      }
+    },
+    "flightSegments": {
+      "SEG2": {
+        "origin": "CAI",
+        "destination": "DXB",
+        "departureDateTime": "2027-01-19T13:45:00",
+        "arrivalDateTime": "2027-01-19T19:00:00",
+        "departureTerminal": "3",
+        "arrivalTerminal": "1",
+        "flightTime": 315,
+        "operatingCarrierCode": "MS",
+        "operatingFlightNumber": "905",
+        "marketingCarrierCode": "MS",
+        "marketingFlightNumber": "905",
+        "equipment": "738"
+      }
+    },
+    "priceClasses": {
+      "BESTOFFER": {
+        "priceClassName": "ECONOMY BEST OFFER",
+        "fareDescription": "PublicFare",
+        "rulesAndPenalties": []
+      }
+    },
+    "baggageDetails": {
+      "FBA1": {
+        "carryOnBaggage": "Check with the airline.",
+        "checkInBaggage": "Checked | 2 Piece(s)"
+      }
+    },
+    "passengersList": {
+      "PAX2": {
+        "title": "MR",
+        "name": {
+          "first": "AHMED",
+          "middle": null,
+          "last": "AUTOMATION"
+        },
+        "birthDate": "1996-05-20T00:00:00",
+        "gender": "Male",
+        "passengerTypeCode": "ADT",
+        "contactRefId": "CTCPAX2_1",
+        "travelDocument": {
+          "name": {
+            "first": "AHMED",
+            "middle": null,
+            "last": "AUTOMATION"
+          },
+          "nationality": null,
+          "expirationDate": "2031-12-12T00:00:00",
+          "issuanceDate": "0001-01-01T00:00:00",
+          "documentNumber": "A16283001",
+          "documentType": "Passport",
+          "gender": "Male",
+          "birthCountry": null,
+          "birthDate": "1996-05-20T00:00:00",
+          "issuanceCountryCode": "EG"
+        },
+        "parentPaxRefId": null,
+        "nationality": null,
+        "residentCountry": null,
+        "age": 30
+      }
+    },
+    "contacts": {
+      "CTCPAX2_1": {
+        "email": "WONDERTRAVEL@TILDETECH.AE",
+        "phone": {
+          "type": "MOBILE,MOBILE",
+          "countryDialingCode": "+20",
+          "phoneNumber": "1001234567"
+        },
+        "address": {
+          "line1": null,
+          "line2": null,
+          "city": "",
+          "countryCode": ""
+        }
+      }
+    },
+    "selectedOffer": {
+      "offerId": "1be8314f-eb9d-43b9-90aa-82c15b7a34a1",
+      "offerJourneys": [
+        "FLT2"
+      ],
+      "passengerFareBreakdown": [
+        {
+          "passengerRefId": "PAX2",
+          "paxTotalAmount": {
+            "amount": 12882,
+            "currency": "EGP"
+          },
+          "paxTotalAncillaryAmount": {
+            "amount": 1500,
+            "currency": "EGP"
+          },
+          "passengerAncillaries": [
+            {
+              "ancillaryCode": "PENF_1",
+              "serviceCode": "PENF",
+              "amount": {
+                "amount": 1500,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "paxTotalSeatAmount": {
+            "amount": 0,
+            "currency": "EGP"
+          },
+          "passengerSeats": [],
+          "passengerTypeCode": "ADT",
+          "paxTotalTaxAmount": {
+            "amount": 9346,
+            "currency": "EGP"
+          },
+          "paxBaseAmount": {
+            "amount": 2036,
+            "currency": "EGP"
+          },
+          "taxesAndFees": [
+            {
+              "code": "EG",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "EQ",
+              "amount": {
+                "amount": 109,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "JK",
+              "amount": {
+                "amount": 100,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O2",
+              "amount": {
+                "amount": 15,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "O9",
+              "amount": {
+                "amount": 55,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "Q7",
+              "amount": {
+                "amount": 4,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "QH",
+              "amount": {
+                "amount": 1629,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "S4",
+              "amount": {
+                "amount": 108,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XK",
+              "amount": {
+                "amount": 150,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "XL",
+              "amount": {
+                "amount": 22,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YQ",
+              "amount": {
+                "amount": 1496,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "YR",
+              "amount": {
+                "amount": 5434,
+                "currency": "EGP"
+              }
+            },
+            {
+              "code": "ZR",
+              "amount": {
+                "amount": 74,
+                "currency": "EGP"
+              }
+            }
+          ],
+          "segmentDetails": [
+            {
+              "segmentRefId": "SEG2",
+              "priceClassRefId": "BESTOFFER",
+              "baggageDetailsRefId": "FBA1",
+              "cabinCode": "ECONOMY",
+              "rbd": "S"
+            }
+          ],
+          "discount": null
+        }
+      ],
+      "priceDetails": {
+        "totalAncillariesAmount": {
+          "amount": 1500,
+          "currency": "EGP"
+        },
+        "totalPassengersAncillaries": [
+          {
+            "ancillaryCode": "PENF_1",
+            "serviceCode": "PENF",
+            "amount": {
+              "amount": 1500,
+              "currency": "EGP"
+            }
+          }
+        ],
+        "totalSelectedSeatsAmount": {
+          "amount": 0,
+          "currency": "EGP"
+        },
+        "totalSelectedSeats": [],
+        "totalAmount": {
+          "amount": 12882,
+          "currency": "EGP"
+        },
+        "totalTaxAmount": {
+          "amount": 9346,
+          "currency": "EGP"
+        },
+        "totalBaseAmount": {
+          "amount": 2036,
+          "currency": "EGP"
+        },
+        "taxesAndFees": [
+          {
+            "code": "EG",
+            "amount": {
+              "amount": 150,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "EQ",
+            "amount": {
+              "amount": 109,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "JK",
+            "amount": {
+              "amount": 100,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "O2",
+            "amount": {
+              "amount": 15,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "O9",
+            "amount": {
+              "amount": 55,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "Q7",
+            "amount": {
+              "amount": 4,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "QH",
+            "amount": {
+              "amount": 1629,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "S4",
+            "amount": {
+              "amount": 108,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "XK",
+            "amount": {
+              "amount": 150,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "XL",
+            "amount": {
+              "amount": 22,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "YQ",
+            "amount": {
+              "amount": 1496,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "YR",
+            "amount": {
+              "amount": 5434,
+              "currency": "EGP"
+            }
+          },
+          {
+            "code": "ZR",
+            "amount": {
+              "amount": 74,
+              "currency": "EGP"
+            }
+          }
+        ],
+        "discount": null
+      },
+      "refundability": "UnKnown",
+      "isDealCodeApplied": null,
+      "appliedDealCode": null,
+      "isPromoted": false,
+      "appliedPromotionCode": ""
+    },
+    "emdTickets": {
+      "PAX2": [
+        {
+          "emdTicketNumber": "774556365901",
+          "connectedTicketNumber": "772453758458",
+          "issueDate": "2026-12-13T00:00:00",
+          "ticketStatus": "None",
+          "ancillaryCode": "PENF_1",
+          "serviceCode": "PENF",
+          "segmentRefIds": []
+        }
+      ]
+    },
+    "isBspCommissionApplied": false,
+    "diRemarks": []
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken)."
+}

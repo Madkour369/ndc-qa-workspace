@@ -1,0 +1,161 @@
+{
+ "id": "MS-SPL-NEG-16",
+ "title": "A split on a voided booking is rejected",
+ "area": "Blocked state",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:14:12.826Z",
+ "end": "2026-12-15T12:15:12.640Z",
+ "verdict": "FAIL",
+ "summary": "HTTP 409 NDC-INT-BYP-A0003 | Reservation is already cancelled. | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1",
+ "pnrs": [
+  {
+   "pnr": "ZJEVXQ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-16",
+   "createdAt": "2026-12-15T12:14:37.233Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "split Reshop on a voided booking rejected (4xx, no offers)",
+   "verdict": "FAIL",
+   "detail": "HTTP 409 NDC-INT-BYP-A0003 | Reservation is already cancelled. | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1; 0 offers; raw supplier payload in body",
+   "cid": "c6a33bae-3bdd-48b4-b3d4-37dac085424d"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "e4373ed7-350c-4a01-8603-c906ad6a920e",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:14:12.826Z",
+   "ms": 1451,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "4711e135-1e93-4e08-950d-a77ca1f07e54",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:14:14.284Z",
+   "ms": 866,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "da93c820-97dc-4873-81b3-f839a75b399c",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:14:15.156Z",
+   "ms": 211,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "e9bce3a4-682b-4627-9b77-83f9da069315",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:14:15.372Z",
+   "ms": 21857,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "a2be17b5-fb8a-40cc-a78a-326a8d8c04fa",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:14:37.234Z",
+   "ms": 9196,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Retrieve_BeforeVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "207f40c7-3b4c-457f-acea-3a097cd3338d",
+   "file": "06_Retrieve_BeforeVoid_req_res.json",
+   "at": "2026-12-15T12:14:46.434Z",
+   "ms": 8104,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Void",
+   "endpoint": "POST api/v2/FlightBooking/Void",
+   "status": 200,
+   "cid": "991e527f-7b47-4166-bff6-3d09a17256dd",
+   "file": "07_Void_req_res.json",
+   "at": "2026-12-15T12:14:54.541Z",
+   "ms": 9178,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Retrieve_AfterVoid",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 409,
+   "cid": "16fe8479-fed8-43a1-9aba-db2ab28b865e",
+   "file": "08_Retrieve_AfterVoid_req_res.json",
+   "at": "2026-12-15T12:15:03.721Z",
+   "ms": 4967,
+   "raw": true
+  },
+  {
+   "n": 9,
+   "step": "Reshop_Split_AfterVoid",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "c6a33bae-3bdd-48b4-b3d4-37dac085424d",
+   "file": "09_Reshop_Split_AfterVoid_req_res.json",
+   "at": "2026-12-15T12:15:08.692Z",
+   "ms": 3943,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJEVXQ gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758677(Booked)\",\"PAX3\":\"772453758678(Booked)\"}"
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "id": "MS-SPL-POS-13",
+ "title": "After a split attempt the whole booking can still be reissued (Reshop/Reprice)",
+ "area": "After split attempt",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:13:02.475Z",
+ "end": "2026-12-15T12:14:22.724Z",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ZJF433",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-13",
+   "createdAt": "2026-12-15T12:13:28.058Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "809541d6-7e10-413b-a672-64595bb915ca",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "whole-booking Reshop 200 for 2 ADT after a split attempt",
+   "verdict": "PASS",
+   "detail": "HTTP 200; ADT+ADT",
+   "cid": "72128859-0e42-45a9-a84b-855eac873482"
+  },
+  {
+   "name": "whole-booking Reprice 200 for 2 ADT",
+   "verdict": "PASS",
+   "detail": "HTTP 200; ADT+ADT",
+   "cid": "ffb16510-3fda-46fb-8add-b808f95dc7d7"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f2966b86-9b38-41e5-b517-6e39b20eda5a",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:13:02.475Z",
+   "ms": 1244,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "608cb058-b230-404f-a883-4e5351fbdd68",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:13:03.730Z",
+   "ms": 984,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "a03af250-d434-4e94-b063-4c62933eb2df",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:13:04.718Z",
+   "ms": 234,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "8a80f153-b175-4df4-80ea-29a29c1d6271",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:13:04.959Z",
+   "ms": 23094,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "d555c7ab-943c-4969-be01-eee5573f5bba",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:13:28.059Z",
+   "ms": 9438,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_SplitAttempt",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "ecb8a1f7-5b72-403b-b513-ce6ad9891af0",
+   "file": "06_Reshop_SplitAttempt_req_res.json",
+   "at": "2026-12-15T12:13:37.502Z",
+   "ms": 9312,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_WholeBooking",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "72128859-0e42-45a9-a84b-855eac873482",
+   "file": "07_Reshop_WholeBooking_req_res.json",
+   "at": "2026-12-15T12:13:46.824Z",
+   "ms": 10047,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "ffb16510-3fda-46fb-8add-b808f95dc7d7",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-15T12:13:56.880Z",
+   "ms": 2903,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJF433 gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758659(Booked)\",\"PAX3\":\"772453758661(Booked)\"}",
+  "split attempt HTTP 200",
+  "cleanup ZJF433: Void 200 cid 809541d6-7e10-413b-a672-64595bb915ca ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

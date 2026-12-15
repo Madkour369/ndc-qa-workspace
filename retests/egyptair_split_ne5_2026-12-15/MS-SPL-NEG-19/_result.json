@@ -1,0 +1,153 @@
+{
+ "id": "MS-SPL-NEG-19",
+ "title": "Split Reshop with an unknown or missing credentialsSelector is rejected",
+ "area": "Selector",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:17:05.773Z",
+ "end": "2026-12-15T12:18:03.606Z",
+ "verdict": "PASS",
+ "summary": "Reshop_Split_SelectorXXX 400, Reshop_Split_NoSelector 400",
+ "pnrs": [
+  {
+   "pnr": "ZJFWWE",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-19",
+   "createdAt": "2026-12-15T12:17:32.300Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "0e77946b-39d9-45dd-8491-b8dec400adb2",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "unknown credentialsSelector XXX: 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | request: The request field is required. | $.credentialsSelector: The JSON value could not be converted to NDC.Integrations.Application.Dtos.Api.SharedTypes.CredentialsSelector. Path: $.credentialsSelector | LineNumber: 0 | BytePositionInLine: 50.",
+   "cid": "624f38d9-1c07-4902-9e80-aaaad8f9a8a4"
+  },
+  {
+   "name": "missing credentialsSelector: 400",
+   "verdict": "PASS",
+   "detail": "HTTP 400 1001 | Validation errors occurred. Please check your request. | CredentialsSelector: Select a valid CredentialsSelector",
+   "cid": "e7c30856-1956-4b88-95f0-7bc7d49ae201"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "1e6d42d5-0fbb-4639-bc75-acf7f71b4509",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:17:05.773Z",
+   "ms": 1265,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "ea069896-9cbc-4750-9d80-754a6c3a0db9",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:17:07.048Z",
+   "ms": 1075,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "c08f4964-f6a5-4fd2-a49a-9e9399424ffb",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:17:08.126Z",
+   "ms": 282,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "822fb066-f8ae-4055-863a-1cf013c7a5bf",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:17:08.414Z",
+   "ms": 23882,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "fdc5cf0a-b0be-49ab-94fa-a1b89315e711",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:17:32.301Z",
+   "ms": 6682,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_Split_SelectorXXX",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 400,
+   "cid": "624f38d9-1c07-4902-9e80-aaaad8f9a8a4",
+   "file": "06_Reshop_Split_SelectorXXX_req_res.json",
+   "at": "2026-12-15T12:17:38.988Z",
+   "ms": 122,
+   "raw": true
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_NoSelector",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 400,
+   "cid": "e7c30856-1956-4b88-95f0-7bc7d49ae201",
+   "file": "07_Reshop_Split_NoSelector_req_res.json",
+   "at": "2026-12-15T12:17:39.111Z",
+   "ms": 120,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJFWWE gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758712(Booked)\",\"PAX3\":\"772453758713(Booked)\"}",
+  "cleanup ZJFWWE: Void 200 cid 0e77946b-39d9-45dd-8491-b8dec400adb2 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

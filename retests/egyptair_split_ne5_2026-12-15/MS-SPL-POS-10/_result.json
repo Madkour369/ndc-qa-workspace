@@ -1,0 +1,194 @@
+{
+ "id": "MS-SPL-POS-10",
+ "title": "Reshop without paxIds reissues every passenger on the same PNR (non-split control)",
+ "area": "Whole booking (control)",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:19:52.906Z",
+ "end": "2026-12-15T12:21:38.365Z",
+ "verdict": "PASS",
+ "summary": "Exchange HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ZJH7QQ",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-10",
+   "createdAt": "2026-12-15T12:20:17.603Z",
+   "voided": false,
+   "exchanged": true,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 409,
+    "cid": "3a615b52-a062-48c9-85a8-de01b21c4375",
+    "err": "NDC-INT-SUP-A0002 | An external technical issue occurred. Please contact the supplier. | 400: Error occurred while getting response from MS supplier",
+    "after": "Booked MS-772453758756(Booked), MS-772453758757(Booked)"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "Reshop 200 priced for both adults",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 16 offers; ADT+ADT",
+   "cid": "e82457c0-c476-48ce-b63a-96e4d1b071d5"
+  },
+  {
+   "name": "Exchange 200 on the same PNR with originalPnr null (79700/79713)",
+   "verdict": "PASS",
+   "detail": "HTTP 200; pnr ZJH7QQ; originalPnr ",
+   "cid": "1b2dbd87-5438-4e16-8d41-d6c578da9894"
+  },
+  {
+   "name": "every passenger reissued (new ticket numbers)",
+   "verdict": "PASS",
+   "detail": "before {\"PAX2\":\"772453758750(Booked)\",\"PAX3\":\"772453758751(Booked)\"} after {\"PAX2\":\"772453758756(Booked)\",\"PAX3\":\"772453758757(Booked)\"}",
+   "cid": "b38bd66a-1ede-42be-8e89-2c484d474ef6"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "38d6e916-1434-4977-8731-35991de36c9b",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:19:52.907Z",
+   "ms": 1152,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "66133d2d-f45f-4944-8d2d-44fd7d560649",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:19:54.067Z",
+   "ms": 964,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "c834f99b-f131-4dbb-878c-683df8648504",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:19:55.038Z",
+   "ms": 184,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "b4388d14-9165-4721-8754-4912d7cbe0ce",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:19:55.229Z",
+   "ms": 22355,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "643e0ee0-5170-4729-801d-cf85b8b834df",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:20:17.606Z",
+   "ms": 8101,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "33760ea0-f3fc-454c-bc55-00300b35f89e",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:20:25.715Z",
+   "ms": 4146,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_NoPaxIds",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "e82457c0-c476-48ce-b63a-96e4d1b071d5",
+   "file": "07_Reshop_NoPaxIds_req_res.json",
+   "at": "2026-12-15T12:20:29.864Z",
+   "ms": 9080,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "2e653eb5-c832-4c15-9e4c-79962fde1d87",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-15T12:20:38.959Z",
+   "ms": 3032,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "1b2dbd87-5438-4e16-8d41-d6c578da9894",
+   "file": "09_Exchange_req_res.json",
+   "at": "2026-12-15T12:20:42.000Z",
+   "ms": 30584,
+   "raw": false
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "b38bd66a-1ede-42be-8e89-2c484d474ef6",
+   "file": "10_Retrieve_AfterExchange_req_res.json",
+   "at": "2026-12-15T12:21:12.592Z",
+   "ms": 7870,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJH7QQ gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758750(Booked)\",\"PAX3\":\"772453758751(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "voidCapability after Exchange: Exchange VoidNotAllowed, Retrieve VoidNotAllowed",
+  "cleanup ZJH7QQ: Void 409 cid 3a615b52-a062-48c9-85a8-de01b21c4375 NDC-INT-SUP-A0002 | An external technical issue occurred. Please contact the supplier. | 400: Error occurred while getting response from MS supplier; after: Booked MS-772453758756(Booked), MS-772453758757(Booked) => STILL ACTIVE"
+ ]
+}

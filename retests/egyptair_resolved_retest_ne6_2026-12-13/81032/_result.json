@@ -1,0 +1,175 @@
+{
+ "id": "81032",
+ "title": "[Eligibility] Wrong PNR and booking token pair is accepted",
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "FAIL (as designed per dev)",
+ "summary": "Mismatched pairs -> HTTP 200 / 200 (accepted, isChangeable=true/true); control 200; invalid token 400",
+ "pnrs": [
+  {
+   "pnr": "Z8HFO5",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-12T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T14:10:19.035Z",
+   "voided": true,
+   "ado": "81032"
+  },
+  {
+   "pnr": "Z8ITBJ",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-13T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T14:10:47.601Z",
+   "voided": true,
+   "ado": "81032"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "A_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "c4b50b4b-f574-459d-a184-c0657baf6599",
+   "file": "01_A_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "A_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "03a189f4-7283-416e-bb28-7bfd7b05e86f",
+   "file": "02_A_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "A_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "00b44396-466a-4d1e-8a3d-d5fef42edc4e",
+   "file": "03_A_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "A_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "5a94b4e5-ec71-4861-986b-ece92a44c24d",
+   "file": "04_A_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "A_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "3b1ba74b-6533-45e1-befd-c19de1c05bfc",
+   "file": "05_A_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "B_Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "066a5336-bf8f-4a09-8365-3f4e8ef9af5e",
+   "file": "06_B_Search_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "B_FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "90429795-aee3-4988-9224-9b67531bd406",
+   "file": "07_B_FareConfirm_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "B_AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "7c0fa926-7468-49a6-98d0-d976635110ed",
+   "file": "08_B_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "B_Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "cb0c499b-0361-49cb-9d50-3ec494eea8a2",
+   "file": "09_B_Book_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "B_Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "67610bfb-2604-4d14-9279-837d4dee06e7",
+   "file": "10_B_Retrieve_req_res.json"
+  },
+  {
+   "n": 11,
+   "step": "Eligibility_PnrA_TokenB",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "35378dca-46d7-467c-aaa9-8cc2daff5364",
+   "file": "11_Eligibility_PnrA_TokenB_req_res.json"
+  },
+  {
+   "n": 12,
+   "step": "Eligibility_PnrB_TokenA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "8aba3380-bd1f-4d22-be5a-bede9e595c4a",
+   "file": "12_Eligibility_PnrB_TokenA_req_res.json"
+  },
+  {
+   "n": 13,
+   "step": "Eligibility_Control_PnrA_TokenA",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "6eab6909-1df4-4cdf-ac05-eabe47e08d3c",
+   "file": "13_Eligibility_Control_PnrA_TokenA_req_res.json"
+  },
+  {
+   "n": 14,
+   "step": "Eligibility_PnrA_InvalidToken",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 400,
+   "cid": "d2c045e5-afdb-4254-85d2-cd9ec8eaf6c3",
+   "file": "14_Eligibility_PnrA_InvalidToken_req_res.json"
+  }
+ ],
+ "obs": [
+  "A_booked offer 11369 EGP: MS905 CAI-DXB 2027-01-12T13:45:00",
+  "A_PNR Z8HFO5 / gdsPNR ",
+  "B_booked offer 11369 EGP: MS905 CAI-DXB 2027-01-13T13:45:00",
+  "B_PNR Z8ITBJ / gdsPNR ",
+  "PNR A + token B: HTTP 200 {\"isChangeable\":true}",
+  "PNR B + token A: HTTP 200 {\"isChangeable\":true}",
+  "Control A/A: HTTP 200 {\"isChangeable\":true}",
+  "PNR A + invalid token: HTTP 400 {\"Status\":400,\"TransactionId\":\"d2c045e5-afdb-4254-85d2-cd9ec8eaf6c3\",\"ErrorCode\":\"NDC-INT-TEC-A0001\",\"ErrorMessage\":\"Invalid request. Please check the request parameters and try ag",
+  "Developer resolution (ADO comment 2026-12-09, commit 38ff93858): EgyptAir Eligibility ignores the request PNR and identifies the order by bookingToken; a token with no order returns 409.",
+  "cleanup Z8HFO5: Void 200 cid d81cc790-e289-46da-8b43-3d3b984b0484; tickets after: none; bookingStatus undefined => VOIDED",
+  "cleanup Z8ITBJ: Void 200 cid a2a8ac14-23ad-48be-8e94-4f845e75d655; tickets after: none; bookingStatus undefined => VOIDED"
+ ]
+}

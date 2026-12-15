@@ -1,0 +1,58 @@
+{
+  "step": 6,
+  "endpoint": "POST api/v2/Reissue/Reshop",
+  "url": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/api/v2/Reissue/Reshop",
+  "environment": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+  "supplier": "GulfAir",
+  "credentialsSelector": "EGY",
+  "executedAtUtc": "2026-12-15T12:19:33.559Z",
+  "durationMs": 123,
+  "correlationId": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f",
+  "responseCorrelationId": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f",
+  "httpStatus": 409,
+  "networkError": null,
+  "request": {
+    "headers": {
+      "Content-Type": "application/json",
+      "Client-Id": "NDC-Core",
+      "CorrelationId": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f",
+      "x-api-key": "<redacted>"
+    },
+    "body": {
+      "supplier": "GulfAir",
+      "credentialsSelector": "EGY",
+      "pnr": "ZJG6PU",
+      "gdsPNR": "",
+      "bookingToken": "<masked-bookingToken>",
+      "searchCriteria": [
+        {
+          "origin": "CAI",
+          "destination": "DXB",
+          "date": "2027-01-21T00:00:00"
+        }
+      ],
+      "passengers": [
+        {
+          "passengerTypeCode": "ADT",
+          "count": 1,
+          "paxIds": [
+            "PAX3"
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "Status": 409,
+    "TransactionId": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f",
+    "ErrorCode": "OperationNotSupported",
+    "ErrorMessage": "This action is not currently supported by the selected supplier.",
+    "Context": [
+      {
+        "Name": "OperationNotSupported",
+        "Value": "GulfAir does not exists"
+      }
+    ]
+  },
+  "note": "Raw staging payload. Only credentials are redacted (x-api-key, bookingToken, agency/agent ids)."
+}

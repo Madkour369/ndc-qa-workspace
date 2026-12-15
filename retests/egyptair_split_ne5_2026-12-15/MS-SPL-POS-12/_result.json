@@ -1,0 +1,159 @@
+{
+ "id": "MS-SPL-POS-12",
+ "title": "paxIds on a one-passenger booking is a whole-booking reissue",
+ "area": "Boundary",
+ "type": "Boundary",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:11:46.581Z",
+ "end": "2026-12-15T12:13:02.473Z",
+ "verdict": "PASS",
+ "summary": "HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ZJEL6Y",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-12",
+   "createdAt": "2026-12-15T12:12:18.538Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "99ef5d92-3793-4ba0-b947-5735b6319946",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "one-passenger booking with its own paxId: Reshop 200 priced for 1 ADT",
+   "verdict": "PASS",
+   "detail": "HTTP 200; ADT",
+   "cid": "55477aa9-fbf3-42f1-a675-d26767cacf2d"
+  },
+  {
+   "name": "Reprice 200 priced for 1 ADT",
+   "verdict": "PASS",
+   "detail": "HTTP 200; ADT",
+   "cid": "067c9588-f1d2-45dc-b218-c3c077243772"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "6de7db81-409c-4b40-938f-0d62017aa7e4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:11:46.584Z",
+   "ms": 4928,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "01552fcf-51ff-4463-89ce-3f252cfc9327",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:11:51.522Z",
+   "ms": 1897,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "db4ef317-9b4d-4aa6-bf5c-405db8dccddc",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:11:53.422Z",
+   "ms": 783,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "42d4b991-1017-490d-8b3d-13226d616c39",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:11:54.210Z",
+   "ms": 24325,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e36dc8ae-d780-4d1b-a1cf-ef103233ab0f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:12:18.542Z",
+   "ms": 8691,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "4abc3db1-6b14-4f27-90dd-bb27c57f2341",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:12:27.243Z",
+   "ms": 4124,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_OwnPaxId",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "55477aa9-fbf3-42f1-a675-d26767cacf2d",
+   "file": "07_Reshop_OwnPaxId_req_res.json",
+   "at": "2026-12-15T12:12:31.368Z",
+   "ms": 8050,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "067c9588-f1d2-45dc-b218-c3c077243772",
+   "file": "08_Reprice_req_res.json",
+   "at": "2026-12-15T12:12:39.427Z",
+   "ms": 3380,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 11333 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJEL6Y gdsPNR ; passengers [\"PAX2:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758645(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "cleanup ZJEL6Y: Void 200 cid 99ef5d92-3793-4ba0-b947-5735b6319946 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

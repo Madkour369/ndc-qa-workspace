@@ -1,0 +1,136 @@
+{
+ "id": "MS-SPL-NEG-21",
+ "title": "Split Reshop on an EgyptAir PNR with supplier GulfAir is rejected",
+ "area": "Supplier",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:19:02.190Z",
+ "end": "2026-12-15T12:19:53.498Z",
+ "verdict": "PASS",
+ "summary": "Reshop_Split_SupplierGulfAir 409",
+ "pnrs": [
+  {
+   "pnr": "ZJG6PU",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-21",
+   "createdAt": "2026-12-15T12:19:25.526Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "19f4ddec-d633-40d2-863e-68b98a4435df",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "EgyptAir PNR with supplier GulfAir rejected (4xx, no offers)",
+   "verdict": "PASS",
+   "detail": "HTTP 409 OperationNotSupported | This action is not currently supported by the selected supplier. | OperationNotSupported: GulfAir does not exists; 0 offers",
+   "cid": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "23a3b1da-3fd1-4236-a406-19f335e51d85",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:19:02.190Z",
+   "ms": 1203,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "45823ea0-d2bd-48be-b034-3d4d3453c0ae",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:19:03.404Z",
+   "ms": 958,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "aa57c591-2cef-46df-bba0-16d96de567e2",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:19:04.369Z",
+   "ms": 231,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "78f4e9b7-dba5-464d-a131-c61141d3c291",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:19:04.610Z",
+   "ms": 20907,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "e0867a75-b328-4c29-9791-82dfe6983204",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:19:25.527Z",
+   "ms": 8026,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_Split_SupplierGulfAir",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "c4f2e8f6-dd05-4041-9073-e0b6225fd88f",
+   "file": "06_Reshop_Split_SupplierGulfAir_req_res.json",
+   "at": "2026-12-15T12:19:33.559Z",
+   "ms": 123,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJG6PU gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758742(Booked)\",\"PAX3\":\"772453758743(Booked)\"}",
+  "cleanup ZJG6PU: Void 200 cid 19f4ddec-d633-40d2-863e-68b98a4435df ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

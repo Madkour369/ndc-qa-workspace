@@ -1,0 +1,130 @@
+{
+ "id": "EXP-02",
+ "title": "Hold capability for a 2 ADT booking (CancelAfterHold cleanup path)",
+ "area": "Exploration",
+ "type": "Exploration",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:03:17.991Z",
+ "end": "2026-12-15T12:03:45.936Z",
+ "verdict": "INFO",
+ "summary": "Hold ZJE6J3; Retrieve status OnHold; Eligibility HTTP 200",
+ "pnrs": [
+  {
+   "pnr": "ZJE6J3",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Hold",
+   "sel": "EGY",
+   "case": "EXP-02",
+   "createdAt": "2026-12-15T12:03:30.790Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "CancelAfterHold",
+    "status": 200,
+    "cid": "011115c7-029e-45a8-be6f-5f3ae651dfa3",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "84c7fec8-7ea7-41fb-a23f-653bb3b8b3a9",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:03:17.991Z",
+   "ms": 1360,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "5cb07846-5c98-4db1-9eb8-45b4c6e9934e",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:03:19.357Z",
+   "ms": 1093,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "4bf78a80-b3ac-457f-a54e-2cdb7b2be1e4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:03:20.456Z",
+   "ms": 236,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "status": 200,
+   "cid": "d1aa9c88-cdb6-402a-b529-f4553eca0d68",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-15T12:03:20.697Z",
+   "ms": 10081,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "926d0a79-8d8e-4002-8f1c-74d6697d8e08",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:03:30.791Z",
+   "ms": 3179,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "6c096105-5f35-4720-a5aa-cedc82afab7e",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:03:33.983Z",
+   "ms": 2850,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJE6J3 gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability None; tickets {}",
+  "Eligibility on held booking HTTP 200 {\"isChangeable\":false}",
+  "cleanup ZJE6J3: CancelAfterHold 200 cid 011115c7-029e-45a8-be6f-5f3ae651dfa3 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

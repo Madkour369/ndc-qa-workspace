@@ -1,0 +1,143 @@
+{
+ "id": "MS-SPL-NEG-10",
+ "title": "An adult who travels with an infant cannot be split without the infant",
+ "area": "Pairing",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:15:04.924Z",
+ "end": "2026-12-15T12:16:12.838Z",
+ "verdict": "FAIL",
+ "summary": "Reshop_ParentWithoutInfant 200",
+ "pnrs": [
+  {
+   "pnr": "ZJELQF",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-10",
+   "createdAt": "2026-12-15T12:15:31.315Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "INF",
+     "parent": "PAX2",
+     "name": "JO QA"
+    },
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED QA"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR QA"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "131d15c2-6a9c-4d7d-a76e-9eb9e60fc1cc",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "the infant's adult selected without the infant rejected (79676)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 16 offers; offers[0] priced for ADT+ADT+INF",
+   "cid": "ab6eab49-2f93-44be-ad7b-e420044a9454"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "b2e0ac01-b611-46b6-86f9-e973f675ff79",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:15:04.924Z",
+   "ms": 1187,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "ce8634d9-f3a4-4877-b8d3-0e3cddf73d91",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:15:06.123Z",
+   "ms": 879,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "90b1589e-8ff7-4846-b1fd-f7c74088b37b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:15:07.007Z",
+   "ms": 215,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "35773858-0a84-422f-90e1-25f7102ee19f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:15:07.229Z",
+   "ms": 24082,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "919d25d7-2576-43c0-8847-f0eff0e5093f",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:15:31.315Z",
+   "ms": 9585,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_ParentWithoutInfant",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "ab6eab49-2f93-44be-ad7b-e420044a9454",
+   "file": "06_Reshop_ParentWithoutInfant_req_res.json",
+   "at": "2026-12-15T12:15:40.915Z",
+   "ms": 7945,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 26580 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJELQF gdsPNR ; passengers [\"PAX3:INF>PAX2\",\"PAX2:ADT\",\"PAX4:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758684(Booked)\",\"PAX3\":\"772453758683(Booked)\",\"PAX4\":\"772453758685(Booked)\"}",
+  "cleanup ZJELQF: Void 200 cid 131d15c2-6a9c-4d7d-a76e-9eb9e60fc1cc ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

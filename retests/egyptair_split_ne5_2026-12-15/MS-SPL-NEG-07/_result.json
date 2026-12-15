@@ -1,0 +1,147 @@
+{
+ "id": "MS-SPL-NEG-07",
+ "title": "paxId with different letter case is handled consistently",
+ "area": "Validation",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:11:46.590Z",
+ "end": "2026-12-15T12:13:07.142Z",
+ "verdict": "PASS",
+ "summary": "200/200",
+ "pnrs": [
+  {
+   "pnr": "ZJEMEN",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-07",
+   "createdAt": "2026-12-15T12:12:22.426Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "15ac1fe4-0ef9-466d-a76f-6a65db98ed09",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "lower-case paxId handled consistently: same result as the exact id, or rejected; no 5xx (79672)",
+   "verdict": "PASS",
+   "detail": "exact HTTP 200 (ADT+ADT) / lower HTTP 200 (ADT+ADT)",
+   "cid": "16371aec-7105-467a-9bbb-11d92b3084ae"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "82a705b7-c9f1-4981-8b0e-7e74090ffe18",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:11:46.592Z",
+   "ms": 5143,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "b29e8f19-dcc0-4c82-a1b8-602ece0b7b6d",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:11:51.745Z",
+   "ms": 1962,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "3a5b2fed-4db2-4b8f-9bf0-bd8b84afeb4b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:11:53.710Z",
+   "ms": 695,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "12e0be52-c72b-42d1-87ac-fab527221b93",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:11:54.410Z",
+   "ms": 28012,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "6f22ac7f-5966-410e-9383-89be1820e637",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:12:22.427Z",
+   "ms": 10150,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_ExactCase",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "2cc93d0a-ea32-42cb-91e7-b291cf2ffb09",
+   "file": "06_Reshop_ExactCase_req_res.json",
+   "at": "2026-12-15T12:12:32.583Z",
+   "ms": 7790,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_LowerCase",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "16371aec-7105-467a-9bbb-11d92b3084ae",
+   "file": "07_Reshop_LowerCase_req_res.json",
+   "at": "2026-12-15T12:12:40.384Z",
+   "ms": 7473,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJEMEN gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758646(Booked)\",\"PAX3\":\"772453758647(Booked)\"}",
+  "cleanup ZJEMEN: Void 200 cid 15ac1fe4-0ef9-466d-a76f-6a65db98ed09 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

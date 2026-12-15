@@ -1,0 +1,190 @@
+{
+ "id": "MS-SPL-BND-02",
+ "title": "Split one adult from a nine-passenger booking",
+ "area": "Boundary",
+ "type": "Boundary",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:17:30.119Z",
+ "end": "2026-12-15T12:19:34.950Z",
+ "verdict": "FAIL",
+ "summary": "HTTP 200; 9 passengers priced",
+ "pnrs": [
+  {
+   "pnr": "ZJGKWC",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 9
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-BND-02",
+   "createdAt": "2026-12-15T12:18:07.433Z",
+   "voided": false,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "KHALED AUTOMATION"
+    },
+    {
+     "id": "PAX5",
+     "type": "ADT",
+     "parent": null,
+     "name": "YOUSSEF AUTOMATION"
+    },
+    {
+     "id": "PAX6",
+     "type": "ADT",
+     "parent": null,
+     "name": "HASSAN AUTOMATION"
+    },
+    {
+     "id": "PAX7",
+     "type": "ADT",
+     "parent": null,
+     "name": "TAREK AUTOMATION"
+    },
+    {
+     "id": "PAX8",
+     "type": "ADT",
+     "parent": null,
+     "name": "KARIM AUTOMATION"
+    },
+    {
+     "id": "PAX9",
+     "type": "ADT",
+     "parent": null,
+     "name": "SAMIR AUTOMATION"
+    },
+    {
+     "id": "PAX10",
+     "type": "ADT",
+     "parent": null,
+     "name": "NABIL AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 409,
+    "cid": "f925d9bc-c48d-49b4-a3d9-7d94fd728321",
+    "err": "NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | undefined: ITEM NOT VOIDED: SYSTEM UNABLE TO PROCESS",
+    "after": "Booked MS-772453758720(Booked)"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "partial paxIds selection: rejected with 409 because the booking advertises no split support (79699)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 16 offers; offers[0] priced for ADT+ADT+ADT+ADT+ADT+ADT+ADT+ADT+ADT (requested ADT)",
+   "cid": "1e448470-0e08-46ef-a6ba-8e8bfc8853ea"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "b55ca6b7-9ba3-4697-a470-7171ee1faf38",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:17:30.119Z",
+   "ms": 1122,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "6cebeaf6-a64b-4900-ab9d-cdb909cc6bcc",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:17:31.250Z",
+   "ms": 932,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "e0aa2c8f-36c5-4291-9d04-7ed9400a18d1",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:17:32.184Z",
+   "ms": 225,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "be1b9f94-9f7d-46d6-b330-ac71f13a75c2",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:17:32.415Z",
+   "ms": 35009,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "010f2f5a-1b3e-4800-a1c6-5274073741da",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:18:07.434Z",
+   "ms": 13017,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "704022a1-d233-408b-8891-3b5c362c31a6",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:18:20.462Z",
+   "ms": 6963,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_1of9",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "1e448470-0e08-46ef-a6ba-8e8bfc8853ea",
+   "file": "07_Reshop_Split_1of9_req_res.json",
+   "at": "2026-12-15T12:18:27.427Z",
+   "ms": 13755,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 101997 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJGKWC gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:ADT\",\"PAX5:ADT\",\"PAX6:ADT\",\"PAX7:ADT\",\"PAX8:ADT\",\"PAX9:ADT\",\"PAX10:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758716(Booked)\",\"PAX3\":\"772453758721(Booked)\",\"PAX4\":\"772453758719(Booked)\",\"PAX5\":\"772453758724(Booked)\",\"PAX6\":\"772453758717(Booked)\",\"PAX7\":\"772453758723(Booked)\",\"PAX8\":\"772453758718(Booked)\",\"PAX9\":\"772453758722(Booked)\",\"PAX10\":\"772453758720(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "cleanup ZJGKWC: Void 409 cid f925d9bc-c48d-49b4-a3d9-7d94fd728321 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | undefined: ITEM NOT VOIDED: SYSTEM UNABLE TO PROCESS; after: Booked MS-772453758720(Booked) => STILL ACTIVE"
+ ]
+}

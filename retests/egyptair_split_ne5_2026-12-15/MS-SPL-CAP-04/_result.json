@@ -1,0 +1,174 @@
+{
+ "id": "MS-SPL-CAP-04",
+ "title": "Held (unticketed) booking: not changeable and a split Reshop is rejected; CancelAfterHold cleans up",
+ "area": "Capability",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:13:52.123Z",
+ "end": "2026-12-15T12:14:19.375Z",
+ "verdict": "PASS",
+ "summary": "Eligibility HTTP 200; split 409; cancel 200",
+ "pnrs": [
+  {
+   "pnr": "ZJE666",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Hold",
+   "sel": "EGY",
+   "case": "MS-SPL-CAP-04",
+   "createdAt": "2026-12-15T12:14:03.121Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "held booking: Eligibility isChangeable = false (or rejected)",
+   "verdict": "PASS",
+   "detail": "HTTP 200 {\"isChangeable\":false}",
+   "cid": "b5a897b1-d039-44d6-a058-20187ab22326"
+  },
+  {
+   "name": "split Reshop on a held booking rejected (4xx, no offers)",
+   "verdict": "PASS",
+   "detail": "HTTP 409 NDC-INT-UNC-Z9999 | NDC-INT-UNC-Z9999 | BUSINESS_CONFLICT: The booking has no issued ticket (it is held or not ticketed), so it cannot be exchanged. Cancel the hold or ticket it instead.; 0 offers",
+   "cid": "60ff79bf-7afb-4bef-b5ab-7c66432292d3"
+  },
+  {
+   "name": "CancelAfterHold 200",
+   "verdict": "PASS",
+   "detail": "HTTP 200",
+   "cid": "8b606771-5e4e-49e8-8e00-f3c59c512514"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "ea3432fd-01ec-4538-815f-1fcc05c26522",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:13:52.123Z",
+   "ms": 1397,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "3a6a5aee-93a5-4869-8f26-db8303ac9fbe",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:13:53.527Z",
+   "ms": 900,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "12a319d1-9909-443d-bb8b-f72c09c82e9b",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:13:54.430Z",
+   "ms": 172,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Hold",
+   "endpoint": "POST api/v2/FlightBooking/Hold",
+   "status": 200,
+   "cid": "b2c17510-14e9-4c56-b676-21de1b131802",
+   "file": "04_Hold_req_res.json",
+   "at": "2026-12-15T12:13:54.607Z",
+   "ms": 8511,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "38ad7822-e077-4ff7-91ad-fa5210cb55b5",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:14:03.122Z",
+   "ms": 3596,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "b5a897b1-d039-44d6-a058-20187ab22326",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:14:06.725Z",
+   "ms": 3442,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_OnHold",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 409,
+   "cid": "60ff79bf-7afb-4bef-b5ab-7c66432292d3",
+   "file": "07_Reshop_Split_OnHold_req_res.json",
+   "at": "2026-12-15T12:14:10.170Z",
+   "ms": 3460,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "CancelAfterHold",
+   "endpoint": "POST api/v2/FlightBooking/CancelAfterHold",
+   "status": 200,
+   "cid": "8b606771-5e4e-49e8-8e00-f3c59c512514",
+   "file": "08_CancelAfterHold_req_res.json",
+   "at": "2026-12-15T12:14:13.635Z",
+   "ms": 2843,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Retrieve_AfterCancel",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 409,
+   "cid": "09d6c65b-2740-490c-bc72-68a356ae186e",
+   "file": "09_Retrieve_AfterCancel_req_res.json",
+   "at": "2026-12-15T12:14:16.482Z",
+   "ms": 2891,
+   "raw": true
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJE666 gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability None; tickets {}",
+  "Retrieve after CancelAfterHold: HTTP 409 NDC-INT-BYP-A0003 | Reservation is already cancelled. | OK: Supplier Error - RESERVATION PREVIOUSLY CANCELLED -1 "
+ ]
+}

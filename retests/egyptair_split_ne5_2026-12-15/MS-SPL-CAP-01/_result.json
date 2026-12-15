@@ -1,0 +1,40 @@
+{
+ "id": "MS-SPL-CAP-01",
+ "title": "Search returns EgyptAir (MS) offers for a mixed ADT/CHD/INF party on ne-5",
+ "area": "Capability",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:24:00.088Z",
+ "end": "2026-12-15T12:24:02.533Z",
+ "verdict": "PASS",
+ "summary": "16 offers",
+ "pnrs": [],
+ "checks": [
+  {
+   "name": "Search 200 with at least one MS offer",
+   "verdict": "PASS",
+   "detail": "HTTP 200; 16 offers, 16 MS",
+   "cid": "718af9fd-2bee-4c4d-95d2-658692a57ed1"
+  },
+  {
+   "name": "offer passengerFareBreakdown covers ADT, CHD and INF",
+   "verdict": "PASS",
+   "detail": "offers[0] breakdown types ADT+CHD+INF (one entry per type)",
+   "cid": "718af9fd-2bee-4c4d-95d2-658692a57ed1"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search_2ADT_1CHD_1INF",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "718af9fd-2bee-4c4d-95d2-658692a57ed1",
+   "file": "01_Search_2ADT_1CHD_1INF_req_res.json",
+   "at": "2026-12-15T12:24:00.095Z",
+   "ms": 2422,
+   "raw": false
+  }
+ ],
+ "obs": []
+}

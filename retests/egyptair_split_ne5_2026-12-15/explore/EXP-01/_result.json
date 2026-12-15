@@ -1,0 +1,181 @@
+{
+ "id": "EXP-01",
+ "title": "Split capability and request/response shapes on a 2 ADT + 1 CHD + 1 INF booking (no Exchange)",
+ "area": "Exploration",
+ "type": "Exploration",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:03:54.209Z",
+ "end": "2026-12-15T12:05:26.249Z",
+ "verdict": "INFO",
+ "summary": "Eligibility HTTP 200 isSplitSupported=; Retrieve isSplitPnrSupported=false; all-pax Reshop 200; split Reshop 200",
+ "pnrs": [
+  {
+   "pnr": "ZJDOAH",
+   "gdsPNR": "",
+   "surName": "QA",
+   "pax": {
+    "ADT": 2,
+    "CHD": 1,
+    "INF": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "EXP-01",
+   "createdAt": "2026-12-15T12:04:22.257Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX3",
+     "type": "INF",
+     "parent": "PAX2",
+     "name": "JO QA"
+    },
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED QA"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR QA"
+    },
+    {
+     "id": "PAX5",
+     "type": "CHD",
+     "parent": null,
+     "name": "ADAM QA"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "4c84846e-ac63-4b73-bb3b-17a81a4c72d9",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "7911ddd6-b139-4422-b3de-f679635f0dd7",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:03:54.214Z",
+   "ms": 1924,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "834f6368-6fc7-4b85-9bfa-79f8f0159bc7",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:03:56.176Z",
+   "ms": 1074,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "9677585a-ac88-4cf3-840c-20527c379795",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:03:57.262Z",
+   "ms": 254,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "8ebed083-a989-4f20-a415-1762b57d1982",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:03:57.521Z",
+   "ms": 24721,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "a41b6ea0-1c78-42bd-a63d-c4958adf9f0b",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:04:22.259Z",
+   "ms": 8749,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "1d8d36b6-2962-48d4-8f1f-dd0eeecc726b",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:04:31.013Z",
+   "ms": 4943,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_AllPax",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "610ad877-cb28-4393-9083-0cc989b5589b",
+   "file": "07_Reshop_AllPax_req_res.json",
+   "at": "2026-12-15T12:04:35.962Z",
+   "ms": 9471,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reshop_Split_ADT2",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "fbd79fca-7797-4732-955a-d5284570ecab",
+   "file": "08_Reshop_Split_ADT2_req_res.json",
+   "at": "2026-12-15T12:04:45.454Z",
+   "ms": 9166,
+   "raw": false
+  },
+  {
+   "n": 9,
+   "step": "Reprice_Split_ADT2",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "d078e10c-05c3-43c4-aa7f-43b639bf23bd",
+   "file": "09_Reprice_Split_ADT2_req_res.json",
+   "at": "2026-12-15T12:04:54.646Z",
+   "ms": 3516,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 37404 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJDOAH gdsPNR ; passengers [\"PAX3:INF>PAX2\",\"PAX2:ADT\",\"PAX4:ADT\",\"PAX5:CHD\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758642(Booked)\",\"PAX3\":\"772453758641(Booked)\",\"PAX4\":\"772453758643(Booked)\",\"PAX5\":\"772453758644(Booked)\"}",
+  "Retrieve keys: fareType,bookedCredentialsSelector,holdExpirationDate,bookingStatus,pcc,isSplitPnrSupported,supplier,pnr,gdsPNR,bookingToken,voidCapability,creationDate,ticketingDate,tickets,passengersSelectedAncillaries,passengersSelectedSeats,journeys,flightSegments,priceClasses,baggageDetails,passengersList,contacts,selectedOffer,isBspCommissionApplied,diRemarks",
+  "Eligibility HTTP 200 body {\"isChangeable\":true}",
+  "Reshop all pax HTTP 200; 16 offers; first breakdown ADTx?,ADTx?,CHDx?,INFx?; keys responseId,supplier,journeys,flightSegments,priceClasses,baggageDetails,offers; offer keys isRepriceRequired,offerId,offerJourneys,passengerFareBreakdown,priceDetails,modifyPrice",
+  "Reshop split ADT PAX4: HTTP 200; 16 offers; first breakdown ADTx?,ADTx?,CHDx?,INFx?",
+  "Reprice split HTTP 200; keys responseId,supplier,journeys,flightSegments,priceClasses,baggageDetails,selectedOffer; selectedOffer breakdown ADTx?,ADTx?,CHDx?,INFx?; modifyPrice {\"totalPayableWithoutPenalty\":{\"amount\":52,\"currency\":\"EGP\"},\"taxDifference\":{\"amount\":52,\"currency\":\"EGP\"},\"baseDifference\":{\"amount\":0,\"currency\":\"EGP\"},\"penalty\":{\"amount\":4500,\"currency\":\"EGP\"},\"totalPayable\":{\"amount\":4552,\"currency\":\"EGP\"},\"taxesAndFees\":[{\"code\":\"Q7\",\"amount\":{\"amount\":8,\"currency\":\"EGP\"}},{\"code\":\"XL\",\"amount\":{\"amount\":44,\"currency\":\"EGP\"}}],\"passengerFareBreakdown\":[{\"pa",
+  "cleanup ZJDOAH: Void 200 cid 4c84846e-ac63-4b73-bb3b-17a81a4c72d9 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

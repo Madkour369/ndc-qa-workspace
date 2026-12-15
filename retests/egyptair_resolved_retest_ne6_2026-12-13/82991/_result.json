@@ -1,0 +1,159 @@
+{
+ "id": "82991",
+ "title": "[Retrieve after Exchange] After a second exchange the first penalty EMD disappears and the total is short",
+ "env": "https://ndc-integration-stg-ne-6.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "date": "2026-12-13",
+ "verdict": "PASS",
+ "summary": "EMDs after exch1 [774556365902] -> after exch2 [774556365902,774556365903] (first kept: true); totalAncillariesAmount 2000 -> 4000; total 9134 -> 11263 -> 13392",
+ "pnrs": [
+  {
+   "pnr": "Z8JY8Y",
+   "gdsPNR": "",
+   "bookingToken": "<masked-bookingToken>",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 1
+   },
+   "journeys": [
+    [
+     "CAI",
+     "JED",
+     "2027-01-08T00:00:00"
+    ]
+   ],
+   "createdAt": "2026-12-13T14:14:32.163Z",
+   "voided": false,
+   "ado": "82991"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "409a0fdc-7276-4db8-9641-a9c84963e7f6",
+   "file": "01_Search_req_res.json"
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "660c147a-4d43-4169-9fcc-67c10d96a65f",
+   "file": "02_FareConfirm_req_res.json"
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "19ee79dc-0f34-4335-89b9-f46a20a9b6bd",
+   "file": "03_AddPassengerDetails_req_res.json"
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "63335929-6c5f-4b0a-b083-774151d4db2f",
+   "file": "04_Book_req_res.json"
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "573c867c-8306-4a62-9c2f-f49d8064b460",
+   "file": "05_Retrieve_req_res.json"
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "2105d23c-d226-474b-8367-ead112043b5b",
+   "file": "06_Eligibility_req_res.json"
+  },
+  {
+   "n": 7,
+   "step": "Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "facb7342-e05c-4a82-8866-30234d81896f",
+   "file": "07_Reshop_req_res.json"
+  },
+  {
+   "n": 8,
+   "step": "Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "3eb1d0cb-0784-4fbf-b4c7-d7e69dc4487c",
+   "file": "08_Reprice_req_res.json"
+  },
+  {
+   "n": 9,
+   "step": "Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "cd46bb34-9409-4480-9b0b-2cada362d0b9",
+   "file": "09_Exchange_req_res.json"
+  },
+  {
+   "n": 10,
+   "step": "Retrieve_AfterExchange1",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "39b90d6b-4518-423d-8db9-86fc5042fb6f",
+   "file": "10_Retrieve_AfterExchange1_req_res.json"
+  },
+  {
+   "n": 11,
+   "step": "Second_Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "48efd3c6-1060-4349-bcfd-45c2b75af0b6",
+   "file": "11_Second_Eligibility_req_res.json"
+  },
+  {
+   "n": 12,
+   "step": "Second_Reshop",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "c0078330-b8ea-4a74-b9a5-15f5377e740a",
+   "file": "12_Second_Reshop_req_res.json"
+  },
+  {
+   "n": 13,
+   "step": "Second_Reprice",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "16031590-1f31-4794-bd43-5e64733d7b10",
+   "file": "13_Second_Reprice_req_res.json"
+  },
+  {
+   "n": 14,
+   "step": "Second_Exchange",
+   "endpoint": "POST api/v2/Reissue/Exchange",
+   "status": 200,
+   "cid": "781fa834-fad0-494d-b93e-ef16dd008996",
+   "file": "14_Second_Exchange_req_res.json"
+  },
+  {
+   "n": 15,
+   "step": "Retrieve_AfterExchange2",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "89259583-d4d4-4778-a263-3830611402ff",
+   "file": "15_Retrieve_AfterExchange2_req_res.json"
+  }
+ ],
+ "obs": [
+  "booked offer 9134 EGP: MS673 CAI-JED 2027-01-08T01:05:00",
+  "PNR Z8JY8Y / gdsPNR ",
+  "Before exchange: total 9134 = base 1658 + tax 7476 + ancillaries 0",
+  "After exchange 1: total 11263 = base 1658 + tax 7605 + ancillaries 2000; EMDs 774556365902; Exchange1 totalPayable undefined",
+  "After exchange 2: total 13392 = base 1658 + tax 7734 + ancillaries 4000; EMDs 774556365902,774556365903; emdTickets {\"PAX2\":[{\"emdTicketNumber\":\"774556365902\",\"connectedTicketNumber\":\"772453758460\",\"issueDate\":\"2026-12-13T00:00:00\",\"ticketStatus\":\"None\",\"segmentRefIds\":[]},{\"emdTicketNumber\":\"774556365903\",\"connectedTicketNumber\":\"772453758461\",\"issueDate\":\"2026-12-13T00:00:00\",\"ticketStatus\":\"None\",\"ancillaryCode\":\"PENF_1\",\"serviceCode\":\"PENF\",\"segmentRefIds\":[]}]}",
+  "cleanup Z8JY8Y: Void 409 cid c002264c-ac6d-4bc0-b434-888cfef5e72b; tickets after: MS-772453758461(Booked); bookingStatus Booked => STILL ACTIVE {\"Status\":409,\"TransactionId\":\"c002264c-ac6d-4bc0-b434-888cfef5e72b\",\"ErrorCode\":\"NDC-INT-SUP-A0002\",\"ErrorMessage\":\"An external technical issue occurred. Please contact the supplier.\",\"Context\":[{\"Name\":\"400\",\"Value\":\"Error occurred while getting re"
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "id": "MS-SPL-POS-02",
+ "title": "Split quote on a three-adult booking covers only the selected passenger",
+ "area": "Split Reprice",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:15:27.747Z",
+ "end": "2026-12-15T12:16:44.375Z",
+ "verdict": "FAIL",
+ "summary": "Reshop 200 (ADT+ADT+ADT); Reprice 200",
+ "pnrs": [
+  {
+   "pnr": "ZJF34O",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 3
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-02",
+   "createdAt": "2026-12-15T12:15:55.953Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    },
+    {
+     "id": "PAX4",
+     "type": "ADT",
+     "parent": null,
+     "name": "KHALED AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "1760f871-bf4c-4e27-8c4b-c7424ad196fc",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "partial paxIds selection: rejected with 409 because the booking advertises no split support (79699)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 16 offers; offers[0] priced for ADT+ADT+ADT (requested ADT)",
+   "cid": "b18c273e-d832-4b5a-9e26-2aa33cfe162b"
+  },
+  {
+   "name": "Reprice: quote (selectedOffer and modifyPrice) covers only the selected passengers (ADT)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; selectedOffer priced for ADT+ADT+ADT; modifyPrice breakdown ADT+ADT+ADT; penalty 4500 EGP; totalPayable 4539 EGP",
+   "cid": "351369d9-070e-4c44-9e35-1fcd354ed824"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "69a04ebc-0996-47c7-a425-cb0d128d8894",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:15:27.747Z",
+   "ms": 1340,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "7ecf0dcf-11fa-4332-94ef-40ea8243ce96",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:15:29.097Z",
+   "ms": 968,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "f55d7da9-79ca-48fd-9e79-05d8f38cd777",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:15:30.067Z",
+   "ms": 219,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "5c48582d-f8a4-4689-929f-fe16d7b05821",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:15:30.292Z",
+   "ms": 25655,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "44d9174c-bd58-40f2-92b0-f80972c93574",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:15:55.954Z",
+   "ms": 7148,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "a4796b60-bfb7-46a4-93ab-077c0b87e798",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:16:03.107Z",
+   "ms": 5518,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_1of3",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "b18c273e-d832-4b5a-9e26-2aa33cfe162b",
+   "file": "07_Reshop_Split_1of3_req_res.json",
+   "at": "2026-12-15T12:16:08.627Z",
+   "ms": 9098,
+   "raw": false
+  },
+  {
+   "n": 8,
+   "step": "Reprice_Split_1of3",
+   "endpoint": "POST api/v2/Reissue/Reprice",
+   "status": 200,
+   "cid": "351369d9-070e-4c44-9e35-1fcd354ed824",
+   "file": "08_Reprice_Split_1of3_req_res.json",
+   "at": "2026-12-15T12:16:17.749Z",
+   "ms": 2930,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 33999 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJF34O gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\",\"PAX4:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758695(Booked)\",\"PAX3\":\"772453758697(Booked)\",\"PAX4\":\"772453758696(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "cleanup ZJF34O: Void 200 cid 1760f871-bf4c-4e27-8c4b-c7424ad196fc ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

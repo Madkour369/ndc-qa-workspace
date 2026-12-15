@@ -1,0 +1,136 @@
+{
+ "id": "MS-SPL-NEG-18",
+ "title": "Split Reshop without x-api-key is rejected",
+ "area": "Headers",
+ "type": "Negative",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:16:14.727Z",
+ "end": "2026-12-15T12:17:05.771Z",
+ "verdict": "PASS",
+ "summary": "Reshop_Split_NoApiKey 401",
+ "pnrs": [
+  {
+   "pnr": "ZJFF4K",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-NEG-18",
+   "createdAt": "2026-12-15T12:16:38.685Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "389f327c-a988-4722-b647-98d28cf889a2",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "split Reshop without x-api-key: 401",
+   "verdict": "PASS",
+   "detail": "HTTP 401 AuthenticationError | Authentication error. Please check your credentials. | Authentication error. Please check your credentials.: Invalid authorization header",
+   "cid": "36c03daf-3954-4400-9606-16c7b6c17c06"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "cbb37fb6-e799-43be-b132-100fcc3264b4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:16:14.727Z",
+   "ms": 1342,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "8d3ae673-6e29-45b5-8947-35f77688f129",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:16:16.077Z",
+   "ms": 914,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "a1e12ad6-3801-471d-8a3c-7878889f47b4",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:16:16.994Z",
+   "ms": 239,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "211d2f86-a502-4016-beb0-2c6af1938a18",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:16:17.242Z",
+   "ms": 21439,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "16d90386-8749-4f17-9fe9-cbc5596e0645",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:16:38.686Z",
+   "ms": 7568,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Reshop_Split_NoApiKey",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 401,
+   "cid": "36c03daf-3954-4400-9606-16c7b6c17c06",
+   "file": "06_Reshop_Split_NoApiKey_req_res.json",
+   "at": "2026-12-15T12:16:46.258Z",
+   "ms": 176,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJFF4K gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758698(Booked)\",\"PAX3\":\"772453758699(Booked)\"}",
+  "cleanup ZJFF4K: Void 200 cid 389f327c-a988-4722-b647-98d28cf889a2 ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}

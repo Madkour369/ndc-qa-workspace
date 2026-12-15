@@ -1,0 +1,148 @@
+{
+ "id": "MS-SPL-POS-01",
+ "title": "Split Reshop with paxIds for one of two adults",
+ "area": "Split Reshop",
+ "type": "Positive",
+ "env": "https://ndc-integration-stg-ne-5.calmplant-96dd21b3.northeurope.azurecontainerapps.io/",
+ "start": "2026-12-15T12:14:19.377Z",
+ "end": "2026-12-15T12:15:27.745Z",
+ "verdict": "FAIL",
+ "summary": "split Reshop HTTP 200, 16 offers priced for ADT+ADT",
+ "pnrs": [
+  {
+   "pnr": "ZJESDG",
+   "gdsPNR": "",
+   "surName": "Automation",
+   "pax": {
+    "ADT": 2
+   },
+   "journeys": [
+    [
+     "CAI",
+     "DXB",
+     "2027-01-14T00:00:00"
+    ]
+   ],
+   "mode": "Book",
+   "sel": "EGY",
+   "case": "MS-SPL-POS-01",
+   "createdAt": "2026-12-15T12:14:42.352Z",
+   "voided": true,
+   "exchanged": false,
+   "paxList": [
+    {
+     "id": "PAX2",
+     "type": "ADT",
+     "parent": null,
+     "name": "AHMED AUTOMATION"
+    },
+    {
+     "id": "PAX3",
+     "type": "ADT",
+     "parent": null,
+     "name": "OMAR AUTOMATION"
+    }
+   ],
+   "cleanup": {
+    "action": "Void",
+    "status": 200,
+    "cid": "9412d209-25fd-4f18-bcf5-01b6019952cb",
+    "err": "",
+    "after": "Retrieve 409"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "name": "partial paxIds selection: rejected with 409 because the booking advertises no split support (79699)",
+   "verdict": "FAIL",
+   "detail": "HTTP 200; 16 offers; offers[0] priced for ADT+ADT (requested ADT)",
+   "cid": "f0ceb6b9-15a9-4b4a-8b1c-2cce1d34c1ee"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "step": "Search",
+   "endpoint": "POST api/v2/FlightSearch/Search",
+   "status": 200,
+   "cid": "f2582a7f-4c2b-4526-91f5-c0fb977a6fb4",
+   "file": "01_Search_req_res.json",
+   "at": "2026-12-15T12:14:19.377Z",
+   "ms": 1162,
+   "raw": false
+  },
+  {
+   "n": 2,
+   "step": "FareConfirm",
+   "endpoint": "POST api/v2/FlightSearch/FareConfirm",
+   "status": 200,
+   "cid": "da4621ae-0fd4-4edb-9861-44738f73253c",
+   "file": "02_FareConfirm_req_res.json",
+   "at": "2026-12-15T12:14:20.550Z",
+   "ms": 884,
+   "raw": false
+  },
+  {
+   "n": 3,
+   "step": "AddPassengerDetails",
+   "endpoint": "POST api/v2/Passenger/AddPassengerDetails",
+   "status": 200,
+   "cid": "7725becf-91d2-483a-b23a-e6d1962647cc",
+   "file": "03_AddPassengerDetails_req_res.json",
+   "at": "2026-12-15T12:14:21.439Z",
+   "ms": 219,
+   "raw": false
+  },
+  {
+   "n": 4,
+   "step": "Book",
+   "endpoint": "POST api/v2/FlightBooking/Book",
+   "status": 200,
+   "cid": "9cac915e-d1ef-4229-9264-19537c9ede0f",
+   "file": "04_Book_req_res.json",
+   "at": "2026-12-15T12:14:21.664Z",
+   "ms": 20684,
+   "raw": false
+  },
+  {
+   "n": 5,
+   "step": "Retrieve",
+   "endpoint": "POST api/v2/FlightBooking/Retrieve",
+   "status": 200,
+   "cid": "7064cbfc-73b5-40f4-bf82-70d86e0960f2",
+   "file": "05_Retrieve_req_res.json",
+   "at": "2026-12-15T12:14:42.353Z",
+   "ms": 8611,
+   "raw": false
+  },
+  {
+   "n": 6,
+   "step": "Eligibility",
+   "endpoint": "POST api/v2/Reissue/Eligibility",
+   "status": 200,
+   "cid": "341abd1c-4f8d-4613-83cd-168fcc5f0cca",
+   "file": "06_Eligibility_req_res.json",
+   "at": "2026-12-15T12:14:50.967Z",
+   "ms": 4523,
+   "raw": false
+  },
+  {
+   "n": 7,
+   "step": "Reshop_Split_1of2",
+   "endpoint": "POST api/v2/Reissue/Reshop",
+   "status": 200,
+   "cid": "f0ceb6b9-15a9-4b4a-8b1c-2cce1d34c1ee",
+   "file": "07_Reshop_Split_1of2_req_res.json",
+   "at": "2026-12-15T12:14:55.495Z",
+   "ms": 8019,
+   "raw": false
+  }
+ ],
+ "obs": [
+  "offer 22666 EGP canBeHeld true: MS905 CAI-DXB 2027-01-14T13:45:00",
+  "PNR ZJESDG gdsPNR ; passengers [\"PAX2:ADT\",\"PAX3:ADT\"]; isSplitPnrSupported false; voidCapability FullVoidOnlyAllowed; tickets {\"PAX2\":\"772453758679(Booked)\",\"PAX3\":\"772453758680(Booked)\"}",
+  "advertised split capability: Retrieve.isSplitPnrSupported=false, Eligibility.isSplitSupported= (isChangeable true) -> graded as NO split support",
+  "cleanup ZJESDG: Void 200 cid 9412d209-25fd-4f18-bcf5-01b6019952cb ; after: Retrieve 409 => VOIDED/CANCELLED"
+ ]
+}
